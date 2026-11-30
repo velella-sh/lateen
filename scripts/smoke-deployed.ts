@@ -234,13 +234,19 @@ function themeOf(page: Page): Promise<string> {
 
 /** Press the toggle until `data-theme` changes, then reload and require the change to persist. */
 async function checkTheme(page: Page, fail: (message: string) => void): Promise<void> {
-  const button = page.locator("[data-theme-toggle] .theme-toggle-button").first();
-  await button.waitFor({ state: "visible", timeout: 15000 });
+  const header = page.locator("[data-theme-toggle] .theme-toggle-button").first();
+  await header.waitFor({ state: "attached", timeout: 15000 });
+  // On mobile the header toggle is hidden; the drawer's theme row presses it instead.
+  const inDrawer = !(await header.isVisible());
+  const button = inDrawer ? page.locator("[data-drawer-theme]").first() : header;
   const before = await themeOf(page);
   let after = before;
   for (let press = 0; press < 3 && after === before; press += 1) {
+    if (inDrawer) await page.locator("[data-drawer-open]").first().click();
+    await button.waitFor({ state: "visible", timeout: 15000 });
     await button.click();
     after = await themeOf(page);
+    if (inDrawer) await page.keyboard.press("Escape");
   }
   if (after === before) {
     fail(`the theme toggle did not change data-theme from ${JSON.stringify(before)}`);
