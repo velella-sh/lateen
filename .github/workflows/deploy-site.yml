@@ -62,6 +62,12 @@ jobs:
         env:
           BEFORE_VERSION: 0.2.5
         working-directory: lateen
+      - name: Review the family sites
+        # Builds each site of the network file from its public repository with this commit's theme, shoots its key
+        # pages and runs the layout checks. The shots join /redesign/family/ and the report is kept. Nothing is pushed.
+        continue-on-error: true
+        run: node scripts/family-review.ts --site site --out "$RUNNER_TEMP/family-review"
+        working-directory: lateen
       - name: Build the site
         run: lateen/node_modules/.bin/mizzen build lateen/site --theme lateen --out "$RUNNER_TEMP/site"
       - name: Build the starter demos
