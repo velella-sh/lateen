@@ -62,21 +62,6 @@
     font: inherit;
   }
 
-  :focus-visible {
-    outline: 3px solid var(--state-focus-ring);
-    outline-offset: 3px;
-  }
-
-  /* A card or a tab can sit in a clipping box; paint its ring inside the control so it is whole. */
-  .card:focus-visible,
-  .card :focus-visible,
-  .link-card:focus-visible,
-  .tabs [role="tab"]:focus-visible,
-  :is(.code-tabs, .os-tabs) > [role="tablist"] > [role="tab"]:focus-visible,
-  :is(.tabs, .code-tabs, .os-tabs) > [role="tabpanel"]:focus-visible {
-    outline-offset: -3px;
-  }
-
   ::selection {
     color: var(--state-selected-fg);
     background: var(--state-selected-bg);

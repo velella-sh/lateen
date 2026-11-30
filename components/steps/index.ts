@@ -125,6 +125,18 @@ export function stepsOf(html: string): Step[] {
 }
 
 /**
+ * The number badge of a step. The label ("Step 3", "گام ۳") is split around its digits: the digits are
+ * the visible badge and the words stay for screen readers, so a sighted reader sees a numeral in a circle
+ * and an assistive tool still hears "Step 3" in the language's own word order.
+ */
+export function numberMarkup(n: number, lang: string): string {
+  const mark = "\u0001";
+  const [before = "", after = ""] = t(lang, "guide_step", { n: mark }).split(mark);
+  const word = (text: string): string => (text.trim() === "" ? "" : `<span class="step-word">${text}</span>`);
+  return `<span class="${NUMBER_CLASS}">${word(before)}<span class="step-digit">${digitsOf(n, lang)}</span>${word(after)}</span>`;
+}
+
+/**
  * Gives every step a stable anchor from its title and its number as text, written with the page's
  * digits. The list stays an ordered list. A step may hold code and callouts: its content is not
  * changed, only the number is put in front of it.
@@ -134,9 +146,8 @@ export function numberSteps(html: string, lang: string): string {
   let cursor = 0;
   for (const item of planOf(html)) {
     const n = item.number;
-    const label = t(lang, "guide_step", { n: digitsOf(n, lang) });
+    const number = numberMarkup(n, lang);
     const li = `<li id="${item.id}" class="step" data-step="${String(n)}">`;
-    const number = `<span class="${NUMBER_CLASS}">${label}</span>`;
     const content = html.slice(item.tagEnd, item.close);
     out += html.slice(cursor, item.tagStart) + li + number + `<div class="step-content">${content}</div>`;
     cursor = item.close;

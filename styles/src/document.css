@@ -180,11 +180,7 @@
   }
   .sidebar-group[data-current] > summary {
     color: var(--color-text);
-  }
-  :is(.sidebar-nav, .toc, .toc-fold) :is(a, summary):focus-visible {
-    outline-offset: -3px;
-  }
-  :is(.toc, .toc-fold) a {
+  }:is(.toc, .toc-fold) a {
     display: block;
     padding: 0.25rem 0.75rem;
     border-inline-start: 1.5px solid transparent;
@@ -357,11 +353,7 @@
     color: var(--color-link);
     font-size: var(--type-size-sm);
     text-decoration: none;
-  }
-  :is(.list, .post) .list-feed-link:is(:hover, :focus-visible) {
-    text-decoration: underline;
-  }
-  :is(.list, .post) .list-feed-icon svg {
+  }:is(.list, .post) .list-feed-icon svg {
     inline-size: 1rem;
     block-size: 1rem;
   }
@@ -387,13 +379,7 @@
     background: transparent;
     box-shadow: none;
     font-size: var(--type-size-xs);
-  }
-  .doc-meta .trust-panel-chip:is(:hover, :focus-visible),
-  .doc-meta .trust-panel[open] > .trust-panel-chip {
-    background: var(--color-surface-card);
-    box-shadow: inset 0 0 0 1px var(--color-border);
-  }
-  .doc-meta .trust-panel-icon {
+  }.doc-meta .trust-panel-icon {
     inline-size: 0.875rem;
     block-size: 0.875rem;
   }

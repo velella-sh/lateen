@@ -112,13 +112,7 @@
     color: var(--color-link);
     font-weight: 600;
     text-decoration: none;
-  }
-
-  .list .list-records .table tbody td:first-child a:is(:hover, :focus-visible) {
-    text-decoration: underline;
-  }
-
-  .list .list-records .record-table-sort {
+  }.list .list-records .record-table-sort {
     margin-inline-start: 0.35em;
   }
 
@@ -213,14 +207,7 @@
     color: var(--color-text);
     font-size: var(--type-size-sm);
     text-decoration: none;
-  }
-
-  .list .list-group-summary a:is(:hover, :focus-visible) {
-    border-color: var(--color-link);
-    color: var(--color-link);
-  }
-
-  /* --- The dated list: the day set in its own column, then the title, then any status --- */
+  }/* --- The dated list: the day set in its own column, then the title, then any status --- */
 
   .list .dated-list {
     margin-block-start: var(--space-2);
@@ -274,13 +261,7 @@
     color: var(--color-link);
     font-weight: 600;
     text-decoration: none;
-  }
-
-  .list .dated-list-link:is(:hover, :focus-visible) {
-    text-decoration: underline;
-  }
-
-  .list .dated-list-item > .status {
+  }.list .dated-list-item > .status {
     margin-inline-start: auto;
   }
 
@@ -306,14 +287,7 @@
     color: var(--color-text);
     font-size: var(--type-size-sm);
     text-decoration: none;
-  }
-
-  .list .dated-list-toc a:is(:hover, :focus-visible) {
-    border-color: var(--color-link);
-    color: var(--color-link);
-  }
-
-  .list .dated-list-note {
+  }.list .dated-list-note {
     margin-block: var(--space-2);
     color: var(--color-muted);
     font-size: var(--type-size-sm);
@@ -333,13 +307,7 @@
     color: var(--color-link);
     font-weight: 600;
     text-decoration: none;
-  }
-
-  .list .changes-record:is(:hover, :focus-visible) {
-    text-decoration: underline;
-  }
-
-  .list .changes-field {
+  }.list .changes-field {
     padding: 0.05rem 0.4rem;
     border-radius: 0.375rem;
     background: var(--color-surface);
@@ -400,13 +368,7 @@
   .list .blog-item-title a {
     color: var(--color-link);
     text-decoration: none;
-  }
-
-  .list .blog-item-title a:is(:hover, :focus-visible) {
-    text-decoration: underline;
-  }
-
-  .list .blog-meta {
+  }.list .blog-meta {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
@@ -470,13 +432,7 @@
   .list .list-subscribe-link {
     font-weight: 600;
     text-decoration: none;
-  }
-
-  .list .list-subscribe-link:is(:hover, :focus-visible) {
-    text-decoration: underline;
-  }
-
-  .list .list-subscribe-address {
+  }.list .list-subscribe-address {
     color: var(--color-muted);
     font-family: var(--type-font-mono);
     font-size: var(--type-size-xs);
@@ -520,14 +476,7 @@
     color: var(--color-text);
     font-size: var(--type-size-sm);
     text-decoration: none;
-  }
-
-  .list .pagination-link:is(:hover, :focus-visible) {
-    border-color: var(--color-link);
-    color: var(--color-link);
-  }
-
-  .list .pagination-link[aria-current="page"] {
+  }.list .pagination-link[aria-current="page"] {
     border-color: var(--color-text);
     background: var(--color-text);
     color: var(--color-canvas);

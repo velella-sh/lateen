@@ -72,12 +72,22 @@
     border-color: CanvasText !important;
   }
 
-  .steps > ol > li::before {
+  /* The step number is a bordered disc; the rail between steps is a system-colour line. */
+  .step-number {
+    border-style: solid !important;
     border-color: ButtonBorder !important;
+    background: ButtonFace !important;
+    color: ButtonText !important;
   }
 
-  .steps > ol > li:not(:last-child)::after {
-    border-inline-start-color: ButtonBorder !important;
+  .steps > ol > .step:not(:last-child)::before {
+    background: ButtonBorder !important;
+  }
+
+  /* Surfaces, banners, accordions and pills keep an edge when the palette goes away. */
+  :is(.surface, .surface-raised, .surface-interactive, .status-banner, .details, details.soft, .badge, .pill, .version-badge, .tested-chip, .key-value, a.card, .link-card) {
+    border-style: solid !important;
+    border-color: ButtonBorder !important;
   }
 
   /* A table is its grid; the zebra background goes away with the palette. */

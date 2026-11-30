@@ -315,22 +315,7 @@ html[data-js] .source-mode-switch[hidden] {
 .code-frame .line-link::before {
   content: "#";
   opacity: 0;
-}
-
-.code .line:hover .line-link::before,
-.code .line-link:focus-visible::before,
-.code-frame .line:hover .line-link::before,
-.code-frame .line-link:focus-visible::before {
-  opacity: 1;
-}
-
-.code .line-link:focus-visible,
-.code-frame .line-link:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-}
-
-/* Reveal source labels in reading order below their own block. When the mode is off the label stays
+}/* Reveal source labels in reading order below their own block. When the mode is off the label stays
    `display: none`, so its buttons and links never enter the tab order. */
 .source-label {
   display: none;
@@ -398,17 +383,7 @@ html[data-js] .source-mode-switch[hidden] {
   border-color: var(--color-border);
   background: var(--color-surface);
   color: var(--color-text);
-}
-
-.source-label-copy:focus-visible,
-.source-label-link:focus-visible,
-.source-label-editor:focus-visible,
-.source-label:focus-visible {
-  outline: 2px solid var(--state-focus-ring);
-  outline-offset: 2px;
-}
-
-.source-mode-status {
+}.source-mode-status {
   position: absolute;
   inline-size: 1px;
   block-size: 1px;
@@ -544,14 +519,7 @@ a.home-btn-primary,
 [data-heading-anchor] > .heading-anchor svg {
   inline-size: 1rem;
   block-size: 1rem;
-}
-
-[data-heading-anchor]:hover > .heading-anchor,
-[data-heading-anchor] > .heading-anchor:focus-visible {
-  opacity: 1;
-}
-
-@media (pointer: coarse) {
+}@media (pointer: coarse) {
   [data-heading-anchor] > .heading-anchor {
     opacity: 1;
   }

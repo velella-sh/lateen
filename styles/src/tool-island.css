@@ -137,10 +137,6 @@
   .tool-island-result-heading:focus {
     outline: none;
   }
-  .tool-island-result-heading:focus-visible {
-    outline: 2px solid var(--color-focus);
-    outline-offset: 4px;
-  }
   .tool-island-message {
     padding-inline-start: var(--space-3);
     border-inline-start: 3px solid var(--color-success);

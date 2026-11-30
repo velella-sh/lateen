@@ -299,12 +299,7 @@
   }
   :dir(rtl) .api-reference-schema-nested:not([open]) > summary::before {
     transform: rotate(135deg);
-  }
-  .api-reference-schema-nested > summary:focus-visible {
-    outline: 2px solid var(--color-focus);
-    outline-offset: 2px;
-  }
-  .api-reference-schema-nested > :not(summary) {
+  }.api-reference-schema-nested > :not(summary) {
     margin-inline-start: var(--space-4);
   }
   @media (prefers-reduced-motion: reduce) {
@@ -414,12 +409,7 @@
   .api-reference-index-entry:hover {
     border-color: var(--color-border-strong);
     background: var(--color-surface-raised);
-  }
-  .api-reference-index-entry:focus-visible {
-    outline: 2px solid var(--color-focus);
-    outline-offset: 2px;
-  }
-  .api-reference-index-title {
+  }.api-reference-index-title {
     font-weight: 700;
   }
   .api-reference-index-description {
