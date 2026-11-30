@@ -431,6 +431,12 @@ Built 12 pages.
 
 ::timeline{from=timeline caption="الخط الزمني للمشروع"}
 
+## tool-island
+
+:::tool-island{title="Count words" fallback="Run wc -w on the file" href="https://example.com/wc"}
+Paste text or choose a file and the words are counted in this browser.
+:::
+
 ## trap
 
 :::trap

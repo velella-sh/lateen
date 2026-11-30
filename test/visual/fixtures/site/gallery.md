@@ -3,6 +3,9 @@ title: Component gallery
 description: Every component in its default state and variants, with fixed content.
 layout: doc
 permalink: /gallery/
+tool:
+  module: tool/gallery.ts
+  maxBytes: 65536
 stats:
   - value: "12"
     label: Pages
@@ -433,6 +436,12 @@ Built 12 pages.
 ## timeline
 
 ::timeline{from=timeline caption="Project timeline"}
+
+## tool-island
+
+:::tool-island{title="Count words" fallback="Run wc -w on the file" href="https://example.com/wc"}
+Paste text or choose a file and the words are counted in this browser.
+:::
 
 ## trap
 

@@ -17,7 +17,7 @@ const GALLERY_SITE = join(HERE, "site");
 const SHARED_FOLDERS = ["_data", "fonts"];
 
 /** The gallery's own folders: its image and its data (the reports, the schema, the variables and the drift evidence). */
-const GALLERY_FOLDERS = ["assets", "_data", "_templates"];
+const GALLERY_FOLDERS = ["assets", "_data", "_templates", "tool"];
 
 /** Hard-links a file, or every file under a folder, to `at`. The engine skips symbolic links; a hard link shares the bytes and is not a copy. */
 function link(target: string, at: string): void {
