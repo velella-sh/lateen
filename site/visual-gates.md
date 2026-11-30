@@ -49,6 +49,16 @@ with the commit and the capture date on every page. The deploy generates it with
 `node scripts/visual-capture.ts --version <release>` and `node scripts/visual-gallery.ts`; the shots
 are not committed.
 
+## Review the family sites
+
+`node scripts/family-review.ts --site site` builds each site of the network file from its public
+repository with this checkout's theme. It shoots the home page and a few key pages in light and dark at
+desktop and mobile widths, runs the overflow, clipped-text, small-target, measure and unstyled-element
+checks, and runs the site policy check on the source. The shots become `/redesign/family/`, and the
+findings are written to `family-review.md` and `family-review.json`. A site that needs its own steps
+before the build is reported with the engine's error. The script's issues option opens a theme issue for each layout
+finding; nothing is ever pushed to a family repository.
+
 ## Read a diff
 
 A pass prints one `ok` line per case. A failure prints the case and the changed share, and writes
