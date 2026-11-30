@@ -84,7 +84,7 @@ test("an element that leaves the header is reported once, at its outermost box",
   }
 });
 
-test("the default-look fixture shows its three known defects", { skip }, async () => {
+test("the default-look fixture shows its known defects", { skip }, async () => {
   const dir = tempDir("design-audit-unstyled-");
   buildFixture(join(dir, DEFAULT_LOOK_BASE), undefined, "default");
   const server = await serve(dir);
@@ -96,7 +96,7 @@ test("the default-look fixture shows its three known defects", { skip }, async (
 
     await page.goto(`${server.url}${DEFAULT_LOOK_BASE}/api/`);
     const api = await findUnstyled(page);
-    assert.ok(api.some((finding) => finding.rule === "sr-text-visible" && finding.selector.includes("language-switcher-sr")), "language text drawn in the header");
+    assert.ok(!api.some((finding) => finding.rule === "sr-text-visible" && finding.selector.includes("language-switcher-sr")), "the language menu keeps its guidance out of the header");
     assert.ok(api.some((finding) => finding.rule === "container-without-layout" && /\.api-page(:nth-of-type\(\d+\))?$/.test(finding.selector)), ".api-page without a grid");
   } finally {
     await page.close();

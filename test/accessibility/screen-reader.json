@@ -1,7 +1,7 @@
 {
   "tool": "lateen/screen-reader-audit",
   "version": 1,
-  "commit": "8639113e2ed5229cee2985965faaac93feb4b670",
+  "commit": "723c08e794a2677cd823b7ea9c5db5f5b41f8088",
   "cases": [
     {
       "name": "search",

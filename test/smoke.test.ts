@@ -9,6 +9,6 @@ test("the theme manifest names the package and lists the folders the registries 
   const pkg = JSON.parse(readFileSync(new URL("package.json", root), "utf8")) as { name: string };
   assert.equal(pkg.name, "@velella/lateen");
   assert.equal(theme.name, "lateen");
-  assert.deepEqual(Object.keys(theme), ["name", "folders"]);
+  assert.deepEqual(Object.keys(theme), ["name", "folders", "contract"]);
   for (const folder of theme.folders) assert.ok(existsSync(new URL(`${folder}/README.md`, root)), `${folder}/README.md exists`);
 });

@@ -118,3 +118,20 @@ test("the label follows the page language", () => {
   assert.match(html(toc(props(headings, "ar"))), /<h2 id="toc-title">في هذه الصفحة<\/h2>/);
 });
 
+
+test("honours {.no-toc} headings and a page-level range or opt-out", () => {
+  const headings: Heading[] = [
+    { depth: 2, id: "a", text: "A", pos },
+    { depth: 2, id: "skip", text: "Skip", toc: false, pos },
+    { depth: 3, id: "b", text: "B", pos },
+    { depth: 4, id: "c", text: "C", pos },
+  ];
+  const render = (page: Page) => {
+    const site: Site = { config, pages: [page], nav: {}, data: {}, collections: {} };
+    return String(JSON.stringify(toc({ site, page, trail, pager })));
+  };
+  const base = pageWith(headings);
+  assert.doesNotMatch(render(base), /#skip|#c"/);
+  assert.match(render({ ...base, toc: { min: 2, max: 4 } }), /#c/);
+  assert.equal(toc({ site: { config, pages: [base], nav: {}, data: {}, collections: {} }, page: { ...base, toc: false }, trail, pager }), null);
+});
