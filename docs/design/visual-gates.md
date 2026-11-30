@@ -130,7 +130,7 @@ Rules the function follows:
 | Baseline location | `test/visual/baselines/<case>.png` |
 | Baseline format | PNG, 8-bit RGB, no metadata chunks |
 | Size of one baseline | 550 KiB at most |
-| Size of all baselines | 22 MiB at most |
+| Size of all baselines | 32 MiB at most (raised from 22 MiB for the default-look cases) |
 | Runs per case before a failure counts | 1 (a flaky case is fixed or removed, not retried; #506) |
 
 The size caps are checked by the gate itself, so the repository cannot grow without a decision. A
