@@ -1,0 +1,29 @@
+[
+  {
+    "id": "alpha",
+    "group": "Alpha",
+    "precision": 0.93,
+    "recall": 0.88,
+    "link": "#accuracy-alpha"
+  },
+  {
+    "id": "beta",
+    "group": "Beta",
+    "precision": 0.86,
+    "recall": 0.79,
+    "link": "#accuracy-beta"
+  },
+  {
+    "id": "gamma",
+    "group": "Gamma",
+    "precision": 0.91,
+    "recall": 0.94,
+    "link": "#accuracy-gamma"
+  },
+  {
+    "id": "delta",
+    "group": "Delta",
+    "precision": 0.74,
+    "link": "#accuracy-delta"
+  }
+]

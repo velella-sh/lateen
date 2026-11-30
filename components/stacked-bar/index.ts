@@ -1,6 +1,6 @@
 import { h } from "preact";
 import type { ComponentProps } from "@velella/mizzen/contracts";
-import { formatNumber } from "../../src/report.ts";
+import { formatOf, formatValue } from "../chart-data/format.ts";
 import {
   NO_SOURCE_TEXT,
   NO_VALUE_TEXT,
@@ -23,7 +23,7 @@ export { MAX_SERIES } from "../chart-data/input.ts";
 export const directive = "stacked-bar";
 
 /** The directive's options; the docs page and its test read this list. */
-export const OPTIONS = ["from", "category", "series", "value", "title", "id"] as const;
+export const OPTIONS = ["from", "category", "series", "value", "format", "missing", "title", "id"] as const;
 
 /** Class on the `<figure>`. `style.css` styles it. */
 export const CLASS = "stacked-bar";
@@ -33,6 +33,22 @@ export const TITLE_CLASS = "stacked-bar-title";
 
 /** Class on the `<svg>`. */
 export const SVG_CLASS = "stacked-bar-svg";
+
+/** One class per series colour, named in full so the stylesheet and the source agree. */
+const SERIES_CLASSES = [
+  "stacked-bar-series-1",
+  "stacked-bar-series-2",
+  "stacked-bar-series-3",
+  "stacked-bar-series-4",
+  "stacked-bar-series-5",
+  "stacked-bar-series-6",
+  "stacked-bar-series-7",
+  "stacked-bar-series-8",
+] as const;
+
+function stackedSeriesClass(colour: number): string {
+  return SERIES_CLASSES[colour - 1] ?? SERIES_CLASSES[0];
+}
 
 /** Class on one segment of a bar. The series colour is appended: `stacked-bar-series-1`. */
 export const SEGMENT_CLASS = "stacked-bar-segment";
@@ -88,6 +104,10 @@ export type StackedBarProps = {
   readonly series?: string;
   /** Field holding the segment's number; defaults to `value`. Nested fields use dots. */
   readonly value?: string;
+  /** `number` (default), `percent` or `ratio`; see `bar-chart`. */
+  readonly format?: string;
+  /** What a bar with no value says; "No value" when absent. */
+  readonly missing?: string;
   /** Title: the chart's accessible name and its caption. */
   readonly title?: string;
   /** Id of the figure; give one when two charts read the same source. */
@@ -158,7 +178,12 @@ export function seriesOf(rows: readonly StackedRow[]): string[] {
 }
 
 /** The chart's size and marks: category labels at the inline start, segments stacked along the axis. */
-function chartOf(rows: readonly StackedRow[], series: readonly string[], lang: string) {
+function chartOf(
+  rows: readonly StackedRow[],
+  series: readonly string[],
+  write: (value: number) => string,
+  missing: string,
+) {
   const width = 720;
   const rowHeight = 32;
   const barHeight = 20;
@@ -189,7 +214,7 @@ function chartOf(rows: readonly StackedRow[], series: readonly string[], lang: s
   }
   marks.push(lineMark(AXIS_CLASS, plotX, plotX + plotWidth, plotBottom, plotBottom));
   for (const tick of ticks) {
-    marks.push(textMark(TICK_CLASS, x(tick), plotBottom + 16, "middle", formatNumber(lang, tick)));
+    marks.push(textMark(TICK_CLASS, x(tick), plotBottom + 16, "middle", write(tick)));
   }
 
   rows.forEach((row, index) => {
@@ -213,16 +238,16 @@ function chartOf(rows: readonly StackedRow[], series: readonly string[], lang: s
       const left = Math.min(startX, endX);
       const span = Math.abs(endX - startX);
       const colour = seriesColour(series.indexOf(segment.series));
-      marks.push(barMark(`${SEGMENT_CLASS} ${CLASS}-series-${colour}`, left, center - barHeight / 2, span, barHeight));
+      marks.push(barMark(`${SEGMENT_CLASS} ${stackedSeriesClass(colour)}`, left, center - barHeight / 2, span, barHeight));
 
       // An estimate: the value is drawn only when the segment is wider than its digits.
-      const label = formatNumber(lang, segment.value);
+      const label = write(segment.value);
       if (span >= Array.from(label).length * 7 + 8) {
         marks.push(textMark(SEGMENT_VALUE_CLASS, left + span / 2, center + 4, "middle", label));
       }
     }
     if (drawn === 0) {
-      marks.push(textMark(NO_VALUE_CLASS, plotX + 4, center + 4, undefined, NO_VALUE_TEXT));
+      marks.push(textMark(NO_VALUE_CLASS, plotX + 4, center + 4, undefined, missing));
     }
   });
 
@@ -261,7 +286,9 @@ export default function stackedBar({ props, site, page }: ComponentProps<Stacked
   const base = idBase(props.id, from);
   const titleId = `${base}-title`;
   const lang = page.lang;
-  const chart = chartOf(rows, series, lang);
+  const write = (value: number): string => formatValue(formatOf(props.format), lang, value);
+  const missing = text(props.missing) || NO_VALUE_TEXT;
+  const chart = chartOf(rows, series, write, missing);
 
   const zoom = props.zoom === "true" ? { id: instanceId(page, `${base}-zoom`), lang: page.lang } : undefined;
 
@@ -277,7 +304,7 @@ export default function stackedBar({ props, site, page }: ComponentProps<Stacked
         h(
           "li",
           { key: label },
-          h("span", { class: `${SWATCH_CLASS} ${CLASS}-series-${seriesColour(index)}`, "aria-hidden": "true" }),
+          h("span", { class: `${SWATCH_CLASS} ${stackedSeriesClass(seriesColour(index))}`, "aria-hidden": "true" }),
           label,
         ),
       ),
@@ -298,6 +325,8 @@ export default function stackedBar({ props, site, page }: ComponentProps<Stacked
       })),
       lang,
       id: base,
+      format: write,
+      noValueText: missing,
     }),
   );
 }
