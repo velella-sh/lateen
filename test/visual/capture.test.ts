@@ -3,10 +3,19 @@ import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
+import { chromium } from "playwright";
 import { loadMatrix } from "../../scripts/test-visual.ts";
 import { CURRENT, captureEntries, captureIndex, captureVersion, isVersion, shotsIn, themeFolder } from "../../scripts/visual-capture.ts";
 
 const matrix = loadMatrix();
+
+let hasChromium = true;
+try {
+  await (await chromium.launch()).close();
+} catch {
+  hasChromium = false;
+}
+const skip = hasChromium ? false : "Chromium is not installed (npx playwright install chromium)";
 
 test("a version is a release number or the checkout, never a range, a tag or a path", () => {
   for (const good of ["0.2.5", "1.0.0", "0.3.0-rc.1", CURRENT]) assert.ok(isVersion(good), good);
@@ -42,7 +51,7 @@ test("the index names every case with its theme, width, language and file", () =
   });
 });
 
-test("the checkout is captured into a folder with one shot per case and an index", async () => {
+test("the checkout is captured into a folder with one shot per case and an index", { skip }, async () => {
   const out = mkdtempSync(join(tmpdir(), "lateen-capture-test-"));
   try {
     const index = await captureVersion({ version: CURRENT, out, only: "default-quickstart-light-mobile" });
