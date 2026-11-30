@@ -1,43 +1,48 @@
 import { h } from "preact";
-import type { Chrome, Heading } from "@velella/mizzen/contracts";
+import type { Chrome, Heading, Page } from "@velella/mizzen/contracts";
 import { t } from "../../i18n/index.ts";
 
 /** Id of the visible heading that names the navigation landmark. */
 const TITLE_ID = "toc-title";
 
-/** Headings the TOC shows: `h2` and `h3` only, in document order. */
-function entries(headings: readonly Heading[]): Heading[] {
-  return headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+/**
+ * Headings the TOC shows, in document order: the levels the page's `toc` range lists (2 to 3 when the
+ * engine gives none), without a heading flagged `{.no-toc}`. A page whose `toc` is `false` lists none.
+ */
+function entries(page: Pick<Page, "headings" | "toc">): Heading[] {
+  if (page.toc === false) return [];
+  const min = page.toc?.min ?? 2;
+  const max = page.toc?.max ?? 3;
+  return page.headings.filter((heading) => heading.toc !== false && heading.depth >= min && heading.depth <= max);
 }
 
 function link(heading: Heading) {
   return h("a", { href: `#${heading.id}` }, heading.text);
 }
 
-/** Keep the same heading hierarchy in the column and the narrow-screen disclosure. */
+/** Keep the same heading hierarchy in the column and the narrow-screen disclosure, at any listed depth. */
 function nestedList(items: readonly Heading[]) {
-  const nodes = [];
-  for (let i = 0; i < items.length; ) {
-    const item = items[i]!;
-    if (item.depth === 2) {
-      const children = [];
-      i += 1;
-      while (i < items.length && items[i]!.depth === 3) {
-        children.push(h("li", null, link(items[i]!)));
-        i += 1;
-      }
-      nodes.push(h("li", null, link(item), children.length > 0 ? h("ul", null, children) : null));
-    } else {
-      nodes.push(h("li", null, link(item)));
-      i += 1;
-    }
+  type Node = { heading: Heading; children: Node[] };
+  const roots: Node[] = [];
+  const stack: Node[] = [];
+  for (const heading of items) {
+    const node: Node = { heading, children: [] };
+    while (stack.length > 0 && stack[stack.length - 1]!.heading.depth >= heading.depth) stack.pop();
+    (stack.length > 0 ? stack[stack.length - 1]!.children : roots).push(node);
+    stack.push(node);
   }
-  return h("ul", null, nodes);
+  const render = (nodes: readonly Node[]): ReturnType<typeof h> =>
+    h(
+      "ul",
+      null,
+      nodes.map((node) => h("li", null, link(node.heading), node.children.length > 0 ? render(node.children) : null)),
+    );
+  return render(roots);
 }
 
 /** On this page: the sticky navigation landmark shown beside the article on wide screens. */
 const toc: Chrome = ({ page }) => {
-  const items = entries(page.headings);
+  const items = entries(page);
   if (items.length < 2) return null;
   const label = t(page.lang, "on_this_page");
 
@@ -50,7 +55,7 @@ const toc: Chrome = ({ page }) => {
  * summary carries an empty label the existing scrollspy island fills with the heading being read.
  */
 export const tocFold: Chrome = ({ page }) => {
-  const items = entries(page.headings);
+  const items = entries(page);
   if (items.length < 2) return null;
 
   return h(

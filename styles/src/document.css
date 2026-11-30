@@ -2,8 +2,8 @@
 /* Document frame: doc layout, sidebar, toc, breadcrumb, doc header, prose. */
   .doc-layout {
     display: grid;
-    grid-template-columns: 12.5rem minmax(0, 44rem) 10.5rem;
-    gap: 2.5rem;
+    grid-template-columns: var(--space-sidebar) minmax(0, var(--space-content)) var(--space-toc);
+    column-gap: var(--space-gutter-toc);
     align-items: start;
     justify-content: center;
     padding: 0.75rem 0 6rem;
@@ -11,8 +11,8 @@
   @media screen and (width > 74rem) {
     .doc-layout > .aside {
       position: sticky;
-      inset-block-start: 4.75rem;
-      max-inline-size: 12rem;
+      inset-block-start: calc(var(--space-header) + 1.25rem);
+      max-inline-size: var(--space-toc);
       margin-block-start: var(--doc-aside-offset, 0rem);
     }
   }

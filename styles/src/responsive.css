@@ -1,7 +1,8 @@
 /* Viewport breakpoints, reduced motion, and the first print pass. */
 @media (max-width: 74rem) {
   .doc-layout {
-    grid-template-columns: 13rem minmax(0, 46rem);
+    grid-template-columns: var(--space-sidebar) minmax(0, var(--space-content));
+    column-gap: var(--space-gutter-sidebar);
   }
 
   .aside {

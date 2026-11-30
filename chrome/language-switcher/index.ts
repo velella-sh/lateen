@@ -1,5 +1,7 @@
 import { h } from "preact";
 import type { Chrome } from "@velella/mizzen/contracts";
+import { ChevronDown, Languages } from "lucide";
+import { icon } from "../../src/icon.ts";
 import { languageEntries, switcherLabels } from "./model.ts";
 
 export type { LanguageEntry, SwitcherLabels, SwitcherLanguage } from "./model.ts";
@@ -24,7 +26,7 @@ export {
  * a language served by a fallback opens that page and names the language it really shows, and a
  * language with no page at all is plain text with the reason a screen reader announces. Page URLs
  * come from the model, so `base`, version segments, and `translation_key` routes are kept exactly.
- * `_data/languages.yml` may override any link through its `alternates` map (see the README). Links are
+ * The list opens from a native `<details>` menu, so it needs no script. `_data/languages.yml` may override any link through its `alternates` map (see the README). Links are
  * plain anchors, so the switcher works without JavaScript; the reader's theme already carries across
  * languages because every language lives on the same origin and `THEME_KEY` is origin-wide.
  */
@@ -33,10 +35,21 @@ const languageSwitcher: Chrome = ({ site, page }) => {
   if (entries.length < 2) return null;
 
   const labels = switcherLabels(page);
+  const current = entries.find((entry) => entry.state === "current");
 
   return h(
     "nav",
     { class: "language-switcher", "aria-label": labels.label, "data-language-switcher": true },
+    h(
+      "details",
+      { class: "language-switcher-menu" },
+      h(
+        "summary",
+        { class: "language-switcher-summary" },
+        icon({ node: Languages, class: "language-switcher-icon" }),
+        h("span", { class: "language-switcher-summary-name", lang: current?.language.code, dir: "auto" }, current?.language.name ?? labels.label),
+        icon({ node: ChevronDown, class: "language-switcher-chevron" }),
+      ),
     h(
       "ul",
       { class: "language-switcher-list" },
@@ -88,6 +101,7 @@ const languageSwitcher: Chrome = ({ site, page }) => {
           ),
         );
       }),
+    ),
     ),
   );
 };

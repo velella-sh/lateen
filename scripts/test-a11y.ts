@@ -655,6 +655,8 @@ async function runJourney(
       if (!response?.ok()) throw new Error("the selected search result did not load");
     } else if (name === "change the language") {
       await page.goto(`${servers.fixtures.url}/fa/`, { waitUntil: "load" });
+      await focusControl(page, "[data-language-switcher] summary");
+      await page.keyboard.press("Enter");
       await focusControl(page, "[data-language-switcher] a[hreflang='ar']");
       await page.keyboard.press("Enter");
       await page.waitForURL((url) => url.pathname === "/ar/");

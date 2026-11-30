@@ -8,6 +8,7 @@ import { icon } from "../../src/icon.ts";
 import { safeHref, withBase } from "../../src/url.ts";
 import { optionOf, resolveNetworkOptions } from "../../src/options.ts";
 import languageSwitcher from "../language-switcher/index.ts";
+import { translationNotice } from "../language-switcher/notice.ts";
 import projectSwitcher from "../project-switcher/index.ts";
 import search from "../search/index.ts";
 import type { SourceModeVisibility } from "../source-mode/state.ts";
@@ -159,6 +160,7 @@ const shell = (props: Parameters<Chrome>[0] & SourceModeVisibility) => {
         ),
       ),
     ),
+    translationNotice(site, page),
   );
 
   return h(Fragment, null, bar, search(props) as ComponentChildren);
