@@ -174,7 +174,7 @@ test("the component directory and the Table examples fit at 320px without JavaSc
   }
 });
 
-test("API reference examples have room on desktop and parameter tables scroll inside mobile pages", { skip }, async () => {
+test("API reference examples have room on desktop and parameter tables stack inside mobile pages", { skip }, async () => {
   const config = readFileSync(new URL("../fixtures/api-reference/mizzen.yml", import.meta.url), "utf8");
   const site = build("api-reference", process.env, {
     "mizzen.yml": config.replace(/^title: .+$/m, "title: Lateen"),
@@ -185,15 +185,17 @@ test("API reference examples have room on desktop and parameter tables scroll in
     await page.goto(`${server.url}/reference/createWidget/`);
     const table = page.locator(".api-reference-table-wrap");
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
-    assert.ok(await table.evaluate((element) => element.scrollWidth > element.clientWidth));
+    // Below 40rem each row stacks into labelled lines, so the table needs no sideways scroll.
+    assert.ok(await table.evaluate((element) => element.scrollWidth <= element.clientWidth));
     assert.equal(await table.evaluate((element) => getComputedStyle(element).overflowX), "auto");
 
     await page.setViewportSize({ width: 1440, height: 900 });
     const examples = await page.locator(".api-reference-example-code").evaluateAll((elements) =>
-      elements.map((element) => element.getBoundingClientRect().width),
+      elements.map((element) => element.getBoundingClientRect().width).filter((width) => width > 0),
     );
     assert.ok(examples.length >= 2);
-    assert.ok(examples.every((width) => width >= 44 * 16));
+    // At 1440px the examples sit in a sticky column beside the schema, wide enough to read.
+    assert.ok(examples.every((width) => width >= 18 * 16));
   } finally {
     await page.close();
   }

@@ -9,10 +9,10 @@
     @apply m-0 overscroll-none text-foreground antialiased;
     position: relative;
     isolation: isolate;
-    background: var(--background);
+    background: var(--color-canvas);
     font-family: var(--type-font-body);
-    font-size: 1.0625rem;
-    line-height: 1.65;
+    font-size: var(--type-size-base);
+    line-height: var(--type-leading-body);
   }
 
   body::before {
@@ -22,7 +22,7 @@
     z-index: -1;
     pointer-events: none;
     /* One flat surface: the glow fields read as smudges behind long pages and code. */
-    background: var(--background);
+    background: var(--color-canvas);
   }
 
   * {
@@ -36,14 +36,14 @@
 
   h1, h2, h3, h4 {
     @apply text-foreground;
-    font-weight: 680;
-    line-height: 1.2;
-    letter-spacing: -0.025em;
+    font-weight: var(--type-weight-bold);
+    line-height: var(--type-leading-heading);
+    letter-spacing: var(--type-tracking-heading);
     text-wrap: balance;
   }
 
   p, ul, ol, pre, table, figure, blockquote {
-    margin-block: 0 1.25rem;
+    margin-block: 0 var(--space-5);
   }
 
   .quote {
@@ -62,24 +62,9 @@
     font: inherit;
   }
 
-  :focus-visible {
-    outline: 3px solid var(--ring);
-    outline-offset: 3px;
-  }
-
-  /* A card or a tab can sit in a clipping box; paint its ring inside the control so it is whole. */
-  .card:focus-visible,
-  .card :focus-visible,
-  .link-card:focus-visible,
-  .tabs [role="tab"]:focus-visible,
-  :is(.code-tabs, .os-tabs) > [role="tablist"] > [role="tab"]:focus-visible,
-  :is(.tabs, .code-tabs, .os-tabs) > [role="tabpanel"]:focus-visible {
-    outline-offset: -3px;
-  }
-
   ::selection {
-    color: var(--accent-foreground);
-    background: var(--accent);
+    color: var(--state-selected-fg);
+    background: var(--state-selected-bg);
   }
 
   svg {

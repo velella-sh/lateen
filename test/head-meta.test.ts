@@ -154,8 +154,11 @@ for (const [layout, page] of Object.entries(PAGES)) {
     const doc = headOf(page);
     const got = printed(doc);
     assert.ok(doc.title.length > 0, "title");
+    // Mizzen 0.2.7 gives the pages it generates (blog archive, API reference) a description too.
     const descriptions = got.meta.filter((meta) => meta.startsWith("name:description=")).length;
     assert.equal(descriptions, 1, "one description");
+    assert.equal(got.meta.filter((meta) => meta.startsWith("property:og:description=")).length, 1, "one og:description");
+    assert.ok(got.meta.some((meta) => meta.startsWith("name:twitter:card=")), "a twitter:card");
     const canonical = Array.from(doc.querySelectorAll('link[rel="canonical"]'), (link) => link.getAttribute("href"));
     assert.equal(canonical.length, 1, "one canonical link");
     assert.match(canonical[0] ?? "", /^https:\/\/example\.com\/docs\//, "canonical carries the site url and base");
@@ -177,14 +180,17 @@ test("a social image is drawn for every page, and its path keeps the base path r
 });
 
 test("a collection with seo reaches its record and list pages", () => {
-  // The collection's seo config (`jsonLd`, `breadcrumbs`) is the engine's to turn into `head.jsonLd`.
+  // Mizzen 0.2.7 builds the head in one place (`headMeta`): Open Graph and Twitter tags, the social image
+  // when one is written, and JSON-LD, including the collection's `seo.jsonLd`. The layouts print them as given.
   const record = printed(headOf("/books/alpha/"));
   const list = printed(headOf("/books/"));
   for (const got of [record, list]) {
-    assert(got.jsonLd.length > 0, "collection schema and breadcrumbs reach the layout");
-    assert(got.meta.some((meta) => meta.startsWith("property:og:")), "Open Graph metadata reaches the layout");
-    assert(got.meta.some((meta) => meta.startsWith("name:twitter:")), "Twitter metadata reaches the layout");
+    assert.ok(got.jsonLd.some((text) => JSON.parse(text)["@type"] === "TechArticle"), "TechArticle JSON-LD");
+    assert.ok(got.meta.some((meta) => meta.startsWith("property:og:title=")), "og:title");
+    assert.ok(got.meta.some((meta) => meta.startsWith("name:twitter:card=")), "twitter:card");
   }
+  assert.ok(record.jsonLd.some((text) => JSON.parse(text)["@type"] === "Book"), "the record's seo.jsonLd");
+  assert.ok(record.meta.some((meta) => meta.startsWith("property:og:image=https://example.com/docs/assets/social/books/alpha.png")), "og:image names the written social image");
 });
 
 test("no layout invents a second canonical or drops the translation alternates", () => {

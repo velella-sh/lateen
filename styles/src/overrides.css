@@ -18,7 +18,7 @@
 }
 
 /* A long diff wraps inside its own block; the sign column stays put, so mobile never scrolls the page. */
-.diff-block { overflow-x: auto; }
+.diff-block-lines { overflow-x: auto; }
 .diff-block-line { display: block; padding-inline-start: 1.25rem; text-indent: -1.25rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 .diff-block-line::before { display: inline-block; inline-size: 1.25rem; text-indent: 0; }
 .diff-block-added::before { content: "+"; }
@@ -34,8 +34,8 @@
   flex-wrap: wrap;
   gap: var(--space-2);
   margin-block-end: var(--space-2);
-  color: var(--muted-foreground);
-  font-size: var(--text-xs);
+  color: var(--color-muted);
+  font-size: var(--type-size-xs);
 }
 
 /* Reserve the toolbar's space during startup on script-enabled pages. */
@@ -64,7 +64,7 @@ html[data-js] .source-mode-switch[hidden] {
   gap: var(--space-2);
   min-block-size: 2rem;
   padding: 0.25rem 0.625rem;
-  border: 1px solid var(--border);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-ctl);
   background: transparent;
   color: inherit;
@@ -75,8 +75,8 @@ html[data-js] .source-mode-switch[hidden] {
 
 .source-mode-switch button:hover {
   border-color: var(--border-strong);
-  color: var(--foreground);
-  background: var(--muted);
+  color: var(--color-text);
+  background: var(--color-surface);
 }
 
 .source-mode-switch svg {
@@ -85,11 +85,87 @@ html[data-js] .source-mode-switch[hidden] {
   flex: none;
 }
 
+/* Inside the Page tools panel Source mode is one more row, like the rows above it: no box, same
+   height and weight, with the on state shown by colour and aria-pressed. */
+.doc-tools .source-mode-switch {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 0;
+  margin: 0;
+}
+
+/* The switch is its own way out and the status region announces each change, so the active bar (count
+   and Exit) stays out of the Page tools panel. */
+.doc-tools .source-mode-switch .source-mode-active {
+  display: none;
+}
+
+.doc-tools .source-mode-switch .source-mode-controls {
+  display: grid;
+  gap: 0.125rem;
+}
+
+.doc-tools .source-mode-switch button {
+  inline-size: 100%;
+  min-block-size: 2rem;
+  padding: 0.375rem 0.625rem;
+  border: 0;
+  border-radius: var(--radius-md);
+  font-size: var(--type-size-sm);
+  font-weight: 500;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+/* The switch: a track after the label. Off is a neutral track; on is the project's link colour. */
+.doc-tools .source-mode-switch .source-mode-button {
+  justify-content: flex-start;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+}
+
+.doc-tools .source-mode-switch .source-mode-button::after {
+  content: "";
+  margin-inline-start: auto;
+  inline-size: 2rem;
+  block-size: 1.125rem;
+  flex: none;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background:
+    radial-gradient(circle at 0.5625rem 50%, var(--color-muted) 0.3125rem, transparent 0.34rem),
+    var(--color-surface);
+  transition: background-color 120ms ease;
+}
+
+.doc-tools .source-mode-switch .source-mode-button[aria-pressed="true"]::after {
+  border-color: var(--color-link);
+  background:
+    radial-gradient(circle at calc(100% - 0.5625rem) 50%, var(--color-canvas) 0.3125rem, transparent 0.34rem),
+    var(--color-link);
+}
+
+.doc-tools .source-mode-switch .source-mode-button[aria-pressed="true"] {
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+}
+
+.doc-tools .source-mode-switch button svg {
+  color: var(--color-muted);
+}
+
+.doc-tools .source-mode-switch .source-mode-count {
+  padding-inline: 0.625rem;
+  font-size: var(--type-size-xs);
+}
+
 /* The on state is filled and tinted, so it reads as active without colour alone. */
 .source-mode-switch .source-mode-button[aria-pressed="true"] {
-  border-color: var(--link);
-  color: var(--link);
-  background: var(--accent);
+  border-color: var(--color-link);
+  color: var(--color-link);
+  background: var(--color-brand-subtle);
 }
 
 /* Keep the 24×24 target size above the Tailwind layers for WCAG 2.5.8. The element and role
@@ -190,13 +266,13 @@ html[data-js] .source-mode-switch[hidden] {
 }
 
 .breadcrumb [aria-current="page"] .breadcrumb-title {
-  color: var(--foreground);
+  color: var(--color-text);
   font-weight: 600;
 }
 
 .code .highlighted,
 .code-frame .highlighted {
-  background-color: var(--code-line-highlight);
+  background-color: color-mix(in srgb, var(--color-link) 11%, transparent);
   /* A non-colour marker, and a marker-sized inset that keeps the text on the same column. */
   border-inline-start: 2px solid var(--mist);
   padding-inline-start: 0.5rem;
@@ -215,8 +291,8 @@ html[data-js] .source-mode-switch[hidden] {
 .code-frame .line:target,
 .code-frame .line.targeted,
 .code-frame .line:has(:target) {
-  background-color: color-mix(in srgb, var(--link) 12%, var(--code-bg));
-  border-inline-start: 2px solid var(--link);
+  background-color: color-mix(in srgb, var(--color-link) 12%, var(--code-bg));
+  border-inline-start: 2px solid var(--color-link);
   padding-inline-start: 0.5rem;
   margin-inline-start: calc(-0.5rem - 2px);
 }
@@ -231,7 +307,7 @@ html[data-js] .source-mode-switch[hidden] {
   block-size: 1.5rem;
   margin-block: -0.25rem;
   vertical-align: middle;
-  color: var(--muted-foreground);
+  color: var(--color-muted);
   text-decoration: none;
 }
 
@@ -239,22 +315,7 @@ html[data-js] .source-mode-switch[hidden] {
 .code-frame .line-link::before {
   content: "#";
   opacity: 0;
-}
-
-.code .line:hover .line-link::before,
-.code .line-link:focus-visible::before,
-.code-frame .line:hover .line-link::before,
-.code-frame .line-link:focus-visible::before {
-  opacity: 1;
-}
-
-.code .line-link:focus-visible,
-.code-frame .line-link:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-}
-
-/* Reveal source labels in reading order below their own block. When the mode is off the label stays
+}/* Reveal source labels in reading order below their own block. When the mode is off the label stays
    `display: none`, so its buttons and links never enter the tab order. */
 .source-label {
   display: none;
@@ -272,16 +333,16 @@ html[data-js] .source-mode-switch[hidden] {
   border-inline-start: 2px solid var(--border-strong);
   overflow-wrap: anywhere;
   unicode-bidi: isolate;
-  color: var(--muted-foreground);
+  color: var(--color-muted);
   font-family: var(--type-font-mono);
-  font-size: var(--text-xs);
-  line-height: 1.25;
+  font-size: var(--type-size-xs);
+  line-height: var(--type-leading-ui);
 }
 
 .source-label-kind {
   color: var(--mist-edge);
   font-family: var(--type-font-ui, var(--font-sans));
-  font-size: 0.6875rem;
+  font-size: var(--type-size-xs);
   font-weight: 600;
 }
 
@@ -319,20 +380,10 @@ html[data-js] .source-mode-switch[hidden] {
 
 .source-label-link:hover,
 .source-label-editor:hover {
-  border-color: var(--border);
-  background: var(--muted);
-  color: var(--foreground);
-}
-
-.source-label-copy:focus-visible,
-.source-label-link:focus-visible,
-.source-label-editor:focus-visible,
-.source-label:focus-visible {
-  outline: 2px solid var(--ring);
-  outline-offset: 2px;
-}
-
-.source-mode-status {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+}.source-mode-status {
   position: absolute;
   inline-size: 1px;
   block-size: 1px;
@@ -345,12 +396,12 @@ html[data-js] .source-mode-switch[hidden] {
 .budget-report-table th,
 .a11y-report-table th,
 .compare th {
-  color: var(--foreground);
-  background: color-mix(in srgb, var(--muted) 72%, var(--card));
+  color: var(--color-text);
+  background: color-mix(in srgb, var(--color-surface) 72%, var(--color-surface-card));
 }
 
 .compare-summary {
-  color: var(--muted-foreground);
+  color: var(--color-muted);
   margin-block-end: var(--space-3);
 }
 
@@ -369,8 +420,8 @@ html[data-js] .source-mode-switch[hidden] {
 .compare-evidence {
   display: block;
   margin-block-start: 0.25rem;
-  color: var(--muted-foreground);
-  font-size: 0.75rem;
+  color: var(--color-muted);
+  font-size: var(--type-size-xs);
 }
 
 .compare-evidence a {
@@ -398,11 +449,11 @@ html[data-js] .source-mode-switch[hidden] {
 
   .compare tbody tr {
     padding-block: var(--space-3);
-    border-block-end: 1px solid var(--border);
+    border-block-end: 1px solid var(--color-border);
   }
 
   .compare tbody tr:first-child {
-    border-block-start: 1px solid var(--border);
+    border-block-start: 1px solid var(--color-border);
   }
 
   .compare tbody tr > th {
@@ -421,8 +472,8 @@ html[data-js] .source-mode-switch[hidden] {
 
   .compare .compare-record {
     display: block;
-    color: var(--muted-foreground);
-    font-size: var(--text-sm);
+    color: var(--color-muted);
+    font-size: var(--type-size-sm);
     text-align: start;
     overflow-wrap: anywhere;
   }
@@ -432,14 +483,8 @@ html[data-js] .source-mode-switch[hidden] {
 a.home-btn-primary,
 .home-actions .home-btn[data-variant="primary"],
 .home-actions a.btn:first-child {
-  color: var(--primary-foreground);
-  background: var(--primary);
-}
-
-[data-theme="dark"] .home-btn-primary,
-[data-theme="dark"] a.home-btn-primary {
-  color: var(--night);
-  background: var(--sail);
+  color: var(--color-on-brand);
+  background: var(--color-brand);
 }
 
 /* The screen rules above own the selectors; these print-only overrides keep paper inside the page. */
@@ -467,21 +512,14 @@ a.home-btn-primary,
   margin-inline-end: -1.5rem;
   padding-inline-start: 0.5rem;
   vertical-align: middle;
-  color: var(--link);
+  color: var(--color-link);
   opacity: 0;
 }
 
 [data-heading-anchor] > .heading-anchor svg {
   inline-size: 1rem;
   block-size: 1rem;
-}
-
-[data-heading-anchor]:hover > .heading-anchor,
-[data-heading-anchor] > .heading-anchor:focus-visible {
-  opacity: 1;
-}
-
-@media (pointer: coarse) {
+}@media (pointer: coarse) {
   [data-heading-anchor] > .heading-anchor {
     opacity: 1;
   }

@@ -1,3 +1,4 @@
+import { noComponents } from "../helpers/render-component.ts";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { Fragment, h } from "preact";
@@ -64,7 +65,7 @@ function layoutProps(
     collections: {},
   };
   return {
-    renderComponent: () => "",
+    renderComponent: noComponents,
     site,
     page,
     trail,
@@ -109,7 +110,7 @@ test("the article carries data-pagefind-body and sits in the main landmark", () 
 
 test("the layout renders the h1 when the body has no top-level heading", () => {
   const page = out(pageWith());
-  assert.match(page, /<article class="doc"[^>]*><div class="doc-context">[\s\S]*?<h1>Install<\/h1>/);
+  assert.match(page, /<article class="doc"[^>]*><div class="doc-header"><div class="doc-context">[\s\S]*?<h1>Install<\/h1>/);
 });
 
 test("doc renders its authored description and groups quiet metadata", () => {
@@ -172,7 +173,7 @@ test("the breadcrumb leads the article and repeats the trail, end at the current
     { title: "Install", url: "/guide/install/" },
   ];
   const page = out(pageWith(), [], trail);
-  assert.match(page, /<article class="doc"[^>]*><div class="doc-context"><nav class="breadcrumb" aria-label="Breadcrumbs"><ol class="breadcrumb-list"><li class="breadcrumb-item"><a href="\/guide\/"><bdi class="breadcrumb-title">Guides<\/bdi><\/a><\/li>/);
+  assert.match(page, /<article class="doc"[^>]*><div class="doc-header"><div class="doc-context"><nav class="breadcrumb" aria-label="Breadcrumbs"><ol class="breadcrumb-list"><li class="breadcrumb-item"><a href="\/guide\/"><bdi class="breadcrumb-title">Guides<\/bdi><\/a><\/li>/);
   assert.match(page, /<span aria-current="page"><bdi class="breadcrumb-title">Install<\/bdi><\/span><\/li><\/ol><\/nav><details class="doc-tools"[\s\S]*?<h1>Install<\/h1>/);
 });
 
@@ -181,7 +182,7 @@ test("the sidebar renders in the site-navigation column and the toc in its own n
   const page = out(pageWith({ headings: [heading(2, "Pick a mode"), heading(3, "Gem")] }), nav);
   assert.match(page, /<div class="sidebar" id="site-navigation"><nav class="sidebar-nav"/);
   assert.match(page, /<div class="aside"><nav class="toc" aria-labelledby="toc-title">/);
-  assert.match(page, /<details class="toc-fold"><summary>On this page<\/summary>/);
+  assert.match(page, /<details class="toc-fold"><summary><span class="toc-fold-title">On this page<\/span><span class="toc-fold-current" data-toc-current=""><\/span><\/summary>/);
 });
 
 const section = (depth: 2 | 3, text: string, id: string): Heading => ({ ...heading(depth, text), id });
@@ -194,7 +195,7 @@ test("the mobile section list sits at the start of the article and links the rea
 
   assert.match(
     body,
-    /<details class="toc-fold"><summary>On this page<\/summary><ul><li><a href="#pick-a-mode">Pick a mode<\/a><ul><li><a href="#gem">Gem<\/a><\/li><\/ul><\/li><\/ul><\/details>/,
+    /<details class="toc-fold"><summary><span class="toc-fold-title">On this page<\/span><span class="toc-fold-current" data-toc-current=""><\/span><\/summary><ul><li><a href="#pick-a-mode">Pick a mode<\/a><ul><li><a href="#gem">Gem<\/a><\/li><\/ul><\/li><\/ul><\/details>/,
   );
   assert.ok(body.indexOf('class="toc-fold"') < body.indexOf('class="doc-body"'), "the section list leads the body");
   assert.doesNotMatch(body, /<details[^>]*\sopen(?:=|>)/, "the list starts closed");
@@ -233,7 +234,7 @@ test("the mobile section list keeps the page's language, direction, and localize
     }),
   );
   assert.match(page, /^<html lang="fa" dir="rtl"/);
-  assert.match(page, /<details class="toc-fold"><summary>در این صفحه<\/summary>/);
+  assert.match(page, /<details class="toc-fold"><summary><span class="toc-fold-title">در این صفحه<\/span><span class="toc-fold-current" data-toc-current=""><\/span><\/summary>/);
   assert.match(page, /<a href="#install-fa">نصب<\/a>/);
   assert.match(page, /<a href="#states-fa">حالت‌ها<\/a>/);
 });
@@ -244,7 +245,7 @@ test("the mobile section list is native markup that stays usable without JavaScr
   assert.ok(fold, "the disclosure is rendered");
 
   assert.match(fold, /^<details class="toc-fold"><summary>/);
-  assert.doesNotMatch(fold, /<script|<style|\son[a-z]+\s*=|\sdata-[a-z-]+=|\shidden\b/, "no script or JS-only state");
+  assert.doesNotMatch(fold, /<script|<style|\son[a-z]+\s*=|\sdata-(?!toc-current="")[a-z-]+=|\shidden\b/, "no script or JS-only state");
   for (const anchor of fold.matchAll(/<a\b[^>]*>/g)) {
     assert.match(anchor[0], /\shref="#[^"]+"/, "each entry is a plain same-page link");
   }
@@ -257,7 +258,7 @@ test("the sailcloth shell and the drawer share the header slot", () => {
   const drawer = /<dialog class="drawer" data-drawer aria-label="Menu">([\s\S]*?)<\/dialog>/.exec(page);
   assert.ok(drawer, "drawer dialog present");
   assert.match(drawer?.[1] ?? "", /data-drawer-close/);
-  assert.match(drawer?.[1] ?? "", /<nav class="sidebar-nav"/);
+  assert.match(drawer?.[1] ?? "", /<nav class="sidebar-nav sidebar-nav-flat"/);
 });
 
 test("empty navigation leaves the sidebar and drawer out without breaking the page", () => {
@@ -311,7 +312,7 @@ test("the status banner from front matter sits between the breadcrumb and the ti
   const page = out(pageWith({ frontMatter: { status: "beta" } }));
   assert.match(
     page,
-    /<article class="doc"[^>]*><div class="doc-context">[\s\S]*?<div class="page-status page-status-beta" role="note"><strong class="page-status-label">Beta<\/strong>[\s\S]*?<\/div><h1>Install<\/h1>/,
+    /<article class="doc"[^>]*><div class="doc-header"><div class="doc-context">[\s\S]*?<div class="page-status page-status-beta" role="note"><strong class="page-status-label">Beta<\/strong>[\s\S]*?<\/div><h1>Install<\/h1>/,
   );
 });
 
@@ -323,9 +324,23 @@ test("the edit link sits at the article end and the report link in Page tools wh
     rendered,
     /<div class="page-end"><div class="page-end-edit">[\s\S]*?<div class="edit-page" data-edit-page><a class="edit-page-link" href="https:\/\/github\.com\/o\/r\/edit\/main\/guide\/install\.md" rel="noopener">Edit this page<\/a><\/div>/,
   );
-  assert.match(rendered, /<details class="doc-tools"[\s\S]*?class="page-tools-report"[^>]*>Report a problem[\s\S]*?<\/details>/);
+  assert.match(rendered, /<details class="doc-tools"[\s\S]*?class="page-tools-report"[^>]*>(?:<svg[\s\S]*?<\/svg>)?Report a problem[\s\S]*?<\/details>/);
   assert.doesNotMatch(rendered, /<summary>Feedback|Give feedback/);
   assert.doesNotMatch(html(doc(layoutProps(page))), /class="edit-page"|page-tools-report/);
+});
+
+test("Page tools groups its rows as Copy, then Page, and every row leads with an icon", () => {
+  const rendered = html(doc(layoutProps(pageWith(), [], [], {}, { url: "https://github.com/o/r" })));
+  const panel = rendered.match(/<div class="article-tool-panel">[\s\S]*?<\/details>/)?.[0] ?? "";
+
+  const copy = panel.indexOf(">Copy</p>");
+  const view = panel.indexOf("View Markdown");
+  const group = panel.indexOf(">Page</p>");
+  const report = panel.indexOf("Report a problem");
+  assert.ok(copy >= 0 && copy < view && view < group && group < report, "groups are in order");
+  for (const label of ["Copy page as Markdown", "View Markdown", "Report a problem"]) {
+    assert.match(panel, new RegExp(`<svg class="row-icon"[^>]*>[\\s\\S]*?</svg>${label}`));
+  }
 });
 
 test("a page date and edit link appear once, not again in the footer", () => {
@@ -359,7 +374,7 @@ test("the banner renders above the body's own h1, which the layout still leaves 
 test("a status with no banner, and a non-string `since`, leave the page as they found it", () => {
   const page = out(pageWith({ frontMatter: { status: "accepted", since: 3 } }));
   assert.doesNotMatch(page, /page-status/);
-  assert.match(page, /<article class="doc"[^>]*><div class="doc-context">[\s\S]*?<h1>Install<\/h1>/);
+  assert.match(page, /<article class="doc"[^>]*><div class="doc-header"><div class="doc-context">[\s\S]*?<h1>Install<\/h1>/);
 });
 
 test("a page with tool: renders the tool, its module, and its fallback", () => {

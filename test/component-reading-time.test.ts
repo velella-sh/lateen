@@ -1,3 +1,4 @@
+import { noComponents } from "./helpers/render-component.ts";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
@@ -325,7 +326,7 @@ function pageWith(overrides: Partial<Page> = {}): Page {
 function layoutProps(page: Page, data: Site["data"]): LayoutProps {
   const site: Site = { config: configWith(), pages: [page], nav: { main: [] }, data, collections: {} };
   return {
-    renderComponent: () => "",
+    renderComponent: noComponents,
     site,
     page,
     trail: [],
@@ -342,14 +343,14 @@ test("the doc layout places the chip between the title and the body", () => {
   );
   assert.match(
     out,
-    /<h1>Install<\/h1><div class="doc-meta"><p class="reading-time" data-minutes="2"><span class="reading-time-minutes">2 minutes read<\/span><\/p><\/div><div class="doc-body">/,
+    /<h1>Install<\/h1><div class="doc-meta"><p class="reading-time" data-minutes="2"><span class="reading-time-minutes">2 minutes read<\/span><\/p><\/div><\/div><div class="doc-body">/,
   );
 });
 
 test("the doc layout leaves the chip out when there is no reading time", () => {
   const page = pageWith();
   const out = renderToString(doc(layoutProps(page, {})) as never);
-  assert.match(out, /<h1>Install<\/h1><div class="doc-meta"><\/div><div class="doc-body">/);
+  assert.match(out, /<h1>Install<\/h1><div class="doc-meta"><\/div><\/div><div class="doc-body">/);
   assert.doesNotMatch(out, /class="reading-time"/);
 });
 

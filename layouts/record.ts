@@ -3,10 +3,9 @@ import { pageToolSlot } from "./shared/page-tool.ts";
 import type { ComponentChildren } from "preact";
 import type { DataRecord, Heading, Island, Layout, LayoutProps, RecordPos } from "@velella/mizzen/contracts";
 import breadcrumb from "../chrome/breadcrumb/index.ts";
-import copyMarkdown from "../chrome/copy-markdown/index.ts";
 import lastUpdated from "../chrome/last-updated/index.ts";
-import pageAgentMenu from "../chrome/page-agent-menu/index.ts";
-import pageFooter from "../chrome/page-footer/index.ts";
+import { docPageFooter } from "../chrome/page-footer/index.ts";
+import sourceMode from "../chrome/source-mode/index.ts";
 import toc, { tocFold } from "../chrome/toc/index.ts";
 import addToCalendar from "../components/add-to-calendar/index.ts";
 import { classNameOf, replacementOf } from "../components/page-status/index.ts";
@@ -18,9 +17,11 @@ import { t } from "../i18n/index.ts";
 import { FACTS_ID, factsOf, factsPanel, recordHeader, relatedPanel, summaryOf } from "../src/record-parts.ts";
 import { renderDoc } from "./shared/doc.ts";
 import { articleShell } from "./shared/index.ts";
+import { pageTools } from "./shared/page-tools.ts";
 import { staleSlot } from "../src/stale.ts";
 import { snapshotPanel } from "../src/snapshot-panel.ts";
 import { baseOf, safeHref } from "../src/url.ts";
+import { componentProps } from "../src/component-props.ts";
 import { pageHtml } from "../src/article-html.ts";
 import { collectionFeeds } from "../src/collection-feeds.ts";
 import { fieldsOf } from "../components/record-history/index.ts";
@@ -53,7 +54,7 @@ function embedPanel(props: LayoutProps): ComponentChildren {
     "section",
     { class: EMBED_CLASS, "aria-labelledby": "record-embed" },
     h("h2", { id: "record-embed" }, label),
-    embedCode({ inline: false, renderComponent: props.renderComponent, props: { src, title: props.page.title }, page: props.page, site: props.site, html: "" }) as ComponentChildren,
+    embedCode(componentProps(props, { src, title: props.page.title })) as ComponentChildren,
   );
 }
 
@@ -100,47 +101,37 @@ function article(props: LayoutProps): ComponentChildren {
   return h(
     "article",
     { class: "record", "data-pagefind-body": true },
-    breadcrumb(props) as ComponentChildren,
+    h(
+      "div",
+      { class: "doc-context" },
+      breadcrumb(props) as ComponentChildren,
+      pageTools(
+        props,
+        sourceMode(props) as ComponentChildren,
+        addToCalendar(componentProps(props, {
+          ...(props.record?.calendar === undefined ? {} : { calendar: props.record.calendar }),
+          ...(props.record?.calendars === undefined ? {} : { calendars: props.record.calendars }),
+        })) as ComponentChildren,
+        collectionFeeds(props),
+        collectionDownloads(props, { inline: true }),
+      ),
+    ),
     recordHeader(props),
     tocFold(tocFor(props)) as ComponentChildren,
     staleSlot(props),
     replacementNotice(props),
     summaryOf(props),
-    addToCalendar({
-      inline: false, renderComponent: props.renderComponent,
-      props: {
-        ...(props.record?.calendar === undefined ? {} : { calendar: props.record.calendar }),
-        ...(props.record?.calendars === undefined ? {} : { calendars: props.record.calendars }),
-      },
-      page: props.page,
-      site: props.site,
-      html: "",
-    }) as ComponentChildren,
-    collectionFeeds(props),
     factsPanel(props),
-    collectionDownloads(props),
     collectionApi(props),
     lastUpdated(props) as ComponentChildren,
     h("div", { class: "record-body", dangerouslySetInnerHTML: { __html: pageHtml(props.page.html, props.page.lang) } }),
     pageToolSlot(props),
-    recordHistory({
-      inline: false, renderComponent: props.renderComponent,
-      props: props.record?.changes === undefined ? {} : { changes: props.record.changes },
-      page: props.page,
-      site: props.site,
-      html: "",
-    }) as ComponentChildren,
+    recordHistory(componentProps(props, props.record?.changes === undefined ? {} : { changes: props.record.changes })) as ComponentChildren,
     relatedPanel(props),
     namedViews(props),
     embedPanel(props),
     snapshotPanel(props),
-    h(
-      "div",
-      { class: "doc-actions" },
-      pageFooter(props) as ComponentChildren,
-      copyMarkdown(props) as ComponentChildren,
-      pageAgentMenu(props) as ComponentChildren,
-    ),
+    docPageFooter(props) as ComponentChildren,
   );
 }
 
@@ -159,6 +150,7 @@ const record: Layout = (props) => {
   return props.record === undefined
     ? renderDoc(props)
     : articleShell(props, {
+        base: { showSourceMode: false },
         main: article(props),
         aside: toc(tocFor(props)) as ComponentChildren,
       });

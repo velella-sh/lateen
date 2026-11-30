@@ -4,7 +4,7 @@
      readable in a right-to-left page. */
   .code-title {
     @apply flex items-center gap-2;
-    color: var(--muted-foreground);
+    color: var(--color-muted);
     padding: var(--space-2) var(--space-4);
   }
 
@@ -13,10 +13,22 @@
   }
 
   .code-title-name {
-    @apply min-w-0 font-mono text-xs;
+    @apply min-w-0 font-mono;
+    font-size: var(--type-size-xs);
+    line-height: var(--type-leading-ui);
     overflow-wrap: anywhere;
     direction: ltr;
     unicode-bidi: isolate;
+  }
+
+  /* Inside the frame the file name is the header's label: no second bar, border, or fill of its own. */
+  .code-copy-bar > .code-title {
+    grid-area: 1 / 1;
+    justify-self: start;
+    min-inline-size: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
   }
 
   /* A long example opens on demand; the code and its copy stay complete in the DOM. */
@@ -24,8 +36,43 @@
     @apply max-w-full;
   }
 
+  /* Closed, a long example still shows its first lines under a fade, so the reader sees what is there
+     before opening it. Browsers without ::details-content keep the plain closed disclosure. */
+  .code-details:not([open])::details-content {
+    content-visibility: visible;
+    block-size: 11rem;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  }
+
+  /* The close button sits at the end of an opened example, in the summary's voice; closed, the preview has none. */
+  .code-details-close {
+    @apply cursor-pointer text-muted-foreground;
+    display: block;
+    margin-block-start: var(--space-2);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: var(--type-size-sm);
+    line-height: var(--type-leading-ui);
+  }
+
+  .code-details-close:hover {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .code-details:not([open]) > .code-details-close {
+    display: none;
+  }
+
   .code-details-summary {
-    @apply cursor-pointer text-sm text-muted-foreground;
+    @apply cursor-pointer text-muted-foreground;
+    font-size: var(--type-size-sm);
+    line-height: var(--type-leading-ui);
     margin-block-end: var(--space-2);
   }
 
@@ -93,7 +140,7 @@
     padding-block: var(--space-1);
     padding-inline: var(--space-4) var(--space-1);
     border-block-end: 1px solid var(--code-border);
-    font-size: var(--text-xs);
+    font-size: var(--type-size-xs);
   }
 
   :is(.code-copy-bar, .terminal-bar) {
@@ -101,11 +148,11 @@
     grid-template: auto / minmax(0, 1fr) auto;
   }
 
-  .code-copy-bar[data-lang]:not([data-lang="text"], :has(> .code-copy-status:not(:empty)))::before {
+  .code-copy-bar[data-lang]:not([data-lang="text"], [data-titled], :has(> .code-copy-status:not(:empty)))::before {
     content: attr(data-lang);
     grid-area: 1 / 1;
     justify-self: start;
-    color: var(--muted-foreground);
+    color: var(--color-muted);
     font-family: var(--type-font-mono);
     direction: ltr;
     unicode-bidi: isolate;
@@ -117,35 +164,25 @@
   }
 
   /* Ghost controls: the code is the content, so its actions stay quiet until pointed at. */
-  :is(.code-copy, .code-wrap, .terminal-copy) {
+  :is(.code-copy, .terminal-copy) {
     @apply inline-flex min-h-7 items-center justify-center rounded-md border border-transparent px-2;
     background: transparent;
-    color: var(--muted-foreground);
+    color: var(--color-muted);
     cursor: pointer;
   }
 
-  :is(.code-copy, .code-wrap, .terminal-copy):hover {
+  :is(.code-copy, .terminal-copy):hover {
     background: var(--state-hover-bg);
-    color: var(--foreground);
+    color: var(--color-text);
   }
 
-  :is(.code-copy, .code-wrap, .terminal-copy)[aria-pressed="true"] {
+  :is(.code-copy, .terminal-copy)[aria-pressed="true"] {
     border-color: currentColor;
-  }
-
-  :is(.code-copy, .code-wrap, .terminal-copy):focus-visible {
-    outline-offset: -3px;
-  }
-
-  .code-wrap[aria-pressed="true"] {
-    color: var(--ring);
-  }
-
-  :is(.code-copy-status, .terminal-status, .copy-status-size) {
+  }:is(.code-copy-status, .terminal-status, .copy-status-size) {
     grid-area: 1 / 1;
     min-inline-size: 0;
     font-weight: 600;
-    line-height: 1.25;
+    line-height: var(--type-leading-ui);
     overflow-wrap: anywhere;
   }
 
@@ -164,18 +201,8 @@
 
   .cta-band-copy-status {
     margin-inline-start: var(--space-2);
-    font-size: var(--text-sm);
+    font-size: var(--type-size-sm);
     font-weight: 600;
-  }
-
-  /* The wrap toggle changes presentation only: the text, its line breaks, and the copy stay as written. */
-  .code.is-wrapped {
-    overflow-x: hidden;
-  }
-
-  .code.is-wrapped code {
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
   }
 
   /* A numbered line is two columns: the number never wraps or repeats, and the code wraps beside it,
@@ -246,13 +273,329 @@
   }
 
   .doc {
-    --doc-code-bg: light-dark(color-mix(in srgb, var(--code-bg) 82%, var(--background)), var(--code-bg));
+    --doc-code-bg: light-dark(color-mix(in srgb, var(--code-bg) 82%, var(--color-canvas)), var(--code-bg));
   }
 
   :is(.code:not(.cli-demo-body, .ba-code), .terminal-body, .install-tabs-code, .api-example-code, .api-reference-example-code) {
     padding: 0.875rem var(--space-4);
     font-family: var(--type-font-mono);
-    font-size: var(--text-sm);
-    line-height: 1.65;
+    font-size: var(--type-size-sm);
+    line-height: var(--type-leading-code);
+  }
+
+  /* ---- One frame family (#1260): header row, body, quiet controls. ---- */
+
+  /* The header shares the body's color; the border under it is the only divider. */
+  :is(.code-copy-bar, .output-block-bar, .diff-block-bar, .code-title),
+  .code-tabs[data-enhanced] > [role="tablist"] {
+    background: var(--doc-code-bg);
+  }
+
+  :is(.diff-block, .output-block, .file-tree[role="tree"]) {
+    margin-block: 1.125rem;
+    overflow: clip;
+    border: 1px solid var(--code-border);
+    border-radius: var(--radius-card);
+    background: var(--doc-code-bg);
+  }
+
+  :is(.output-block-bar, .diff-block-bar) {
+    @apply flex items-center justify-between gap-1;
+    min-block-size: 2.25rem;
+    padding-block: var(--space-1);
+    padding-inline: var(--space-4) var(--space-1);
+    border-block-end: 1px solid var(--code-border);
+    color: var(--color-muted);
+    font-size: var(--type-size-xs);
+  }
+
+  :is(.output-block-copy, .diff-block-copy) {
+    @apply inline-flex min-h-7 items-center justify-center rounded-md border border-transparent px-2;
+    background: transparent;
+    color: var(--color-muted);
+    cursor: pointer;
+  }
+
+  .output-block-copy {
+    margin-inline-start: auto;
+  }
+
+  :is(.output-block-copy, .diff-block-copy):hover {
+    background: var(--state-hover-bg);
+    color: var(--color-text);
+  }
+
+  /* Copy confirms in the success tone; a failure keeps the danger tone above. */
+  :is(.code-copy-status, .terminal-status, .output-block-status, .diff-block-action [role="status"]):not(:empty) {
+    color: var(--color-success);
+  }
+
+  .code-copy:has(> svg:last-child[hidden]) + .code-copy-status:not(:empty) {
+    color: var(--color-danger);
+  }
+
+  :is(.output-block-body) {
+    margin: 0;
+    padding: 0.875rem var(--space-4);
+    font-family: var(--type-font-mono);
+    font-size: var(--type-size-sm);
+    line-height: var(--type-leading-code);
+    background: transparent;
+  }
+
+  .file-tree[role="tree"] {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  :is(.file-tree, .file-tree-group) {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .file-tree-group {
+    margin-inline-start: 0.5rem;
+    padding-inline-start: 0.75rem;
+    border-inline-start: 1px solid var(--code-border);
+  }
+
+  .file-tree-row {
+    @apply flex items-center gap-2;
+    min-block-size: 1.75rem;
+    padding-inline: var(--space-2);
+    border-radius: var(--radius-sm);
+    direction: ltr;
+  }
+
+  .file-tree-name {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .file-tree-note {
+    margin-inline-start: auto;
+    padding-inline-start: var(--space-3);
+    color: var(--color-muted);
+    font-family: var(--type-font-sans, inherit);
+    font-size: var(--type-size-xs);
+    text-align: end;
+  }
+
+  .file-tree-item.is-highlighted > .file-tree-row {
+    background: color-mix(in srgb, var(--color-link) 11%, transparent);
+    font-weight: 600;
+  }.file-tree-icon {
+    @apply size-4 shrink-0;
+    color: var(--color-muted);
+  }
+
+  .file-tree-item.is-folder > .file-tree-row .file-tree-icon {
+    color: var(--color-link);
+  }
+
+  /* Line numbers are quiet; the highlighted line is a soft wash with a start-edge marker. */
+  .code .line-number {
+    color: var(--color-muted);
+  }
+
+  .code .highlighted .line-number {
+    color: var(--color-link);
+    font-weight: 600;
+  }
+
+  /* ---- Tabs sit on the frame: the strip is the frame's header and the active tab is marked in brand. ---- */
+
+  .code-tabs[data-enhanced] {
+    position: relative;
+    margin-block: 1.125rem;
+  }
+
+  .code-tabs[data-enhanced] > [role="tablist"] {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 0;
+    padding-inline: var(--space-2) 6.5rem;
+    scrollbar-width: none;
+    border: 1px solid var(--code-border);
+    border-block-end-color: var(--code-border);
+    border-start-start-radius: var(--radius-card);
+    border-start-end-radius: var(--radius-card);
+  }
+
+  .code-tabs[data-enhanced] > [role="tablist"] > [role="tab"] {
+    border-radius: 0;
+    background: transparent;
+    min-block-size: 2.25rem;
+    white-space: nowrap;
+    font-family: var(--type-font-mono);
+    font-size: var(--type-size-xs);
+    margin-block-end: -1px;
+  }
+
+  .code-tabs[data-enhanced] > [role="tablist"] > [role="tab"]:hover {
+    background: var(--state-hover-bg);
+  }
+
+  .code-tabs[data-enhanced] > [role="tablist"] > [aria-selected="true"] {
+    background: transparent;
+    color: var(--color-link);
+    border-block-end-color: var(--color-link);
+  }
+
+  /* The strip already names the block, so the frame's own bar keeps only the controls, lifted into the strip's corner. */
+  .code-tabs[data-enhanced] .code-copy-bar {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    z-index: 1;
+    min-block-size: 2.25rem;
+    background: transparent;
+    border-block-end: 0;
+  }
+
+  .code-tabs[data-enhanced] .code-copy-bar[data-lang]:not([data-lang="text"], :has(> .code-copy-status:not(:empty)))::before {
+    content: none;
+  }
+
+  /* The check settles in rather than appearing: a short rise from slightly smaller. */
+  @media (prefers-reduced-motion: no-preference) {
+    .code-copy > svg:nth-child(2):not([hidden]) {
+      animation: code-copy-confirm 160ms ease-out;
+    }
+  }
+
+  @keyframes code-copy-confirm {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+  }
+
+  /* Touch has no hover to reveal a quiet control, so Copy gets full text colour and a 44px target. */
+  @media (pointer: coarse) {
+    :is(.code-copy, .terminal-copy, .output-block-copy, .diff-block-copy) {
+      min-block-size: 2.75rem;
+      color: var(--color-text);
+    }
+  }
+
+  /* ---- Terminal: inverse surface, no empty bar. The copy control floats in the corner. ---- */
+
+  .terminal {
+    position: relative;
+  }
+
+  .terminal > .terminal-bar {
+    position: absolute;
+    inset-block-start: var(--space-1);
+    inset-inline-end: var(--space-1);
+    z-index: 1;
+    min-block-size: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  .terminal-copy {
+    color: var(--sail-soft);
+  }
+
+  .terminal-copy:hover {
+    background: color-mix(in srgb, var(--sail) 14%, transparent);
+    color: var(--sail);
+  }
+
+  .terminal-status {
+    color: var(--sail);
+  }
+
+  .terminal-body {
+    padding-inline-end: 5rem;
+  }
+
+  .terminal-prompt {
+    color: color-mix(in srgb, var(--sail) 55%, var(--night));
+    user-select: none;
+  }
+
+  .terminal-output {
+    color: color-mix(in srgb, var(--sail) 72%, var(--night));
+  }
+
+  /* ---- Diff: a gutter sign and a soft wash from the success and danger tones. ---- */
+
+  .diff-block-lines {
+    direction: ltr;
+    text-align: left;
+    margin: 0;
+    padding: 0.5rem 0;
+    list-style: none;
+    font-family: var(--type-font-mono);
+    font-size: var(--type-size-sm);
+    line-height: var(--type-leading-code);
+  }
+
+  .diff-block-line {
+    padding-block: 0;
+    padding-inline: calc(var(--space-4) + 1.5rem) var(--space-4);
+    text-indent: -1.5rem;
+  }
+
+  .diff-block-line::before {
+    inline-size: 1.5rem;
+    font-weight: 700;
+  }
+
+  .diff-block-added {
+    background: color-mix(in srgb, var(--color-success) 14%, transparent);
+  }
+
+  .diff-block-removed {
+    background: color-mix(in srgb, var(--color-danger) 14%, transparent);
+  }
+
+  .diff-block-added::before {
+    color: var(--color-success);
+  }
+
+  .diff-block-removed::before {
+    color: var(--color-danger);
+  }
+
+  /* ---- Annotations: numbered brand dots, with the notes as a list under the frame. ---- */
+
+  .code-annotations-list {
+    margin-block: var(--space-2) 0;
+    padding-inline-start: 0;
+    list-style: none;
+    counter-reset: code-note;
+  }
+
+  .code-annotations-item {
+    display: flex;
+    gap: var(--space-2);
+    align-items: baseline;
+    counter-increment: code-note;
+    font-size: var(--type-size-sm);
+    line-height: var(--type-leading-ui);
+    padding-block: var(--space-1);
+  }
+
+  .code-annotations-item::before {
+    content: counter(code-note);
+    @apply inline-flex shrink-0 items-center justify-center rounded-full;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    background: var(--color-link);
+    color: var(--color-canvas);
+    font-size: var(--type-size-xs);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .code-annotations-link {
+    color: var(--color-muted);
+    font-family: var(--type-font-mono);
+    font-size: var(--type-size-xs);
   }
 }

@@ -34,6 +34,8 @@ export interface SearchMessages {
   readonly askHeading: string;
   readonly askLabel: string;
   readonly askHint: string;
+  /** The heading over the reader's remembered queries. */
+  readonly recent: string;
 }
 
 export const MESSAGES: SearchMessages = {
@@ -58,6 +60,7 @@ export const MESSAGES: SearchMessages = {
   askHeading: "Ask your agent",
   askLabel: "Ask your agent about “{query}”",
   askHint: "Copy a prompt for your own agent",
+  recent: "Recent searches",
 };
 
 /** The dialog as the island reads its translated messages from. */
@@ -87,6 +90,7 @@ export function messagesFrom(element: MessageSource): SearchMessages {
     askHeading: attributeOf(element, "data-search-ask-heading") ?? MESSAGES.askHeading,
     askLabel: attributeOf(element, "data-search-ask-label") ?? MESSAGES.askLabel,
     askHint: attributeOf(element, "data-search-ask-hint") ?? MESSAGES.askHint,
+    recent: attributeOf(element, "data-search-recent") ?? MESSAGES.recent,
     counts: {
       zero: attributeOf(element, "data-search-count-zero") ?? MESSAGES.counts.zero,
       one: attributeOf(element, "data-search-count-one") ?? MESSAGES.counts.one,

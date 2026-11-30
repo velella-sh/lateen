@@ -81,6 +81,8 @@ export const CASES: readonly AuditCase[] = [
   { name: "docs code tabs", site: "docs", path: "/lateen/components/code-tabs/", layout: "doc", lang: "en", ...DESKTOP },
   { name: "docs variables form", site: "docs", path: "/lateen/components/variables-form/", layout: "doc", lang: "en", ...DESKTOP },
   { name: "docs details", site: "docs", path: "/lateen/components/details/", layout: "doc", lang: "en", ...DESKTOP },
+  { name: "docs theme studio", site: "docs", path: "/lateen/theme-studio/", layout: "doc", lang: "en", ...DESKTOP },
+  { name: "docs theme studio mobile", site: "docs", path: "/lateen/theme-studio/?preset=graphite", layout: "doc", lang: "en", ...MOBILE },
   { name: "docs table", site: "docs", path: "/lateen/components/table/", layout: "doc", lang: "en", ...DESKTOP },
   { name: "docs compare", site: "docs", path: "/lateen/components/compare/", layout: "doc", lang: "en", ...DESKTOP },
   { name: "docs compare narrow", site: "docs", path: "/lateen/components/compare/", layout: "doc", lang: "en", ...MOBILE },
@@ -450,6 +452,27 @@ async function openOverlay(page: Page, overlay: NonNullable<AuditCase["open"]>):
     if (!triggerFocused) throw new Error(`${overlay}: Escape did not return focus to the trigger`);
     await page.keyboard.press("Space");
     await panel.waitFor({ state: "visible" });
+    // Focusing the trigger starts a smooth scroll (html has scroll-behavior: smooth), and the panel is placed by anchor
+    // positioning. Axe must measure the page at rest, or the sticky header covers the meta chips by a few moving pixels.
+    await page.evaluate(() => new Promise<void>((resolve) => {
+      const scope = globalThis as unknown as {
+        requestAnimationFrame: (callback: () => void) => number;
+        scrollY: number;
+      };
+      let last = Number.NaN;
+      let still = 0;
+      const check = () => {
+        still = scope.scrollY === last ? still + 1 : 0;
+        last = scope.scrollY;
+        if (still >= 5) resolve();
+        else scope.requestAnimationFrame(check);
+      };
+      scope.requestAnimationFrame(check);
+    }));
+    // Focusing the trigger scrolled the page under the sticky header, which half-covers the meta chips above the text.
+    // That is a scroll position, not a layout fault: scan from the top, with the popover still open.
+    await page.evaluate(() => (globalThis as unknown as { scrollTo: (options: object) => void }).scrollTo({ top: 0, behavior: "instant" }));
+    await panel.waitFor({ state: "visible" });
     return;
   }
   if (overlay === "ask") {
@@ -635,6 +658,8 @@ async function runJourney(
       if (!response?.ok()) throw new Error("the selected search result did not load");
     } else if (name === "change the language") {
       await page.goto(`${servers.fixtures.url}/fa/`, { waitUntil: "load" });
+      await focusControl(page, "[data-language-switcher] summary");
+      await page.keyboard.press("Enter");
       await focusControl(page, "[data-language-switcher] a[hreflang='ar']");
       await page.keyboard.press("Enter");
       await page.waitForURL((url) => url.pathname === "/ar/");
@@ -709,8 +734,10 @@ async function runJourney(
       await article.waitFor({ state: "visible" });
       if (!((await article.textContent()) ?? "").includes("Install")) throw new Error("the prose is missing without JavaScript");
       if ((await page.locator(".code-copy").count()) !== 0) throw new Error("a copy control appeared without its island");
-      if ((await page.locator("[data-search-open]").getAttribute("hidden")) === null) {
-        throw new Error("the search trigger is visible without its island");
+      // A site with a results page offers the trigger as a link to it; otherwise the trigger stays hidden.
+      const trigger = page.locator("[data-search-open]");
+      if ((await trigger.getAttribute("hidden")) === null && !((await trigger.getAttribute("href")) ?? "").endsWith("/search/")) {
+        throw new Error("the search trigger is visible without its island and does not lead to /search/");
       }
     }
     return { name, theme, result: "pass" };
@@ -839,6 +866,14 @@ async function main(): Promise<void> {
             if (fonts !== undefined) await fonts;
           });
           const results = await new AxeBuilder({ page }).withTags([...WCAG_TAGS]).analyze();
+          for (const violation of results.violations) {
+            if (violation.impact !== "critical" && violation.impact !== "serious") continue;
+            for (const node of violation.nodes) {
+              const checks = [...node.any, ...node.all, ...node.none];
+              const related = checks.flatMap((check) => check.relatedNodes ?? []).map((entry) => entry.target.join(" "));
+              console.error(`detail: ${item.name} (${theme}) ${violation.id} ${node.target.join(" ")}: ${checks.map((check) => check.message).join(" | ")}${related.length > 0 ? ` [related: ${related.join(", ")}]` : ""}`);
+            }
+          }
           findings.push(...findingsFrom(item, theme, results.violations));
           reported.push(...reportFindingsFrom(item, theme, results.violations));
         } finally {

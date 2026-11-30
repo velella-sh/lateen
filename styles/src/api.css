@@ -1,0 +1,518 @@
+/* API reference: method badges, endpoint lines, field lists, nested schemas, and the two-column
+   operation and example layouts. Owned by the api-reference-ui epic (#1262). Logical properties
+   throughout, so the same rules read correctly in right-to-left pages. */
+@layer components {
+  /* ── Method badge ───────────────────────────────────────────────────────────────────────────
+     The method's text is its label, so colour is never the only signal. Each method tints a
+     border and a wash; the text keeps the body colour and its contrast. */
+  :is(.endpoint-method, .api-reference-method) {
+    --method-tone: var(--color-muted);
+    padding-inline: var(--space-2);
+    border: 1px solid color-mix(in oklab, var(--method-tone) 60%, transparent);
+    border-radius: var(--radius-md);
+    background: color-mix(in oklab, var(--method-tone) 16%, var(--color-canvas));
+    color: var(--color-text);
+    font-family: var(--type-font-mono);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  :is(.endpoint-method-get, .api-reference-method-get) { --method-tone: var(--color-info); }
+  :is(.endpoint-method-post, .api-reference-method-post) { --method-tone: var(--color-success); }
+  :is(.endpoint-method-put, .api-reference-method-put) { --method-tone: var(--color-warning); }
+  :is(.endpoint-method-patch, .api-reference-method-patch) { --method-tone: var(--color-accent); }
+  :is(.endpoint-method-delete, .api-reference-method-delete) { --method-tone: var(--color-danger); }
+
+  /* ── Endpoint line ──────────────────────────────────────────────────────────────────────────
+     The hand-written endpoint, the generated operation page, and the reference index share one
+     line: badge, path with highlighted parameters, and (on the endpoint) a copy button. */
+  .api-reference-operation-header > .api-reference-line {
+    display: inline-flex;
+    max-inline-size: 100%;
+  }
+  :is(.endpoint-line, .api-reference-line) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    overflow-wrap: anywhere;
+  }
+  .endpoint-line:not(.api-reference-index-entry *),
+  .api-reference-operation-header > .api-reference-line {
+    margin-block-start: var(--space-4);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--code-border);
+    border-radius: var(--radius-card);
+    background: var(--doc-code-bg);
+  }
+  :is(.endpoint-path, .api-reference-path) {
+    min-inline-size: 0;
+    font-family: var(--type-font-mono);
+    font-size: var(--type-size-sm);
+    background: none;
+    padding: 0;
+  }
+  .endpoint-param {
+    color: var(--color-link);
+  }
+  .endpoint-line .endpoint-param[data-param] {
+    padding-inline: 0.2em;
+    border-radius: var(--radius-xs);
+    background: var(--color-brand-subtle);
+  }
+  .endpoint-copy {
+    margin-inline-start: auto;
+    padding: var(--space-1) var(--space-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-muted);
+    font-size: var(--type-size-xs);
+    cursor: pointer;
+  }
+  .endpoint-copy:hover {
+    border-color: var(--color-border-strong);
+    color: var(--color-text);
+  }
+  .endpoint-copy[hidden] {
+    display: none;
+  }
+  .endpoint-copy-status {
+    color: var(--color-muted);
+    font-size: var(--type-size-xs);
+  }
+  .endpoint-copy-status:empty {
+    display: none;
+  }
+  .endpoint {
+    margin-block: var(--space-6);
+  }
+  .endpoint-body {
+    margin-block-start: var(--space-4);
+  }
+
+  /* ── Field list ─────────────────────────────────────────────────────────────────────────────
+     One field is a name in mono, its facts as labelled pairs, and its description underneath.
+     The `dl` keeps each label and value paired for screen readers. */
+  .endpoint-params {
+    display: grid;
+    margin-block: var(--space-3) 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+  }
+  .endpoint-params > li {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-4);
+  }
+  .endpoint-params > li + li {
+    border-block-start: 1px solid var(--color-border);
+  }
+  .endpoint-params > li > .endpoint-param {
+    justify-self: start;
+    font-family: var(--type-font-mono);
+    font-weight: 700;
+  }
+  .endpoint-param-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+    margin: 0;
+    font-size: var(--type-size-sm);
+  }
+  .endpoint-param-pair {
+    display: flex;
+    gap: var(--space-2);
+  }
+  .endpoint-param-pair > dt {
+    color: var(--color-muted);
+  }
+  .endpoint-param-pair > dd {
+    margin: 0;
+  }
+  /* The description fills its own line; its label stays for assistive technology only. */
+  .endpoint-param-pair-description {
+    flex-basis: 100%;
+  }
+  .endpoint-param-pair-description > dt {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .endpoint-param-required {
+    font-weight: 600;
+  }
+
+  /* ── Parameters table (generated operation page) ────────────────────────────────────────────
+     The heading above already names the table, so its caption stays for assistive technology
+     only. Below 40rem each row becomes a labelled stack instead of a column of loose cells. */
+  .api-reference-caption {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .api-reference-table {
+    inline-size: 100%;
+    border-collapse: collapse;
+    text-align: start;
+  }
+  .api-reference-table :is(th, td) {
+    padding: var(--space-2) var(--space-3);
+    text-align: start;
+    vertical-align: top;
+  }
+  .api-reference-table thead th {
+    color: var(--color-muted);
+    font-size: var(--type-size-xs);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .api-reference-table tbody tr {
+    border-block-start: 1px solid var(--color-border);
+  }
+  @media screen and (width < 40rem) {
+    .api-reference-table :is(thead) {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .api-reference-table :is(table, tbody, tr, td) {
+      display: block;
+    }
+    .api-reference-table tbody tr {
+      display: grid;
+      grid-template-columns: max-content minmax(0, 1fr);
+      column-gap: var(--space-4);
+      padding-block: var(--space-2);
+    }
+    .api-reference-table td {
+      display: contents;
+    }
+    .api-reference-table td[data-label]::before {
+      content: attr(data-label);
+      padding: var(--space-1) 0;
+      color: var(--color-muted);
+      font-size: var(--type-size-sm);
+    }
+    .api-reference-table td[data-label] > * {
+      padding: var(--space-1) 0;
+    }
+    .api-reference-table td:last-child {
+      display: block;
+      grid-column: 1 / -1;
+      padding: var(--space-1) 0 0;
+    }
+  }
+
+  /* ── Schema field list ──────────────────────────────────────────────────────────────────────
+     Properties are a bordered list; a property with children opens and closes. */
+  .api-reference-schema-meta {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: var(--space-1) var(--space-4);
+    margin-block: var(--space-2);
+    font-size: var(--type-size-sm);
+  }
+  .api-reference-schema-meta > dt {
+    color: var(--color-muted);
+  }
+  .api-reference-schema-meta > dd {
+    margin: 0;
+    min-inline-size: 0;
+  }
+  .api-reference-schema-label {
+    margin-block: var(--space-3) var(--space-2);
+    color: var(--color-muted);
+    font-size: var(--type-size-xs);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .api-reference-schema-list {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+  }
+  .api-reference-schema-property {
+    padding: var(--space-3) var(--space-4);
+  }
+  .api-reference-schema-property + .api-reference-schema-property {
+    border-block-start: 1px solid var(--color-border);
+  }
+  .api-reference-schema-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2);
+  }
+  .api-reference-schema-line > code:first-child {
+    font-weight: 700;
+  }
+  .api-reference-schema-type {
+    color: var(--color-muted);
+    font-family: var(--type-font-mono);
+    font-size: var(--type-size-sm);
+  }
+  .api-reference-flag {
+    padding: 0 var(--space-2);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-full);
+    color: var(--color-text);
+    font-size: var(--type-size-xs);
+    font-weight: 600;
+  }
+  .api-reference-schema-nested > summary {
+    display: flex;
+    gap: var(--space-2);
+    cursor: pointer;
+    list-style: none;
+  }
+  .api-reference-schema-nested > summary::-webkit-details-marker {
+    display: none;
+  }
+  .api-reference-schema-nested > summary::before {
+    content: "";
+    flex: none;
+    inline-size: 0.5em;
+    block-size: 0.5em;
+    margin-block-start: 0.55em;
+    border-inline-end: 2px solid var(--color-muted);
+    border-block-end: 2px solid var(--color-muted);
+    transform: rotate(-45deg);
+    transition: transform 120ms ease-out;
+  }
+  .api-reference-schema-nested[open] > summary::before {
+    transform: rotate(45deg);
+  }
+  :dir(rtl) .api-reference-schema-nested:not([open]) > summary::before {
+    transform: rotate(135deg);
+  }.api-reference-schema-nested > :not(summary) {
+    margin-inline-start: var(--space-4);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .api-reference-schema-nested > summary::before { transition: none !important; }
+  }
+
+  /* ── Responses and examples ─────────────────────────────────────────────────────────────── */
+  .api-reference-response {
+    margin-block: var(--space-6);
+  }
+  .api-reference-response > h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-2);
+  }
+  .api-reference-media {
+    margin-block: var(--space-4);
+  }
+  .api-reference-examples-title {
+    margin-block: var(--space-4) var(--space-2);
+    color: var(--color-muted);
+    font-size: var(--type-size-xs);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .api-reference-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin: var(--space-3) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .api-reference-tag {
+    padding: 0 var(--space-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    color: var(--color-muted);
+    font-size: var(--type-size-xs);
+  }
+  .api-reference-server {
+    margin-block: var(--space-3) 0;
+    color: var(--color-muted);
+    font-size: var(--type-size-sm);
+  }
+
+  /* ── Tabbed samples and response examples ───────────────────────────────────────────────────
+     The tabs island shows one panel; its title is the tab, so it hides once the island runs. */
+  .api-reference-tabs[data-enhanced] > [role="tabpanel"] > .tabs-title {
+    display: none;
+  }
+  .api-reference-tabs [role="tab"] {
+    font-family: var(--type-font-mono);
+    font-size: var(--type-size-sm);
+  }
+  .api-reference-tabs [role="tab"][data-tone] {
+    font-weight: 600;
+  }
+  .api-reference-tabs [role="tab"][data-tone="success"]::before,
+  .api-reference-tabs [role="tab"][data-tone="client"]::before,
+  .api-reference-tabs [role="tab"][data-tone="server"]::before {
+    content: "";
+    display: inline-block;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    margin-inline-end: var(--space-2);
+    border-radius: var(--radius-full);
+    background: var(--tone, var(--color-muted));
+  }
+  .api-reference-tabs [role="tab"][data-tone="success"] { --tone: var(--color-success); }
+  .api-reference-tabs [role="tab"][data-tone="client"] { --tone: var(--color-warning); }
+  .api-reference-tabs [role="tab"][data-tone="server"] { --tone: var(--color-danger); }
+  .api-reference-samples .api-reference-example-code,
+  .api-reference-response-examples .api-reference-example-code {
+    margin: 0;
+  }
+
+  /* ── Reference index ────────────────────────────────────────────────────────────────────────
+     One bordered row per operation; the whole row is the link. */
+  .api-reference-index-nav h2 {
+    margin-block: var(--space-8) var(--space-3);
+    font-size: var(--type-size-xl);
+  }
+  .api-reference-index-group-title {
+    margin-block: var(--space-6) var(--space-2);
+    color: var(--color-muted);
+    font-size: var(--type-size-xs);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .api-reference-index-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .api-reference-index-entry {
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  .api-reference-index-entry:hover {
+    border-color: var(--color-border-strong);
+    background: var(--color-surface-raised);
+  }.api-reference-index-title {
+    font-weight: 700;
+  }
+  .api-reference-index-description {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: var(--type-size-sm);
+  }
+
+  /* ── Wide screens ───────────────────────────────────────────────────────────────────────────
+     Below 80rem everything stacks and the examples follow the text with their own heading. */
+  @media screen and (width > 74rem) {
+    /* Both grids span 72rem so navigation keeps its alignment.
+       API examples and field comparisons use the wider track. */
+    .doc-layout:has(> main > .doc:not(.api-reference, .api-reference-index)):not(:has(> main [data-compare])) {
+      grid-template-columns: 12.5rem minmax(0, 36rem) minmax(10.5rem, 14.5rem);
+      column-gap: 4.5rem;
+      --doc-aside-offset: 2.875rem;
+    }
+  }
+  @media screen and (width >= 80rem) {
+    /* The API page and the operation page own a wider main column. */
+    .doc-layout:has(> main > :is(.api-page, .api-reference)) {
+      grid-template-columns: var(--space-sidebar) minmax(0, 66rem);
+      inline-size: min(100% - 3rem, calc(var(--space-sidebar) + 66rem + var(--space-gutter-sidebar)));
+    }
+    .doc-layout:has(> main > .api-page) {
+      grid-template-columns: var(--space-sidebar) minmax(0, 62rem) var(--space-toc);
+      column-gap: var(--space-gutter-toc);
+      inline-size: min(100% - 3rem, calc(var(--space-sidebar) + 62rem + var(--space-toc) + 2 * var(--space-gutter-toc)));
+    }
+    .doc-layout > main > .api-page {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem);
+      gap: var(--space-8);
+      align-items: start;
+    }
+    .doc-layout > main > .api-reference {
+      max-inline-size: none;
+    }
+    .api-examples {
+      position: sticky;
+      inset-block-start: calc(var(--space-header) + 1.25rem);
+      max-block-size: calc(100dvh - var(--space-header) - 2.5rem);
+      overflow-y: auto;
+    }
+    /* On an operation page the schema sits in the first column; its examples sit beside it and
+       stay in view while the long field list scrolls. */
+    .api-reference-media:has(> .api-reference-examples) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(18rem, 26rem);
+      column-gap: var(--space-8);
+      align-items: start;
+    }
+    .api-reference-media > :not(.api-reference-examples) {
+      grid-column: 1;
+    }
+    .api-reference-media > .api-reference-examples {
+      grid-column: 2;
+      grid-row: 1 / span 20;
+      position: sticky;
+      inset-block-start: calc(var(--space-header) + 1.25rem);
+      margin-block-start: 0;
+    }
+  }
+
+  /* ── Examples panel (the `api` layout) ──────────────────────────────────────────────────── */
+  .api-examples {
+    min-inline-size: 0;
+  }
+  .api-examples-title {
+    margin-block: var(--space-6) var(--space-3);
+    font-size: var(--type-size-xl);
+    font-weight: 700;
+  }
+  .api-examples-list {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .api-example-title {
+    margin-block: 0 var(--space-1);
+    font-size: var(--type-size-sm);
+    font-weight: 700;
+  }
+  .api-example-lang {
+    margin-block: 0 var(--space-2);
+    color: var(--color-muted);
+    font-family: var(--type-font-mono);
+    font-size: var(--type-size-xs);
+  }
+  .api-example-code {
+    margin: 0;
+    padding: var(--space-3) var(--space-4);
+    overflow-x: auto;
+    font-size: var(--type-size-sm);
+  }
+  @media screen and (width < 80rem) {
+    .api-page > .api-examples {
+      margin-block-start: var(--space-8);
+      padding-block-start: var(--space-4);
+      border-block-start: 1px solid var(--color-border);
+    }
+  }
+}

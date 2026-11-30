@@ -32,6 +32,19 @@ theme:
       siblings: true
 ```
 
+### The page frame
+
+Every reading layout sits in one shell. At 1280 px it is three columns: the sidebar, the article, and the table of contents. The column widths come from the layout tokens, and the side columns are sticky and scroll on their own.
+
+- **Header:** the logo, the section tabs, a search button, the language menu, and the theme toggle, in one line. The "this page has not been translated yet" notice is a bar under the header, not part of it.
+- **Below 768 px:** the header becomes a bar with the logo, search, and a menu button. The menu opens a drawer that holds the sidebar, the language and version menus, and the theme control. Escape and the close button leave the drawer, and focus returns to the menu button. Every target is at least 24 px.
+- **Below 74 rem:** the table of contents moves above the article as an "On this page" disclosure.
+- **Without JavaScript:** the drawer is absent. The header keeps its language menu, and the sidebar shows above the article.
+- **Right to left:** the columns, the drawer edge, the chevrons, the arrows, and the reading bar mirror on pages whose `dir` is `rtl`. Code and logos do not mirror.
+- **Print:** the shell is hidden and the article prints alone. **Forced colors:** the bar, the menus, and every current marker keep an edge or a filled highlight.
+
+The interface strings are in `i18n/en.json`, `i18n/fa.json`, and `i18n/ar.json`.
+
 ## Collections
 
 | Layout | What it renders |
@@ -45,6 +58,7 @@ theme:
 
 | Layout | What it renders |
 | --- | --- |
+| `api` | A hand-written API page: the docs article beside a panel of examples that stays in view on wide screens. [API layout](/layouts/api/) shows it. |
 | `api-reference` | One operation of a pinned OpenAPI document: method, path, parameters, request body, responses, schemas, and examples. [API reference layout](/layouts/api-reference/) explains the generated front matter. |
 | `api-reference-index` | The generated reference index: the document title, version, description, and grouped operation links. |
 | `versions` | The versions index: a page's versions from `site.data.docsVersions` or the `versions` front matter key, each row linked to the same page when it exists and marked with Latest, Deprecated, or Dev in text. |

@@ -27,7 +27,7 @@ test("layout reference keeps the complete inventory in task-based groups", () =>
   ]);
   assert.deepEqual(layoutRows("Reading"), ["doc", "home", "guide", "base"]);
   assert.deepEqual(layoutRows("Collections"), ["list", "record", "post", "gallery"]);
-  assert.deepEqual(layoutRows("Reference"), ["api-reference", "api-reference-index", "versions", "search-results", "not-found"]);
+  assert.deepEqual(layoutRows("Reference"), ["api", "api-reference", "api-reference-index", "versions", "search-results", "not-found"]);
   for (const link of [
     "[API reference layout](/layouts/api-reference/)",
     "[Gallery layout](/components/gallery/)",
@@ -88,12 +88,14 @@ test("component reference leads with its complete alphabetized inventory", () =>
     "output-block",
     "page-status",
     "preset-preview",
+    "progress",
     "reading-time",
     "record-history",
     "report-issue",
     "reports",
     "schema-table",
     "stale-notice",
+    "state",
     "status",
     "status-banner",
     "steps",
@@ -113,7 +115,7 @@ test("component reference leads with its complete alphabetized inventory", () =>
 });
 
 test("reference rows and table headers use the mockup's quiet metrics", () => {
-  assert.match(styles, /\.doc-body \.item strong,\s*\.doc-body \.list a strong \{[^}]*font-size: 0\.8125rem;[^}]*line-height: 1\.375rem;/s);
-  assert.match(styles, /\.doc-body \.item span,\s*\.doc-body \.list a span,\s*\.doc-body \.item em,\s*\.doc-body \.list a em \{[^}]*font-size: 0\.9375rem;[^}]*line-height: 1\.5rem;/s);
-  assert.match(styles, /\.doc-body th \{[^}]*color: var\(--muted-foreground\);/s);
+  assert.match(styles, /\.doc-body \.item strong,\s*\.doc-body \.list a strong \{[^}]*font-size: var\(--type-size-sm\);[^}]*line-height: var\(--type-leading-ui\);/s);
+  assert.match(styles, /\.doc-body \.item span,\s*\.doc-body \.list a span,\s*\.doc-body \.item em,\s*\.doc-body \.list a em \{[^}]*font-size: var\(--type-size-sm\);[^}]*line-height: var\(--type-leading-ui\);/s);
+  assert.match(styles, /\.doc-body th \{[^}]*color: var\(--color-muted\);/s);
 });

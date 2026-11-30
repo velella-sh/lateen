@@ -31,10 +31,19 @@ const INTENDED = [
   { selector: ".ask-agent", reason: "The ask-your-agent panel is new in 0.2.3." },
   { selector: ".steps", reason: "Steps number each item and keep a progress state in 0.2.3." },
   { selector: ".output-block", reason: "Output blocks share the code highlighter's markup in 0.2.3." },
+  { selector: ".endpoint-copy,.endpoint-copy-status", reason: "0.2.3 adds a copy button to every endpoint line." },
   { selector: ".terminal", reason: "Terminal bodies share the code block markup in 0.2.3." },
   { selector: ".tested-chip", reason: "0.2.3 links the tested chip to the page's trust panel." },
   { selector: ".shortcuts-open,.shortcuts", reason: "The shortcuts dialog and character shortcuts were removed." },
   { selector: "script", reason: "The theme script set grows with the new islands and their data." },
+  {
+    selector: 'meta[property^="og:"], meta[name^="twitter:"]',
+    reason: "Mizzen 0.2.7 prints Open Graph and Twitter tags on every page; 0.2.2 never called the engine's head builder.",
+  },
+  {
+    selector: 'link[rel="canonical"]',
+    reason: "Mizzen 0.2.7 prints the canonical link with the rest of its head, before the alternates; test/head-meta.test.ts asserts exactly one on every layout.",
+  },
   { selector: "header", reason: "0.2.3 cuts every layout over to the sailcloth site-header chrome." },
   { selector: ".progress", reason: "The sailcloth shell adds a reading progress bar above the header." },
   { selector: "footer", reason: "The sailcloth shell footer replaces the previous site-footer chrome." },
@@ -158,8 +167,12 @@ function normalize(text: string): { head: string; body: string } {
   for (const difference of INTENDED) {
     for (const element of [...document.querySelectorAll(difference.selector)]) element.remove();
   }
+  // The shared article header wraps its pieces in one grid element.
+  for (const element of [...document.querySelectorAll(".doc-header")]) element.replaceWith(...element.childNodes);
   // The shared article header places the breadcrumb and page tools together.
   for (const element of [...document.querySelectorAll(".doc-context")]) element.replaceWith(...element.childNodes);
+  // Endpoint parameter details wrap each term and its description in one pair element.
+  for (const element of [...document.querySelectorAll(".endpoint-param-pair")]) element.replaceWith(...element.childNodes);
   // The document metadata group changes only the wrapper, not the trust, freshness, or reading-time content.
   for (const element of [...document.querySelectorAll(".doc-meta")]) element.replaceWith(...element.childNodes);
   // A Markdown permalink adds an accessible text wrapper. Keep the original heading and its text.
@@ -169,6 +182,8 @@ function normalize(text: string): { head: string; body: string } {
     const text = heading.querySelector(":scope > .heading-text");
     text?.replaceWith(...text.childNodes);
   }
+  // The drawer lists every section open, so its navigation carries one more class; the links are unchanged.
+  for (const element of [...document.querySelectorAll(".sidebar-nav-flat")]) element.classList.remove("sidebar-nav-flat");
   // The drawer header keeps the same close button and navigation links.
   for (const element of [...document.querySelectorAll(".drawer-header")]) element.replaceWith(...element.childNodes);
   for (const element of [...document.querySelectorAll(".drawer-close")]) element.classList.remove("iconbtn");
@@ -242,6 +257,17 @@ function normalize(text: string): { head: string; body: string } {
   for (const element of [...document.querySelectorAll(".not-found")]) element.classList.remove("lonely");
   for (const element of [...document.querySelectorAll(".not-found-code")]) element.classList.remove("code-mark");
   for (const element of [...document.querySelectorAll(".not-found > .lead")]) element.classList.remove("lead");
+  // The mobile drawer gains a theme row (the bar keeps only search and the menu on phones); the sidebar inside it is unchanged.
+  for (const element of [...document.querySelectorAll("[data-drawer-theme]")]) element.remove();
+  // The state unit gives the 404 and the list's empty note one shared set of class names. Both sides are
+  // reduced to the same bare markup: the old `not-found*` and `list-empty` classes and the new `state*`
+  // classes are removed, and a class attribute left empty is dropped. Text, order, roles and links stay.
+  for (const element of [...document.querySelectorAll("[class]")]) {
+    for (const name of [...element.classList]) {
+      if (/^(state|not-found|list-empty)(-|$)/.test(name) || name === "list-empty") element.classList.remove(name);
+    }
+    if (element.classList.length === 0) element.removeAttribute("class");
+  }
   for (const element of [...document.querySelectorAll("[data-search-ask-heading]")]) {
     for (const name of ["data-search-ask-heading", "data-search-ask-label", "data-search-ask-hint"]) {
       element.removeAttribute(name);
@@ -249,7 +275,13 @@ function normalize(text: string): { head: string; body: string } {
   }
   // A failed index load gained its own messages and a retry control, both removed as intended differences.
   for (const element of [...document.querySelectorAll("[data-search]")]) {
-    for (const name of ["data-search-ready", "data-search-retry-failed"]) element.removeAttribute(name);
+    for (const name of ["data-search-ready", "data-search-retry-failed", "data-search-recent"]) element.removeAttribute(name);
+  }
+  // Every code block is a named group, so a keyboard user who lands on its scrollable region hears
+  // its language or title. The block, its text, and its other attributes are unchanged.
+  for (const block of [...document.querySelectorAll("pre.code[role='group']")]) {
+    block.removeAttribute("role");
+    block.removeAttribute("aria-label");
   }
   // A fence's token spans are the highlighter's presentation of the same text, and the engine's
   // grammar version can change them. Keep the block, its attributes, and its text; drop the spans.

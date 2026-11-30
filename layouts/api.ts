@@ -4,11 +4,12 @@ import { pageToolSlot } from "./shared/page-tool.ts";
 import { isRecord } from "../src/guards.ts";
 import type { ComponentChildren } from "preact";
 import type { Layout, LayoutProps } from "@velella/mizzen/contracts";
-import pageFooter from "../chrome/page-footer/index.ts";
+import { docPageFooter } from "../chrome/page-footer/index.ts";
 import { tocFold } from "../chrome/toc/index.ts";
 import { t } from "../i18n/index.ts";
-import { articleHtml } from "../src/article-html.ts";
+import { articleHtml, imageZoom } from "../src/article-html.ts";
 import { articleHeader, articleShell } from "./shared/index.ts";
+import { articleTools } from "./shared/page-tools.ts";
 
 /**
  * The API reference layout: the docs article (breadcrumb, title, body) beside a sticky panel of
@@ -107,12 +108,12 @@ function article(props: LayoutProps): ComponentChildren {
   return h(
     "article",
     { class: "doc", "data-pagefind-body": true },
-    articleHeader(props, { description: null }),
+    articleHeader(props, { description: null, tools: articleTools(props) }),
     staleSlot(props),
     tocFold(props) as ComponentChildren,
-    h("div", { class: "doc-body", dangerouslySetInnerHTML: { __html: articleHtml(page.html, page.lang) } }),
+    h("div", { class: "doc-body", dangerouslySetInnerHTML: { __html: articleHtml(page.html, page.lang, imageZoom(props.site.config.theme.options)) } }),
     pageToolSlot(props),
-    h("div", { class: "doc-actions" }, pageFooter(props) as ComponentChildren),
+    docPageFooter(props) as ComponentChildren,
   );
 }
 
@@ -124,6 +125,7 @@ function article(props: LayoutProps): ComponentChildren {
 const api: Layout = (props) => {
   const examples = examplesOf(props.page.frontMatter, props.page.lang);
   return articleShell(props, {
+    base: { showSourceMode: false },
     main: h("div", { class: "api-page" }, article(props), examplesPanel(props, examples)),
   });
 };

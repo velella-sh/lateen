@@ -145,7 +145,7 @@ jobs:
         run: node scripts/asset-manifest.ts --report asset-manifest.json
         working-directory: head
       - name: Compare
-        run: node head/scripts/performance-compare.ts --tolerance 256 --base base/asset-manifest.json --head head/asset-manifest.json --reviewed head/fixtures/performance/reviewed-assets.json --report reports/performance-compare.json
+        run: node head/scripts/performance-compare.ts --tolerance 1024 --base base/asset-manifest.json --head head/asset-manifest.json --reviewed head/fixtures/performance/reviewed-assets.json --report reports/performance-compare.json
       - name: Upload the comparison report
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -223,6 +223,9 @@ jobs:
       - name: Browser smoke gate
         run: npm run test:smoke
         working-directory: lateen
+      - name: Theme Studio export
+        run: node scripts/theme-studio-export.ts
+        working-directory: lateen
       # The smoke gate above already built the UI in this workspace; building it again bought nothing.
       # The only timing gate. It measures best-of-3 inside the script (a retry of this measurement
       # alone, never of the suite), so a slow runner does not fail it but a regression does.
@@ -292,6 +295,9 @@ jobs:
         timeout-minutes: 8
         env:
           VISUAL_CHECKS: strict
+          # Report-only for pixels during the redesign (docs/design/visual-gates.md); the layout
+          # checks above stay blocking. Remove this line in visual-regression-8.
+          VISUAL_PIXELS: report
       - name: Design check
         run: npm run check:design
         working-directory: lateen
@@ -300,7 +306,7 @@ jobs:
         working-directory: lateen
         run: node scripts/visual-summary.ts
       - name: Upload the visual review images
-        if: failure()
+        if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: visual-out

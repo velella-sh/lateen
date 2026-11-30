@@ -39,9 +39,9 @@ test("the parameters table has one row per parameter, with location, name, type,
   const page = render(operationPage(fullOperation));
   assert.match(page, /<caption class="api-reference-caption">Parameters<\/caption>/);
   assert.match(page, /<th scope="col">In<\/th><th scope="col">Name<\/th><th scope="col">Type<\/th><th scope="col">Required<\/th><th scope="col">Description<\/th>/);
-  assert.match(page, /<td><code dir="ltr">query<\/code><\/td><td><code dir="ltr">expand<\/code><\/td><td><code dir="ltr">string<\/code><\/td><td>No<\/td>/);
+  assert.match(page, /<td data-label="In"><code dir="ltr">query<\/code><\/td><td data-label="Name"><code dir="ltr">expand<\/code><\/td><td data-label="Type"><code dir="ltr">string<\/code><\/td><td data-label="Required">No<\/td>/);
   assert.match(page, /Related records to include\./);
-  assert.match(page, /<td><code dir="ltr">path<\/code><\/td><td><code dir="ltr">id<\/code> <span class="api-reference-flag api-reference-flag-caution">Deprecated<\/span><\/td><td><code dir="ltr">string \(uuid\)<\/code><\/td><td>Yes<\/td>/);
+  assert.match(page, /<td data-label="In"><code dir="ltr">path<\/code><\/td><td data-label="Name"><code dir="ltr">id<\/code> <span class="api-reference-flag api-reference-flag-caution">Deprecated<\/span><\/td><td data-label="Type"><code dir="ltr">string \(uuid\)<\/code><\/td><td data-label="Required">Yes<\/td>/);
   assert.match(page, /<code dir="ltr">sample<\/code>: <code dir="ltr">w_123<\/code>/);
 });
 
@@ -63,7 +63,10 @@ test("responses render every status, its description, content, schemas, and exam
   assert.match(page, /<h2>Responses<\/h2>/);
   assert.match(page, /<h3><code class="api-reference-status" dir="ltr">201<\/code><span class="api-reference-response-description"> The widget was created\.<\/span><\/h3>/);
   assert.match(page, /<h4 class="api-reference-media-type"><code dir="ltr">application\/json<\/code><\/h4>/);
-  assert.match(page, /<h5 class="api-reference-examples-title">Examples<\/h5>/);
+  // Examples are gathered into one status-tabbed frame under the heading, not repeated per response.
+  assert.match(page, /<h3 class="tabs-title">Response examples<\/h3>|Response examples/);
+  assert.match(page, /api-reference-response-examples/);
+  assert.match(page, /data-tone="success"[^>]*>201</);
   assert.match(page, /<code class="api-reference-example-name" dir="ltr">created<\/code>/);
   assert.match(page, /<h3><code class="api-reference-status" dir="ltr">500<\/code><span class="api-reference-response-description"> The service failed\.<\/span><\/h3>/);
 });
@@ -79,7 +82,7 @@ test("the minimal operation still has method, path, title, and its response, and
 
 test("a page without the operation model falls back to its title and body instead of a blank article", () => {
   const page = render(pageWith({ title: "Hand-written reference", html: "<p>Authored body.</p>", markdown: "Authored body." }));
-  assert.match(page, /<article class="doc api-reference" data-pagefind-body="true"><h1>Hand-written reference<\/h1><div class="doc-body"><p>Authored body\.<\/p><\/div>/);
+  assert.match(page, /<article class="doc api-reference" data-pagefind-body="true"><div class="doc-header">[\s\S]*?<h1>Hand-written reference<\/h1><\/div><div class="doc-body"><p>Authored body\.<\/p><\/div>/);
 });
 
 test("titles, descriptions, schema text, and example values are escaped", () => {
@@ -146,7 +149,7 @@ test("the index renders its title, version, description, groups, and untagged op
   assert.match(page, /<article class="doc api-reference-index" data-pagefind-body="true">/);
   assert.match(page, /<h1>Widget API<\/h1>/);
   assert.match(page, /<span class="api-reference-index-label">Version<\/span> <code dir="ltr">1\.4\.0<\/code>/);
-  assert.match(page, /<p class="api-reference-description">A small API\.<\/p>/);
+  assert.match(page, /<p class="doc-description dek">A small API\.<\/p>/);
   assert.match(page, /<nav class="api-reference-index-nav" aria-labelledby="api-reference-index-nav-title"><h2 id="api-reference-index-nav-title">Operations<\/h2>/);
   assert.match(page, /<h3 class="api-reference-index-group-title">Widgets<\/h3><ul class="api-reference-index-list grid gap-3"><li><a class="api-reference-index-link" href="\/reference\/createWidget\/">Create a widget<\/a><\/li><\/ul>/);
   assert.match(page, /<h3 class="api-reference-index-group-title">Other operations<\/h3><ul class="api-reference-index-list grid gap-3"><li><a class="api-reference-index-link" href="\/reference\/ping\/">GET \/ping<\/a><\/li><\/ul>/);
@@ -218,7 +221,7 @@ test("an operation without a description keeps its request line and title", () =
 
 test("an index without the engine model falls back to its title and body", () => {
   const page = renderIndex(pageWith({ title: "Reference", html: "<p>Authored.</p>" }));
-  assert.match(page, /<h1>Reference<\/h1><div class="doc-body"><p>Authored\.<\/p><\/div>/);
+  assert.match(page, /<h1>Reference<\/h1><\/div><div class="doc-body"><p>Authored\.<\/p><\/div>/);
 });
 
 test("the index uses the page language and leaves out the nav when the model has no entries", () => {

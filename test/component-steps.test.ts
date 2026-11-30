@@ -29,7 +29,7 @@ test("wraps the list in .steps and numbers three steps as text with title anchor
   const anchors = ["install", "configure", "done"];
   anchors.forEach((anchor, index) => {
     const n = index + 1;
-    assert.ok(html.includes(`<li id="step-${anchor}" class="step" data-step="${n}"><span class="step-number">Step ${n}</span>`));
+    assert.ok(html.includes(`<li id="step-${anchor}" class="step" data-step="${n}"><span class="step-number"><span class="step-word">Step </span><span class="step-digit">${n}</span></span>`));
   });
   assert.doesNotMatch(html, /step-4/);
 });
@@ -63,8 +63,8 @@ test("Persian and Arabic pages number with their own digits", () => {
   assert.equal(digitsOf(12, "fa"), "۱۲");
   assert.equal(digitsOf(12, "ar-EG"), "١٢");
   assert.equal(digitsOf(12, "en"), "12");
-  assert.match(render(ORDERED_LIST, "fa").props.dangerouslySetInnerHTML.__html, /<span class="step-number">گام ۲<\/span>/);
-  assert.match(render(ORDERED_LIST, "ar").props.dangerouslySetInnerHTML.__html, /الخطوة ٣/);
+  assert.match(render(ORDERED_LIST, "fa").props.dangerouslySetInnerHTML.__html, /<span class="step-number"><span class="step-word">گام <\/span><span class="step-digit">۲<\/span><\/span>/);
+  assert.match(render(ORDERED_LIST, "ar").props.dangerouslySetInnerHTML.__html, /الخطوة <\/span><span class="step-digit">٣/);
 });
 
 test("a step can end with two linked next paths, kept in order without an island", () => {

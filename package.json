@@ -1,6 +1,6 @@
 {
   "name": "@velella/lateen",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "A docs theme for people and agents, built on Mizzen.",
   "keywords": [
     "docs",
@@ -46,6 +46,8 @@
     "test:a11y": "npm run ui:build && node scripts/test-a11y.ts",
     "test:screen-reader": "node --test test/screen-reader-audit.test.ts",
     "test:smoke": "npm run ui:build && node scripts/test-smoke.ts",
+    "type:ratchet": "node scripts/check-type-ratchet.ts",
+    "test:type": "npm run ui:build && node scripts/test-type.ts",
     "test:deployed": "node --test test/deployed-smoke.test.ts",
     "test:acceptance": "npm run ui:build && node scripts/acceptance.ts",
     "test:visual": "npm run ui:build && node scripts/test-visual.ts",
@@ -68,7 +70,7 @@
     "release:candidate": "node scripts/release-candidate.ts"
   },
   "dependencies": {
-    "@velella/mizzen": "^0.2.5",
+    "@velella/mizzen": "^0.2.8",
     "jsdom": "^31.0.1",
     "lucide": "1.76.0",
     "mermaid": "^12.3.0",
@@ -109,6 +111,7 @@
     "components",
     "styles",
     "tokens",
+    "docs/spec",
     "fonts",
     "i18n",
     "skills",

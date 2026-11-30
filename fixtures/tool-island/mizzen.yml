@@ -1,0 +1,9 @@
+# The sample site of the tool-island epic (#1266): one page, one logic module with no HTML or CSS, and
+# the `::tool-island` directive. The module counts what it is given, so every record type of the engine
+# contract (summary, groups, findings table, no-data, error, download) can be seen and tested.
+title: Tool island fixture
+description: A fixed site that shows every state of the public tool UI.
+lang: en
+url: https://example.com
+base: ""
+search: false

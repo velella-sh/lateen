@@ -1,8 +1,12 @@
 import { h } from "preact";
+import type { ComponentChild } from "preact";
 import { parseJson } from "../../src/guards.ts";
 import type { ComponentProps } from "@velella/mizzen/contracts";
 import { t } from "../../i18n/index.ts";
 import { idChars } from "../../src/slug.ts";
+
+/** Attribute on the copy button; `client.ts` finds it by this. */
+export const COPY_ATTRIBUTE = "data-endpoint-copy";
 
 /** Methods with their own badge color. Any other method gets the neutral badge. */
 export const METHODS = ["GET", "POST", "PUT", "PATCH", "DELETE"] as const;
@@ -202,6 +206,20 @@ export default function endpoint({ props, html, page }: ComponentProps<EndpointP
           parameter ? h("span", { class: "endpoint-param", "data-param": nameOf(text) }, text) : text,
         ),
       ),
+      h(
+        "button",
+        {
+          type: "button",
+          class: "endpoint-copy",
+          hidden: true,
+          [COPY_ATTRIBUTE]: "",
+          "data-commands": requestLineOf(method ?? undefined, path),
+          "data-copied": t(lang, "copied"),
+          "data-copy-failed": t(lang, "copy_failed_select"),
+        },
+        t(lang, "copy"),
+      ),
+      h("span", { class: "endpoint-copy-status", role: "status" }),
     ),
     operation.parameters.length === 0
       ? null
@@ -230,18 +248,18 @@ export default function endpoint({ props, html, page }: ComponentProps<EndpointP
 
 /** The accessible details of one parameter: type, required state, path association, and description. */
 function parameterMeta(parameter: EndpointParameter, lang: string) {
+  const pair = (label: string, value: ComponentChild, extra: Record<string, unknown> = {}) =>
+    h("div", { class: "endpoint-param-pair", ...extra }, h("dt", null, label), value);
   const rows = [
-    h("dt", null, t(lang, "type")),
-    h("dd", null, h("code", { class: "endpoint-param-type", dir: "ltr" }, parameter.type)),
-    h("dt", null, t(lang, "required")),
-    h("dd", { class: "endpoint-param-required" }, t(lang, parameter.required ? "yes" : "no")),
-    h("dt", null, t(lang, "endpoint_in")),
-    h("dd", { class: "endpoint-param-in", dir: "ltr" }, "path"),
+    pair(t(lang, "type"), h("dd", null, h("code", { class: "endpoint-param-type", dir: "ltr" }, parameter.type))),
+    pair(t(lang, "required"), h("dd", { class: "endpoint-param-required" }, t(lang, parameter.required ? "yes" : "no"))),
+    pair(t(lang, "endpoint_in"), h("dd", { class: "endpoint-param-in", dir: "ltr" }, "path")),
   ];
   if (parameter.description !== "") {
     rows.push(
-      h("dt", null, t(lang, "description")),
-      h("dd", { class: "endpoint-param-description" }, parameter.description),
+      pair(t(lang, "description"), h("dd", { class: "endpoint-param-description" }, parameter.description), {
+        class: "endpoint-param-pair endpoint-param-pair-description",
+      }),
     );
   }
   return h("dl", { class: "endpoint-param-meta" }, rows);

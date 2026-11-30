@@ -18,7 +18,7 @@
 
   .tutorial-step-title,
   .tutorial-step-progress {
-    color: var(--link);
+    color: var(--color-link);
     font-weight: var(--type-weight-bold);
   }
 
@@ -46,12 +46,12 @@
   }
 
   :is(.tutorial-step-count, .tutorial-step-progress, .tutorial-step-nav-label) {
-    font-size: var(--text-sm);
+    font-size: var(--type-size-sm);
     line-height: 1.25rem;
   }
 
   :is(.tutorial-step-count, .tutorial-step-nav-label) {
-    color: var(--muted-foreground);
+    color: var(--color-muted);
   }
 
   .tutorial-step-nav {

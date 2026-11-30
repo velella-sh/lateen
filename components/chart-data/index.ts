@@ -35,6 +35,10 @@ export interface ChartDataRow {
   readonly id?: string;
   readonly label: string;
   readonly values: readonly ChartDataCell[];
+  /** Where the row's label links to; the chart's bar for this row links to the same place. */
+  readonly href?: string;
+  /** Id of the row, so a link elsewhere on the page can land on it. */
+  readonly anchor?: string;
 }
 
 export type ChartDataProps = {
@@ -54,16 +58,20 @@ export type ChartDataProps = {
   readonly id?: string;
   /** Text of the disclosure control. */
   readonly summary?: string;
+  /** How a number is written in a cell; the page's number formatting when absent. */
+  readonly format?: (value: number) => string;
+  /** What a cell with no value says; "No value" when absent, "Not measured" on a dashboard. */
+  readonly noValueText?: string;
 };
 
 /** One cell: a formatted number, the text as given, or a visible note for a missing value. */
-function cell(value: ChartDataCell, lang: string) {
+function cell(value: ChartDataCell, lang: string, format?: (value: number) => string, missing = NO_VALUE_TEXT) {
   // A number that is not finite is a missing value, the same note an absent cell gets.
   const number = typeof value === "number" ? numericValue(value) : undefined;
   if (value === undefined || (typeof value === "number" && number === undefined)) {
-    return h("td", { class: NO_VALUE_CLASS }, NO_VALUE_TEXT);
+    return h("td", { class: NO_VALUE_CLASS }, missing);
   }
-  return h("td", null, number === undefined ? value : formatNumber(lang, number));
+  return h("td", null, number === undefined ? value : format === undefined ? formatNumber(lang, number) : format(number));
 }
 
 /**
@@ -102,9 +110,9 @@ export default function chartData(props: ChartDataProps) {
           ...props.rows.map((row, index) =>
             h(
               "tr",
-              { key: row.id ?? index },
-              h("th", { scope: "row" }, row.label),
-              ...row.values.map((value) => cell(value, props.lang)),
+              { key: row.id ?? index, id: row.anchor },
+              h("th", { scope: "row" }, row.href === undefined ? row.label : h("a", { href: row.href }, row.label)),
+              ...row.values.map((value) => cell(value, props.lang, props.format, props.noValueText)),
             ),
           ),
         ),

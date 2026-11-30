@@ -105,9 +105,7 @@ export function activate(root: Root, env: Env): void {
       writeTicks(env, ticks);
       show();
     });
-    const number = item.querySelector(".step-number");
-    if (number === null) item.prepend(label);
-    else number.append(label);
+    item.append(label);
   }
   show();
 }

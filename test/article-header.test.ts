@@ -1,3 +1,4 @@
+import { noComponents } from "./helpers/render-component.ts";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
@@ -51,7 +52,7 @@ function pageWith(overrides: Partial<Page> = {}): Page {
 function propsOf(page: Page, data: Site["data"] = {}): LayoutProps {
   const site: Site = { config, pages: [page], nav: { main: [] }, data, collections: {} };
   return {
-    renderComponent: () => "",
+    renderComponent: noComponents,
     site,
     page,
     trail: [],
@@ -165,17 +166,17 @@ test("the tutorial puts the date and reading time in the shared row above the st
 
 test("the shared header keeps the breadcrumb quiet, the title balanced, and the facts small", () => {
   const breadcrumb = bodyOf(".breadcrumb");
-  assert.match(breadcrumb, /font-size:\s*0?\.75rem/);
+  assert.match(breadcrumb, /font-size:\s*var\(--type-size-sm\)/);
   assert.match(breadcrumb, /gap:\s*0?\.375rem/);
-  assert.match(bodyOf(".doc-context"), /min-block-size:\s*1\.5rem/);
+  assert.match(css, /\.doc-context\{[^}]*min-block-size:\s*1\.5rem/);
 
   const title = bodyOf(".doc-body > h1:first-child,");
   assert.match(title, /text-wrap:\s*balance/);
   assert.match(title, /overflow-wrap:\s*anywhere/);
 
-  assert.match(bodyOf(".doc-description"), /margin-block:\s*0?\.5rem 0/);
-  assert.match(bodyOf(".doc-meta"), /margin-block-start:\s*0?\.5rem/);
-  assert.match(bodyOf(".doc-meta"), /font-size:\s*0?\.75rem/);
+  assert.match(bodyOf(".doc-description"), /margin-block:\s*var\(--doc-description-space,\s*var\(--space-4\)\) 0/);
+  assert.match(bodyOf(".doc-meta"), /margin-block-start:\s*var\(--doc-meta-space,\s*var\(--space-5\)\)/);
+  assert.match(bodyOf(".doc-meta"), /font-size:\s*var\(--type-size-xs\)/);
   assert.match(bodyOf(".page-status"), /margin-block:\s*0?\.5rem/);
-  assert.match(bodyOf(".page-status"), /font-size:\s*0?\.8125rem/);
+  assert.match(bodyOf(".page-status"), /font-size:\s*var\(--type-size-sm\)/);
 });

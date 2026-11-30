@@ -1,3 +1,4 @@
+import { noComponents } from "../helpers/render-component.ts";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
@@ -59,7 +60,7 @@ function pageWith(overrides: Partial<Page> = {}): Page {
 function layoutProps(page: Page, nav: Site["nav"]["main"] = [], trail: LayoutProps["trail"] = []): LayoutProps {
   const site: Site = { config: configWith(), pages: [page], nav: { main: nav }, data: {}, collections: {} };
   return {
-    renderComponent: () => "",
+    renderComponent: noComponents,
     site,
     page,
     trail,
@@ -77,13 +78,13 @@ test("the article carries data-pagefind-body and sits in the main landmark", () 
   assert.match(page, /<main id="main" tabindex="-1">[\s\S]*?<div class="api-page"><article class="doc" data-pagefind-body="true">/);
   assert.match(
     page,
-    /<div class="doc-body"><p>Create and list charges\.<\/p><\/div><div class="doc-actions"><div class="page-footer">/,
+    /<div class="doc-body"><p>Create and list charges\.<\/p><\/div><div class="page-end">/,
   );
 });
 
 test("the layout renders the h1 from the page title when the body has no top-level heading", () => {
   const page = out(pageWith());
-  assert.match(page, /<article class="doc"[^>]*><h1>Charges<\/h1>/);
+  assert.match(page, /<article class="doc"[^>]*><div class="doc-header">[\s\S]*?<h1>Charges<\/h1>/);
 });
 
 test("the layout skips its h1 when a depth-1 heading exists, even with a front-matter title", () => {
@@ -166,7 +167,7 @@ test("the sidebar column, breadcrumb trail, and on-this-page navigation keep the
   const page = out(pageWith({ headings: [heading(2, "Create"), heading(2, "List")] }), nav, trail);
   assert.match(page, /<div class="sidebar" id="site-navigation"><nav class="sidebar-nav"/);
   assert.match(page, /<nav class="breadcrumb" aria-label="Breadcrumbs"><ol class="breadcrumb-list"><li class="breadcrumb-item"><a href="\/reference\/"><bdi class="breadcrumb-title">Reference<\/bdi><\/a><\/li>/);
-  assert.match(page, /<span aria-current="page"><bdi class="breadcrumb-title">Charges<\/bdi><\/span><\/li><\/ol><\/nav><h1>Charges<\/h1>/);
+  assert.match(page, /<span aria-current="page"><bdi class="breadcrumb-title">Charges<\/bdi><\/span><\/li><\/ol><\/nav>[\s\S]*?<h1>Charges<\/h1>/);
   assert.match(page, /<div class="aside"><nav class="toc" aria-labelledby="toc-title">/);
   assert.match(page, /<header class="site-header"/);
 });

@@ -36,7 +36,7 @@ test("the fixture reuses the accessibility pages instead of copying them", () =>
   const own = readdirSync(GALLERY_SITE, { recursive: true, encoding: "utf8" }).filter(
     (f) => f.endsWith(".md") && !f.startsWith("_templates"),
   );
-  assert.deepEqual(own.sort(), ["ar/gallery.md", "collection-api.md", "fa/gallery.md", "gallery.md", "inventory.md"]);
+  assert.deepEqual(own.sort(), ["ar/gallery.md", "collection-api.md", "fa/gallery.md", "gallery.md", "guide-index.md", "inventory.md", "paginated-list.md", "quickstart.md"]);
   assert.ok(statSync(join(ROOT, "test/visual/fixtures/mizzen.yml")).isFile());
 });
 
@@ -79,4 +79,19 @@ test("the fixture builds twice to identical files, and the gallery has a section
     for (const name of galleryComponentNames()) assert.match(html, new RegExp(`<h2[^>]*id="${name}"`), `${page.path} shows ${name}`);
     assert.doesNotMatch(html, /Invalid Date|undefined|\[object Object\]/);
   }
+});
+
+test("the default-look fixture builds with no preset and no font override, in the bundled fonts", () => {
+  const out = tempDir("visual-fixture-default-");
+  buildFixture(out, undefined, "default");
+  const home = readFileSync(join(out, "index.html"), "utf8");
+  assert.match(home, /Default-look|default-look/i);
+  const css = readdirSync(out, { recursive: true, encoding: "utf8" })
+    .filter((f) => f.endsWith(".css"))
+    .map((f) => readFileSync(join(out, f), "utf8"))
+    .join("\n");
+  assert.match(css, /Manrope/);
+  assert.match(css, /Vazirmatn/);
+  assert.doesNotMatch(css, /Example Sans|Example Mono/);
+  assert.equal(existsSync(join(out, "fonts/example-sans.woff2")), false);
 });

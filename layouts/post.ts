@@ -3,8 +3,7 @@ import { staleSlot } from "../src/stale.ts";
 import { pageToolSlot } from "./shared/page-tool.ts";
 import type { ComponentChildren } from "preact";
 import type { Layout, LayoutProps } from "@velella/mizzen/contracts";
-import breadcrumb from "../chrome/breadcrumb/index.ts";
-import pageFooter from "../chrome/page-footer/index.ts";
+import { docPageFooter } from "../chrome/page-footer/index.ts";
 import { highlightFences } from "../components/code/index.ts";
 import { t } from "../i18n/index.ts";
 import { codeBackgrounds } from "../src/brand.ts";
@@ -12,8 +11,9 @@ import { calendarDate, configuredCalendar } from "../src/dates.ts";
 import { textOf } from "../src/guards.ts";
 import { blogFeedHref, blogSubscribe, withBlogFeed } from "./blog/feed.ts";
 import { archiveUrlOf, authorOf, authorPageOf, authorProfileOf } from "./blog/index.ts";
-import { articleHtml } from "../src/article-html.ts";
-import { articleShell, titleFromBody } from "./shared/index.ts";
+import { articleHtml, imageZoom } from "../src/article-html.ts";
+import { articleHeader, articleShell } from "./shared/index.ts";
+import { articleTools } from "./shared/page-tools.ts";
 
 /** The date line: a `<time>` in the page's calendar when the date is real, else the written text. */
 function dateOf(props: LayoutProps, value: string | undefined): ComponentChildren {
@@ -52,13 +52,14 @@ function article(props: LayoutProps, feed: string | undefined): ComponentChildre
   const authorId = textOf(front.author);
   const author = authorId === undefined ? undefined : authorProfileOf(props.site, authorOf(props.site, authorId), authorId);
   const description = textOf(front.description);
-  const body = { __html: highlightFences(articleHtml(page.html, page.lang), codeBackgrounds(props.site.config.theme.options), page.lang, page.source.file) };
+  const body = { __html: highlightFences(articleHtml(page.html, page.lang, imageZoom(props.site.config.theme.options)), codeBackgrounds(props.site.config.theme.options), page.lang, page.source.file) };
   return h(
     "article",
     { class: "doc post", "data-pagefind-body": true },
-    breadcrumb(props) as ComponentChildren,
-    titleFromBody(props) ? null : h("h1", null, page.title),
-    h(
+    articleHeader(props, {
+      tools: articleTools(props, feed === undefined ? null : h("p", { class: "list-feed" }, blogSubscribe(feed, page.lang))),
+      description: null,
+      meta: h(
       "p",
       { class: "post-meta" },
       dateOf(props, date),
@@ -66,9 +67,8 @@ function article(props: LayoutProps, feed: string | undefined): ComponentChildre
       authorId === undefined || author === undefined ? null : byline(props, authorId, author),
       h("span", { "aria-hidden": "true" }, " · "),
       h("a", { class: "post-archive", href: archiveUrlOf(props.site) }, t(page.lang, "post_archive")),
-      feed === undefined ? null : h("span", { "aria-hidden": "true" }, " · "),
-      feed === undefined ? null : blogSubscribe(feed, page.lang),
     ),
+    }),
     author?.image === undefined && author?.bio !== undefined
       ? h("p", { class: "post-author-bio", dir: "auto" }, author.bio)
       : null,
@@ -76,7 +76,7 @@ function article(props: LayoutProps, feed: string | undefined): ComponentChildre
     staleSlot(props),
     h("div", { class: "doc-body", dangerouslySetInnerHTML: body }),
     pageToolSlot(props),
-    h("div", { class: "doc-actions" }, pageFooter(props) as ComponentChildren),
+    docPageFooter(props) as ComponentChildren,
   );
 }
 
@@ -84,7 +84,7 @@ function article(props: LayoutProps, feed: string | undefined): ComponentChildre
 const post: Layout = (props) => {
   const feed = blogFeedHref(props);
   return articleShell(props, {
-    base: { head: withBlogFeed(props.head, feed, props.site.config.url) },
+    base: { head: withBlogFeed(props.head, feed, props.site.config.url), showSourceMode: false },
     main: article(props, feed),
   });
 };

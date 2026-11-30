@@ -3,12 +3,14 @@ import { staleSlot } from "../src/stale.ts";
 import { pageToolSlot } from "./shared/page-tool.ts";
 import { isRecord } from "../src/guards.ts";
 import type { ComponentChildren } from "preact";
-import type { Layout, LayoutProps } from "@velella/mizzen/contracts";
-import breadcrumb from "../chrome/breadcrumb/index.ts";
+import type { Island, Layout, LayoutProps } from "@velella/mizzen/contracts";
 import { t } from "../i18n/index.ts";
-import { articleHtml } from "../src/article-html.ts";
-import { articleShell } from "./shared/index.ts";
+import { articleHtml, imageZoom } from "../src/article-html.ts";
+import { articleHeader, articleShell } from "./shared/index.ts";
+import { articleTools } from "./shared/page-tools.ts";
 import { methodClassOf } from "./shared/api-method.ts";
+import { curlSample, fetchSample } from "../src/api-samples.ts";
+import { baseOf } from "../src/url.ts";
 
 /**
  * The operation page of a pinned OpenAPI reference. The engine builds one doc page per operation
@@ -360,6 +362,107 @@ function examplesBlock(examples: readonly ExampleView[], depth: ExamplesDepth, l
   );
 }
 
+/** The content tabs island the frames need. */
+const TABS_ISLAND = "assets/theme/islands/components/tabs/client.js";
+
+/** The tab id prefix of the request samples frame. */
+const SAMPLES_GROUP = "api-reference-samples";
+
+/** The tab id prefix of the response examples frame. */
+const RESPONSE_EXAMPLES_GROUP = "api-reference-response-examples";
+
+/** One tab: its label, an optional status tone for styling, and its panel content. */
+interface FrameTab {
+  readonly label: string;
+  readonly tone?: string;
+  readonly body: ComponentChildren;
+}
+
+/**
+ * A tabbed frame in the content-tabs markup, so the tabs island drives it. Without JavaScript the tab
+ * list stays hidden and every panel shows under its own title, so no example is ever hidden.
+ */
+function tabFrame(group: string, className: string, tabs: readonly FrameTab[]): ComponentChildren {
+  return h(
+    "div",
+    { class: `tabs ${className}`, "data-tabs-group": group },
+    h(
+      "div",
+      { role: "tablist", hidden: true },
+      tabs.map((tab, i) =>
+        h(
+          "button",
+          {
+            type: "button",
+            role: "tab",
+            id: `${group}-tab-${i + 1}`,
+            "aria-controls": `${group}-panel-${i + 1}`,
+            "aria-selected": i === 0 ? "true" : "false",
+            tabindex: i === 0 ? 0 : -1,
+            ...(tab.tone === undefined ? {} : { "data-tone": tab.tone }),
+          },
+          tab.label,
+        ),
+      ),
+    ),
+    tabs.map((tab, i) =>
+      h(
+        "div",
+        { role: "tabpanel", id: `${group}-panel-${i + 1}`, "aria-labelledby": `${group}-tab-${i + 1}` },
+        h("h3", { class: "tabs-title", id: `${group}-title-${i + 1}` }, tab.label),
+        h("div", { class: "tabs-body" }, tab.body),
+      ),
+    ),
+  );
+}
+
+/** A status code's tone: 2xx success, 4xx client error, 5xx server error, anything else neutral. */
+function statusTone(status: string): string {
+  return { "2": "success", "4": "client", "5": "server" }[status.slice(0, 1)] ?? "other";
+}
+
+/** The response examples as one frame with a tab per status code; absent when no response has an example. */
+function responseExamplesFrame(responses: readonly ResponseView[], lang: string): ComponentChildren {
+  const tabs: FrameTab[] = responses
+    .map((response) => ({ response, examples: response.content.flatMap((media) => media.examples) }))
+    .filter((entry) => entry.examples.length > 0)
+    .map(({ response, examples }) => ({
+      label: response.status,
+      tone: statusTone(response.status),
+      body: [
+        response.description === undefined ? null : h("p", { class: "api-reference-description" }, response.description),
+        ...examples.map(exampleFigure),
+      ],
+    }));
+  if (tabs.length === 0) return null;
+  return h(
+    "div",
+    { class: "api-reference-examples api-reference-response-examples" },
+    h("h3", { class: "api-reference-examples-title" }, t(lang, "api_response_examples")),
+    tabFrame(RESPONSE_EXAMPLES_GROUP, "api-reference-tabs", tabs),
+  );
+}
+
+/** The request samples: curl and JavaScript for the operation, using its first body example. */
+function samplesSection(view: OperationView, lang: string): ComponentChildren {
+  const media = view.requestBody?.content.find((entry) => entry.examples.length > 0);
+  const input = {
+    method: view.methodLabel,
+    url: `${view.server ?? ""}${view.path}`,
+    ...(media === undefined ? {} : { body: media.examples[0]!.text, contentType: media.type }),
+  };
+  const sample = (text: string): ComponentChildren => h("pre", { class: "api-reference-example-code", dir: "ltr" }, h("code", null, text));
+  return h(
+    "section",
+    { class: "api-reference-section api-reference-samples" },
+    h("h2", null, t(lang, "api_request_samples")),
+    tabFrame(SAMPLES_GROUP, "api-reference-tabs", [
+      { label: "curl", body: sample(curlSample(input)) },
+      { label: "JavaScript", body: sample(fetchSample(input)) },
+    ]),
+  );
+}
+
 /** One label and value row in a schema's metadata list. */
 function metaRow(label: string, value: ComponentChildren): ComponentChildren {
   return [h("dt", null, label), h("dd", null, value)];
@@ -384,8 +487,37 @@ function metaValue(row: SchemaMetaView, lang: string): ComponentChildren {
   }
 }
 
+/** A property's name, type and required flag: the line a reader scans. */
+function propertyLine(property: SchemaView["properties"][number], lang: string): ComponentChildren {
+  return h(
+    "div",
+    { class: "api-reference-schema-line" },
+    code(property.name),
+    " ",
+    h("span", { class: "api-reference-schema-type", dir: "ltr" }, property.typeLabel),
+    property.required ? [" ", flag(t(lang, "required"))] : null,
+  );
+}
+
+/** One property. One with children of its own is a disclosure: open at the first level, closed deeper. */
+function propertyItem(property: SchemaView["properties"][number], lang: string, level: number): ComponentChildren {
+  const nested = property.schema.properties.length > 0;
+  return h(
+    "li",
+    { class: "api-reference-schema-property" },
+    nested
+      ? h(
+          "details",
+          { class: "api-reference-schema-nested", open: level < 2 },
+          h("summary", null, propertyLine(property, lang)),
+          schemaBlock(property.schema, lang, level + 1),
+        )
+      : [propertyLine(property, lang), schemaBlock(property.schema, lang, level + 1)],
+  );
+}
+
 /** A schema's selected description, metadata rows, and nested properties as one readable block. */
-function schemaBlock(schema: SchemaView, lang: string): ComponentChildren {
+function schemaBlock(schema: SchemaView, lang: string, level = 1): ComponentChildren {
   return h(
     Fragment,
     null,
@@ -399,25 +531,7 @@ function schemaBlock(schema: SchemaView, lang: string): ComponentChildren {
           "div",
           { class: "api-reference-schema-properties" },
           h("p", { class: "api-reference-schema-label" }, t(lang, "schema_properties")),
-          h(
-            "ul",
-            { class: "api-reference-schema-list" },
-            ...schema.properties.map((property) =>
-              h(
-                "li",
-                { class: "api-reference-schema-property" },
-                h(
-                  "div",
-                  { class: "api-reference-schema-line" },
-                  code(property.name),
-                  " ",
-                  h("span", { class: "api-reference-schema-type", dir: "ltr" }, property.typeLabel),
-                  property.required ? [" ", flag(t(lang, "required"))] : null,
-                ),
-                schemaBlock(property.schema, lang),
-              ),
-            ),
-          ),
+          h("ul", { class: "api-reference-schema-list" }, ...schema.properties.map((property) => propertyItem(property, lang, level))),
         ),
   );
 }
@@ -438,15 +552,15 @@ function parameterRow(parameter: ParameterView, lang: string): ComponentChildren
   return h(
     "tr",
     null,
-    h("td", null, code(parameter.location)),
+    h("td", { "data-label": t(lang, "endpoint_in") }, code(parameter.location)),
     h(
       "td",
-      null,
+      { "data-label": t(lang, "name") },
       code(parameter.name),
       parameter.deprecated ? [" ", flag(t(lang, "deprecated"), "caution")] : null,
     ),
-    h("td", null, code(parameter.typeLabel)),
-    h("td", null, parameter.requiredLabel),
+    h("td", { "data-label": t(lang, "type") }, code(parameter.typeLabel)),
+    h("td", { "data-label": t(lang, "required") }, parameter.requiredLabel),
     h(
       "td",
       null,
@@ -532,7 +646,7 @@ function responseBlock(response: ResponseView, lang: string): ComponentChildren 
       h("code", { class: "api-reference-status", dir: "ltr" }, response.status),
       response.description === undefined ? null : h("span", { class: "api-reference-response-description" }, " ", response.description),
     ),
-    ...response.content.map((media) => mediaBlock(media, 4, lang)),
+    ...response.content.map((media) => mediaBlock({ ...media, examples: [] }, 4, lang)),
   );
 }
 
@@ -543,6 +657,7 @@ function responsesSection(responses: readonly ResponseView[], lang: string): Com
     "section",
     { class: "api-reference-section" },
     h("h2", null, t(lang, "api_responses")),
+    responseExamplesFrame(responses, lang),
     ...responses.map((response) => responseBlock(response, lang)),
   );
 }
@@ -592,10 +707,9 @@ function article(props: LayoutProps): ComponentChildren {
     return h(
       "article",
       { class: "doc api-reference", "data-pagefind-body": true },
-      breadcrumb(props) as ComponentChildren,
-      h("h1", null, page.title),
+      articleHeader(props, { tools: articleTools(props) }),
       staleSlot(props),
-      h("div", { class: "doc-body", dangerouslySetInnerHTML: { __html: articleHtml(page.html, page.lang) } }),
+      h("div", { class: "doc-body", dangerouslySetInnerHTML: { __html: articleHtml(page.html, page.lang, imageZoom(props.site.config.theme.options)) } }),
       pageToolSlot(props),
     );
   }
@@ -603,9 +717,9 @@ function article(props: LayoutProps): ComponentChildren {
   return h(
     "article",
     { class: "doc api-reference", "data-pagefind-body": true },
-    breadcrumb(props) as ComponentChildren,
-    operationHeader(view, lang),
+    articleHeader(props, { tools: articleTools(props), title: null, description: null, notices: operationHeader(view, lang) }),
     staleSlot(props),
+    samplesSection(view, lang),
     parametersSection(view.parameters, lang),
     requestBodySection(view.requestBody, lang),
     responsesSection(view.responses, lang),
@@ -614,7 +728,15 @@ function article(props: LayoutProps): ComponentChildren {
 }
 
 /** The API reference operation page: the docs shell around the generated operation article. */
-const apiReference: Layout = (props) =>
-  articleShell(props, { main: article(props) });
+const apiReference: Layout = (props) => {
+  // The engine ships an island only when the Markdown names its directive; this layout draws the tabs itself.
+  const tabsIsland: Island = { name: "tabs", src: `${baseOf(props.site)}/${TABS_ISLAND}` };
+  // shortcut: mutating `islands`, as the record layout does; upgrade when a layout can declare a client.
+  const islands = props.islands as Island[];
+  if (operationViewOf(props.page.frontMatter, props.page.lang) !== undefined && !islands.some((island) => island.src === tabsIsland.src)) {
+    islands.push(tabsIsland);
+  }
+  return articleShell(props, { base: { showSourceMode: false }, main: article(props) });
+};
 
 export default apiReference;

@@ -1,20 +1,21 @@
 import { h, type ComponentChildren } from "preact";
 import type { Chrome } from "@velella/mizzen/contracts";
-import { X } from "lucide";
+import { Moon, Sun, X } from "lucide";
 import { t } from "../../i18n/index.ts";
 import { icon } from "../../src/icon.ts";
 import { resolveNetworkOptions } from "../../src/options.ts";
 import { mobileSelectors } from "../mobile-selectors/index.ts";
-import sidebar from "../sidebar/index.ts";
+import { sidebarNav } from "../sidebar/index.ts";
 
 /**
- * The mobile navigation drawer: the sidebar inside a `<dialog>`, opened by the header's menu button below
- * 768 px. The close button and the dialog wait for `client.ts`: the dialog is closed until it opens, and
- * `hidden` controls stay hidden for a visitor without JavaScript. That visitor gets no dialog; `style.css`
- * shows the sidebar above the article on narrow screens instead.
+ * The mobile navigation drawer: one `<dialog>` with one layer, holding the sidebar's own navigation in
+ * its flat form, opened by the header's menu button below 768 px. The close button and the dialog wait
+ * for `client.ts`: the dialog is closed until it opens, and `hidden` controls stay hidden for a visitor
+ * without JavaScript. That visitor gets no dialog: the stylesheet keeps it out of the page and shows the
+ * sidebar column above the article on narrow screens instead.
  */
 const drawer: Chrome = (props) => {
-  const nav = sidebar(props);
+  const nav = sidebarNav(props, { flat: true });
   if (nav == null) return null;
   const lang = props.page.lang;
   const menu = t(lang, "menu");
@@ -36,6 +37,15 @@ const drawer: Chrome = (props) => {
       ),
     ),
     selectors,
+    // The bar below 768 px keeps only search and the menu, so the theme control lives here. The script
+    // forwards a press to the header's own toggle, which owns the stored choice.
+    h(
+      "button",
+      { type: "button", class: "drawer-theme", "data-drawer-theme": true, hidden: true },
+      icon({ node: Sun, class: "theme-toggle-icon theme-toggle-icon-light" }),
+      icon({ node: Moon, class: "theme-toggle-icon theme-toggle-icon-dark" }),
+      h("span", null, t(lang, "theme")),
+    ),
     nav as ComponentChildren,
   );
 };

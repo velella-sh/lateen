@@ -84,6 +84,26 @@ theme:
             en: The work is behind plan.
             fa: کار از برنامه عقب است.
             ar: العمل متأخر عن الخطة.
+        pending:
+          tone: caution
+          label:
+            en: Pending
+            fa: در انتظار
+            ar: قيد الانتظار
+          description:
+            en: The work has not started.
+            fa: کار هنوز شروع نشده است.
+            ar: لم يبدأ العمل بعد.
+        review:
+          tone: info
+          label:
+            en: In review
+            fa: در بررسی
+            ar: قيد المراجعة
+          description:
+            en: The work is being checked.
+            fa: کار در حال بررسی است.
+            ar: العمل قيد المراجعة.
 
 calendars:
   books:

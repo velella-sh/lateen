@@ -1,39 +1,29 @@
-/* Document frame: doc layout, sidebar, toc, breadcrumb, doc header, prose. */
 @layer components {
+/* Document frame: doc layout, sidebar, toc, breadcrumb, doc header, prose. */
   .doc-layout {
     display: grid;
-    grid-template-columns: 12.5rem minmax(0, 44rem) 10.5rem;
-    gap: 2.5rem;
+    grid-template-columns: var(--space-sidebar) minmax(0, var(--space-content)) var(--space-toc);
+    column-gap: var(--space-gutter-toc);
+    /* The rail grows to hold all three tracks, so the article keeps its measure at 1280px. */
+    inline-size: min(100% - 3rem, calc(var(--space-sidebar) + var(--space-content) + var(--space-toc) + 2 * var(--space-gutter-toc)));
     align-items: start;
     justify-content: center;
     padding: 0.75rem 0 6rem;
   }
-
   @media screen and (width > 74rem) {
-    /* Both grids span 72rem so navigation keeps its alignment.
-       API examples and field comparisons use the wider track. */
-    .doc-layout:has(> main > .doc:not(.api-reference, .api-reference-index)):not(:has(> main [data-compare])) {
-      grid-template-columns: 12.5rem minmax(0, 36rem) minmax(10.5rem, 14.5rem);
-      column-gap: 4.5rem;
-      --doc-aside-offset: 2.875rem;
-    }
-
     .doc-layout > .aside {
       position: sticky;
-      inset-block-start: 4.75rem;
-      max-inline-size: 12rem;
+      inset-block-start: calc(var(--space-header) + 1.25rem);
+      max-inline-size: var(--space-toc);
       margin-block-start: var(--doc-aside-offset, 0rem);
     }
   }
-
   .doc-layout:has(.doc-context) {
     padding-block-end: 2rem;
   }
-
-  .doc:has(> .doc-context) {
+  .doc:has(> .doc-header > .doc-context) {
     padding-block-end: 0;
   }
-
   .post-author img {
     display: inline-block;
     margin-inline-end: var(--space-1);
@@ -41,99 +31,108 @@
     object-fit: cover;
     vertical-align: middle;
   }
-
   .post-author-bio {
-    color: var(--muted-foreground);
-    font-size: 0.875rem;
+    color: var(--color-muted);
+    font-size: var(--type-size-sm);
   }
-
+  /* One header grid: the trail and the tools share the first row; every other piece spans it. */
+  .doc-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: var(--space-4);
+    padding-block-end: var(--space-6);
+    border-block-end: 1px solid var(--color-border);
+  }
+  .doc-header > * {
+    grid-column: 1 / -1;
+  }
+  .doc-header > .doc-context {
+    display: contents;
+  }
+  .doc-context > :first-child {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .doc-context > .doc-tools {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
   .doc-context {
-    @apply flex items-center gap-2 text-sm;
+    @apply flex items-center gap-2;
+    font-size: var(--type-size-sm);
+    line-height: var(--type-leading-ui);
     min-block-size: 1.5rem;
   }
-
   .doc-tools {
     margin-inline-start: auto;
   }
-
   .doc-context .doc-tools > summary {
     min-block-size: 2rem;
     padding-inline: 0.65rem;
-    border: 1px solid var(--border);
+    border: 1px solid transparent;
     border-radius: var(--radius-md);
-    background: var(--card);
-    color: var(--muted-foreground);
+    background: transparent;
+    color: var(--color-muted);
     font-weight: 500;
     white-space: nowrap;
   }
-
   .doc-context .doc-tools > summary:hover,
   .doc-context .doc-tools[open] > summary {
-    border-color: var(--border-strong);
-    color: var(--foreground);
+    border-color: var(--color-border);
+    background: var(--color-surface-card);
+    color: var(--color-text);
   }
-
   .doc-tools[open] > summary .doc-tools-chevron {
     rotate: 180deg;
   }
-
-  :root:not([data-js]) .doc-tools {
-    display: none;
-  }
-
   .doc-tools [data-source-mode] {
     margin: 0;
     justify-content: start;
   }
-
   .sidebar-nav {
     position: sticky;
     top: 5.5rem;
     max-height: calc(100vh - 6.75rem);
     overflow: auto;
     scrollbar-width: thin;
-    font-size: 0.875rem;
+    font-size: var(--type-size-sm);
     @apply grid content-start gap-3;
   }
-
   .toc {
     max-block-size: calc(100dvh - 6rem);
     overflow: auto;
     scrollbar-width: thin;
     padding-inline-end: 0.25rem;
   }
-
   .toc h2 {
-    @apply m-0 mb-2 text-sm font-bold;
-    color: var(--foreground);
+    @apply m-0 mb-2 font-bold;
+    font-size: var(--type-size-sm);
+    line-height: var(--type-leading-ui);
+    color: var(--color-text);
   }
-
   :is(.sidebar-nav, .toc, .toc-fold) ul {
     @apply m-0 grid list-none gap-0.5 p-0;
   }
-
   .toc > ul {
-    border-inline-start: 1px solid var(--border);
+    border-inline-start: 1px solid var(--color-border);
     padding-inline-start: 0;
   }
-
   .sidebar-nav a {
     @apply block rounded-md px-3 py-1.5 text-muted-foreground no-underline;
   }
-
   .sidebar-nav :is(a, summary):hover,
   .toc-fold > summary:hover {
     background: var(--state-hover-bg);
-    color: var(--foreground);
+    color: var(--color-text);
   }
-
   .sidebar-nav a:is([aria-current="page"], [aria-current="true"]) {
     position: relative;
-    color: var(--foreground);
+    color: var(--color-text);
     background: transparent;
     font-weight: 600;
   }
-
   .sidebar-nav a:is([aria-current="page"], [aria-current="true"])::before {
     content: "";
     position: absolute;
@@ -141,23 +140,21 @@
     inset-block: 0.25rem;
     inline-size: 2px;
     border-radius: 2px;
-    background: var(--foreground);
+    background: var(--color-text);
   }
-
   .sidebar-group > summary,
   .toc-fold > summary {
     @apply flex cursor-pointer items-center justify-between gap-2 rounded-md px-3 py-1.5 text-muted-foreground;
     list-style: none;
   }
-
   :is(.sidebar-group, .toc-fold) > summary::-webkit-details-marker {
     display: none;
   }
-
   .sidebar-group > summary > :is(h2, h3, h4, h5, h6) {
-    @apply m-0 text-sm font-semibold text-inherit;
+    @apply m-0 font-semibold text-inherit;
+    font-size: var(--type-size-sm);
+    line-height: var(--type-leading-ui);
   }
-
   :is(.sidebar-group, .toc-fold) > summary::after {
     content: "";
     @apply size-2 shrink-0;
@@ -165,153 +162,129 @@
     border-width: 0 1px 1px 0;
     rotate: -45deg;
   }
-
   :is(.sidebar-group, .toc-fold) > summary:dir(rtl)::after {
     rotate: 135deg;
   }
-
   :is(.sidebar-group, .toc-fold)[open] > summary::after {
     rotate: 45deg;
   }
-
   .sidebar-group > ul {
     margin-block-start: var(--space-1);
     margin-inline-start: var(--space-3);
     padding-inline-start: var(--space-1);
-    border-inline-start: 1px solid var(--border);
+    border-inline-start: 1px solid var(--color-border);
   }
-
   /* A top-level page link reads as a peer of the group titles beside it. */
   .sidebar-nav > ul > li > a {
     font-weight: 600;
   }
-
   .sidebar-group[data-current] > summary {
-    color: var(--foreground);
-  }
-
-  :is(.sidebar-nav, .toc, .toc-fold) :is(a, summary):focus-visible {
-    outline-offset: -3px;
-  }
-
-  :is(.toc, .toc-fold) a {
+    color: var(--color-text);
+  }:is(.toc, .toc-fold) a {
     display: block;
     padding: 0.25rem 0.75rem;
     border-inline-start: 1.5px solid transparent;
-    color: var(--muted-foreground);
-    font-size: 0.8125rem;
-    line-height: 1.25rem;
+    color: var(--color-muted);
+    font-size: var(--type-size-sm);
+    line-height: var(--type-leading-ui);
     text-decoration: none;
     overflow-wrap: anywhere;
   }
-
   :is(.toc, .toc-fold) a:hover {
-    color: var(--foreground);
+    color: var(--color-text);
   }
-
   :is(.toc, .toc-fold) a[aria-current="true"] {
-    border-inline-start-color: var(--foreground);
-    color: var(--foreground);
+    border-inline-start-color: var(--color-text);
+    color: var(--color-text);
     font-weight: 600;
   }
-
   :is(.toc, .toc-fold) li > ul {
     padding-inline-start: var(--space-3);
   }
-
   /* The sticky column: one rail, one step down per depth, and a filled marker for the section in view.
      Below the aside breakpoint the same entries live in `.toc-fold`, which keeps the shared rules. */
-
   .toc ul {
     row-gap: 0.1875rem;
   }
-
   .toc a {
     padding-block: 0.3125rem;
     padding-inline: 0.5rem;
     margin-inline-start: -1px;
     border-inline-start-width: 2px;
-    font-size: 0.875rem;
+    font-size: var(--type-size-sm);
     font-weight: 500;
-    line-height: 1.25rem;
+    line-height: var(--type-leading-ui);
     text-wrap: balance;
   }
-
   .toc a:hover {
     border-inline-start-color: var(--border-strong);
   }
-
   .toc a[aria-current="true"] {
-    border-inline-start-color: var(--foreground);
-    color: var(--foreground);
+    border-inline-start-color: var(--color-text);
+    color: var(--color-text);
     font-weight: 600;
   }
-
   /* A nested section is a size smaller and steps in on its own rail, so depth reads at a glance. */
   .toc ul ul {
     margin-block: 0.1875rem 0.375rem;
     margin-inline-start: var(--space-3);
     padding-inline-start: 0;
-    border-inline-start: 1px solid var(--border);
+    border-inline-start: 1px solid var(--color-border);
     row-gap: 0.0625rem;
   }
-
   .toc ul ul a {
     padding-block: 0.1875rem;
-    font-size: 0.8125rem;
+    font-size: var(--type-size-xs);
     font-weight: 400;
-    line-height: 1.125rem;
+    line-height: var(--type-leading-ui);
   }
-
   .toc ul ul a[aria-current="true"] {
     font-weight: 600;
   }
-
   .toc-fold {
     display: none;
   }
-
   .doc,
   .doc-layout main > article {
     @apply min-w-0 pb-16;
     max-width: 44rem;
   }
-
   .doc {
-    --type-size-doc-title: clamp(2rem, 1.45rem + 2vw, 3rem);
-    --type-weight-doc-title: 720;
-    --type-leading-doc-title: 1.12;
-    --doc-title-space: 0.5rem;
-    --doc-section-space: 2.25rem;
+    --doc-title-space: var(--space-6);
+    --doc-description-space: var(--space-4);
+    --doc-meta-space: var(--space-5);
+    --doc-section-space: 2.5rem;
   }
-
   .doc-layout main > article > h1,
   .doc > h1,
+  .doc-header > h1,
   .api-reference-operation-header > h1 {
-    margin-block: var(--doc-title-space, 0.5rem) 0;
+    margin-block: var(--doc-title-space) 0;
   }
-
   .doc-layout main > article > h1,
   .doc > h1,
+  .doc-header > h1,
   .doc-body > h1:first-child,
   .api-reference-operation-header > h1 {
-    font-size: var(--type-size-doc-title, clamp(1.875rem, 1.5rem + 1.6vw, 2.75rem));
-    font-weight: var(--type-weight-doc-title, 680);
-    line-height: var(--type-leading-doc-title, var(--type-leading-display));
+    font-size: var(--type-size-3xl);
+    font-weight: var(--type-weight-bold);
+    line-height: var(--type-leading-display);
     letter-spacing: var(--type-tracking-display);
     overflow-wrap: anywhere;
     text-wrap: balance;
   }
-
+  .doc-layout main > article.doc > .doc-header > h1 {
+    font-size: calc(var(--type-size-3xl) * 1.25);
+    letter-spacing: var(--type-tracking-display);
+  }
   .breadcrumb {
     @apply flex items-center text-muted-foreground;
     gap: 0.375rem;
     margin: 0;
-    font-size: 0.75rem;
-    line-height: 1.25rem;
+    font-size: var(--type-size-sm);
+    line-height: var(--type-leading-ui);
     letter-spacing: 0.005em;
   }
-
   .breadcrumb-list,
   .breadcrumb-item {
     display: flex;
@@ -321,27 +294,22 @@
     padding: 0;
     list-style: none;
   }
-
   .breadcrumb a {
     @apply no-underline;
   }
-
   .breadcrumb a:hover {
-    color: var(--primary);
+    color: var(--color-brand);
   }
-
   .breadcrumb svg,
   .trust-panel-icon {
     @apply size-3.5;
   }
-
   .breadcrumb-details {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.375rem;
   }
-
   .breadcrumb-summary {
     display: inline-flex;
     align-items: center;
@@ -351,167 +319,145 @@
     cursor: pointer;
     list-style: none;
   }
-
   .breadcrumb-summary::-webkit-details-marker,
   .trust-panel-chip::-webkit-details-marker {
     display: none;
   }
-
   .breadcrumb-summary:hover {
-    color: var(--primary);
+    color: var(--color-brand);
   }
-
   .breadcrumb-overflow .breadcrumb-list {
     flex-wrap: wrap;
   }
-
   .eyebrow {
-    @apply m-0 text-xs font-semibold uppercase;
-    color: var(--primary);
+    @apply m-0 font-semibold uppercase;
+    font-size: var(--type-size-xs);
+    line-height: var(--type-leading-ui);
+    color: var(--color-brand);
     letter-spacing: 0.09em;
   }
-
   .doc-description {
-    margin-block: 0.5rem 0;
-    max-inline-size: 60ch;
-    color: var(--muted-foreground);
-    font-size: 1.0625rem;
-    line-height: 1.55;
+    margin-block: var(--doc-description-space, var(--space-4)) 0;
+    max-inline-size: var(--type-measure);
+    color: var(--color-muted);
+    font-size: var(--type-size-xl);
+    font-weight: 400;
+    line-height: var(--type-leading-snug);
     overflow-wrap: anywhere;
     text-wrap: pretty;
   }
-
   :is(.list, .post) .list-feed-link {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    color: var(--link);
-    font-size: 0.875rem;
+    color: var(--color-link);
+    font-size: var(--type-size-sm);
     text-decoration: none;
-  }
-
-  :is(.list, .post) .list-feed-link:is(:hover, :focus-visible) {
-    text-decoration: underline;
-  }
-
-  :is(.list, .post) .list-feed-icon svg {
+  }:is(.list, .post) .list-feed-icon svg {
     inline-size: 1rem;
     block-size: 1rem;
   }
-
   .doc-meta {
     position: relative;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.25rem 0.75rem;
-    margin-block-start: 0.5rem;
-    color: var(--muted-foreground);
-    font-size: 0.75rem;
-    line-height: 1.25rem;
+    margin-block-start: var(--doc-meta-space, var(--space-5));
+    color: var(--color-muted);
+    font-size: var(--type-size-xs);
+    line-height: var(--type-leading-ui);
   }
-
   .doc-meta .trust-panel {
     position: static;
     margin: 0;
   }
-
   .doc-meta .trust-panel-chip {
     gap: 0.25rem;
-    min-block-size: 1.5rem;
+    min-block-size: 1.75rem;
     padding: 0.125rem 0.5rem;
-    font-size: 0.6875rem;
-  }
-
-  .doc-meta .trust-panel-icon {
+    background: transparent;
+    box-shadow: none;
+    font-size: var(--type-size-xs);
+  }.doc-meta .trust-panel-icon {
     inline-size: 0.875rem;
     block-size: 0.875rem;
   }
-
   .doc-meta .trust-panel-body {
-    font-size: 0.875rem;
-    line-height: 1.5;
+    font-size: var(--type-size-sm);
+    line-height: var(--type-leading-ui);
   }
-
   .doc-meta:empty {
     display: none;
   }
-
   .guide-summary {
     margin-block: var(--space-3);
     padding: var(--space-3);
     border-radius: var(--radius-lg);
-    background: var(--muted);
-    font-size: 0.875rem;
+    background: var(--color-surface);
+    font-size: var(--type-size-sm);
     overflow-wrap: anywhere;
   }
-
   .guide-summary-label {
-    color: var(--muted-foreground);
+    color: var(--color-muted);
   }
-
   .guide-summary-value {
     font-weight: 600;
   }
-
   .guide-summary .status {
     @apply inline-flex items-baseline gap-1;
   }
-
   .guide-summary .status svg {
     @apply size-4;
   }
-
   .guide-prerequisites {
     margin-block: 1.5rem 0;
     padding: 1rem 1.125rem;
-    border: 1px solid var(--border);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
-    background: color-mix(in srgb, var(--card) 70%, transparent);
+    background: color-mix(in srgb, var(--color-surface-card) 70%, transparent);
   }
-
   .guide-prerequisites-title {
     margin: 0 0 0.5rem;
-    color: var(--muted-foreground);
-    font-size: 0.75rem;
+    color: var(--color-muted);
+    font-size: var(--type-size-xs);
     font-weight: 600;
     letter-spacing: 0.09em;
     text-transform: uppercase;
   }
-
   .guide-prerequisites-list {
     margin: 0;
     padding-inline-start: 1.25rem;
   }
-
   .guide-prerequisites-optional {
     margin-inline-start: 0.375rem;
-    color: var(--muted-foreground);
-    font-size: 0.8125rem;
+    color: var(--color-muted);
+    font-size: var(--type-size-sm);
   }
-
   .doc-body {
-    margin-block-start: 1.625rem;
+    margin-block-start: var(--space-8);
   }
-
   .doc-body h2,
   .api-reference-section > h2 {
     position: relative;
-    margin: var(--doc-section-space) 0 0.75rem;
-    font-size: 1.4375rem;
+    margin: var(--doc-section-space) 0 var(--space-3);
+    font-size: var(--type-size-xl);
     font-weight: var(--type-weight-bold);
-    line-height: 1.875rem;
-    letter-spacing: -0.018em;
+    line-height: var(--type-leading-snug);
+    letter-spacing: var(--type-tracking-heading);
   }
-
   .doc-body h3 {
-    @apply mb-3 mt-8 text-xl;
+    margin-block: var(--space-8) var(--space-2);
+    font-size: var(--type-size-lg);
+    line-height: var(--type-leading-snug);
   }
-
+  /* A heading straight after a heading keeps the lower one close to it. */
+  .doc-body :is(h2, h3, h4) + :is(h2, h3, h4) {
+    margin-block-start: var(--space-4);
+  }
   .doc-body > :first-child {
     margin-block-start: 0;
   }
-
   /* Fragment targets clear the sticky header on desktop and mobile. */
   .prose :is(h1, h2, h3, h4, h5, h6)[id],
   .doc-body :is(h1, h2, h3, h4, h5, h6)[id],
@@ -522,96 +468,75 @@
   details[id] {
     scroll-margin-block-start: 6.75rem;
   }
-
   .doc-body a,
   .trust-panel-body a,
   .record .list-subscribe-link {
-    color: var(--link);
+    color: var(--color-link);
     text-decoration: underline;
     text-decoration-thickness: 0.08em;
     text-underline-offset: 3px;
   }
-
   .doc-body p {
-    margin: 0.6875rem 0;
-    max-inline-size: 40em;
+    margin-block: 0 var(--space-5);
     overflow-wrap: anywhere;
   }
-
-  .doc-body > :is(p, ul, ol, h1, h2, h3) {
-    max-inline-size: var(--type-measure-min);
-    overflow-wrap: anywhere;
-  }
-
-  .doc-body > :is(p, ul, ol),
+  .doc-body > :is(p, ul, ol, h1, h2, h3),
   .quickstart-step > p,
   .api-reference-operation-header > .api-reference-description {
-    max-inline-size: 58ch;
-    line-height: 1.7;
+    max-inline-size: var(--type-measure);
+    overflow-wrap: anywhere;
   }
-
   .doc-body > p {
     text-wrap: pretty;
   }
-
   .doc-body :where(blockquote, li, .callout-body, .details-body, .tabs-body, .tutorial-intro, .tutorial-step-body) > :is(ul, ol):not([class]),
   .doc-body > :is(ul, ol):not([class]) {
-    margin-block: 0.75rem 1rem;
+    margin-block: 0 var(--space-5);
     padding-inline-start: 1.45em;
     list-style: disc outside;
     overflow-wrap: anywhere;
   }
-
   .doc-body ol:not([class]) {
     list-style-type: decimal;
   }
-
   .doc-body li > :is(ul, ol):not([class]) {
-    margin-block: 0.3em 0;
+    margin-block: var(--space-1) 0;
   }
-
   .doc-body li > ul:not([class]) {
     list-style-type: circle;
   }
-
   .doc-body :is(ul, ol):not([class]) > li::marker {
-    color: var(--muted-foreground);
+    color: var(--color-muted);
   }
-
   .doc-body blockquote:not([class]):not(.quote *) {
-    margin-block: 1.125rem;
+    margin-block: 0 var(--space-5);
     padding-block: 0.125rem;
     padding-inline: 1rem 0;
     border-inline-start: 2px solid var(--border-strong);
-    color: var(--muted-foreground);
+    color: var(--color-muted);
 
     & > :first-child { margin-block-start: 0; }
     & > :last-child { margin-block-end: 0; }
   }
-
   .doc-body :is(p, figure:not([class])) > :is(img, a > img) {
     max-inline-size: 100%;
     block-size: auto;
     border-radius: var(--radius-card);
   }
-
   .doc-body figure:not([class]) {
-    margin-block: 1.125rem;
+    margin-block: 0 var(--space-5);
   }
-
   .doc-body :is(figure:not([class]) > figcaption, .figure-caption) {
-    margin-block-start: 0.5rem;
-    max-inline-size: 50ch;
-    color: var(--muted-foreground);
-    font-size: 0.875rem;
-    line-height: 1.5;
+    margin-block-start: var(--space-2);
+    max-inline-size: var(--type-measure);
+    color: var(--color-muted);
+    font-size: var(--type-size-sm);
+    line-height: var(--type-leading-ui);
     overflow-wrap: anywhere;
   }
-
   .doc-body :is(p, li, th, td, figcaption) > a:hover {
     text-decoration-thickness: 0.12em;
   }
-
   .doc-body :is(p, li, th, td, figcaption) code:not(pre code) {
     padding: 0.075em 0.32em;
     border-radius: 0.25rem;
@@ -619,32 +544,28 @@
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
   }
-
   .doc-body a > code {
     color: inherit;
   }
-
   .doc-body li + li {
-    margin-block-start: 0.35rem;
+    margin-block-start: var(--space-1);
   }
-
   :not(pre) > code {
-    @apply rounded-md px-1.5 py-0.5 font-mono text-sm;
-    color: var(--foreground);
-    background: color-mix(in srgb, var(--muted) 65%, var(--background));
+    @apply rounded-md px-1.5 py-0.5 font-mono;
+    font-size: var(--type-size-sm);
+    line-height: var(--type-leading-ui);
+    color: var(--color-text);
+    background: color-mix(in srgb, var(--color-surface) 65%, var(--color-canvas));
   }
-
   .edit-page-link {
     display: inline-flex;
     align-items: center;
     min-block-size: 1.5rem;
   }
-
   .stale-notice-file code {
     overflow-wrap: anywhere;
     word-break: break-word;
   }
-
   .stale-notice-file-link {
     direction: ltr;
     unicode-bidi: isolate;

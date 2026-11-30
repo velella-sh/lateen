@@ -60,6 +60,10 @@ export interface MatrixTarget {
   readonly dir: "ltr" | "rtl";
   /** Tallest shot of this page, in CSS pixels; MAX_HEIGHT when absent. */
   readonly maxHeight?: number;
+  /** Selector of a popover to open before the shot, for a state a still page does not show (the zoom panel). */
+  readonly open?: string;
+  /** The fixture this case shoots; the accessibility-matched fixture when absent. */
+  readonly fixture?: "default";
 }
 
 export interface MatrixSize {
@@ -171,7 +175,16 @@ export function isLocalRequest(url: string, origin: string): boolean {
 /** A context with the fixed settings, and every request outside `origin` aborted. */
 export async function newVisualContext(browser: Browser, origin: string, viewport: MatrixSize = DEFAULT_VIEWPORT): Promise<BrowserContext> {
   const context = await browser.newContext({ ...CONTEXT_OPTIONS, viewport: { width: viewport.width, height: viewport.height } });
-  await context.route("**/*", (route) => (isLocalRequest(route.request().url(), origin) ? route.continue() : route.abort()));
+  await context.route("**/*", async (route) => {
+    const request = route.request();
+    if (!isLocalRequest(request.url(), origin)) return await route.abort();
+    if (request.resourceType() !== "stylesheet") return await route.continue();
+    const response = await route.fetch({ maxRedirects: 0 });
+    const css = await response.text();
+    // Optional faces can stay on their fallback for the whole navigation, even after fonts.ready.
+    const settledCss = css.replace(/\bfont-display:\s*optional(?=\s*[;}])/g, "font-display: swap");
+    await route.fulfill({ response, body: settledCss });
+  });
   return context;
 }
 
@@ -184,6 +197,8 @@ export interface CaptureOptions {
   readonly forcedColors?: boolean;
   /** Tallest shot, in CSS pixels; MAX_HEIGHT when absent. */
   readonly maxHeight?: number;
+  /** Selector of a popover to open once the page has settled; none when absent. */
+  readonly open?: string;
 }
 
 /**
@@ -207,6 +222,23 @@ export async function settle(page: Page, url: string, options: CaptureOptions = 
     theme,
   );
   await page.evaluate(() => (globalThis as unknown as { document: { fonts: { ready: Promise<unknown> } } }).document.fonts.ready);
+  if (options.open !== undefined) {
+    await page.evaluate(
+      (selector: string) =>
+        (globalThis as unknown as { document: { querySelector(selector: string): { showPopover(): void } | null } }).document.querySelector(selector)?.showPopover(),
+      options.open,
+    );
+    // The panel's image is lazy until the panel shows; wait for every image in it to finish.
+    await page.evaluate(
+      (selector: string) =>
+        Promise.all(
+          [...(globalThis as unknown as { document: { querySelectorAll(selector: string): Iterable<{ complete: boolean; decode(): Promise<void> }> } }).document.querySelectorAll(`${selector} img`)].map((image) =>
+            image.complete ? Promise.resolve() : image.decode().catch(() => undefined),
+          ),
+        ),
+      options.open,
+    );
+  }
 }
 
 /** Opens `url`, waits until the page is settled, and writes the full-page screenshot to `file`. */

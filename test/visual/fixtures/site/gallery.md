@@ -3,6 +3,9 @@ title: Component gallery
 description: Every component in its default state and variants, with fixed content.
 layout: doc
 permalink: /gallery/
+tool:
+  module: tool/gallery.ts
+  maxBytes: 65536
 stats:
   - value: "12"
     label: Pages
@@ -199,7 +202,7 @@ Layout component: a layout passes it the `features` list, which Markdown cannot 
 
 ## figure
 
-::figure{src="/assets/gallery.svg" alt="A blue circle and a rectangle" caption="A figure caption."}
+::figure{src="/assets/gallery.svg" alt="A blue circle and a rectangle" caption="A figure caption." zoom="true"}
 
 ## file-tree
 
@@ -333,6 +336,12 @@ The text wraps inside the column instead of being clipped on a narrow screen.
 
 ::quote{text="An unattributed quotation stays a plain blockquote."}
 
+## progress
+
+::progress{value=6 max=10 label="Pages moved"}
+
+::progress{label="Release readiness" max=10 segments='[{"label":"Done","value":4,"status":"done"},{"label":"In review","value":2,"status":"review"},{"label":"Late","value":1,"status":"late"},{"label":"Pending","value":2,"status":"pending"}]'}
+
 ## reading-time
 
 ::reading-time{minutes=3 words=600 showWords}
@@ -348,6 +357,10 @@ The text wraps inside the column instead of being clipped on a narrow screen.
 ## stat-strip
 
 ::stat-strip
+
+## state
+
+::state{kind=empty description="No posts yet."}
 
 ## status
 
@@ -424,6 +437,12 @@ Built 12 pages.
 
 ::timeline{from=timeline caption="Project timeline"}
 
+## tool-island
+
+:::tool-island{title="Count words" fallback="Run wc -w on the file" href="https://example.com/wc"}
+Paste text or choose a file and the words are counted in this browser.
+:::
+
 ## trap
 
 :::trap
@@ -488,3 +507,7 @@ The previous, next and related guides at the foot of a guide page; the guide lay
 ## stacked-bar
 
 ::stacked-bar{from=stacked-bar category=category series=series value=value title="Revenue by region"}
+
+## brand-studio
+
+::brand-studio

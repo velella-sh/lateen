@@ -19,8 +19,9 @@ jobs:
     timeout-minutes: 40
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy2.outputs.page_url || steps.deploy.outputs.page_url }}
     permissions:
+      actions: read
       contents: read
       pages: write
       id-token: write
@@ -50,6 +51,17 @@ jobs:
       - name: Require both reports
         run: test -s site/_data/accessibility-report.json && test -s site/_data/performance-report.json
         working-directory: lateen
+      - name: Shoot the redesign gallery
+        # The same default-look fixture is shot with the last release and with this commit, and the pairs become
+        # the pages of /redesign/. The shots are generated here and never committed. A failure only drops the gallery.
+        continue-on-error: true
+        run: |
+          node scripts/visual-capture.ts --version "$BEFORE_VERSION" --out "$RUNNER_TEMP/shots-before"
+          node scripts/visual-capture.ts --version current --out "$RUNNER_TEMP/shots-after"
+          node scripts/visual-gallery.ts --before "$RUNNER_TEMP/shots-before" --after "$RUNNER_TEMP/shots-after" --commit "$GITHUB_SHA" --site site
+        env:
+          BEFORE_VERSION: 0.2.5
+        working-directory: lateen
       - name: Build the site
         run: lateen/node_modules/.bin/mizzen build lateen/site --theme lateen --out "$RUNNER_TEMP/site"
       - name: Build the starter demos
@@ -58,16 +70,46 @@ jobs:
         run: echo "$GITHUB_SHA" > "$RUNNER_TEMP/site/deploy-commit.txt"
       - name: Check the site
         run: lateen/node_modules/.bin/mizzen check lateen/site --theme lateen
+      - name: Check Theme Studio in the Pages artifact
+        run: node scripts/theme-studio-export.ts --out "$RUNNER_TEMP/site"
+        working-directory: lateen
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: ${{ runner.temp }}/site
           include-hidden-files: true
+      - name: Wait for the Pages artifact to be listed
+        # deploy-pages looks the artifact up right after the upload and can
+        # race GitHub's listing, failing with "No artifacts named github-pages".
+        run: |
+          for i in $(seq 1 30); do
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages" --jq '.total_count')
+            [ "$n" -ge 1 ] && exit 0
+            sleep 2
+          done
+          echo "github-pages artifact was not listed after 60s" >&2
+          exit 1
+        env:
+          GH_TOKEN: ${{ github.token }}
       - id: deploy
+        continue-on-error: true
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      # deploy-pages can still see no artifact right after the upload even when the list above shows it.
+      # One retry after a pause is enough; a real failure fails again and stops the job.
+      - id: deploy-retry
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 30
+      - id: deploy2
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
       - name: Smoke-test the deployed site
         working-directory: lateen
-        run: node scripts/smoke-deployed.ts --base "${{ steps.deploy.outputs.page_url }}" --commit "${{ github.sha }}" --report test/smoke/out/deployed.json
+        run: node scripts/smoke-deployed.ts --base "${{ steps.deploy2.outputs.page_url || steps.deploy.outputs.page_url }}" --commit "${{ github.sha }}" --report test/smoke/out/deployed.json
+      - name: Check the published Theme Studio
+        run: node scripts/theme-studio-export.ts --url "$PAGE_URL"
+        env:
+          PAGE_URL: ${{ steps.deploy2.outputs.page_url || steps.deploy.outputs.page_url }}
+        working-directory: lateen
       - name: Keep the deployed smoke report
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

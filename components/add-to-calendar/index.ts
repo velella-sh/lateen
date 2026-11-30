@@ -146,10 +146,11 @@ function calendarActions(entry: SubscribeEntry, lang: string, linkClass: string)
 
 /**
  * A list's subscribe panel: subscribe and download links, the address as selectable text, and a
- * copy button the island reveals. Calendars on each group also get their own rows.
+ * copy button the island reveals. Calendars on each group also get their own rows. `inline` draws it
+ * for the Page tools panel: a label instead of a heading, so the panel adds no entry to the outline.
  * Nothing renders for a list with no safe calendar.
  */
-export function subscribePanel(props: SubscribeProps, lang: string): ComponentChildren {
+export function subscribePanel(props: SubscribeProps, lang: string, options: { readonly inline?: boolean } = {}): ComponentChildren {
   const entries = subscribeEntries([
     ...(props.calendars ?? []),
     ...props.groups.flatMap((group) => group.calendars ?? []),
@@ -165,7 +166,9 @@ export function subscribePanel(props: SubscribeProps, lang: string): ComponentCh
       "data-copy-failed": t(lang, "copy_failed"),
       "aria-labelledby": heading,
     },
-    h("h2", { class: SUBSCRIBE_HEADING_CLASS, id: heading }, t(lang, "record_calendar_subscribe")),
+    options.inline === true
+      ? h("p", { class: SUBSCRIBE_HEADING_CLASS, id: heading }, t(lang, "record_calendar_subscribe"))
+      : h("h2", { class: SUBSCRIBE_HEADING_CLASS, id: heading }, t(lang, "record_calendar_subscribe")),
     h(
       "ul",
       { class: SUBSCRIBE_LIST_CLASS },

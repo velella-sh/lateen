@@ -15,9 +15,11 @@ import {
   type Json,
 } from "../chart-data/input.ts";
 import { scale } from "../timeline/scale.ts";
-import chartData, { type ChartDataRow } from "../chart-data/index.ts";
+import chartData, { NO_VALUE_TEXT as NO_VALUE_NOTE, type ChartDataRow } from "../chart-data/index.ts";
 import { evenTicksOf, extentOf, paddedDomain, percentOf, percentScaleOf, ratioOf } from "../chart-data/scale.ts";
-import { labelMark, lineMark, svgFrame, textMark } from "../chart-data/svg.ts";
+import { clampTo, fixedDomainOf, formatOf, formatValue, referencesOf } from "../chart-data/format.ts";
+import { instanceId } from "../../src/page-ids.ts";
+import { labelMark, lineMark, referenceMarks, zoomableFrame, textMark } from "../chart-data/svg.ts";
 
 // The table, its download links, and a missing value's note come from the shared chart-data path.
 export { NO_VALUE_CLASS, NO_VALUE_TEXT, TABLE_CLASS } from "../chart-data/index.ts";
@@ -26,7 +28,7 @@ export { NO_VALUE_CLASS, NO_VALUE_TEXT, TABLE_CLASS } from "../chart-data/index.
 export const directive = "line-chart";
 
 /** The directive's options; the docs page and its test read this list. */
-export const OPTIONS = ["from", "category", "value", "title", "id"] as const;
+export const OPTIONS = ["from", "category", "value", "format", "domain", "reference", "missing", "title", "id"] as const;
 
 /** Class on the `<figure>`. `style.css` styles it. */
 export const CLASS = "line-chart";
@@ -77,10 +79,20 @@ export type LineChartProps = {
   readonly category?: string;
   /** One or more fields holding the values, comma separated; defaults to `value`. Each is a series. */
   readonly value?: string;
+  /** `number` (default), `percent` or `ratio`; see `bar-chart`. */
+  readonly format?: string;
+  /** A fixed value axis, `0,1`; the range of the data when absent. */
+  readonly domain?: string;
+  /** Reference lines, `Floor=0.8,Target=0.9`. */
+  readonly reference?: string;
+  /** What a row with no value says in the table; "No value" when absent. */
+  readonly missing?: string;
   /** Title: the chart's accessible name and its caption. */
   readonly title?: string;
   /** Id of the figure; give one when two charts read the same source. */
   readonly id?: string;
+  /** `true` opens the chart larger in a panel when it is selected. */
+  readonly zoom?: string;
 };
 
 /** One point: where it sits on the axis as a percentage, and its value when it has one. */
@@ -313,19 +325,46 @@ export function renderLineChart(
   const plotHeight = bottom - top;
   const xPx = percentScaleOf(mirror ? right : left, plotWidth, mirror);
 
-  const { low, high } = paddedDomain(valueExtent.low, valueExtent.high);
-  const yPx = (value: number): number => top + (1 - ratioOf(value, low, high)) * plotHeight;
+  const write = (value: number): string => formatValue(formatOf(props.format), lang, value);
+  const references = referencesOf(props.reference);
+  const fixed = fixedDomainOf(props.domain);
+  // A reference line is part of the story, so an unfixed axis grows to include it.
+  const wanted = extentOf([valueExtent.low, valueExtent.high, ...references.map((reference) => reference.value)]);
+  const { low, high } = fixed ?? paddedDomain(wanted?.low ?? valueExtent.low, wanted?.high ?? valueExtent.high);
+  const yPx = (value: number): number =>
+    top + (1 - ratioOf(fixed === undefined ? value : clampTo(fixed, value), low, high)) * plotHeight;
   const yTicks = evenTicksOf(low, high);
 
   const marks = [];
   for (const tick of yTicks) {
     marks.push(lineMark(GRID_CLASS, left, right, round(yPx(tick)), round(yPx(tick))));
-    marks.push(textMark(TICK_CLASS, mirror ? right + 8 : left - 8, round(yPx(tick)) + 4, mirror ? "start" : "end", formatNumber(lang, tick)));
+    marks.push(textMark(TICK_CLASS, mirror ? right + 8 : left - 8, round(yPx(tick)) + 4, mirror ? "start" : "end", write(tick)));
   }
   marks.push(lineMark(AXIS_CLASS, left, right, bottom, bottom));
   for (const tick of xTicks) {
     marks.push(textMark(TICK_CLASS, round(xPx(tick.position)), bottom + 16, "middle", tick.label, labelDir(tick.label, rtl)));
   }
+
+  references.forEach((reference, index) => {
+    const at = round(yPx(reference.value));
+    marks.push(
+      ...referenceMarks(
+        {
+          line: "line-chart-reference",
+          variants: ["line-chart-reference-1", "line-chart-reference-2"],
+          label: "line-chart-reference-label",
+        },
+        { x1: left, x2: right, y1: at, y2: at },
+        {
+          x: mirror ? right - 4 : left + 4,
+          y: at - 4 - (index % 2) * 12,
+          anchor: mirror ? "end" : "start",
+          content: `${reference.label} ${write(reference.value)}`,
+        },
+        index,
+      ),
+    );
+  });
 
   const ends: { index: number; label: string; x: number; y: number }[] = [];
   series.forEach((entry, index) => {
@@ -383,16 +422,22 @@ export function renderLineChart(
   const base = idBase(props.id, from);
   const titleId = `${base}-title`;
 
+  const zoom = props.zoom === "true" ? { id: instanceId(page, `${base}-zoom`), lang: page.lang } : undefined;
+
   return h(
     "figure",
     { class: CLASS, id: base, "data-line-chart": from },
     title === "" ? null : h("figcaption", { class: TITLE_CLASS }, title),
-    svgFrame(SVG_CLASS, width, height, titleId, name, marks),
+    zoomableFrame(zoom, SVG_CLASS, width, height, titleId, name, marks),
     chartData({
       title: name,
       description: `Values of ${series.map(({ label }) => label).join(", ")} by ${category}, ${view.rows.length} ${
         view.rows.length === 1 ? "row" : "rows"
-      }.`,
+      }.${
+        references.length === 0
+          ? ""
+          : ` Reference lines: ${references.map((reference) => `${reference.label} ${write(reference.value)}`).join(", ")}.`
+      }`,
       labelHeading: data?.labelHeading ?? CATEGORY_HEADING,
       columns: series.map((entry) => entry.label),
       rows: data?.rows ?? view.rows.map(({ label, values: rowValues }, index) => ({
@@ -402,6 +447,8 @@ export function renderLineChart(
       })),
       lang,
       ...(data === undefined ? { id: base } : {}),
+      format: write,
+      noValueText: text(props.missing) || NO_VALUE_NOTE,
     }),
   );
 }

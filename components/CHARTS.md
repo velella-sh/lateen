@@ -6,8 +6,8 @@ plain file, so discovery ignores it.
 
 | Folder | Role | Directive |
 | --- | --- | --- |
-| `chart-data/` | Shared base. `index.ts` renders the closed "data table" disclosure and download links; `input.ts` (validation, labels, series colours), `scale.ts` (extents, ticks, scales), `svg.ts` (marks, frame), `download.ts`, and `island.ts` (island helpers) are imported by the others. Not a directive. | none |
-| `bar-chart/` | Horizontal bars from a data source. Exports `rowsOf`, `shortenLabel`, and the no-value texts that `stacked-bar` reuses. | `bar-chart` |
+| `chart-data/` | Shared base. `index.ts` renders the closed "data table" disclosure and download links; `input.ts` (validation, labels, series colours), `scale.ts` (extents, ticks, scales), `svg.ts` (marks, frame), `format.ts` (value formats, fixed domain, reference lines, safe links), `download.ts`, and `island.ts` (island helpers) are imported by the others. Not a directive. | none |
+| `bar-chart/` | Horizontal or vertical bars, grouped when `value` names several fields. Exports `rowsOf`, `shortenLabel`, and the no-value texts that `stacked-bar` reuses. | `bar-chart` |
 | `stacked-bar/` | Stacked bars. Imports row helpers from `bar-chart` and everything else from `chart-data`. | `stacked-bar` |
 | `line-chart/` | Time or numeric series. Uses `chart-data` helpers plus `timeline/scale.ts`. | `line-chart` |
 | `charts/` | Inline `:::charts` block with `rows` text. `data.ts` parses rows, `client.ts` is the island. Uses `chart-data` for the table. | `charts` |

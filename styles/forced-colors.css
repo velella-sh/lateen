@@ -27,6 +27,8 @@
     .announcement-dismiss,
     .badge,
     .callout,
+    .figure-zoom-panel,
+    .figure-zoom-close,
     .card,
     .code-title,
     .link-card,
@@ -70,12 +72,22 @@
     border-color: CanvasText !important;
   }
 
-  .steps > ol > li::before {
+  /* The step number is a bordered disc; the rail between steps is a system-colour line. */
+  .step-number {
+    border-style: solid !important;
     border-color: ButtonBorder !important;
+    background: ButtonFace !important;
+    color: ButtonText !important;
   }
 
-  .steps > ol > li:not(:last-child)::after {
-    border-inline-start-color: ButtonBorder !important;
+  .steps > ol > .step:not(:last-child)::before {
+    background: ButtonBorder !important;
+  }
+
+  /* Surfaces, banners, accordions and pills keep an edge when the palette goes away. */
+  :is(.surface, .surface-raised, .surface-interactive, .status-banner, .details, details.soft, .badge, .pill, .version-badge, .tested-chip, .key-value, a.card, .link-card) {
+    border-style: solid !important;
+    border-color: ButtonBorder !important;
   }
 
   /* A table is its grid; the zebra background goes away with the palette. */
@@ -201,6 +213,20 @@
     border-inline-start-color: Canvas !important;
   }
 
+  /* The gutter sign survives the washes, which forced colors remove. */
+  :is(.diff-block-added, .diff-block-removed)::before {
+    color: CanvasText !important;
+  }
+
+  :is(.code-copy-bar, .output-block-bar, .diff-block-bar, .code-tabs-list, .file-tree-group) {
+    border-color: ButtonBorder !important;
+  }
+
+  .code-annotations-item::before {
+    background: ButtonText !important;
+    color: ButtonFace !important;
+  }
+
   .diff-block-marker,
   :is(.diff-block-added, .diff-block-removed) > .diff-block-marker {
     color: CanvasText !important;
@@ -217,7 +243,8 @@
   }
 
   /* An endpoint's method badge says GET or POST in text, so the method stays readable. */
-  .endpoint-method {
+  .endpoint-method,
+  .api-reference-method {
     border-color: CanvasText !important;
     color: CanvasText !important;
   }
@@ -244,6 +271,37 @@
     background-color: Highlight !important;
     color: HighlightText !important;
     text-decoration: underline;
+  }
+
+  /* The shell: the bar and the menus keep their edges, and every current marker stays visible
+     (a filled Highlight with an underline, not the brand colour alone). */
+  .translation-notice,
+  .language-switcher-list,
+  .mobile-selector-summary,
+  .mobile-selector-list,
+  .drawer,
+  .drawer-theme,
+  .toc-fold {
+    border-color: CanvasText !important;
+    background-color: Canvas !important;
+    color: CanvasText !important;
+  }
+
+  .top-nav a[aria-current="page"],
+  .language-switcher-link[aria-current],
+  .mobile-selector-link[aria-current="true"] {
+    background-color: Highlight !important;
+    color: HighlightText !important;
+    text-decoration: underline;
+  }
+
+  .top-nav a[aria-current="page"]::after,
+  .mobile-selector-link[aria-current="true"]::before {
+    background-color: HighlightText !important;
+  }
+
+  :is(.shell-menu, .drawer-close, .drawer-theme, .language-switcher-summary, .mobile-selector-summary, .toc-fold > summary):focus-visible {
+    outline-color: Highlight !important;
   }
 
   /* The toc and the tabs draw the current state as an edge; keep that edge on the highlight. */
@@ -338,5 +396,141 @@
   .project-switcher-mobile-link[aria-current="true"],
   .network-footer-link[aria-current="true"] {
     border: solid ButtonText;
+  }
+
+  /* Charts: the series are told apart by outline dashes and a solid first series; the engine maps the colours. */
+  .bar-chart-series-1,
+  .stacked-bar-series-1 {
+    fill: currentColor;
+    stroke: currentColor;
+    stroke-dasharray: none;
+  }
+
+  .line-chart-line.line-chart-series-1 {
+    stroke-dasharray: none;
+  }
+
+  .bar-chart-series-2,
+  .stacked-bar-series-2 {
+    stroke: currentColor;
+    stroke-dasharray: 6 3;
+  }
+
+  .line-chart-line.line-chart-series-2 {
+    stroke-dasharray: 6 3;
+  }
+
+  .bar-chart-series-3,
+  .stacked-bar-series-3 {
+    stroke: currentColor;
+    stroke-dasharray: 2 3;
+  }
+
+  .line-chart-line.line-chart-series-3 {
+    stroke-dasharray: 2 3;
+  }
+
+  .bar-chart-series-4,
+  .stacked-bar-series-4 {
+    stroke: currentColor;
+    stroke-dasharray: 8 3 2 3;
+  }
+
+  .line-chart-line.line-chart-series-4 {
+    stroke-dasharray: 8 3 2 3;
+  }
+
+  .bar-chart-series-5,
+  .stacked-bar-series-5 {
+    stroke: currentColor;
+    stroke-dasharray: 10 4;
+  }
+
+  .line-chart-line.line-chart-series-5 {
+    stroke-dasharray: 10 4;
+  }
+
+  .bar-chart-series-6,
+  .stacked-bar-series-6 {
+    stroke: currentColor;
+    stroke-dasharray: 1 4;
+  }
+
+  .line-chart-line.line-chart-series-6 {
+    stroke-dasharray: 1 4;
+  }
+
+  .bar-chart-series-7,
+  .stacked-bar-series-7 {
+    stroke: currentColor;
+    stroke-dasharray: 12 3 3 3;
+  }
+
+  .line-chart-line.line-chart-series-7 {
+    stroke-dasharray: 12 3 3 3;
+  }
+
+  .bar-chart-series-8,
+  .stacked-bar-series-8 {
+    stroke: currentColor;
+    stroke-dasharray: 4 4;
+  }
+
+  .line-chart-line.line-chart-series-8 {
+    stroke-dasharray: 4 4;
+  }
+
+  /* Progress and timeline bars are filled with a token colour, which the system palette replaces with the
+     page background. Draw them from system colours instead, and keep the patterns that tell them apart:
+     a segment's fill pattern, and a predicted range as a dashed border rather than a filled bar. */
+  .progress-bar,
+  .progress-track {
+    forced-color-adjust: none;
+    border: thin solid CanvasText;
+    background: Canvas;
+  }
+
+  .progress-bar::-webkit-progress-bar {
+    background: Canvas;
+  }
+
+  .progress-bar::-webkit-progress-value,
+  .progress-bar::-moz-progress-bar {
+    background: Highlight;
+  }
+
+  .progress-seg {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+    border: thin solid CanvasText;
+  }
+
+  .progress-seg[data-pattern="hatch"] {
+    background-image: repeating-linear-gradient(135deg, Canvas 0 50%, CanvasText 50% 100%);
+  }
+
+  .progress-seg[data-pattern="dots"] {
+    background-image: radial-gradient(Canvas 30%, CanvasText 32%);
+  }
+
+  .progress-seg[data-pattern="empty"] {
+    background-color: Canvas;
+    box-shadow: none;
+  }
+
+  .timeline-bar {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
+
+  .timeline-bar-predicted {
+    background: none;
+    border-block: medium dashed CanvasText;
+  }
+
+  .timeline-today,
+  .timeline-today-sample {
+    forced-color-adjust: none;
+    background: Highlight;
   }
 }

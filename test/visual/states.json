@@ -23,6 +23,11 @@
       ]
     },
     {
+      "name": "brand-studio",
+      "selector": "[data-studio-scheme='light']",
+      "states": ["focus"]
+    },
+    {
       "name": "charts",
       "selector": "[data-charts] summary",
       "states": [
@@ -155,6 +160,11 @@
       ]
     },
     {
+      "name": "figure",
+      "selector": ".figure-zoom",
+      "states": ["hover", "focus"]
+    },
+    {
       "name": "gallery-filters",
       "selector": ".gallery-filter-value",
       "states": [
@@ -258,6 +268,16 @@
       ]
     },
     {
+      "name": "endpoint",
+      "selector": "[data-endpoint-copy]",
+      "states": [
+        "hover",
+        "focus",
+        "pressed",
+        "disabled"
+      ]
+    },
+    {
       "name": "terminal",
       "selector": "[data-terminal-copy]",
       "states": [
@@ -272,6 +292,15 @@
       "selector": ".timeline-bar",
       "states": [
         "hover"
+      ]
+    },
+    {
+      "name": "tool-island",
+      "selector": "[data-tool-run]",
+      "states": [
+        "hover",
+        "focus",
+        "pressed"
       ]
     },
     {

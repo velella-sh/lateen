@@ -1,13 +1,14 @@
 import { Fragment, h } from "preact";
 import type { ComponentChildren } from "preact";
 import type { Chrome, Site, SiteConfig } from "@velella/mizzen/contracts";
-import { Search } from "lucide";
+import { Menu, Search } from "lucide";
 import { t } from "../../i18n/index.ts";
 import { textOf as footerText } from "../../src/guards.ts";
 import { icon } from "../../src/icon.ts";
 import { safeHref, withBase } from "../../src/url.ts";
 import { optionOf, resolveNetworkOptions } from "../../src/options.ts";
 import languageSwitcher from "../language-switcher/index.ts";
+import { translationNotice } from "../language-switcher/notice.ts";
 import projectSwitcher from "../project-switcher/index.ts";
 import search from "../search/index.ts";
 import type { SourceModeVisibility } from "../source-mode/state.ts";
@@ -79,6 +80,30 @@ export function isCurrentSection(url: string, pageUrl: string, base: string): bo
 }
 
 /** Sailcloth site chrome: glass header + Pagefind search, with version/language/project switchers. */
+/**
+ * The header's search control. It reads as a search field: icon, the word "Search", and the shortcut
+ * the island writes. On a site that builds the results page it is a real link to `/search/`, so a
+ * reader without JavaScript still gets search; `boot.ts` turns it into the dialog's button. Without
+ * that page there is nothing to link to, so it stays hidden until the island reveals it.
+ */
+function searchTrigger({ site, page }: Pick<Parameters<Chrome>[0], "site" | "page">) {
+  const link = site.pages.some((candidate) => candidate.url === "/search/");
+  return h(
+    link ? "a" : "button",
+    {
+      ...(link ? { href: withBase(site.config.base, "/search/") } : { type: "button", hidden: true }),
+      class: "search-trigger",
+      // Visible label is the accessible name; an aria-label that only said "Search"
+      // failed axe label-content-name-mismatch against "Search the docs ⌘K".
+      "data-search-open": true,
+    },
+    icon({ node: Search }),
+    h("span", null, t(page.lang, "search")),
+    // The island writes ⌘K or Ctrl+K for the platform; hidden from the name, which stays "Search".
+    h("kbd", { class: "search-trigger-key", "aria-hidden": "true" }),
+  );
+}
+
 const shell = (props: Parameters<Chrome>[0] & SourceModeVisibility) => {
   const { site, page } = props;
   const { config } = site;
@@ -110,7 +135,7 @@ const shell = (props: Parameters<Chrome>[0] & SourceModeVisibility) => {
         brand(config),
         h(
           "nav",
-          { class: "top-nav sections", "aria-label": "Sections" },
+          { class: "top-nav sections", "aria-label": t(page.lang, "sections") },
           sections.map((item) =>
             h(
               "a",
@@ -127,21 +152,7 @@ const shell = (props: Parameters<Chrome>[0] & SourceModeVisibility) => {
           "div",
           { class: "header-actions tools" },
           versionSwitcher(props) as ComponentChildren,
-          h(
-            "button",
-            {
-              type: "button",
-              class: "search-trigger",
-              // Visible label is the accessible name; an aria-label that only said "Search"
-              // failed axe label-content-name-mismatch against "Search the docs ⌘K".
-              hidden: true,
-              "data-search-open": true,
-            },
-            icon({ node: Search }),
-            h("span", null, t(page.lang, "search")),
-            // The island writes ⌘K or Ctrl+K for the platform; hidden from the name, which stays "Search".
-            h("kbd", { class: "search-trigger-key", "aria-hidden": "true" }),
-          ),
+          searchTrigger(props),
           languageSwitcher(props) as ComponentChildren,
           themeToggle(props) as ComponentChildren,
           h(
@@ -154,11 +165,12 @@ const shell = (props: Parameters<Chrome>[0] & SourceModeVisibility) => {
               hidden: true,
               "data-drawer-open": true,
             },
-            h("span", { "aria-hidden": "true" }, "☰"),
+            icon({ node: Menu }),
           ),
         ),
       ),
     ),
+    translationNotice(site, page),
   );
 
   return h(Fragment, null, bar, search(props) as ComponentChildren);

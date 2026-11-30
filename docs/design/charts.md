@@ -12,7 +12,7 @@ agent that reads the HTML.
 
 | Component | Draws |
 | --- | --- |
-| `bar-chart` | One value per category, as bars. |
+| `bar-chart` | One value per category, as bars; with several `value` fields, grouped bars (one bar per series). |
 | `stacked-bar` | Several series per category, stacked in one bar. |
 | `line-chart` | One or more series over an ordered axis. |
 
@@ -22,11 +22,17 @@ All three are built from one collection or table of Mizzen data (`mizzen:data-so
 
 A chart handles up to:
 
-- 24 categories (bars) or 60 points (line);
-- 8 series, the number of categorical colours (`chart-cat-1` to `chart-cat-8`);
+- 24 categories (bars, grouped bars included) or 60 points (line);
+- 8 series (grouped bars included), the number of categorical colours (`chart-cat-1` to `chart-cat-8`);
 - 100 table rows are shown under it; more rows are paged by the data table, not drawn.
 
 Past a limit the build reports an error instead of drawing a crowded chart.
+
+## Dashboard options
+
+`bar-chart`, `stacked-bar` and `line-chart` share the options a precision dashboard needs: `format`, `domain`,
+`reference`, `missing`; `bar-chart` also takes `href`. All of them are settled at build time. See
+[Dashboard charts](dashboard-charts.md).
 
 ## Labels
 

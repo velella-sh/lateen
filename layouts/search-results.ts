@@ -5,6 +5,7 @@ import { askAgentSection } from "../chrome/ask-agent/index.ts";
 import searchScope from "../chrome/search-scope/index.ts";
 import shell, { footer as shellFooter, isCurrentSection, sectionLinks } from "../chrome/shell/index.ts";
 import { patternOf, t } from "../i18n/index.ts";
+import { resolveNetworkOptions } from "../src/options.ts";
 import { indexUrl } from "../chrome/search/loader.ts";
 import { safeHrefSource, withBase } from "../src/url.ts";
 import { facetScript, searchFacetControls, searchFacetsOf, type SearchFacets } from "./shared/search-facets.ts";
@@ -41,7 +42,8 @@ export function scriptValue(value: unknown): string {
 function clientScript(props: LayoutProps, facets: SearchFacets | undefined): string {
   const lang = props.page.lang;
   const network = props.site.network;
-  const networkSearch = (network?.projects.length ?? 0) > 1;
+  const searchAcrossProjects = resolveNetworkOptions(props.site.config.theme.options).search;
+  const networkSearch = searchAcrossProjects && (network?.projects.length ?? 0) > 1;
   const folder = network?.projects.find((project) => project.current)?.search;
   const index = folder === undefined
     ? 'base.replace(/\\/$/, "") + "/pagefind/pagefind.js"'
@@ -83,7 +85,7 @@ const storage = (() => {
     return undefined;
   }
 })();
-const scope = new URLSearchParams(location.search).get("scope") === "all" ? "all" : "project";
+const scope = ${searchAcrossProjects ? 'new URLSearchParams(location.search).get("scope") === "all" ? "all" : "project"' : '"project"'};
 let hits = [];
 let shown = 0;
 let pending = false;
@@ -263,33 +265,35 @@ function itemOf(record, path) {
   const link = document.createElement(href === undefined ? "span" : "a");
   link.className = "search-results-link";
   if (href !== undefined) link.setAttribute("href", href);
-  if (path !== "") {
-    const breadcrumb = document.createElement("span");
-    breadcrumb.className = "search-results-path";
-    const bdi = document.createElement("bdi");
-    bdi.textContent = path;
-    breadcrumb.append(bdi);
-    link.append(breadcrumb);
-  }
+  // The same row as the dialog: a type icon, then the title, one meta line, and the excerpt.
+  const headingText = resultHeading(record);
+  const icon = document.createElement("span");
+  icon.className = "search-type";
+  icon.setAttribute("data-type", headingText === undefined ? "page" : "heading");
+  icon.setAttribute("aria-hidden", "true");
+  link.append(icon);
+  const body = document.createElement("span");
+  body.className = "search-results-body";
+  link.append(body);
   const title = document.createElement("span");
   title.className = "search-results-title";
   title.textContent = record.meta && record.meta.title ? record.meta.title : record.url;
-  link.append(title);
-  const headingText = resultHeading(record);
-  if (headingText !== undefined) {
-    const heading = document.createElement("span");
-    heading.className = "search-results-heading";
+  body.append(title);
+  const where = [path, headingText].filter((part) => part !== undefined && part !== "");
+  if (where.length > 0) {
+    const meta = document.createElement("span");
+    meta.className = "search-results-path";
     const bdi = document.createElement("bdi");
-    bdi.textContent = headingText;
-    heading.append(bdi);
-    link.append(heading);
+    bdi.textContent = where.join(" › ");
+    meta.append(bdi);
+    body.append(meta);
   }
   const excerpt = document.createElement("span");
   excerpt.className = "search-results-excerpt";
   const template = document.createElement("template");
   template.innerHTML = record.excerpt || "";
   copyExcerpt(template.content, excerpt);
-  link.append(excerpt);
+  body.append(excerpt);
   const item = document.createElement("li");
   ${networkSearch ? `if (record.projectLabel !== undefined) {
     const project = document.createElement("span");
@@ -297,7 +301,7 @@ function itemOf(record, path) {
     const label = document.createElement("bdi");
     label.textContent = record.projectLabel;
     project.append(label);
-    link.prepend(project);
+    body.prepend(project);
   }
   ` : ""}item.append(link);
   return item;
@@ -453,6 +457,7 @@ function noJsSections(props: LayoutProps): ComponentChildren {
 function content(props: LayoutProps): ComponentChildren {
   const lang = props.page.lang;
   const facets = searchFacetsOf(props.site);
+  const showScopeLink = resolveNetworkOptions(props.site.config.theme.options).search;
   const submit = h("button", { class: "search-results-submit", type: "submit" }, t(lang, "search"));
   return h(
     "div",
@@ -476,7 +481,7 @@ function content(props: LayoutProps): ComponentChildren {
       facets === undefined ? null : submit,
     ),
     h("p", { class: "search-results-status", role: "status", "data-search-status": "" }, ""),
-    h("a", { class: "search-results-scope-change", "data-search-scope-change": "", hidden: true }),
+    showScopeLink ? h("a", { class: "search-results-scope-change", "data-search-scope-change": "", hidden: true }) : null,
     h(
       "noscript",
       null,

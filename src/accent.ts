@@ -14,6 +14,9 @@ export interface BrandToken {
 /** The tokens a brand changes, by their frozen `tokens/names.json` name. */
 export type BrandTokens = Readonly<Record<string, BrandToken>>;
 
+/** A shared accent or a different source colour per scheme. */
+export type Accent = string | BrandToken;
+
 /** One token's CSS value: the plain value when both schemes agree, `light-dark()` otherwise. */
 export function tokenCssValue(token: BrandToken): string {
   return token.light === token.dark ? token.light : `light-dark(${token.light}, ${token.dark})`;
@@ -48,6 +51,23 @@ function selection(accent: string, text: string, scheme: "light" | "dark"): stri
   return scheme === "light" ? "#ffffff" : "#000000";
 }
 
+/** The soft brand wash: the accent's hue near the canvas, where both the accent and the page text keep 4.5:1. */
+function wash(accent: string, text: string, scheme: "light" | "dark"): string {
+  const source = toOklch(accent) ?? { l: 0.6, c: 0, h: 0 };
+  const step = scheme === "light" ? 0.005 : -0.005;
+  let lightness = scheme === "light" ? 0.94 : 0.3;
+  for (let attempt = 0; attempt < 120; attempt += 1) {
+    const value = fromOklch({ l: lightness, c: Math.min(source.c, 0.04), h: source.h });
+    const ink = parseHex(accent);
+    const textRgb = parseHex(text);
+    const background = parseHex(value);
+    if (ink !== undefined && textRgb !== undefined && background !== undefined &&
+      contrast(textRgb, background) >= ratio.text && contrast(ink, background) >= ratio.text) return value;
+    lightness = Math.min(1, Math.max(0, lightness + step));
+  }
+  return scheme === "light" ? "#ffffff" : "#000000";
+}
+
 /** Moves a colour's lightness by `amount`, keeping hue and chroma. */
 function shift(colourValue: string, amount: number): string {
   const source = toOklch(colourValue);
@@ -56,7 +76,7 @@ function shift(colourValue: string, amount: number): string {
 }
 
 /** The accent family: accent, hover, on-accent, links, focus, selection, and the selected state. */
-export function accentTokens(accent: string, surfaces: AccentSurfaces, text: AccentText): BrandTokens {
+export function accentTokens(accent: Accent, surfaces: AccentSurfaces, text: AccentText): BrandTokens {
   const derived: Record<string, { light: string; dark: string }> = {};
   const against = (colour: string, scheme: "light" | "dark", wanted: number): string => {
     let value = colour;
@@ -66,16 +86,22 @@ export function accentTokens(accent: string, surfaces: AccentSurfaces, text: Acc
   for (const scheme of ["light", "dark"] as const) {
     // The accent is read as text on the canvas, the surface, and the raised surface, so it is held
     // to the text ratio on all three; the last correction also covers the two before it.
-    const base = against(accent, scheme, ratio.text);
+    const source = typeof accent === "string" ? accent : accent[scheme];
+    const base = against(source, scheme, ratio.text);
     const hover = against(shift(base, scheme === "light" ? -0.06 : 0.06), scheme, ratio.text);
     const onAccent = ensureContrast(bestOn(base), base, ratio.text);
     const focus = against(base, scheme, ratio.ring);
-    const selected = selection(accent, text[scheme], scheme);
+    const selected = selection(source, text[scheme], scheme);
     const selectedFg = ensureContrast(base, selected, ratio.text);
+    const subtle = wash(base, text[scheme], scheme);
     const values: Record<string, string> = {
       accent: base,
       "accent-hover": hover,
       "on-accent": onAccent,
+      brand: base,
+      "brand-hover": hover,
+      "brand-subtle": subtle,
+      "on-brand": onAccent,
       link: base,
       "link-hover": hover,
       focus,

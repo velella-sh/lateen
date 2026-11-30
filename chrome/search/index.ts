@@ -1,9 +1,10 @@
 import { h } from "preact";
 import type { ComponentChildren } from "preact";
 import type { Chrome } from "@velella/mizzen/contracts";
-import { Search, X } from "lucide";
+import { ArrowDown, ArrowUp, CornerDownLeft, Search, X } from "lucide";
 import { patternOf, t } from "../../i18n/index.ts";
 import { icon } from "../../src/icon.ts";
+import { resolveNetworkOptions } from "../../src/options.ts";
 import { withBase } from "../../src/url.ts";
 import askAgent from "../ask-agent/index.ts";
 import commandPalette from "../command-palette/index.ts";
@@ -35,15 +36,19 @@ export const SEARCH_RESULTS_ID = "search-results-list";
  * island has no access to the catalogs at run time, and the text is already escaped by the renderer.
  * Count and empty messages keep their `{n}` and `{query}` placeholders for the island to fill.
  */
-const search = (props: Parameters<Chrome>[0] & SourceModeVisibility) =>
-  h(
+const search = (props: Parameters<Chrome>[0] & SourceModeVisibility) => {
+  const { network } = props.site;
+  const networkSearch = resolveNetworkOptions(props.site.config.theme.options).search;
+  const indexFolder = network?.projects.find((project) => project.current)?.search;
+  return h(
     "dialog",
     {
       class: "search",
       "data-search": "",
       "data-base": props.site.config.base,
-      ...(props.site.network === undefined ? {} : {
-        "data-search-network": JSON.stringify(props.site.network),
+      ...(!networkSearch && indexFolder !== undefined ? { "data-search-index-folder": indexFolder } : {}),
+      ...(!networkSearch || network === undefined ? {} : {
+        "data-search-network": JSON.stringify(network),
         "data-search-project-failed": patternOf(props.page.lang, "search_project_failed"),
       }),
       "data-search-lang": props.page.lang,
@@ -66,6 +71,7 @@ const search = (props: Parameters<Chrome>[0] & SourceModeVisibility) =>
       "data-search-ask-heading": t(props.page.lang, "ask_agent_heading"),
       "data-search-ask-label": patternOf(props.page.lang, "ask_agent_label"),
       "data-search-ask-hint": t(props.page.lang, "ask_agent_hint"),
+      "data-search-recent": t(props.page.lang, "search_recent"),
       "aria-label": t(props.page.lang, "search"),
       hidden: true,
     },
@@ -105,7 +111,7 @@ const search = (props: Parameters<Chrome>[0] & SourceModeVisibility) =>
             hidden: true,
             disabled: true,
           },
-          h("span", { "aria-hidden": "true" }, "×"),
+          icon({ node: X }),
         ),
         h(
           "button",
@@ -121,7 +127,7 @@ const search = (props: Parameters<Chrome>[0] & SourceModeVisibility) =>
           h("kbd", { class: "search-close-key", "aria-hidden": "true" }, "Esc"),
         ),
       ),
-      (props.site.network?.projects.length ?? 0) < 2 ? null : h(
+      !networkSearch || (network?.projects.length ?? 0) < 2 ? null : h(
         "label",
         { class: "search-scope" },
         t(props.page.lang, "search_scope"),
@@ -159,8 +165,16 @@ const search = (props: Parameters<Chrome>[0] & SourceModeVisibility) =>
       // Hidden until `client.ts` has a query to carry to the results page; the href keeps the
       // control a real link before the island runs, but only when the site builds that page.
       h(
-        "p",
+        "div",
         { class: "search-foot" },
+        // The keys a keyboard reader can use; a touch screen has no keys, so the row hides there.
+        h(
+          "div",
+          { class: "search-keys", "aria-hidden": "true" },
+          h("span", null, h("kbd", null, icon({ node: ArrowUp })), h("kbd", null, icon({ node: ArrowDown })), t(props.page.lang, "search_hint_navigate")),
+          h("span", null, h("kbd", null, icon({ node: CornerDownLeft })), t(props.page.lang, "search_hint_open")),
+          h("span", null, h("kbd", null, "Esc"), t(props.page.lang, "search_hint_close")),
+        ),
         h(
           "a",
           {
@@ -178,5 +192,6 @@ const search = (props: Parameters<Chrome>[0] & SourceModeVisibility) =>
       askAgent(props) as ComponentChildren,
     ),
   );
+};
 
 export default search;

@@ -264,6 +264,11 @@ test("no control that needs an island is visible before hydration", () => {
   for (const selector of ids) {
     const control = document.querySelector(selector);
     assert.ok(control, `${selector} is in the page`);
+    // The search trigger is a real link to the results page when the site builds one, so it works unhydrated.
+    if (selector === "[data-search-open]" && control.getAttribute("href") !== null) {
+      assert.match(control.getAttribute("href") ?? "", /\/search\/$/, "the search trigger links to the results page");
+      continue;
+    }
     assert.equal(control.hasAttribute("hidden"), true, `${selector} starts hidden`);
   }
 

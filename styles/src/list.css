@@ -20,19 +20,19 @@
 
   .list .list-intro h2 {
     margin-block: var(--space-6) var(--space-2);
-    font-size: 1.4375rem;
-    line-height: 1.875rem;
+    font-size: var(--type-size-xl);
+    line-height: var(--type-leading-snug);
   }
 
   .list .list-intro h3 {
     margin-block: var(--space-4) var(--space-2);
-    font-size: 1.125rem;
-    line-height: 1.6;
+    font-size: var(--type-size-lg);
+    line-height: var(--type-leading-snug);
   }
 
   .list .list-intro p {
-    margin-block: 0.75rem;
-    max-inline-size: 64ch;
+    margin-block: 0 var(--space-5);
+    max-inline-size: var(--type-measure);
   }
 
   .list .list-intro ul,
@@ -42,7 +42,7 @@
   }
 
   .list .list-intro a {
-    color: var(--link);
+    color: var(--color-link);
     text-decoration: underline;
     text-decoration-thickness: 0.08em;
     text-underline-offset: 3px;
@@ -55,12 +55,12 @@
     align-items: baseline;
     gap: var(--space-1) var(--space-4);
     margin-block: var(--space-4) 0;
-    color: var(--muted-foreground);
-    font-size: 0.875rem;
+    color: var(--color-muted);
+    font-size: var(--type-size-sm);
   }
 
   .list .list-count {
-    color: var(--foreground);
+    color: var(--color-text);
     font-weight: 600;
   }
 
@@ -82,9 +82,9 @@
 
   .list .list-records .table thead th {
     padding-block: var(--space-2);
-    border-block-end: 1px solid var(--border);
-    color: var(--muted-foreground);
-    font-size: 0.75rem;
+    border-block-end: 1px solid var(--color-border);
+    color: var(--color-muted);
+    font-size: var(--type-size-xs);
     font-weight: 600;
     letter-spacing: 0.04em;
     text-align: start;
@@ -95,30 +95,24 @@
   .list .list-records .table tbody td {
     padding-block: 0.7rem;
     padding-inline-end: var(--space-4);
-    border-block-end: 1px solid var(--border);
-    color: var(--muted-foreground);
-    font-size: 0.9375rem;
-    line-height: 1.5rem;
+    border-block-end: 1px solid var(--color-border);
+    color: var(--color-muted);
+    font-size: var(--type-size-sm);
+    line-height: var(--type-leading-ui);
     text-align: start;
     vertical-align: baseline;
   }
 
   .list .list-records .table tbody tr:hover {
-    background: var(--muted);
+    background: var(--color-surface);
   }
 
   /* The row's own page link is its title: the one cell that carries weight. */
   .list .list-records .table tbody td:first-child a {
-    color: var(--link);
+    color: var(--color-link);
     font-weight: 600;
     text-decoration: none;
-  }
-
-  .list .list-records .table tbody td:first-child a:is(:hover, :focus-visible) {
-    text-decoration: underline;
-  }
-
-  .list .list-records .record-table-sort {
+  }.list .list-records .record-table-sort {
     margin-inline-start: 0.35em;
   }
 
@@ -132,11 +126,11 @@
     align-self: flex-start;
     padding: 0.1rem 0.55rem;
     border-radius: 9999px;
-    background: var(--shell);
-    color: var(--night);
-    font-size: 0.75rem;
+    background: var(--color-brand-subtle);
+    color: var(--color-text);
+    font-size: var(--type-size-xs);
     font-weight: 700;
-    line-height: 1.4;
+    line-height: var(--type-leading-ui);
   }
 
   .list .cards .list-card-facts {
@@ -145,8 +139,8 @@
     gap: var(--space-1) var(--space-4);
     margin: 0;
     padding-block-start: var(--space-2);
-    border-block-start: 1px solid var(--border);
-    font-size: 0.8125rem;
+    border-block-start: 1px solid var(--color-border);
+    font-size: var(--type-size-sm);
   }
 
   .list .cards .list-card-fact {
@@ -156,12 +150,12 @@
   }
 
   .list .cards .list-card-fact dt {
-    color: var(--muted-foreground);
+    color: var(--color-muted);
   }
 
   .list .cards .list-card-fact dd {
     margin: 0;
-    color: var(--foreground);
+    color: var(--color-text);
     font-weight: 500;
   }
 
@@ -182,8 +176,8 @@
   }
 
   .list .list-group-count {
-    color: var(--muted-foreground);
-    font-size: 0.8125rem;
+    color: var(--color-muted);
+    font-size: var(--type-size-sm);
     font-variant-numeric: tabular-nums;
     font-weight: 500;
   }
@@ -208,19 +202,12 @@
     gap: 0.4rem;
     min-block-size: 2rem;
     padding: 0.2rem 0.7rem;
-    border: 1px solid var(--border);
+    border: 1px solid var(--color-border);
     border-radius: 9999px;
-    color: var(--foreground);
-    font-size: 0.875rem;
+    color: var(--color-text);
+    font-size: var(--type-size-sm);
     text-decoration: none;
-  }
-
-  .list .list-group-summary a:is(:hover, :focus-visible) {
-    border-color: var(--link);
-    color: var(--link);
-  }
-
-  /* --- The dated list: the day set in its own column, then the title, then any status --- */
+  }/* --- The dated list: the day set in its own column, then the title, then any status --- */
 
   .list .dated-list {
     margin-block-start: var(--space-2);
@@ -258,29 +245,23 @@
     align-items: baseline;
     gap: 0.05rem var(--space-3);
     padding-block: 0.65rem;
-    border-block-end: 1px solid var(--border);
+    border-block-end: 1px solid var(--color-border);
     overflow-wrap: anywhere;
   }
 
   .list .dated-list-day {
     flex: 0 0 5rem;
-    color: var(--muted-foreground);
-    font-size: 0.8125rem;
+    color: var(--color-muted);
+    font-size: var(--type-size-sm);
     font-variant-numeric: tabular-nums;
-    line-height: 1.5rem;
+    line-height: var(--type-leading-ui);
   }
 
   .list .dated-list-link {
-    color: var(--link);
+    color: var(--color-link);
     font-weight: 600;
     text-decoration: none;
-  }
-
-  .list .dated-list-link:is(:hover, :focus-visible) {
-    text-decoration: underline;
-  }
-
-  .list .dated-list-item > .status {
+  }.list .dated-list-item > .status {
     margin-inline-start: auto;
   }
 
@@ -301,22 +282,15 @@
     display: inline-flex;
     min-block-size: 2rem;
     padding: 0.2rem 0.6rem;
-    border: 1px solid var(--border);
+    border: 1px solid var(--color-border);
     border-radius: 9999px;
-    color: var(--foreground);
-    font-size: 0.8125rem;
+    color: var(--color-text);
+    font-size: var(--type-size-sm);
     text-decoration: none;
-  }
-
-  .list .dated-list-toc a:is(:hover, :focus-visible) {
-    border-color: var(--link);
-    color: var(--link);
-  }
-
-  .list .dated-list-note {
+  }.list .dated-list-note {
     margin-block: var(--space-2);
-    color: var(--muted-foreground);
-    font-size: 0.875rem;
+    color: var(--color-muted);
+    font-size: var(--type-size-sm);
   }
 
   /* --- The changelog view --- */
@@ -330,22 +304,16 @@
   }
 
   .list .changes-record {
-    color: var(--link);
+    color: var(--color-link);
     font-weight: 600;
     text-decoration: none;
-  }
-
-  .list .changes-record:is(:hover, :focus-visible) {
-    text-decoration: underline;
-  }
-
-  .list .changes-field {
+  }.list .changes-field {
     padding: 0.05rem 0.4rem;
     border-radius: 0.375rem;
-    background: var(--muted);
-    color: var(--muted-foreground);
+    background: var(--color-surface);
+    color: var(--color-muted);
     font-family: var(--type-font-mono);
-    font-size: 0.8125rem;
+    font-size: var(--type-size-sm);
   }
 
   /* --- The blog archive and author pages --- */
@@ -369,12 +337,12 @@
 
   .list .blog-author-profile p {
     max-inline-size: 60ch;
-    color: var(--muted-foreground);
+    color: var(--color-muted);
     overflow-wrap: anywhere;
   }
 
   .list .blog-author-profile a {
-    color: var(--link);
+    color: var(--color-link);
     text-decoration: underline;
   }
 
@@ -386,40 +354,34 @@
 
   .list .blog-item {
     padding-block: var(--space-4);
-    border-block-end: 1px solid var(--border);
+    border-block-end: 1px solid var(--color-border);
   }
 
   .list .blog-item-title {
     margin: 0;
-    font-size: 1.1875rem;
+    font-size: var(--type-size-lg);
     font-weight: 700;
-    line-height: 1.35;
+    line-height: var(--type-leading-snug);
     text-wrap: balance;
   }
 
   .list .blog-item-title a {
-    color: var(--link);
+    color: var(--color-link);
     text-decoration: none;
-  }
-
-  .list .blog-item-title a:is(:hover, :focus-visible) {
-    text-decoration: underline;
-  }
-
-  .list .blog-meta {
+  }.list .blog-meta {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     gap: 0 var(--space-2);
     margin-block: var(--space-1) 0;
-    color: var(--muted-foreground);
-    font-size: 0.875rem;
+    color: var(--color-muted);
+    font-size: var(--type-size-sm);
   }
 
   .list .blog-description {
     margin-block: var(--space-1) 0;
     max-inline-size: 60ch;
-    color: var(--muted-foreground);
+    color: var(--color-muted);
     overflow-wrap: anywhere;
   }
 
@@ -429,18 +391,10 @@
     margin-block: var(--space-3) 0;
   }
 
-  .list .list-empty {
-    margin-block: var(--space-6);
-    padding: var(--space-4);
-    border-radius: var(--radius-lg);
-    background: var(--muted);
-    color: var(--muted-foreground);
-  }
-
   .list .list-dated-continues {
     margin-block: var(--space-3) 0;
-    color: var(--muted-foreground);
-    font-size: 0.875rem;
+    color: var(--color-muted);
+    font-size: var(--type-size-sm);
   }
 
   /* --- The subscribe panel --- */
@@ -448,15 +402,15 @@
   .list .list-subscribe {
     margin-block: var(--space-4) 0;
     padding: var(--space-4);
-    border: 1px solid var(--border);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
-    background: color-mix(in srgb, var(--card) 60%, transparent);
+    background: color-mix(in srgb, var(--color-surface-card) 60%, transparent);
   }
 
   .list .list-subscribe-heading {
     margin: 0 0 var(--space-2);
-    color: var(--muted-foreground);
-    font-size: 0.75rem;
+    color: var(--color-muted);
+    font-size: var(--type-size-xs);
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
@@ -478,16 +432,10 @@
   .list .list-subscribe-link {
     font-weight: 600;
     text-decoration: none;
-  }
-
-  .list .list-subscribe-link:is(:hover, :focus-visible) {
-    text-decoration: underline;
-  }
-
-  .list .list-subscribe-address {
-    color: var(--muted-foreground);
+  }.list .list-subscribe-address {
+    color: var(--color-muted);
     font-family: var(--type-font-mono);
-    font-size: 0.75rem;
+    font-size: var(--type-size-xs);
     overflow-wrap: anywhere;
   }
 
@@ -523,27 +471,20 @@
     gap: 0.35rem;
     min-block-size: 2.25rem;
     padding: 0.35rem 0.7rem;
-    border: 1px solid var(--border);
+    border: 1px solid var(--color-border);
     border-radius: var(--radius-md);
-    color: var(--foreground);
-    font-size: 0.875rem;
+    color: var(--color-text);
+    font-size: var(--type-size-sm);
     text-decoration: none;
-  }
-
-  .list .pagination-link:is(:hover, :focus-visible) {
-    border-color: var(--link);
-    color: var(--link);
-  }
-
-  .list .pagination-link[aria-current="page"] {
-    border-color: var(--foreground);
-    background: var(--foreground);
-    color: var(--background);
+  }.list .pagination-link[aria-current="page"] {
+    border-color: var(--color-text);
+    background: var(--color-text);
+    color: var(--color-canvas);
   }
 
   .list .pagination-gap {
     padding-inline: 0.35rem;
-    color: var(--muted-foreground);
+    color: var(--color-muted);
   }
 
   .list .pagination-arrow svg {

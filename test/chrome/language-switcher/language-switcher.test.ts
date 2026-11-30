@@ -402,8 +402,8 @@ test("a regional target falls back to its shorter tag before the site chain", ()
 test("is keyboard operable plain HTML: a nav list of anchors, no hidden control, no client script", () => {
   const out = render(configWith());
 
-  assert.match(out, /^<nav .*><ul .*><li .*><a /);
-  assert.doesNotMatch(out, /tabindex=|hidden/);
+  assert.match(out, /^<nav .*><details .*><summary .*>.*<\/summary><ul .*><li .*><a /);
+  assert.doesNotMatch(out, /tabindex=|\shidden[\s>=]/);
   assert.ok(!existsSync(new URL("../../../chrome/language-switcher/client.ts", import.meta.url)), "the switcher must need no client.ts");
   assert.match(out, /aria-label="زبان"/);
 });

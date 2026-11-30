@@ -3,10 +3,8 @@ import { pageToolSlot } from "./shared/page-tool.ts";
 import type { ComponentChildren } from "preact";
 import type { Layout, LayoutProps } from "@velella/mizzen/contracts";
 import { staleSlot } from "../src/stale.ts";
-import copyMarkdown from "../chrome/copy-markdown/index.ts";
-import editPage from "../chrome/edit-page/index.ts";
 import lastUpdated from "../chrome/last-updated/index.ts";
-import pageFooter from "../chrome/page-footer/index.ts";
+import { docPageFooter } from "../chrome/page-footer/index.ts";
 import { tocFold } from "../chrome/toc/index.ts";
 import { highlightFences } from "../components/code/index.ts";
 import guidePrerequisites from "../components/guide-prerequisites/index.ts";
@@ -15,9 +13,11 @@ import { renderPageStatus } from "../components/page-status/render.ts";
 import { renderReadingTime } from "../components/reading-time/render.ts";
 import relatedGuides from "../components/related-guides/index.ts";
 import { renderVersionNotice } from "../components/version-notice/render.ts";
+import { componentProps } from "../src/component-props.ts";
 import { codeBackgrounds } from "../src/brand.ts";
-import { articleHtml } from "../src/article-html.ts";
+import { articleHtml, imageZoom } from "../src/article-html.ts";
 import { articleHeader, articleShell, statusProps } from "./shared/index.ts";
+import { articleTools } from "./shared/page-tools.ts";
 
 /**
  * The guide page: breadcrumb, status banner, title, the summary bar built from the `guide` front
@@ -32,25 +32,25 @@ function article(props: LayoutProps): ComponentChildren {
     "article",
     { class: "doc guide", "data-pagefind-body": true },
     articleHeader(props, {
+      tools: articleTools(props),
       notices: [
-        renderPageStatus({ inline: false, renderComponent: props.renderComponent, props: statusProps(page), page, site: props.site, html: "" }) as ComponentChildren,
-        renderVersionNotice({ inline: false, renderComponent: props.renderComponent, props: {}, page, site: props.site, html: "" }) as ComponentChildren,
+        renderPageStatus(componentProps(props, statusProps(page))) as ComponentChildren,
+        renderVersionNotice(componentProps(props, {})) as ComponentChildren,
       ],
       description: null,
       meta: [
         lastUpdated(props) as ComponentChildren,
-        renderReadingTime({ inline: false, renderComponent: props.renderComponent, props: {}, page, site: props.site, html: "" }) as ComponentChildren,
+        renderReadingTime(componentProps(props, {})) as ComponentChildren,
       ],
     }),
     staleSlot(props),
-    guideSummary({ inline: false, renderComponent: props.renderComponent, props: {}, page, site: props.site, html: "" }) as ComponentChildren,
+    guideSummary(componentProps(props, {})) as ComponentChildren,
     tocFold(props) as ComponentChildren,
-    guidePrerequisites({ inline: false, renderComponent: props.renderComponent, props: {}, page, site: props.site, html: "" }) as ComponentChildren,
-    h("div", { class: "doc-body guide-body", dangerouslySetInnerHTML: { __html: highlightFences(articleHtml(page.html, page.lang), backdrops, page.lang, page.source.file) } }),
+    guidePrerequisites(componentProps(props, {})) as ComponentChildren,
+    h("div", { class: "doc-body guide-body", dangerouslySetInnerHTML: { __html: highlightFences(articleHtml(page.html, page.lang, imageZoom(props.site.config.theme.options)), backdrops, page.lang, page.source.file) } }),
     pageToolSlot(props),
-    editPage(props) as ComponentChildren,
-    h("div", { class: "doc-actions" }, pageFooter(props) as ComponentChildren, copyMarkdown(props) as ComponentChildren),
-    relatedGuides({ inline: false, renderComponent: props.renderComponent, props: {}, page, site: props.site, html: "" }) as ComponentChildren,
+    docPageFooter(props) as ComponentChildren,
+    relatedGuides(componentProps(props, {})) as ComponentChildren,
   );
 }
 
@@ -59,6 +59,6 @@ function article(props: LayoutProps): ComponentChildren {
  * the summary bar. `guide.css` holds the few rules the frame needs beyond `doc.css`.
  */
 const guide: Layout = (props) =>
-  articleShell(props, { main: article(props) });
+  articleShell(props, { base: { showSourceMode: false }, main: article(props) });
 
 export default guide;

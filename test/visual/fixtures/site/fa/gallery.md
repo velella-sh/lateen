@@ -196,7 +196,7 @@ Layout component: a layout passes it the `features` list, which Markdown cannot 
 
 ## figure
 
-::figure{src="/assets/gallery.svg" alt="یک دایرهٔ آبی و یک مستطیل" caption="شرح تصویر."}
+::figure{src="/assets/gallery.svg" alt="یک دایرهٔ آبی و یک مستطیل" caption="شرح تصویر." zoom="true"}
 
 ## file-tree
 
@@ -330,6 +330,12 @@ A page outside the default version states its version and links to the equivalen
 
 ::quote{text="یک نقل‌قول بدون ارجاع."}
 
+## progress
+
+::progress{value=6 max=10 label="صفحه‌های منتقل‌شده"}
+
+::progress{label="آمادگی انتشار" max=10 segments='[{"label":"انجام شد","value":4,"status":"done"},{"label":"در بررسی","value":2,"status":"review"},{"label":"دیر","value":1,"status":"late"},{"label":"در انتظار","value":2,"status":"pending"}]'}
+
 ## reading-time
 
 ::reading-time{minutes=3 words=600 showWords}
@@ -345,6 +351,10 @@ A page outside the default version states its version and links to the equivalen
 ## stat-strip
 
 ::stat-strip
+
+## state
+
+::state{kind=empty description="هنوز نوشته‌ای نیست."}
 
 ## status
 
@@ -421,6 +431,12 @@ Built 12 pages.
 
 ::timeline{from=timeline caption="خط زمانی پروژه"}
 
+## tool-island
+
+:::tool-island{title="Count words" fallback="Run wc -w on the file" href="https://example.com/wc"}
+Paste text or choose a file and the words are counted in this browser.
+:::
+
 ## trap
 
 :::trap
@@ -485,3 +501,7 @@ Built 12 pages.
 ## stacked-bar
 
 ::stacked-bar{from=stacked-bar category=category series=series value=value title="درآمد به تفکیک منطقه"}
+
+## brand-studio
+
+::brand-studio

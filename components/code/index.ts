@@ -1,9 +1,11 @@
 import { readFileSync } from "node:fs";
 import { h } from "preact";
 import type { ComponentProps } from "@velella/mizzen/contracts";
-import mermaid from "../mermaid/index.ts";
 import { codeBackgrounds } from "../../src/brand.ts";
-import { ensureContrast, parseHex } from "../../src/color.ts";
+import { adjustShiki, type CodeBackdrops } from "../../src/syntax-contrast.ts";
+
+export { adjustShiki } from "../../src/syntax-contrast.ts";
+export type { CodeBackdrops } from "../../src/syntax-contrast.ts";
 import { annotationLineId, parseFenceMeta, renderAnnotations } from "./annotations.ts";
 import { isDiffLang, markDiffLines, stripDiffMarkers } from "./diff.ts";
 import { decodeEntities } from "./escape.ts";
@@ -86,27 +88,6 @@ function get(): HighlighterCore {
     engine: createJavaScriptRegexEngine(),
   });
   return highlighter;
-}
-
-/** The two backgrounds a brand gives the code block, or the theme's own when it sets no neutral tint. */
-export interface CodeBackdrops {
-  readonly light: string;
-  readonly dark: string;
-}
-
-/**
- * Re-checks every highlighted token against the brand's code background. Shiki writes each colour as
- * `--shiki-light` and `--shiki-dark` on the token; being inline, they cannot be overridden by a
- * stylesheet, so a colour that falls below 4.5:1 is corrected here, at emit time, keeping the shipped
- * theme's hue and only moving its lightness. A token without a hex value (`inherit`) is left alone.
- */
-export function adjustShiki(html: string, backdrops: CodeBackdrops | undefined): string {
-  if (backdrops === undefined) return html;
-  return html.replace(/--shiki-(light|dark):(#[0-9a-fA-F]{6})/g, (match, mode: string, colour: string) => {
-    if (parseHex(colour) === undefined) return match;
-    const against = mode === "light" ? backdrops.light : backdrops.dark;
-    return `--shiki-${mode}:${ensureContrast(colour, against, 4.5)}`;
-  });
 }
 
 /** Languages whose grammar is loaded. Only these are highlighted; anything else renders as plain text. */
@@ -241,6 +222,14 @@ export function blockId(src: string): string {
   return `code-${slug || "block"}`;
 }
 
+/**
+ * The accessible name of a code block that has no title: its language in the page language, or just "Code"
+ * for plain text. A block is a focusable, scrollable `group`, so a keyboard user hears what they landed on.
+ */
+export function codeLabel(pageLang: string, language: string): string {
+  return language === "text" ? t(pageLang, "code_block") : t(pageLang, "code_block_language", { lang: language });
+}
+
 export type CodeProps = {
   /** Language of the fence. */
   lang?: string;
@@ -262,7 +251,7 @@ export default function code({ props, html, page, site, renderComponent }: Compo
   // A fence marked `mermaid` is a diagram, not text; `mermaidComponents` in the engine sends fences
   // straight to the mermaid component, and this keeps `:::code{lang=mermaid}` working too.
   if (lang === "mermaid") {
-    return mermaid({ inline: false, renderComponent, props: { source: text, ...(src ? { src } : {}) }, page, site, html });
+    return renderComponent("mermaid", { source: text, ...(src ? { src } : {}) }, html);
   }
   const out = highlightedHtml(text, lang, codeBackgrounds(site.config?.theme?.options));
   const inner = /<code[^>]*>([\s\S]*)<\/code>/.exec(out)?.[1] ?? "";
@@ -270,7 +259,15 @@ export default function code({ props, html, page, site, renderComponent }: Compo
   const decorated = block === undefined ? inner : decorateLines(inner, { block, lang: page.lang });
   const pre = h(
     "pre",
-    { class: CODE_CLASS, tabindex: 0, "data-lang": lang, ...(block === undefined ? {} : { id: block, "data-src": src }) },
+    {
+      class: CODE_CLASS,
+      tabindex: 0,
+      ...(block === undefined ? {} : { id: block }),
+      role: "group",
+      "aria-label": codeLabel(typeof page.lang === "string" ? page.lang : "en", lang),
+      "data-lang": lang,
+      ...(block === undefined ? {} : { "data-src": src }),
+    },
     h("code", { dangerouslySetInnerHTML: { __html: decorated } }),
   );
   if (text.split("\n").length <= COLLAPSE_AFTER) return pre;
@@ -383,7 +380,7 @@ export function highlightFences(html: string, backdrops?: CodeBackdrops, lang = 
       const className = kept.extraClass === "" ? CODE_CLASS : `${CODE_CLASS} ${kept.extraClass}`;
       const titleId = meta === undefined || (meta.title ?? "").trim() === "" ? undefined : `${block}-title`;
       const title = meta === undefined ? "" : codeTitleHtml(meta.title, titleId);
-      const labelled = titleId === undefined ? "" : ` aria-labelledby="${titleId}"`;
+      const labelled = ` role="group"${titleId === undefined ? ` aria-label="${escapeHtml(codeLabel(lang, name))}"` : ` aria-labelledby="${titleId}"`}`;
       const notes = meta === undefined ? "" : renderAnnotations(meta.annotations, block, lang, firstLine);
       const pre = `<pre class="${className}" tabindex="0"${idAttr}${labelled} data-lang="${name}"${kept.rest}><code${codeData}>${alias}${decorated}</code></pre>`;
       if (decorated.split("\n").length <= COLLAPSE_AFTER) return `${title}${pre}${notes}`;

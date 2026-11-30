@@ -99,7 +99,7 @@ test("the records render below the introduction, in the engine's order", () => {
 
 test("the title comes from the page, and the body's own h1 is not repeated", () => {
   const withoutBodyTitle = render(pageWith());
-  assert.match(withoutBodyTitle, /<article class="list"[^>]*>[\s\S]*?<h1>Books<\/h1>[\s\S]*?<div class="list-intro">/);
+  assert.match(withoutBodyTitle, /<article class="doc list"[^>]*>[\s\S]*?<h1>Books<\/h1>[\s\S]*?<div class="list-intro">/);
 
   const withBodyTitle = render(pageWith({ headings: [heading(1, "Books"), heading(2, "Recent")] }));
   assert.equal((withBodyTitle.match(/<h1>/g) ?? []).length, 0);
@@ -118,9 +118,9 @@ test("the list layout keeps the landmarks of the doc layout", () => {
   assert.match(render(page), /<header class="site-header"/);
 });
 
-test("the list page ends with the page footer under its actions", () => {
+test("the list page ends with the same quiet footer as a doc page", () => {
   const out = render(pageWith());
-  assert.match(out, /<div class="doc-actions"><div class="page-footer">/);
+  assert.match(out, /<div class="page-end">/);
 });
 
 test("the records sit in their own region after the summaries, apart from the introduction", () => {

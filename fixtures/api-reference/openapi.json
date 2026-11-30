@@ -56,7 +56,13 @@
             "description": "The request body is not a valid widget.",
             "content": {
               "application/json": {
-                "schema": { "$ref": "#/components/schemas/Error" }
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "examples": {
+                  "missing-name": {
+                    "summary": "The name is missing.",
+                    "value": { "message": "name is required" }
+                  }
+                }
               }
             }
           },

@@ -91,9 +91,9 @@ test("the fixture's operations are the full and minimal sample", () => {
 
 test("the index names the document, its version, its description, and every operation", () => {
   const doc = site().document("/reference/");
-  assert.equal(textOf(doc.querySelector("article > h1")), spec.info.title);
+  assert.equal(textOf(doc.querySelector("article > .doc-header > h1")), spec.info.title);
   assert.match(textOf(doc.querySelector(".api-reference-index-version")), new RegExp(`Version\\s+${spec.info.version.replace(/\./g, "\\.")}`));
-  assert.equal(textOf(doc.querySelector("article > .api-reference-description")), spec.info.description);
+  assert.equal(textOf(doc.querySelector("article > .doc-header > .doc-description")), spec.info.description);
   assert.match(textOf(doc.querySelector(".api-reference-index-nav")), /Widgets/);
   assert.match(textOf(doc.querySelector(".api-reference-index-nav")), /Other operations/);
   const links = all(doc, ".api-reference-index-link").map((link) => link.getAttribute("href"));
@@ -128,7 +128,10 @@ test("the minimal operation still renders its status and description with no opt
   assert.equal(textOf(page.querySelector(".api-reference-status")), "200");
   assert.match(textOf(page.querySelector(".api-reference-response")), /The service is up\./);
   assert.equal(page.querySelector(".api-reference-table"), null);
-  assert.equal(page.querySelectorAll(".api-reference-section").length, 1);
+  // The only optional section is the generated request sample; no parameters, body or schemas.
+  assert.equal(page.querySelectorAll(".api-reference-section").length, 2);
+  assert.ok(page.querySelector(".api-reference-samples"));
+  assert.equal(page.querySelector(".api-reference-response-examples"), null);
 });
 
 test("the data API output still exists beside the reference and is a different document", () => {

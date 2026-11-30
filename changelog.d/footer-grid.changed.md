@@ -1,0 +1,1 @@
+Quiet the site footer: it now sits on the page background with one hairline across the page rail, regular-weight links, and the legal line at the opposite edge. The pager already draws previous and next as two cards.

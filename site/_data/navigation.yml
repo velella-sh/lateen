@@ -26,6 +26,8 @@ main:
         url: /layouts/post/
       - title: API reference
         url: /layouts/api-reference/
+      - title: API layout
+        url: /layouts/api/
       - title: Showpiece home
         url: /showpiece/
   - title: Components
@@ -85,6 +87,8 @@ main:
         url: /components/network/
       - title: Page status
         url: /components/page-status/
+      - title: Progress
+        url: /components/progress/
       - title: Quote
         url: /components/quote/
       - title: Record history
@@ -112,6 +116,8 @@ main:
     children:
       - title: Tokens and options
         url: /tokens/
+      - title: Type and rhythm
+        url: /type/
       - title: Docs standard
         url: /standards/
       - title: Brand options
@@ -120,6 +126,8 @@ main:
         url: /refinement/
       - title: Presets
         url: /presets/
+      - title: Theme Studio
+        url: /theme-studio/
       - title: Add a component
         url: /add-component/
       - title: Ask your agent

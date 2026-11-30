@@ -1,3 +1,4 @@
+import { noComponents } from "../helpers/render-component.ts";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
@@ -69,7 +70,7 @@ function layoutProps(
 ): LayoutProps {
   const site: Site = { config: configWith(config), pages: [page], nav: { main: nav }, data: {}, collections: {} };
   return {
-    renderComponent: () => "",
+    renderComponent: noComponents,
     site,
     page,
     trail: [],
@@ -334,7 +335,7 @@ test("falls back to the page body when front matter gives no releases", () => {
   assert.match(
     page,
     new RegExp(
-      `<article class="${ARTICLE_CLASS}" data-pagefind-body><h1 class="changelog-title">Changelog</h1><div class="${BODY_CLASS}"><p>Hand-written notes\\.</p></div></article>`,
+      `<article class="doc ${ARTICLE_CLASS}" data-pagefind-body><div class="doc-header">.*?<h1>Changelog</h1></div><div class="${BODY_CLASS}"><p>Hand-written notes\\.</p></div></article>`,
     ),
   );
   assert.doesNotMatch(page, new RegExp(TOC_CLASS));
@@ -351,7 +352,7 @@ test("an empty or malformed releases list also falls back to the body", () => {
 
 test("the fallback skips its h1 when the body already brings one", () => {
   const page = out({}, "<h1>Changelog</h1><p>Notes.</p>", [heading(1, "Changelog")]);
-  assert.doesNotMatch(page, /<h1 class="changelog-title">/);
+  assert.doesNotMatch(page, /<h1>Changelog<\/h1><\/div>/);
   assert.match(page, new RegExp(`<div class="${BODY_CLASS}"><h1>Changelog</h1>`));
 });
 
@@ -377,7 +378,7 @@ test("escapes the page title and the version text, and keeps the id to a safe sl
     releases: [{ version: "<script>alert(1)</script>" }],
   });
   assert.doesNotMatch(page, /<script>alert/i);
-  assert.match(page, /<h1 class="changelog-title">Changelog &lt;b&gt;notes&lt;\/b&gt;<\/h1>/);
+  assert.match(page, /<h1>Changelog &lt;b&gt;notes&lt;\/b&gt;<\/h1>/);
   assert.match(page, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
   assert.match(page, /id="vscript-alert-1-script"/);
 });
@@ -451,7 +452,7 @@ const changelogCss = () => "" /* lateen-legacy removed: layouts/changelog.css */
 
 
 test("the release list styles are scoped to the changelog layout's article", () => {
-  const css = readFileSync(new URL("../../styles/src/content.css", import.meta.url), "utf8");
+  const css = readFileSync(new URL("../../styles/src/components.css", import.meta.url), "utf8");
   const scoped = [
     ".changelog .changelog-entry + .changelog-entry {",
     ".changelog .changelog-entry-version {",

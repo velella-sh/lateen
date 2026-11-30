@@ -1,3 +1,4 @@
+import { noComponents } from "../helpers/render-component.ts";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
@@ -46,7 +47,7 @@ function layoutProps(config: Partial<SiteConfig> = {}, pageOverrides: Partial<Pa
   };
   const site: Site = { config: configWith(config), pages: [page], nav, data: {}, collections: {} };
   return {
-    renderComponent: () => "",
+    renderComponent: noComponents,
     site,
     page,
     trail: [],
@@ -314,7 +315,7 @@ test("the module reads the heading a result's fragment names, and invents none",
   );
 
   const script = scriptOf(out());
-  assert.match(script, /className = "search-results-heading"/);
+  assert.match(script, /className = "search-results-path"/);
   assert.match(script, /createElement\("bdi"\)/);
   assert.match(script, /const headingText = resultHeading\(record\)/);
 });

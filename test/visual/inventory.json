@@ -7,6 +7,7 @@
     { "name": "badge", "selector": ".badge", "variants": ["note", "tip", "important", "warning", "caution"] },
     { "name": "bar-chart", "selector": "figure.bar-chart", "variants": ["horizontal", "vertical"] },
     { "name": "before-after", "selector": ".before-after" },
+    { "name": "brand-studio", "selector": "[data-studio-preview]" },
     { "name": "budget-report", "selector": "section.budget-report" },
     { "name": "callout", "selector": ".callout" },
     { "name": "abstract", "selector": "#imported-abstract + details.callout", "page": "/inventory/" },
@@ -76,6 +77,7 @@
     { "name": "performance-chart", "selector": "figure.performance-chart" },
     { "name": "preset-preview", "selector": ".preset-preview" },
     { "name": "quote", "selector": "figure.quote" },
+    { "name": "progress", "selector": ".progress-meter", "variants": ["progress-segmented"] },
     { "name": "reading-time", "selector": ".reading-time" },
     { "name": "record-history", "selector": ".record-history", "page": "/inventory/" },
     { "name": "record-table", "selector": "div.record-table-sortable" },
@@ -85,6 +87,7 @@
     { "name": "stacked-bar", "selector": "figure.stacked-bar" },
     { "name": "stale-notice", "selector": ".stale-notice", "page": "/inventory/" },
     { "name": "stat-strip", "selector": "ul.stat-strip" },
+    { "name": "state", "selector": ".state", "page": "/inventory/" },
     { "name": "status", "selector": ".status", "variants": ["positive", "caution", "negative", "neutral", "info"] },
     { "name": "status-banner", "selector": ".status-banner", "variants": ["deprecated", "experimental", "old-version"] },
     { "name": "status-legend", "selector": "ul.status-legend" },
@@ -98,6 +101,7 @@
     { "name": "terminal", "selector": ".terminal" },
     { "name": "tested-chip", "selector": ".tested-chip", "variants": ["passed", "partial", "unrun", "failed", "unavailable"] },
     { "name": "timeline", "selector": ".timeline" },
+    { "name": "tool-island", "selector": ".tool-island" },
     { "name": "trap", "selector": ".trap" },
     { "name": "trust-panel", "selector": "details.trust-panel", "variants": ["verified", "partial", "unreviewed", "unknown"] },
     { "name": "variables-form", "selector": "fieldset.variables-form" },
@@ -106,5 +110,17 @@
     { "name": "version-notice", "selector": "p" },
     { "name": "video", "selector": ".video" },
     { "name": "wcag-checklist", "selector": "section.wcag-checklist" }
+  ],
+  "exempt": [
+    { "name": "clipboard", "reason": "a script-only helper; it adds no markup of its own to a captured page" },
+    { "name": "command-palette", "reason": "opens on a keyboard shortcut and needs the search index; the states file covers it" },
+    { "name": "copy-markdown", "reason": "needs the engine's Markdown output, which the fixture does not turn on" },
+    { "name": "footnote-popover", "reason": "needs a footnote reference on the page; the states file covers the open popover" },
+    { "name": "last-updated", "reason": "needs git history, which the fixture folder does not have" },
+    { "name": "network-footer", "reason": "needs a `network` block with sibling sites, which the fixture does not name" },
+    { "name": "project-switcher", "reason": "needs a `projects` block, which the fixture does not name" },
+    { "name": "report-issue", "reason": "needs a repository link on a page; its own test covers the link" },
+    { "name": "skip-links", "reason": "renders as `.skip-link`, which the audit's pattern does not match" },
+    { "name": "trust-panel-keys", "reason": "needs signing keys in site data, which the fixture does not carry" }
   ]
 }

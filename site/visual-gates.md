@@ -29,6 +29,26 @@ CI `visual` job runs both on `ubuntu-24.04`.
 The same run checks every page for horizontal overflow, clipped text and controls smaller than 24 by
 24 CSS pixels, and fails with each finding's page, selector and matrix entry.
 
+## Two fixtures, every layout
+
+The matrix shoots two sites. The main fixture uses the graphite preset and example fonts, and holds
+the component gallery and the interaction states. The default-look fixture uses no preset and the
+bundled fonts, and shoots every layout in light and dark at three widths, plus the Persian home,
+document, API and list pages right-to-left. A test fails when a new layout has no default-look case,
+or when a theme unit renders in no captured page without a recorded reason.
+
+While the 0.2.6 redesign is under way the CI `visual` job runs in report-only mode for pixels: a
+difference is printed, summarised and uploaded as an artifact, but does not fail the job. The layout
+checks, a missing baseline and the label rule still block, and report-only mode ends when the new
+baselines are recorded.
+
+## See the change
+
+The redesign gallery at `/redesign/` (built on each deploy, so a local build has no such page) shows each layout in the last release next to the deployed commit,
+with the commit and the capture date on every page. The deploy generates it with
+`node scripts/visual-capture.ts --version <release>` and `node scripts/visual-gallery.ts`; the shots
+are not committed.
+
 ## Read a diff
 
 A pass prints one `ok` line per case. A failure prints the case and the changed share, and writes
@@ -64,7 +84,7 @@ Then commit the changed `test/visual/baselines/` images, add the `visual-change`
 request, and explain in the description what changed and why. A pull request that changes a baseline
 without the label fails the `visual` job. Record baselines on the pinned CI image rather than a
 developer machine: fonts and the rasteriser differ locally. Every image stays under 550 KiB and the
-whole folder under 22 MiB; `node --test test/visual/baselines.test.ts` checks both.
+whole folder under 32 MiB; `node --test test/visual/baselines.test.ts` checks both.
 
 ## Check your own site
 
