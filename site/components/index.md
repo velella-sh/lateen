@@ -61,6 +61,7 @@ redirect_from:
 | [Output block](./output-block/) | The result of a command, apart from the command above it. |
 | [Page status](./page-status/) | An experimental, beta, or deprecated banner from front matter. |
 | [Preset preview](./preset-preview/) | One preset of the theme in its own scoped block, with the options to copy. |
+| [Progress](./progress/) | A number, text and a bar for progress, from a value, from data, or in several segments. |
 | [Reading time](./reading-time/) | A chip under the title with the page's reading time and word count. |
 | [Record history](./record-history/) | A record's own change events, newest first, with old and new values. |
 | [Report issue](./report-issue/) | A prefilled link that opens an issue for the current page. |

@@ -330,6 +330,12 @@ A page outside the default version states its version and links to the equivalen
 
 ::quote{text="اقتباس بلا إسناد يبقى كتلة اقتباس عادية."}
 
+## progress
+
+::progress{value=6 max=10 label="الصفحات المنقولة"}
+
+::progress{label="جاهزية الإصدار" max=10 segments='[{"label":"تم","value":4,"status":"done"},{"label":"قيد المراجعة","value":2,"status":"review"},{"label":"متأخر","value":1,"status":"late"},{"label":"قيد الانتظار","value":2,"status":"pending"}]'}
+
 ## reading-time
 
 ::reading-time{minutes=3 words=600 showWords}
