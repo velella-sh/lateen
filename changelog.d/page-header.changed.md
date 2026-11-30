@@ -1,0 +1,1 @@
+Page header: the breadcrumb, page tools, title, description and facts sit on one header grid with a larger title, a muted description, a quieter tools row and facts, and one divider above the body (#1304).

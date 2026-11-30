@@ -166,6 +166,8 @@ function normalize(text: string): { head: string; body: string } {
   for (const difference of INTENDED) {
     for (const element of [...document.querySelectorAll(difference.selector)]) element.remove();
   }
+  // The shared article header wraps its pieces in one grid element.
+  for (const element of [...document.querySelectorAll(".doc-header")]) element.replaceWith(...element.childNodes);
   // The shared article header places the breadcrumb and page tools together.
   for (const element of [...document.querySelectorAll(".doc-context")]) element.replaceWith(...element.childNodes);
   // The document metadata group changes only the wrapper, not the trust, freshness, or reading-time content.

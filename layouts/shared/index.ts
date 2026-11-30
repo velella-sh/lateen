@@ -70,7 +70,9 @@ function descriptionOf(page: LayoutProps["page"]): string | null {
 export function articleHeader(props: LayoutProps, options: ArticleHeaderOptions = {}): ComponentChildren {
   const title = options.title === undefined ? props.page.title : options.title;
   const description = options.description === undefined ? descriptionOf(props.page) : options.description;
-  return [
+  return h(
+    "div",
+    { class: "doc-header" },
     options.tools === undefined
       ? (breadcrumb(props) as ComponentChildren)
       : h("div", { class: "doc-context" }, breadcrumb(props) as ComponentChildren, options.tools),
@@ -78,7 +80,7 @@ export function articleHeader(props: LayoutProps, options: ArticleHeaderOptions 
     title === null || titleFromBody(props) ? null : h("h1", null, title),
     description === null ? null : h("p", { class: "doc-description dek" }, description),
     options.meta === undefined ? null : h("div", { class: "doc-meta" }, options.meta),
-  ];
+  );
 }
 
 /** The columns and base overrides a layout fills in the shared shell. */
