@@ -167,12 +167,29 @@
     background: var(--color-brand-subtle);
     color: var(--color-text);
   }
+  /* The prose tabs sit on their frame: the selected tab joins the panel under it, so the strip and
+     the panel read as one object. Code tabs keep their own strip over the code frame. */
+  :is(.tabs, .os-tabs) > [role="tablist"] {
+    gap: var(--space-1);
+    padding-inline: var(--space-2);
+    border-block-end: 0;
+  }
+  :is(.tabs, .os-tabs) > [role="tablist"] > [role="tab"] {
+    position: relative;
+    margin-block-end: -1px;
+    border: 1px solid transparent;
+    border-block-end: 0;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+  }
+  :is(.tabs, .os-tabs) > [role="tablist"] > [aria-selected="true"] {
+    border-color: var(--color-border);
+    background: var(--color-surface-card);
+    box-shadow: inset 0 2px 0 var(--color-brand);
+  }
   :is(.tabs, .os-tabs) > [role="tabpanel"] {
     padding: var(--space-3) var(--space-4);
     border: 1px solid var(--color-border);
-    border-block-start: 0;
-    border-end-start-radius: var(--radius-lg);
-    border-end-end-radius: var(--radius-lg);
+    border-radius: var(--radius-lg);
     background: var(--color-surface-card);
   }
   :is(.tabs, .os-tabs) > [role="tabpanel"] > :is(.tabs-title, .os-tabs-title) {
@@ -243,6 +260,8 @@
     flex: none;
     position: relative;
   }
+  /* Steps: the number sits in a brand circle and a hairline runs down to the next one, so the
+     sequence reads as a path. The word of the label ("Step") stays for screen readers only. */
   .steps {
     margin-block: var(--space-6);
   }
@@ -253,31 +272,55 @@
   }
   .steps > ol {
     display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
-    column-gap: var(--space-3);
-    row-gap: var(--space-6);
+    grid-template-columns: 2rem minmax(0, 1fr);
+    column-gap: var(--space-4);
     margin: 0;
     padding: 0;
+    list-style: none;
   }
   .steps > ol > .step {
+    position: relative;
     display: grid;
     grid-template-columns: subgrid;
     grid-column: 1 / -1;
     align-items: start;
     margin: 0;
+    padding-block-end: var(--space-6);
+  }
+  .steps > ol > .step:last-child {
+    padding-block-end: 0;
+  }
+  .steps > ol > .step:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    inset-block: 2.5rem 0.5rem;
+    inset-inline-start: calc(1rem - 0.5px);
+    inline-size: 1px;
+    background: var(--color-border);
   }
   .step-number {
-    @apply relative inline-flex items-center rounded-full font-bold;
-    font-size: var(--type-size-xs);
-    line-height: var(--type-leading-ui);
-    justify-self: start;
-    min-block-size: var(--space-6);
-    padding-inline: var(--space-2);
-    background: var(--color-surface);
-    color: var(--color-text);
+    display: grid;
+    place-items: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    border-radius: 50%;
+    background: var(--color-brand);
+    color: var(--color-on-brand);
+    font-size: var(--type-size-sm);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
     line-height: var(--type-leading-ui);
   }
+  .step-word {
+    @apply sr-only;
+  }
+  .step[data-done] > .step-number {
+    background: var(--status-positive-bg);
+    box-shadow: inset 0 0 0 1px var(--status-positive-border);
+    color: var(--status-positive-fg);
+  }
   .step-content {
+    padding-block-start: 0.3125rem;
     line-height: var(--type-leading-ui);
     overflow-wrap: anywhere;
   }
@@ -293,33 +336,33 @@
   .step-content > :last-child {
     margin-block-end: 0;
   }
-  .step-number:has(.step-tick) {
-    padding-inline-end: var(--space-6);
-  }
-  .step-number:has(:focus-visible) {
-    outline: 3px solid var(--state-focus-ring);
-    outline-offset: 2px;
-  }
+  /* The optional tick is a real checkbox at the end of the row, outside the number. */
   .step-tick {
     position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: end;
-    padding-inline-end: var(--space-2);
+    inset-block-start: 0.25rem;
+    inset-inline-end: 0;
+    display: grid;
+    place-items: center;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-card);
+    color: var(--color-text);
     cursor: pointer;
   }
-  .step-tick::after {
-    content: "";
-    inline-size: 0.625rem;
-    block-size: 0.625rem;
-    border: 1px solid;
-    border-radius: 2px;
+  .step-tick:has(:checked) {
+    border-color: var(--status-positive-border);
+    background: var(--status-positive-bg);
+    color: var(--status-positive-fg);
   }
   .step-tick:has(:checked)::after {
-    block-size: 0.375rem;
+    content: "";
+    inline-size: 0.625rem;
+    block-size: 0.3125rem;
+    margin-block-start: -0.125rem;
+    border: solid currentcolor;
     border-width: 0 0 2px 2px;
-    border-radius: 0;
     rotate: -45deg;
   }
   .step-tick input {
@@ -327,8 +370,12 @@
     inset: 0;
     inline-size: 100%;
     block-size: 100%;
+    margin: 0;
     cursor: inherit;
     opacity: 0;
+  }
+  .step:has(> .step-tick) > .step-content {
+    padding-inline-end: var(--space-8);
   }
   /* A step ending in a nested list of links offers each one as a next path. */
   .step-content > ul {
@@ -364,12 +411,25 @@
   }
   .key-value {
     display: grid;
-    grid-template-columns: 7rem 1fr;
-    gap: 0.4rem 0.75rem;
-    margin-top: 0.65rem;
+    grid-template-columns: minmax(6rem, 9rem) minmax(0, 1fr);
+    margin-block: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-card);
     font-size: var(--type-size-sm);
+    overflow: clip;
+  }
+  .key-value > :is(.key-value-key, .key-value-value) {
+    padding: var(--space-2) var(--space-4);
+    border-block-start: 1px solid var(--color-border);
+    overflow-wrap: anywhere;
+  }
+  .key-value > :nth-child(-n + 2) {
+    border-block-start: 0;
   }
   .key-value-key {
+    margin: 0;
+    background: var(--color-surface);
     color: var(--color-muted);
   }
   .key-value-value {
@@ -495,26 +555,61 @@
     cursor: pointer;
     color: var(--color-muted);
   }
-  .details,
-  details.soft {
-    background: color-mix(in srgb, var(--color-canvas) 80%, transparent);
-    border-radius: 0.75rem;
-    padding: 0.5rem 0.75rem;
+  /* Details and FAQ: an accordion row. The frame comes from the surface recipe in primitives.css;
+     the summary is the whole header, with a chevron that turns when the row is open. */
+  :is(.details, details.soft) {
+    margin-block: var(--space-3);
+    padding: 0;
+    overflow: clip;
   }
   :is(.details, details.soft) > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    min-block-size: 2.75rem;
+    padding: var(--space-2) var(--space-4);
     cursor: pointer;
     font-weight: 600;
+    list-style: none;
+  }
+  :is(.details, details.soft) > summary::-webkit-details-marker {
+    display: none;
+  }
+  :is(.details, details.soft) > summary::after {
+    content: "";
+    flex: none;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border: solid var(--color-muted);
+    border-width: 0 2px 2px 0;
+    rotate: 45deg;
+    translate: 0 -0.125rem;
+    transition: rotate 150ms ease-out;
+  }
+  :is(.details, details.soft)[open] > summary::after {
+    rotate: -135deg;
+    translate: 0 0.125rem;
+  }
+  @media (hover: hover) {
+    :is(.details, details.soft) > summary:hover {
+      background: var(--color-surface);
+    }
+  }
+  :is(.details, details.soft)[open] > summary {
+    border-block-end: 1px solid var(--color-border);
+  }
+  :is(.details, details.soft) > :not(summary) {
+    padding-inline: var(--space-4);
+  }
+  :is(.details, details.soft) > :not(summary):last-child {
+    padding-block-end: var(--space-3);
+  }
+  .details-body > :first-child {
+    margin-block-start: var(--space-3);
   }
   :is(.details, details.soft, .code-details) > summary {
     border-radius: var(--radius-sm);
-  }
-  :is(.details, details.soft, .code-details) > summary:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-  :is(.details, details.soft, .code-details)[open] > summary,
-  :is(.details, details.soft, .code-details) > summary::marker {
-    color: var(--color-link);
   }
   .details-body > :last-child {
     margin-block-end: 0;
@@ -697,6 +792,12 @@
     text-decoration: none;
   }
   .tested-chip[data-tested-link]:hover,
+  /* The one global focus ring; component rings in primitives.css refine it. */
+  :focus-visible {
+    outline: 3px solid var(--state-focus-ring);
+    outline-offset: 3px;
+  }
+
   .tested-chip[data-tested-link]:focus-visible {
     text-decoration: underline;
   }
@@ -755,9 +856,6 @@
   }
   .tags {
     @apply list-none m-0 p-0;
-  }
-  .tags li {
-    display: contents;
   }
   .pills {
     display: flex;
@@ -988,5 +1086,59 @@
     align-items: center;
     gap: var(--space-2);
     min-block-size: 1.5rem;
+  }
+  /* Status banners share one shape (the surface recipe in primitives.css): an icon, the status as a
+     bold label, one line of guidance, then the version and the replacement on a second line. The
+     tone only changes the wash and the icon colour, so the label and icon carry the meaning. */
+  .status-banner {
+    --banner-color: var(--status-info-border);
+    --banner-fg: var(--status-info-fg);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-3);
+    margin-block: var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border-color: color-mix(in srgb, var(--banner-color) 45%, var(--color-border));
+    background: color-mix(in srgb, var(--banner-color) 8%, var(--color-surface-card));
+    font-size: var(--type-size-sm);
+    line-height: var(--type-leading-ui);
+  }
+  .status-banner[data-severity="critical"] {
+    --banner-color: var(--status-negative-border);
+    --banner-fg: var(--status-negative-fg);
+  }
+  .status-banner[data-severity="warning"] {
+    --banner-color: var(--status-caution-border);
+    --banner-fg: var(--status-caution-fg);
+  }
+  .status-banner-icon {
+    @apply size-5 shrink-0;
+    color: var(--banner-fg);
+  }
+  .status-banner-label {
+    color: var(--banner-fg);
+    font-weight: 700;
+  }
+  .status-banner-hint {
+    flex: 1 1 14rem;
+    margin: 0;
+    color: var(--color-text);
+  }
+  :is(.status-banner-version, .status-banner-replacement) {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-1);
+    color: var(--color-muted);
+  }
+  .status-banner-version-value {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+  .status-banner-replacement-target {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
 }

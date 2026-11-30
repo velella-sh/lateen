@@ -282,13 +282,7 @@
     color: inherit;
     font-size: var(--type-size-xs);
     opacity: 0.75;
-  }
-  .mobile-selector-summary:focus-visible,
-  .mobile-selector-link:focus-visible {
-    outline: 2px solid var(--state-focus-ring);
-    outline-offset: 2px;
-  }
-  @media (width < 768px) {
+  }@media (width < 768px) {
     /* The drawer carries the three selectors below this width, so the header does not repeat them.
        A page that runs no script has no drawer, so there the header keeps them. */
     :root[data-js] .site-header :is(.project-switcher, .language-switcher, .version-switcher) {
@@ -386,12 +380,7 @@
     color: var(--color-text);
     font-weight: 600;
     cursor: pointer;
-  }
-  .drawer-theme:focus-visible {
-    outline: 2px solid var(--state-focus-ring);
-    outline-offset: 2px;
-  }
-  .drawer-theme svg {
+  }.drawer-theme svg {
     inline-size: 1.05rem;
     block-size: 1.05rem;
   }
@@ -582,13 +571,7 @@
   .language-switcher-menu[open] > summary {
     background: var(--color-surface);
     color: var(--color-text);
-  }
-  .language-switcher-menu > summary:focus-visible,
-  .language-switcher-link:focus-visible {
-    outline: 2px solid var(--state-focus-ring);
-    outline-offset: 2px;
-  }
-  .language-switcher-icon,
+  }.language-switcher-icon,
   .language-switcher-chevron {
     inline-size: 1rem;
     block-size: 1rem;

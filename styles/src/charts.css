@@ -165,20 +165,7 @@
   .bar-chart-link {
     cursor: pointer;
     text-decoration: none;
-  }
-
-  .bar-chart-link:hover .bar-chart-bar,
-  .bar-chart-link:focus-visible .bar-chart-bar {
-    stroke: var(--color-text);
-    stroke-width: 2;
-  }
-
-  .bar-chart-link:focus-visible {
-    outline: 2px solid var(--color-focus);
-    outline-offset: 2px;
-  }
-
-  /* A reference line is dashed in two alternating dash lengths, so two lines stay apart without colour. */
+  }/* A reference line is dashed in two alternating dash lengths, so two lines stay apart without colour. */
   .bar-chart-reference,
   .line-chart-reference {
     stroke: var(--color-text);

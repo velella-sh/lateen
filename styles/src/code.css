@@ -178,13 +178,7 @@
 
   :is(.code-copy, .terminal-copy)[aria-pressed="true"] {
     border-color: currentColor;
-  }
-
-  :is(.code-copy, .terminal-copy):focus-visible {
-    outline-offset: -3px;
-  }
-
-  :is(.code-copy-status, .terminal-status, .copy-status-size) {
+  }:is(.code-copy-status, .terminal-status, .copy-status-size) {
     grid-area: 1 / 1;
     min-inline-size: 0;
     font-weight: 600;
@@ -390,13 +384,7 @@
   .file-tree-item.is-highlighted > .file-tree-row {
     background: color-mix(in srgb, var(--color-link) 11%, transparent);
     font-weight: 600;
-  }
-
-  .file-tree-item:focus-visible {
-    outline-offset: -2px;
-  }
-
-  .file-tree-icon {
+  }.file-tree-icon {
     @apply size-4 shrink-0;
     color: var(--color-muted);
   }
