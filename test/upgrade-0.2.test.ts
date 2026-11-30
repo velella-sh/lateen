@@ -31,6 +31,7 @@ const INTENDED = [
   { selector: ".ask-agent", reason: "The ask-your-agent panel is new in 0.2.3." },
   { selector: ".steps", reason: "Steps number each item and keep a progress state in 0.2.3." },
   { selector: ".output-block", reason: "Output blocks share the code highlighter's markup in 0.2.3." },
+  { selector: ".endpoint-copy,.endpoint-copy-status", reason: "0.2.3 adds a copy button to every endpoint line." },
   { selector: ".terminal", reason: "Terminal bodies share the code block markup in 0.2.3." },
   { selector: ".tested-chip", reason: "0.2.3 links the tested chip to the page's trust panel." },
   { selector: ".shortcuts-open,.shortcuts", reason: "The shortcuts dialog and character shortcuts were removed." },
@@ -170,6 +171,8 @@ function normalize(text: string): { head: string; body: string } {
   for (const element of [...document.querySelectorAll(".doc-header")]) element.replaceWith(...element.childNodes);
   // The shared article header places the breadcrumb and page tools together.
   for (const element of [...document.querySelectorAll(".doc-context")]) element.replaceWith(...element.childNodes);
+  // Endpoint parameter details wrap each term and its description in one pair element.
+  for (const element of [...document.querySelectorAll(".endpoint-param-pair")]) element.replaceWith(...element.childNodes);
   // The document metadata group changes only the wrapper, not the trust, freshness, or reading-time content.
   for (const element of [...document.querySelectorAll(".doc-meta")]) element.replaceWith(...element.childNodes);
   // A Markdown permalink adds an accessible text wrapper. Keep the original heading and its text.

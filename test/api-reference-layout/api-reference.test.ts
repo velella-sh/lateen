@@ -39,9 +39,9 @@ test("the parameters table has one row per parameter, with location, name, type,
   const page = render(operationPage(fullOperation));
   assert.match(page, /<caption class="api-reference-caption">Parameters<\/caption>/);
   assert.match(page, /<th scope="col">In<\/th><th scope="col">Name<\/th><th scope="col">Type<\/th><th scope="col">Required<\/th><th scope="col">Description<\/th>/);
-  assert.match(page, /<td><code dir="ltr">query<\/code><\/td><td><code dir="ltr">expand<\/code><\/td><td><code dir="ltr">string<\/code><\/td><td>No<\/td>/);
+  assert.match(page, /<td data-label="In"><code dir="ltr">query<\/code><\/td><td data-label="Name"><code dir="ltr">expand<\/code><\/td><td data-label="Type"><code dir="ltr">string<\/code><\/td><td data-label="Required">No<\/td>/);
   assert.match(page, /Related records to include\./);
-  assert.match(page, /<td><code dir="ltr">path<\/code><\/td><td><code dir="ltr">id<\/code> <span class="api-reference-flag api-reference-flag-caution">Deprecated<\/span><\/td><td><code dir="ltr">string \(uuid\)<\/code><\/td><td>Yes<\/td>/);
+  assert.match(page, /<td data-label="In"><code dir="ltr">path<\/code><\/td><td data-label="Name"><code dir="ltr">id<\/code> <span class="api-reference-flag api-reference-flag-caution">Deprecated<\/span><\/td><td data-label="Type"><code dir="ltr">string \(uuid\)<\/code><\/td><td data-label="Required">Yes<\/td>/);
   assert.match(page, /<code dir="ltr">sample<\/code>: <code dir="ltr">w_123<\/code>/);
 });
 
