@@ -55,8 +55,9 @@ are not committed.
 repository with this checkout's theme. It shoots the home page and a few key pages in light and dark at
 desktop and mobile widths, runs the overflow, clipped-text, small-target, measure and unstyled-element
 checks, and runs the site policy check on the source. The shots become `/redesign/family/`, and the
-findings are written to `family-review.md` and `family-review.json`. A site that needs its own steps
-before the build is reported with the engine's error. The script's issues option opens a theme issue for each layout
+findings are written to `family-review.md` and `family-review.json`. A site that generates data before its build is prepared by replaying the `run` steps of its own
+Pages workflow in a temporary checkout; a build that exits with errors but still writes pages is shot,
+and its errors go in the report. The script's issues option opens a theme issue for each layout
 finding; nothing is ever pushed to a family repository.
 
 ## Read a diff

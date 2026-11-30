@@ -22,6 +22,7 @@ import type { Page } from "playwright";
 import { checkSitePolicy, findUnstyled, launchChromium, newVisualContext, startServer, capture, type PolicyFinding, type Theme } from "../visual/index.ts";
 import { checkPage, formatFinding, type PageFinding } from "./visual-checks.ts";
 import { convertToWebp } from "./visual-gallery.ts";
+import { prepareSite } from "./family-prepare.ts";
 import { withCleanup } from "./runner-cleanup.ts";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
@@ -125,6 +126,8 @@ export interface SiteResult {
   readonly site: FamilySite;
   /** Why the site could not be built or shot; absent when it was. */
   readonly failure?: string;
+  /** The engine's errors when the build exited with errors but still wrote the site; the pages were shot anyway. */
+  readonly buildErrors?: string;
   readonly shots: readonly Shot[];
   readonly layout: readonly PageFinding[];
   readonly unstyled: readonly { readonly page: string; readonly entry: string; readonly rule: string; readonly selector: string }[];
@@ -180,7 +183,8 @@ export function reportMarkdown(results: readonly SiteResult[], commit: string, d
       ...r.unstyled.map((f) => `${f.page} [${f.entry}] ${f.rule} ${f.selector}`),
       ...r.policy.map((f) => `policy ${f.rule} ${f.file}${f.line === undefined ? "" : `:${f.line}`}: ${f.message}`),
     ];
-    if (all.length === 0 && r.failure === undefined) lines.push("No findings.", "");
+    if (r.buildErrors !== undefined) lines.push(`The site's own build exits with errors, so it was shot as written: ${r.buildErrors}`, "");
+    if (all.length === 0 && r.failure === undefined && r.buildErrors === undefined) lines.push("No findings.", "");
     else for (const line of [...new Set(all)]) lines.push(`- ${line}`);
   }
   return `${lines.join("\n")}\n`;
@@ -226,13 +230,13 @@ function run(command: string, args: string[], cwd?: string): string {
 }
 
 /** Clones a public repository, shallow and read-only, and returns the folder of its site. */
-function fetchSite(site: FamilySite, work: string): string {
-  if (site.own) return resolve(ROOT, "site");
+function fetchSite(site: FamilySite, work: string): { repo: string; folder: string } {
+  if (site.own) return { repo: ROOT, folder: resolve(ROOT, "site") };
   const repo = join(work, site.id);
   run("git", ["clone", "--depth", "1", "--quiet", `https://github.com/${site.repository}.git`, repo]);
   const found = findSiteFolder(repo);
   if (found === undefined) throw new Error(`no mizzen.yml in ${SITE_FOLDERS.join(", ")}`);
-  return found;
+  return { repo, folder: found };
 }
 
 /** The lines of a failed build that name an error, such as `data.source-missing  Collection ...`, first three. */
@@ -241,26 +245,34 @@ export function buildErrors(output: string): string {
   return (lines.length === 0 ? output.trim().split("\n").slice(-3) : lines.slice(0, 3)).map((line) => line.trim().replace(/^\S+:\d+(?::\d+)?\s+/, "")).join(" | ");
 }
 
-/** Builds the site with this checkout's theme. The build may need steps the site runs itself; then it fails and says why. */
-function buildSite(folder: string, id: string, work: string): string {
+/**
+ * Builds the site with this checkout's theme. A build that exits with errors but still writes pages (the engine
+ * does) is reviewed, with its errors kept; one that writes no home page fails.
+ */
+function buildSite(folder: string, id: string, work: string, env: Record<string, string>): { out: string; errors?: string } {
   const out = join(work, `${id}-out`);
-  const build = spawnSync(join(ROOT, "node_modules/.bin/mizzen"), ["build", folder, "--theme", ROOT, "--out", out], { encoding: "utf8" });
+  const build = spawnSync(join(ROOT, "node_modules/.bin/mizzen"), ["build", folder, "--theme", ROOT, "--out", out], { encoding: "utf8", env: { ...process.env, ...env } });
   if (build.error !== undefined) throw build.error;
-  if (build.status !== 0) throw new Error(`the site does not build with the generic command: ${buildErrors(`${build.stdout}\n${build.stderr}`)}`);
-  return out;
+  if (build.status === 0) return { out };
+  const errors = buildErrors(`${build.stdout}\n${build.stderr}`);
+  if (!existsSync(join(out, "index.html"))) throw new Error(`the site does not build with the generic command: ${errors}`);
+  return { out, errors };
 }
 
 async function reviewSite(site: FamilySite, work: string, shots: string): Promise<SiteResult> {
   let folder: string;
+  let repo: string;
   try {
-    folder = fetchSite(site, work);
+    ({ repo, folder } = fetchSite(site, work));
   } catch (error) {
     return { site, failure: (error as Error).message.split("\n")[0] as string, shots: [], layout: [], unstyled: [], policy: [] };
   }
   const policy = site.own ? [] : checkSitePolicy(folder).findings;
   let out: string;
+  let errors: string | undefined;
   try {
-    out = buildSite(folder, site.id, work);
+    const env = site.own ? {} : prepareSite(repo, join(work, `${site.id}-prepare`), { sha: "0".repeat(40), token: run("gh", ["auth", "token"]).trim() }).env;
+    ({ out, errors } = buildSite(folder, site.id, work, env));
   } catch (error) {
     return { site, failure: (error as Error).message.split("\n")[0] as string, shots: [], layout: [], unstyled: [], policy };
   }
@@ -298,7 +310,7 @@ async function reviewSite(site: FamilySite, work: string, shots: string): Promis
     }
   });
   const failure = taken.length === 0 ? `no page of ${site.base} could be shot` : undefined;
-  return { site, ...(failure === undefined ? {} : { failure }), shots: taken, layout, unstyled, policy };
+  return { site, ...(failure === undefined ? {} : { failure }), ...(errors === undefined ? {} : { buildErrors: errors }), shots: taken, layout, unstyled, policy };
 }
 
 export interface ReviewOptions {
