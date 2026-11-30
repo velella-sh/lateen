@@ -102,9 +102,8 @@ function classify(dir: string, name: string): Reason {
   return /\bdirective\b|::[a-z]/.test(source) ? "directive only" : "needs data";
 }
 
-/** Every component and chrome unit that no captured page of the built fixture at `build` renders. */
-export function findUnrendered(build: string): Unrendered[] {
-  const captured = capturedPaths();
+/** Every component and chrome unit that no captured page of the built fixture at `build` renders; `captured` names the pages that count. */
+export function findUnrendered(build: string, captured: ReadonlySet<string> = capturedPaths()): Unrendered[] {
   const docs = new Map<string, Document>();
   const doc = (path: string): Document | null => {
     const file = pageFile(build, path);

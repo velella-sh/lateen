@@ -57,6 +57,40 @@ Shots are deterministic by construction:
   hidden, and no hover or focus unless the case is an interaction state (#502).
 - Full-page shots, capped at 4000 px of height; a taller page is cropped and the case says so.
 
+## Two fixtures
+
+The matrix shoots two sites, and a case names the one it uses (`"fixture": "default"` selects the second).
+
+| Fixture | Config | Look | Why |
+| --- | --- | --- | --- |
+| main | `test/visual/fixtures/mizzen.yml` | The graphite preset and the example fonts | The gallery and the interaction states, stable under a deliberate brand |
+| default look | `test/visual/fixtures/default/mizzen.yml`, built under `/default-look` | No preset and no font override: the bundled Manrope and Vazirmatn | What a site gets with no styling work, one case per layout |
+
+The default-look fixture also turns on what the layouts need: the blog and its archive, the API
+reference from `openapi.json`, an embedded view of the books collection, the English language, the
+repository link and the announcement bar. The drift evidence in `_data/drift.json` is keyed by exact
+URL, so the build rewrites its keys under `/default-look`.
+
+Every layout of the theme (each file under `layouts/` except `base.ts`, and the blog) has a
+default-look case in both themes at three widths; `test/visual/matrix.test.ts` fails when a new
+layout has none. The right-to-left cases are the Persian home, document, API and list pages. The
+API reference has no Persian case: the engine's API reference is single-language.
+
+A unit that no captured page renders must be listed under `exempt` in `test/visual/inventory.json`
+with the reason (for example, the footer needs a `network` block). `test/visual/inventory.test.ts`
+builds the default look and fails when an unrendered unit is not exempt, or an exempt one renders.
+
+## The public gallery
+
+`/redesign/` on the docs site shows every default-look layout in the last release next to the
+deployed commit. The deploy builds both with `scripts/visual-capture.ts` (`--version 0.2.5` fetches
+that release's npm tarball and nothing else; `--version current` is the checkout), then
+`scripts/visual-gallery.ts` converts the shots to WebP no wider than 800 px and writes the pages. The
+pages and images are generated on each deploy and never committed (`site/redesign.md` and
+`site/redesign/` are in `.gitignore`). Theme, width and direction are plain links, one page per
+combination, so the gallery works without a script. Each page states the commit and the capture date.
+Each page asks the engine for a share card (`social: redesign`). The script writes the template `_templates/social/redesign.svg` (the page title, the home page in the release and in the commit, side by side) and Mizzen 0.2.8 draws it from the theme-independent template; the theme renders nothing. The font is the shipped Source Sans 3, set bold, in `site/fonts/social/`. The step is `continue-on-error`: a failed capture drops the gallery, not the deploy.
+
 ## Report-only pixels during the redesign
 
 While the 0.2.6 redesign is under way, the visual job sets `VISUAL_PIXELS=report`. A pixel

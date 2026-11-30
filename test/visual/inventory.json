@@ -110,5 +110,17 @@
     { "name": "version-notice", "selector": "p" },
     { "name": "video", "selector": ".video" },
     { "name": "wcag-checklist", "selector": "section.wcag-checklist" }
+  ],
+  "exempt": [
+    { "name": "clipboard", "reason": "a script-only helper; it adds no markup of its own to a captured page" },
+    { "name": "command-palette", "reason": "opens on a keyboard shortcut and needs the search index; the states file covers it" },
+    { "name": "copy-markdown", "reason": "needs the engine's Markdown output, which the fixture does not turn on" },
+    { "name": "footnote-popover", "reason": "needs a footnote reference on the page; the states file covers the open popover" },
+    { "name": "last-updated", "reason": "needs git history, which the fixture folder does not have" },
+    { "name": "network-footer", "reason": "needs a `network` block with sibling sites, which the fixture does not name" },
+    { "name": "project-switcher", "reason": "needs a `projects` block, which the fixture does not name" },
+    { "name": "report-issue", "reason": "needs a repository link on a page; its own test covers the link" },
+    { "name": "skip-links", "reason": "renders as `.skip-link`, which the audit's pattern does not match" },
+    { "name": "trust-panel-keys", "reason": "needs signing keys in site data, which the fixture does not carry" }
   ]
 }

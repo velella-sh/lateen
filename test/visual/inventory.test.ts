@@ -138,3 +138,16 @@ test("the component fixtures keep their no-JS state and print contract", () => {
 
   assert.deepEqual(errors, [], errors.join("\n"));
 });
+
+test("every unit the default look never renders is exempt with a reason, and no exempt unit renders", async () => {
+  const { findUnrendered } = await import("../../scripts/design-audit.ts");
+  const { loadMatrix } = await import("../../visual/index.ts");
+  const out = tempDir("visual-inventory-default-");
+  buildFixture(out, undefined, "default");
+  const matrix = loadMatrix();
+  const paths = new Set([...matrix.layouts, ...matrix.gallery.pages].map((target) => target.path));
+  const missing = findUnrendered(out, paths).map((entry) => entry.unit).sort();
+  const { exempt } = JSON.parse(readFileSync(join(ROOT, "test/visual/inventory.json"), "utf8")) as { exempt: { name: string; reason: string }[] };
+  assert.ok(exempt.every((entry) => entry.reason.length > 20), "each exemption says why");
+  assert.deepEqual(missing, exempt.map((entry) => entry.name).sort());
+});

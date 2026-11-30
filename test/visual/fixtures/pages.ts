@@ -5,7 +5,26 @@ import { readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 export type FixtureLang = "en" | "fa" | "ar";
-export type FixtureLayout = "api" | "changelog" | "doc" | "home" | "not-found" | "search-results" | "tutorial" | "versions";
+export type FixtureLayout =
+  | "api"
+  | "api-reference"
+  | "api-reference-index"
+  | "blog"
+  | "changelog"
+  | "doc"
+  | "embedded"
+  | "gallery"
+  | "guide"
+  | "guide-index"
+  | "home"
+  | "list"
+  | "not-found"
+  | "post"
+  | "quickstart"
+  | "record"
+  | "search-results"
+  | "tutorial"
+  | "versions";
 
 export interface FixturePage {
   readonly name: string;
@@ -61,6 +80,43 @@ export const PAGES: readonly FixturePage[] = [
     lang: l.lang,
   })),
 ];
+
+/**
+ * A page the default-look fixture builds with no source file of its own: the engine writes it from a
+ * collection, a view, the blog or the OpenAPI source. The screenshot matrix shoots these too.
+ */
+export interface GeneratedPage {
+  readonly name: string;
+  readonly path: string;
+  readonly layout: FixtureLayout;
+  readonly lang: FixtureLang;
+}
+
+export const GENERATED_PAGES: readonly GeneratedPage[] = [
+  { name: "book record", path: "/books/a/", layout: "record", lang: "en" },
+  { name: "book embedded", path: "/books/a/embed/", layout: "embedded", lang: "en" },
+  { name: "blog archive", path: "/blog/archive/", layout: "blog", lang: "en" },
+  { name: "blog post", path: "/blog/newer/", layout: "post", lang: "en" },
+  { name: "api reference index", path: "/reference/", layout: "api-reference-index", lang: "en" },
+  { name: "api reference operation", path: "/reference/createWidget/", layout: "api-reference", lang: "en" },
+];
+
+/** The pages that exist only in the default-look fixture, from files: see `stageLayoutPages` in build.ts. */
+export const LAYOUT_PAGES: readonly FixturePage[] = [
+  { name: "books", path: "/books/", file: "books.md", from: "accessibility", layout: "list", lang: "en" },
+  { name: "books fa", path: "/fa/books/", file: "fa/books.md", from: "accessibility", layout: "list", lang: "fa" },
+  { name: "book gallery", path: "/gallery-layout/", file: "gallery-layout.md", from: "accessibility", layout: "gallery", lang: "en" },
+  { name: "guide", path: "/guide/install/", file: "guide/install.md", from: "accessibility", layout: "guide", lang: "en" },
+  { name: "guide index", path: "/guides/", file: "guide-index.md", from: "gallery", layout: "guide-index", lang: "en" },
+  { name: "books paged", path: "/books-paged/", file: "paginated-list.md", from: "gallery", layout: "list", lang: "en" },
+  { name: "inventory", path: "/inventory/", file: "inventory.md", from: "gallery", layout: "doc", lang: "en" },
+  { name: "quickstart", path: "/quickstart/", file: "quickstart.md", from: "gallery", layout: "quickstart", lang: "en" },
+  { name: "data time", path: "/data-time/", file: "data-time.md", from: "accessibility", layout: "list", lang: "en" },
+  { name: "collection api", path: "/collection-api/", file: "collection-api.md", from: "gallery", layout: "doc", lang: "en" },
+];
+
+/** Every page a matrix entry may name: the fixture's own and the default-look fixture's. */
+export const ALL_PAGES: readonly (FixturePage | GeneratedPage)[] = [...PAGES, ...LAYOUT_PAGES, ...GENERATED_PAGES];
 
 /** The gallery pages, one per language. */
 export const GALLERY_PAGES: readonly FixturePage[] = PAGES.filter((p) => p.from === "gallery");

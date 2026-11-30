@@ -3,6 +3,9 @@ title: Lateen
 description: A docs theme for people and agents, built on Mizzen.
 lang: en
 url: https://velella.sh
+social:
+  # No default template: only a page that names one gets a card. The font is the shipped Source Sans 3, set bold.
+  fonts: [fonts/social/source-sans-3-bold.ttf]
 base: /lateen
 network:
   source: https://velella.sh/network.json

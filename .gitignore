@@ -10,3 +10,6 @@ styles/generated.css
 test/acceptance/out/
 test/visual/out/
 test/smoke/out/
+site/redesign.md
+site/redesign/
+site/_templates/social/redesign.svg
