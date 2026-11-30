@@ -74,7 +74,7 @@ export function totalsOf(report: unknown): { javascript: number; css: number } {
 
 /** The table on `site/reports.md`, rebuilt from the index; an empty archive says so in the table itself. */
 export function tableOf(releases: readonly ReleaseEntry[]): string {
-  const rows = ["| Version | Reports | JavaScript gzip | CSS gzip | Change |", "| --- | --- | --- | --- | --- |"];
+  const rows = ["| Version | Reports | JavaScript gzip | CSS gzip | Change |", "| --- | --- | ---: | ---: | --- |"];
   if (releases.length === 0) {
     rows.push("| — | No release is stored yet. | | | |");
     return rows.join("\n");
