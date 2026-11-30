@@ -9,20 +9,43 @@ url: https://example.com
 asOf: 2026-06-01
 base: /default-look
 languages:
+  - code: en
+    name: English
+    prefix: ""
   - code: fa
     name: فارسی
     prefix: /fa
   - code: ar
     name: العربية
     prefix: /ar
+repository:
+  url: https://github.com/example/example-site
+  branch: main
 navigation: _data/navigation.yml
 search: false
+# The blog and the API reference are engine features: their pages come from `posts/` and `openapi.json`,
+# which build.ts links from the blog and API reference fixtures, so the layouts they use are shot too.
+blog:
+  posts: posts
+  route: blog
+  archive: archive
+  authors: true
+  feed: true
+  pageSize: 10
+apiReference:
+  source: openapi.json
+  path: /reference/
 collections:
   books:
     source: _data/record-table.json
     id: id
     template: _templates/books.md
     permalink: /books/{id}/
+    views:
+      embed:
+        template: _templates/books-embed.md
+        permalink: /books/{id}/embed/
+        layout: embedded
     dates: [updated]
     search:
       filters: [published]
@@ -38,6 +61,11 @@ collections:
     id: id
 theme:
   options:
+    announcement:
+      id: fixture
+      text: The default-look fixture shows the announcement bar.
+      href: /changelog/
+      tone: warning
     glossary:
       collection: glossary
     installTabs:

@@ -51,6 +51,17 @@ jobs:
       - name: Require both reports
         run: test -s site/_data/accessibility-report.json && test -s site/_data/performance-report.json
         working-directory: lateen
+      - name: Shoot the redesign gallery
+        # The same default-look fixture is shot with the last release and with this commit, and the pairs become
+        # the pages of /redesign/. The shots are generated here and never committed. A failure only drops the gallery.
+        continue-on-error: true
+        run: |
+          node scripts/visual-capture.ts --version "$BEFORE_VERSION" --out "$RUNNER_TEMP/shots-before"
+          node scripts/visual-capture.ts --version current --out "$RUNNER_TEMP/shots-after"
+          node scripts/visual-gallery.ts --before "$RUNNER_TEMP/shots-before" --after "$RUNNER_TEMP/shots-after" --commit "$GITHUB_SHA" --site site
+        env:
+          BEFORE_VERSION: 0.2.5
+        working-directory: lateen
       - name: Build the site
         run: lateen/node_modules/.bin/mizzen build lateen/site --theme lateen --out "$RUNNER_TEMP/site"
       - name: Build the starter demos

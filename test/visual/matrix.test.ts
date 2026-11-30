@@ -1,8 +1,19 @@
 import assert from "node:assert/strict";
+import { readdirSync } from "node:fs";
 import { test } from "node:test";
 import { expandMatrix, islandComponents, loadMatrix, loadStates } from "../../scripts/test-visual.ts";
 import { loadInventory, stateMatrixCases, stateMatrixErrors } from "../../scripts/visual-matrix.ts";
-import { PAGES } from "./fixtures/pages.ts";
+import { ALL_PAGES } from "./fixtures/pages.ts";
+
+const LAYOUT_DIR = new URL("../../layouts/", import.meta.url);
+
+/** The layouts of the theme: one per file in layouts/, except the base shell, plus the blog folder. */
+function layoutNames(): string[] {
+  return readdirSync(LAYOUT_DIR, { withFileTypes: true })
+    .flatMap((entry) => (entry.isFile() && entry.name.endsWith(".ts") ? [entry.name.slice(0, -3)] : entry.isDirectory() && entry.name === "blog" ? ["blog"] : []))
+    .filter((name) => name !== "base")
+    .sort();
+}
 
 const matrix = loadMatrix();
 const entries = expandMatrix(matrix);
@@ -10,7 +21,7 @@ const layouts = entries.filter((entry) => entry.section === "layout");
 const gallery = entries.filter((entry) => entry.section === "gallery");
 const print = entries.filter((entry) => entry.section === "print");
 const forced = entries.filter((entry) => entry.section === "forced-colors");
-const pageByPath = new Map(PAGES.map((page) => [page.path, page]));
+const pageByPath = new Map(ALL_PAGES.map((page) => [page.path, page]));
 
 test("the matrix lists every layout in both themes, three languages and three widths", () => {
   const themes = [...new Set(layouts.map((entry) => entry.theme))].sort();
@@ -33,9 +44,20 @@ test("the matrix lists every layout in both themes, three languages and three wi
   const covered = layouts
     .filter((entry) => entry.lang === "en")
     .map((entry) => pageByPath.get(entry.path)?.layout);
-  assert.deepEqual([...new Set(covered)].sort(), [...new Set(PAGES.map((page) => page.layout))].sort());
+  assert.deepEqual([...new Set(covered)].sort(), [...new Set(ALL_PAGES.map((page) => page.layout))].sort());
   assert.ok(layouts.some((entry) => entry.lang === "fa" && entry.dir === "rtl"), "Persian is right to left");
   assert.ok(layouts.some((entry) => entry.lang === "ar" && entry.dir === "rtl"), "Arabic is right to left");
+});
+
+test("every layout of the theme has a case, in the default look", () => {
+  const shot = new Set(layouts.filter((entry) => entry.fixture === "default").map((entry) => pageByPath.get(entry.path)?.layout));
+  const missing = layoutNames().filter((name) => !shot.has(name as never));
+  assert.deepEqual(missing, [], `layouts with no case in the matrix: ${missing.join(", ")}`);
+});
+
+test("the documentation layouts have right-to-left cases", () => {
+  const rtl = new Set(layouts.filter((entry) => entry.dir === "rtl").map((entry) => pageByPath.get(entry.path)?.layout));
+  for (const layout of ["doc", "api", "list"]) assert.ok(rtl.has(layout as never), `${layout} has a right-to-left case`);
 });
 
 test("the gallery has two widths, three print pages and three forced-colors pages, with the zoom panel open on two", () => {
@@ -78,8 +100,8 @@ test("the matrix data names valid widths, themes and pages", () => {
   }
   const targets = [...matrix.layouts, ...matrix.gallery.pages];
   assert.equal(new Set(targets.map((target) => target.name)).size, targets.length);
-  // A zoom entry shares its page with the still shot and differs by the panel it opens.
-  assert.equal(new Set(targets.map((target) => `${target.path} ${target.open ?? ""}`)).size, targets.length);
+  // A zoom entry shares its page with the still shot and differs by the panel it opens; a default-look case shares a path with the main fixture's.
+  assert.equal(new Set(targets.map((target) => `${target.fixture ?? "main"} ${target.path} ${target.open ?? ""}`)).size, targets.length);
   for (const target of targets) {
     assert.match(target.name, /^[a-z0-9]+(?:-[a-z0-9]+)*$/, target.name);
     assert.ok(target.path.startsWith("/"), target.path);

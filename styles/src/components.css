@@ -458,6 +458,13 @@
     margin-block-end: var(--space-2);
     font-size: var(--type-size-sm);
   }
+  .record-history-filter,
+  .gallery-sort-link {
+    display: inline-flex;
+    align-items: center;
+    /* A target of at least 24 CSS pixels (WCAG 2.5.8): the filters sit in a row, not in a sentence. */
+    min-block-size: 1.5rem;
+  }
   .record-history-filter {
     color: var(--color-muted);
   }
