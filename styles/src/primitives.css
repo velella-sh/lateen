@@ -291,6 +291,11 @@
   /* Focus and hover recipe (#1325): every :focus-visible rule of the theme lives in this file and
      components.css, so a ring is changed in one place. Rules moved here from the module that
      owns the component keep their selectors; the component's own look stays in its module. */
+  .tool-island-result-heading:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 4px;
+  }
+
   /* A card or a tab can sit in a clipping box; paint its ring inside the control so it is whole. */
   .card:focus-visible,
   .card :focus-visible,
