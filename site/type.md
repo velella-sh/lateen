@@ -40,6 +40,41 @@ Prose, headings, and lead text share one measure, so a heading never sticks out 
 
 Blocks in the article column are separated by `--space-5` (20px). A heading sits closer to the text it introduces than to the block before it, and a heading directly after another heading takes a small gap instead of a full section break. `brand.density: compact` scales every `--space-*` step by 0.75, so the rhythm tightens as one system.
 
+## Prose elements
+
+Every element below comes from plain Markdown, so a page needs no markup of its own.
+
+### Third-level heading
+
+A heading takes a size from the scale, a weight that steps down with it, and at least twice as much space above as below.
+
+#### Fourth-level heading
+
+Fourth-level headings use the base size at a semibold weight.
+
+- A bullet list sets its markers in the muted colour.
+  - A nested list indents one step and changes the marker.
+- Items stay one rhythm step apart.
+
+1. Numbered items keep tabular figures.
+2. Nested content aligns with the text, not the number.
+
+- [x] A task item aligns its checkbox with the first line.
+- [ ] An open item looks the same, unchecked.
+
+Press <kbd>Ctrl</kbd> + <kbd>K</kbd> to search. Inline `code` keeps the line height of the line it sits on, and [a link in prose](/lateen/type/) keeps its underline and changes thickness on hover.
+
+> A quotation takes a rule on the start edge and muted text.
+
+---
+
+| Release | Size | Change |
+| --- | ---: | ---: |
+| 0.2.4 | 1,016,753 B | +95,002 B |
+| 0.2.5 | 1,078,377 B | +61,624 B |
+
+Table columns of figures align to the end with tabular figures, so digits line up in either reading direction.
+
 ## Checks
 
 `npm run type:ratchet` counts raw `font-size`, raw `line-height`, and `@apply text-*` in `styles/src/`. The count may only go down: a new raw value fails the check, and so does a fixed one that leaves the baseline stale, so the baseline in `test/type-ratchet.json` always tells the truth. `npm run test:type` builds this site and checks in Chromium that the article stays inside a 320px viewport at a 200% root font size, and that print keeps the body size and line height.
