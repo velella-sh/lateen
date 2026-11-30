@@ -513,8 +513,10 @@
     display: inline-flex;
     align-items: center;
     gap: 0.375rem;
-    min-block-size: 2rem;
-    padding-inline: 0.5rem;
+    justify-content: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    padding: 0;
     border-radius: var(--radius-md);
     color: var(--color-muted);
     font-size: var(--type-size-sm);
@@ -540,48 +542,104 @@
     block-size: 1rem;
     flex: none;
   }
-  .language-switcher-menu[open] > summary .language-switcher-chevron {
-    rotate: 180deg;
+  /* Icon-only trigger, like the theme toggle; the current language stays as its accessible name. */
+  .language-switcher-chevron {
+    display: none;
+  }
+  .language-switcher-summary-name {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   .language-switcher-list {
     position: absolute;
-    inset-block-start: calc(100% + 0.375rem);
+    inset-block-start: calc(100% + 0.5rem);
     inset-inline-end: 0;
     z-index: 50;
-    min-inline-size: 11rem;
+    display: grid;
+    gap: 0.125rem;
+    min-inline-size: 13.5rem;
     max-block-size: min(24rem, 70vh);
     overflow-y: auto;
     margin: 0;
     padding: 0.375rem;
     list-style: none;
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-lg, 0.75rem);
+    border: 1px solid var(--color-border);
+    border-radius: 1rem;
     background: var(--color-surface-card);
-    box-shadow: var(--elevation-mid-shadow);
+    box-shadow:
+      0 1px 2px color-mix(in srgb, var(--color-text) 8%, transparent),
+      0 12px 32px -8px color-mix(in srgb, var(--color-text) 22%, transparent);
+    transform-origin: top right;
+    animation: language-menu-in 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  :dir(rtl) > .language-switcher-list,
+  [dir="rtl"] .language-switcher-list {
+    transform-origin: top left;
+  }
+  @keyframes language-menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-0.25rem) scale(0.97);
+    }
   }
   .language-switcher-link {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    padding: 0.375rem 0.625rem;
-    border-radius: var(--radius-md);
+    gap: 0.625rem;
+    padding: 0.5rem 0.625rem;
+    border-radius: 0.625rem;
     color: var(--color-text);
     font-size: var(--type-size-sm);
     line-height: var(--type-leading-ui);
     text-decoration: none;
+    transition: background-color 120ms ease-out;
+  }
+  /* A leading dot marks the language in use by shape as well as colour; others keep an empty slot so names align. */
+  .language-switcher-link::before {
+    content: "";
+    flex: none;
+    inline-size: 0.4rem;
+    block-size: 0.4rem;
+    border-radius: 999px;
+    background: transparent;
+  }
+  .language-switcher-name {
+    flex: 1;
+    min-inline-size: 0;
   }
   .language-switcher-link:hover {
     background: var(--color-surface);
   }
   .language-switcher-link[aria-current] {
+    background: color-mix(in srgb, var(--color-link) 10%, transparent);
     font-weight: 600;
-    color: var(--color-link);
+  }
+  .language-switcher-link[aria-current]::before {
+    background: var(--color-link);
+  }
+  /* "Current" and "shown in another language" read as small pills at the end of the row. */
+  .language-switcher-current,
+  .language-switcher-state {
+    flex: none;
+    padding: 0.0625rem 0.5rem;
+    border-radius: 999px;
+    background: var(--color-surface);
+    color: var(--color-muted);
+    font-size: var(--type-size-xs);
+    font-weight: 500;
+    line-height: 1.4;
   }
   .language-switcher-current {
+    background: color-mix(in srgb, var(--color-link) 16%, transparent);
+    color: var(--color-link);
+  }
+  .language-switcher-link--unavailable {
     color: var(--color-muted);
-    font-weight: 400;
-    font-size: var(--type-size-xs);
   }
   /* Per-link guidance for assistive technology; the visible notice lives in the bar under the header. */
   .language-switcher-sr {
