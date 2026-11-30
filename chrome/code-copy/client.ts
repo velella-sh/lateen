@@ -1,5 +1,5 @@
-/* Code block copy and wrap controls: copies a block's code without diff markers or shell prompts,
- * confirms with a short text change and a live message, and wraps long lines on demand. The controls
+/* Code block copy control: copies a block's code without diff markers or shell prompts,
+ * confirms with a short text change and a live message,. The controls
  * are made here, so a visitor without JavaScript gets no control that would do nothing. It also marks
  * the lines a `#<block>-L3-L7` fragment names, a range no `:target` rule can select on its own. */
 
@@ -10,12 +10,6 @@ import { createResultFlash, writeClipboard, type Clipboard, type ResultFlash } f
 /** Class on the copy button. */
 export const BUTTON_CLASS = "code-copy";
 
-/** Class on the wrap toggle. */
-export const WRAP_BUTTON_CLASS = "code-wrap";
-
-/** Class the toggle puts on the block; `ui.css` turns it into wrapped lines, never different text. */
-export const WRAPPED_CLASS = "is-wrapped";
-
 /** Class on the wrapper that holds the button and the live message, placed over the block. */
 export const BAR_CLASS = "code-copy-bar";
 
@@ -25,8 +19,8 @@ export const FRAME_CLASS = "code-frame";
 /** Class on the live region that announces the result. */
 export const STATUS_CLASS = "code-copy-status";
 
-/** Class on the code block the island works on (`CODE_CLASS` in `index.ts`). Terminal bodies also use `pre.code` but own their copy control. */
-export const BLOCK_SELECTOR = "pre.code:not(.terminal-body)";
+/** Class on the code block the island works on (`CODE_CLASS` in `index.ts`). Terminal and output bodies also use `pre.code` but own their copy control. */
+export const BLOCK_SELECTOR = "pre.code:not(.terminal-body, .output-block-body)";
 
 /** How long the result stays on the button before its label comes back. */
 export const RESET_MS = 2000;
@@ -39,7 +33,6 @@ export interface CopyLabels {
   readonly copy: string;
   readonly copied: string;
   readonly failed: string;
-  readonly wrap: string;
 }
 
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -72,7 +65,6 @@ export const DEFAULT_LABELS: CopyLabels = {
   copy: "Copy",
   copied: "Copied",
   failed: "Copy failed. Select the text and copy it by hand.",
-  wrap: "Wrap lines",
 };
 
 /** Languages for a recorded console session: only prompted lines are command input; the rest is output. */
@@ -83,6 +75,9 @@ const SHELL = new Set(["bash", "shell", "sh", "zsh"]);
 
 /** Languages whose lines may start with a Python prompt (`>>> ` or `... `). */
 const PYTHON = new Set(["py", "pycon", "python", "python3"]);
+
+/** The label on the button that closes an opened long example, when the page gives none. */
+const DEFAULT_COLLAPSE = "Show less";
 
 /** A node the island builds or writes to. */
 export interface CopyNode {
@@ -99,6 +94,8 @@ export interface CopyBlock {
   classList: { toggle?(name: string, force?: boolean): unknown; add?(name: string): void; remove?(name: string): void };
   querySelector(selector: string): { textContent: string | null } | null;
   before(node: CopyNode): void;
+  /** The element before the block; a file name bar here is folded into the header. */
+  previousElementSibling?: { classList?: { contains(name: string): boolean } } | null;
 }
 
 /** A line the fragment names. */
@@ -264,7 +261,6 @@ export function labelsOf(doc: CopyDocument): CopyLabels {
     copy: read("data-copy", DEFAULT_LABELS.copy),
     copied: read("data-copied", DEFAULT_LABELS.copied),
     failed: read("data-failed", DEFAULT_LABELS.failed),
-    wrap: read("data-wrap", DEFAULT_LABELS.wrap),
   };
 }
 
@@ -315,24 +311,17 @@ function attach(
   checkIcon.setAttribute("hidden", "");
   button.append(copyIcon, checkIcon, labels.copy);
 
-  // A real button, so Enter and Space work without a key handler. It changes only the block's class.
-  const wrap = doc.createElement("button");
-  wrap.setAttribute("type", "button");
-  wrap.setAttribute("class", WRAP_BUTTON_CLASS);
-  wrap.setAttribute("aria-pressed", "false");
-  wrap.textContent = labels.wrap;
-  let wrapped = false;
-  wrap.addEventListener("click", () => {
-    wrapped = !wrapped;
-    wrap.setAttribute("aria-pressed", wrapped ? "true" : "false");
-    block.classList.toggle?.(WRAPPED_CLASS, wrapped);
-  });
-
   const size = doc.createElement("span");
   size.setAttribute("class", "copy-status-size");
   size.setAttribute("aria-hidden", "true");
   size.textContent = labels.failed;
-  bar.append(button, status, wrap, size);
+  // A file name bar above the block becomes the header's label, so a titled block has one header, not two.
+  const title = block.previousElementSibling;
+  if (title?.classList?.contains("code-title") === true) {
+    bar.setAttribute("data-titled", "");
+    bar.append(title);
+  }
+  bar.append(button, status, size);
 
   const frame = doc.createElement("div");
   frame.setAttribute("class", FRAME_CLASS);
@@ -351,11 +340,46 @@ function attach(
   return ui;
 }
 
+/**
+ * The fragment a shift-click on a line's link makes: the range between the line already in the URL and
+ * the clicked one, in one block. `undefined` when there is no earlier line, or it is in another block, so a
+ * plain click or a stray shift-click keeps the link's own single-line fragment.
+ */
+export function rangeFragment(current: string, clicked: string): string | undefined {
+  const from = parseLineFragment(current);
+  const to = parseLineFragment(clicked);
+  if (from === undefined || to === undefined || from.block !== to.block) return undefined;
+  const first = Math.min(from.from, to.from);
+  const last = Math.max(from.to, to.to);
+  return first === last ? `#${to.block}-L${first}` : `#${to.block}-L${first}-L${last}`;
+}
+
+/** Class on the button that closes an opened long example from its end. */
+export const COLLAPSE_BUTTON_CLASS = "code-details-close";
+
+/** Gives each long example a button at its end, so a reader who scrolled to the end need not scroll back to close it. */
+export function addCollapseButtons(doc: Document, label: string): void {
+  for (const details of doc.querySelectorAll<HTMLDetailsElement>("details.code-details")) {
+    if (details.querySelector(`.${COLLAPSE_BUTTON_CLASS}`) !== null) continue;
+    const button = doc.createElement("button");
+    button.type = "button";
+    button.className = COLLAPSE_BUTTON_CLASS;
+    button.textContent = label;
+    button.addEventListener("click", () => {
+      details.open = false;
+      const summary = details.querySelector<HTMLElement>("summary");
+      summary?.focus();
+      summary?.scrollIntoView?.({ block: "nearest" });
+    });
+    details.append(button);
+  }
+}
+
 /** The browser environment: the page's document, clipboard, and timer. */
 const globals = globalThis as unknown as {
   document?: CopyDocument;
   navigator?: { clipboard?: Clipboard };
-  location?: { readonly hash: string };
+  location?: { hash: string };
   addEventListener?(type: "hashchange", listener: () => void): void;
 };
 
@@ -371,4 +395,19 @@ if (globals.document) {
   };
   mark();
   globals.addEventListener?.("hashchange", mark);
+
+  const live = globals.document as unknown as Document;
+  addCollapseButtons(
+    live,
+    live.querySelector(TEMPLATE_SELECTOR)?.getAttribute("data-collapse") ?? DEFAULT_COLLAPSE,
+  );
+  // A shift-click on a line's link extends the line already in the URL to a range, like a code host's gutter.
+  live.addEventListener("click", (event) => {
+    const link = (event.target as Element | null)?.closest?.("a.line-link");
+    if (!event.shiftKey || !link || !globals.location) return;
+    const range = rangeFragment(globals.location.hash, link.getAttribute("href") ?? "");
+    if (range === undefined) return;
+    event.preventDefault();
+    globals.location.hash = range;
+  });
 }
