@@ -46,10 +46,12 @@ Every preset keeps the brand roles readable in both themes. The table is built f
 
 ## Type
 
-<div class="item"><strong style="font-family:var(--type-font-heading);font-size:var(--type-size-3xl);line-height:var(--type-leading-heading);letter-spacing:var(--type-tracking-heading)">Title</strong><span>Manrope, the heading family</span></div>
-<div class="item"><strong style="font-family:var(--type-font-body);font-weight:400">Body text stays easy to read.</strong><span>Manrope, the body and UI family</span></div>
-<div class="item"><strong style="font-family:var(--type-font-mono);font-weight:400">npm run typecheck</strong><span>JetBrains Mono, the code family</span></div>
-<div class="item"><strong lang="fa" dir="rtl" style="font-family:Vazirmatn,sans-serif;font-weight:400">خوانا است</strong><span>Vazirmatn, for Arabic and Persian</span></div>
+:::key-value
+Heading: Manrope, the heading family
+Body and UI: Manrope, the body and UI family
+Code: JetBrains Mono, the code family
+Arabic and Persian: Vazirmatn, for Arabic and Persian
+:::
 
 Manrope, JetBrains Mono, and Vazirmatn are self-hosted. Arabic and Persian pages use Vazirmatn first, with line heights and letter spacing suited to the script.
 
