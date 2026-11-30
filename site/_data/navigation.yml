@@ -26,6 +26,8 @@ main:
         url: /layouts/post/
       - title: API reference
         url: /layouts/api-reference/
+      - title: API layout
+        url: /layouts/api/
       - title: Showpiece home
         url: /showpiece/
   - title: Components

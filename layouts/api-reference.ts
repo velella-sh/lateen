@@ -384,8 +384,37 @@ function metaValue(row: SchemaMetaView, lang: string): ComponentChildren {
   }
 }
 
+/** A property's name, type and required flag: the line a reader scans. */
+function propertyLine(property: SchemaView["properties"][number], lang: string): ComponentChildren {
+  return h(
+    "div",
+    { class: "api-reference-schema-line" },
+    code(property.name),
+    " ",
+    h("span", { class: "api-reference-schema-type", dir: "ltr" }, property.typeLabel),
+    property.required ? [" ", flag(t(lang, "required"))] : null,
+  );
+}
+
+/** One property. One with children of its own is a disclosure: open at the first level, closed deeper. */
+function propertyItem(property: SchemaView["properties"][number], lang: string, level: number): ComponentChildren {
+  const nested = property.schema.properties.length > 0;
+  return h(
+    "li",
+    { class: "api-reference-schema-property" },
+    nested
+      ? h(
+          "details",
+          { class: "api-reference-schema-nested", open: level < 2 },
+          h("summary", null, propertyLine(property, lang)),
+          schemaBlock(property.schema, lang, level + 1),
+        )
+      : [propertyLine(property, lang), schemaBlock(property.schema, lang, level + 1)],
+  );
+}
+
 /** A schema's selected description, metadata rows, and nested properties as one readable block. */
-function schemaBlock(schema: SchemaView, lang: string): ComponentChildren {
+function schemaBlock(schema: SchemaView, lang: string, level = 1): ComponentChildren {
   return h(
     Fragment,
     null,
@@ -399,25 +428,7 @@ function schemaBlock(schema: SchemaView, lang: string): ComponentChildren {
           "div",
           { class: "api-reference-schema-properties" },
           h("p", { class: "api-reference-schema-label" }, t(lang, "schema_properties")),
-          h(
-            "ul",
-            { class: "api-reference-schema-list" },
-            ...schema.properties.map((property) =>
-              h(
-                "li",
-                { class: "api-reference-schema-property" },
-                h(
-                  "div",
-                  { class: "api-reference-schema-line" },
-                  code(property.name),
-                  " ",
-                  h("span", { class: "api-reference-schema-type", dir: "ltr" }, property.typeLabel),
-                  property.required ? [" ", flag(t(lang, "required"))] : null,
-                ),
-                schemaBlock(property.schema, lang),
-              ),
-            ),
-          ),
+          h("ul", { class: "api-reference-schema-list" }, ...schema.properties.map((property) => propertyItem(property, lang, level))),
         ),
   );
 }
@@ -438,15 +449,15 @@ function parameterRow(parameter: ParameterView, lang: string): ComponentChildren
   return h(
     "tr",
     null,
-    h("td", null, code(parameter.location)),
+    h("td", { "data-label": t(lang, "endpoint_in") }, code(parameter.location)),
     h(
       "td",
-      null,
+      { "data-label": t(lang, "name") },
       code(parameter.name),
       parameter.deprecated ? [" ", flag(t(lang, "deprecated"), "caution")] : null,
     ),
-    h("td", null, code(parameter.typeLabel)),
-    h("td", null, parameter.requiredLabel),
+    h("td", { "data-label": t(lang, "type") }, code(parameter.typeLabel)),
+    h("td", { "data-label": t(lang, "required") }, parameter.requiredLabel),
     h(
       "td",
       null,

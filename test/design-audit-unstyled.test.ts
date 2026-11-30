@@ -94,6 +94,8 @@ test("the default-look fixture shows its known defects", { skip }, async () => {
     const gallery = await findUnstyled(page);
     assert.ok(gallery.some((finding) => finding.rule === "caption-centered"), "a centred caption");
 
+    // The theme gives .api-page its grid from 80rem; the unstyled default has none below that.
+    await page.setViewportSize({ width: 1100, height: 900 });
     await page.goto(`${server.url}${DEFAULT_LOOK_BASE}/api/`);
     const api = await findUnstyled(page);
     assert.ok(!api.some((finding) => finding.rule === "sr-text-visible" && finding.selector.includes("language-switcher-sr")), "the language menu keeps its guidance out of the header");
