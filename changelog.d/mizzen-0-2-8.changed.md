@@ -1,0 +1,1 @@
+Update to Mizzen 0.2.8 and declare the theme contract it reads (`contract: { major: 1, minMinor: 1 }`), so an engine that implements an older or different contract reports `theme.contract-unsupported`.
