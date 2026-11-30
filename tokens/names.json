@@ -756,7 +756,15 @@
     "pattern-5": "vertical",
     "pattern-6": "horizontal",
     "pattern-7": "diagonal-reverse",
-    "pattern-8": "grid"
+    "pattern-8": "grid",
+    "print-fill-1": "currentColor",
+    "print-fill-2": "currentColor",
+    "print-fill-3": "currentColor",
+    "print-fill-4": "currentColor",
+    "print-fill-5": "currentColor",
+    "print-fill-6": "currentColor",
+    "print-fill-7": "currentColor",
+    "print-fill-8": "currentColor"
   },
   "status": {
     "positive-fg": {

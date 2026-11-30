@@ -197,6 +197,14 @@
   --chart-pattern-6: horizontal;
   --chart-pattern-7: diagonal-reverse;
   --chart-pattern-8: grid;
+  --chart-print-fill-1: currentColor;
+  --chart-print-fill-2: currentColor;
+  --chart-print-fill-3: currentColor;
+  --chart-print-fill-4: currentColor;
+  --chart-print-fill-5: currentColor;
+  --chart-print-fill-6: currentColor;
+  --chart-print-fill-7: currentColor;
+  --chart-print-fill-8: currentColor;
   --status-positive-fg: light-dark(#14532d, #bbf7d0);
   --status-positive-bg: light-dark(#dcfce7, #14532d);
   --status-positive-border: light-dark(#16803c, #22c55e);

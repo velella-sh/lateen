@@ -94,6 +94,9 @@ collections:
   glossary:
     source: _data/glossary.json
     id: id
+  accuracy:
+    source: _data/accuracy.json
+    id: id
 
 calendars:
   books:

@@ -3,6 +3,7 @@ import type { ComponentProps } from "@velella/mizzen/contracts";
 import { patternOf, t } from "../../i18n/index.ts";
 import {
   DERIVED_PREFIX,
+  EMPTY_CLASS,
   dataValue,
   fieldValueOf,
   formatField,
@@ -13,6 +14,7 @@ import {
 } from "../../src/fields.ts";
 import { isRecord, parseJson } from "../../src/guards.ts";
 import { selectRecords, type SelectedRecord } from "../../src/records.ts";
+import { slugOf } from "../chart-data/input.ts";
 import table from "../table/index.ts";
 
 /** The Markdown directive this component handles: `::record-table{from="books" columns='[...]'}`. */
@@ -80,7 +82,17 @@ export type RecordTableProps = {
   paginated?: boolean;
   /** Present (any value, as in `:::record-table{stack}`) to stack rows in a narrow column. */
   stack?: string;
+  /** Gives each row an id, this prefix and the record's id, so a chart's bar or a link can land on its row. */
+  anchor?: string;
+  /** What an empty cell says, "Not measured" on a dashboard; the site's own empty text when absent. */
+  missing?: string;
 };
+
+/** The id of a row: the directive's prefix and the record's id, reduced to a valid fragment. */
+export function rowAnchor(prefix: string, id: string): string | undefined {
+  const slug = slugOf(`${prefix}${id}`);
+  return prefix === "" || slug === "" ? undefined : slug;
+}
 
 /** The columns as written: a JSON string, or the array a page's front matter already holds. */
 export function columnsOf(value: unknown): RecordColumn[] {
@@ -132,6 +144,8 @@ export default function recordTable({ props, page, site }: ComponentProps<Readon
   const caption = typeof input.caption === "string" ? input.caption.trim() : "";
   const paginated = input.paginated === true;
   const stack = "stack" in input;
+  const anchor = typeof input.anchor === "string" ? input.anchor.trim() : "";
+  const missing = typeof input.missing === "string" ? input.missing.trim() : "";
 
   const ready = input.records;
   if ((from === "" && ready === undefined) || columns.length === 0) {
@@ -259,11 +273,13 @@ export default function recordTable({ props, page, site }: ComponentProps<Readon
     selection.records.map((record) =>
       h(
         "tr",
-        null,
+        { id: rowAnchor(anchor, record.id) },
         columns.map((column, index) => {
           const has = known(column.field, selection.records);
           const value = valueOf(record, column.field);
-          const cell = has
+          const cell = has && missing !== "" && valueState(value) === "missing"
+            ? h("span", { class: EMPTY_CLASS, "data-state": "missing" }, missing)
+            : has
             ? dataValue(column.field, value, column.kind, formatField(value, column.kind, lang, site?.config) as never)
             : h("span", { class: MISSING_CLASS }, t(lang, "record_table_unknown_field", { name: column.field }));
           // A reference cell links to the record the engine resolved; the row's own page wins in the first column.
@@ -280,7 +296,8 @@ export default function recordTable({ props, page, site }: ComponentProps<Readon
               ...(state === undefined ? {} : { "data-state": state }),
               ...(has && !isEmpty(value) ? { "data-value": String(value) } : {}),
             },
-            stack ? h("span", { class: LABEL_CLASS }, column.label ?? column.field) : null,
+            // The separator keeps the label from running into the value where no stylesheet hides it.
+            stack ? h("span", { class: LABEL_CLASS }, `${column.label ?? column.field}: `) : null,
             content as never,
           );
         }),
