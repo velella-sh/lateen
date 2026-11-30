@@ -20,8 +20,8 @@ test("the code, diff, output and file tree frames share one border, radius and s
   assert.match(frame, /background: var\(--doc-code-bg\)/);
 });
 
-test("the header row is a step darker than the body on every frame", () => {
-  assert.match(css, /\.code-tabs\[data-enhanced\] > \[role="tablist"\] \{\s*background: color-mix/);
+test("the header row shares the body color on every frame", () => {
+  assert.match(css, /\.code-tabs\[data-enhanced\] > \[role="tablist"\] \{\s*background: var\(--doc-code-bg\)/);
 });
 
 test("the copy confirmation uses the success tone and a failure keeps the danger tone", () => {

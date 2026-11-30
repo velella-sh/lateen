@@ -35,14 +35,14 @@
       "name": "code copy",
       "path": "/guide/install/",
       "viewport": "desktop",
-      "snapshot": "- text: ts\n- button \"Copy\"\n- status\n- button \"Wrap lines\"\n- 'group \"Code: ts\"':\n  - code:\n    - link \"Link to line 1\":\n      - /url: \"#code-guide-install-md-25-1-27-3-L1\"\n      - text: \"#\"\n    - text: export const answer = 42;",
+      "snapshot": "- text: ts\n- button \"Copy\"\n- status\n- 'group \"Code: ts\"':\n  - code:\n    - link \"Link to line 1\":\n      - /url: \"#code-guide-install-md-25-1-27-3-L1\"\n      - text: \"#\"\n    - text: export const answer = 42;",
       "finding": "Spoken output was not captured in this environment; the accessibility tree is recorded here."
     },
     {
       "name": "code copy",
       "path": "/guide/install/",
       "viewport": "mobile",
-      "snapshot": "- text: ts\n- button \"Copy\"\n- status\n- button \"Wrap lines\"\n- 'group \"Code: ts\"':\n  - code:\n    - link \"Link to line 1\":\n      - /url: \"#code-guide-install-md-25-1-27-3-L1\"\n      - text: \"#\"\n    - text: export const answer = 42;",
+      "snapshot": "- text: ts\n- button \"Copy\"\n- status\n- 'group \"Code: ts\"':\n  - code:\n    - link \"Link to line 1\":\n      - /url: \"#code-guide-install-md-25-1-27-3-L1\"\n      - text: \"#\"\n    - text: export const answer = 42;",
       "finding": "Spoken output was not captured in this environment; the accessibility tree is recorded here."
     },
     {
