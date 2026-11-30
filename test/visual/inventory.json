@@ -101,6 +101,7 @@
     { "name": "terminal", "selector": ".terminal" },
     { "name": "tested-chip", "selector": ".tested-chip", "variants": ["passed", "partial", "unrun", "failed", "unavailable"] },
     { "name": "timeline", "selector": ".timeline" },
+    { "name": "tool-island", "selector": ".tool-island" },
     { "name": "trap", "selector": ".trap" },
     { "name": "trust-panel", "selector": "details.trust-panel", "variants": ["verified", "partial", "unreviewed", "unknown"] },
     { "name": "variables-form", "selector": "fieldset.variables-form" },

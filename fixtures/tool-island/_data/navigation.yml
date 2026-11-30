@@ -1,0 +1,7 @@
+main:
+  - title: Fixture
+    children:
+      - title: Overview
+        url: /
+      - title: Word counter
+        url: /counter/
