@@ -4,10 +4,10 @@ import { pageToolSlot } from "./shared/page-tool.ts";
 import { isRecord } from "../src/guards.ts";
 import type { ComponentChildren } from "preact";
 import type { Layout, LayoutProps } from "@velella/mizzen/contracts";
-import breadcrumb from "../chrome/breadcrumb/index.ts";
 import { t } from "../i18n/index.ts";
 import { articleHtml, imageZoom } from "../src/article-html.ts";
-import { articleShell } from "./shared/index.ts";
+import { articleHeader, articleShell } from "./shared/index.ts";
+import { articleTools } from "./shared/page-tools.ts";
 import { methodClassOf } from "./shared/api-method.ts";
 
 /**
@@ -592,8 +592,7 @@ function article(props: LayoutProps): ComponentChildren {
     return h(
       "article",
       { class: "doc api-reference", "data-pagefind-body": true },
-      breadcrumb(props) as ComponentChildren,
-      h("h1", null, page.title),
+      articleHeader(props, { tools: articleTools(props) }),
       staleSlot(props),
       h("div", { class: "doc-body", dangerouslySetInnerHTML: { __html: articleHtml(page.html, page.lang, imageZoom(props.site.config.theme.options)) } }),
       pageToolSlot(props),
@@ -603,8 +602,7 @@ function article(props: LayoutProps): ComponentChildren {
   return h(
     "article",
     { class: "doc api-reference", "data-pagefind-body": true },
-    breadcrumb(props) as ComponentChildren,
-    operationHeader(view, lang),
+    articleHeader(props, { tools: articleTools(props), title: null, description: null, notices: operationHeader(view, lang) }),
     staleSlot(props),
     parametersSection(view.parameters, lang),
     requestBodySection(view.requestBody, lang),
@@ -615,6 +613,6 @@ function article(props: LayoutProps): ComponentChildren {
 
 /** The API reference operation page: the docs shell around the generated operation article. */
 const apiReference: Layout = (props) =>
-  articleShell(props, { main: article(props) });
+  articleShell(props, { base: { showSourceMode: false }, main: article(props) });
 
 export default apiReference;

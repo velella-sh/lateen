@@ -145,7 +145,7 @@ test("an ungrouped list keeps the single table and no group sections", () => {
 
 test("the outline is the page h1 then one h2 per group", () => {
   const out = render(pageWith(), grouped);
-  const article = out.slice(out.indexOf('<article class="list"'), out.indexOf("</article>") + "</article>".length);
+  const article = out.slice(out.indexOf('<article class="doc list"'), out.indexOf("</article>") + "</article>".length);
   const outline = [...article.matchAll(/<(h[1-6])(?: id="([^"]*)")?[^>]*>([^<]*)/g)].map((match) => `${match[1]}:${match[2] ?? ""}:${match[3]!.trim()}`);
   assert.deepEqual(outline, ["h1::Books", "h2:fiction:Fiction", "h2:poetry:Poetry"]);
 });

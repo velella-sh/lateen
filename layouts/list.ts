@@ -4,8 +4,7 @@ import type { ComponentChildren } from "preact";
 import type { Heading, Island, Layout, LayoutProps, RecordProps } from "@velella/mizzen/contracts";
 import { blogFeedHref, blogSubscribe, withBlogFeed } from "./blog/feed.ts";
 import { authorNameOf, authorPageOf, authorProfileOf, blogAuthorOf, blogKindOf, blogOf, postsOf } from "./blog/index.ts";
-import breadcrumb from "../chrome/breadcrumb/index.ts";
-import pageFooter from "../chrome/page-footer/index.ts";
+import { docPageFooter } from "../chrome/page-footer/index.ts";
 import pagination, { paginationLinks } from "../chrome/pagination/index.ts";
 import toc from "../chrome/toc/index.ts";
 import cards from "../components/cards/index.ts";
@@ -28,7 +27,8 @@ import { isEmpty } from "../src/fields.ts";
 import { snapshotPanel } from "../src/snapshot-panel.ts";
 import { baseOf } from "../src/url.ts";
 import { pageHtml } from "../src/article-html.ts";
-import { articleShell, titleFromBody } from "./shared/index.ts";
+import { articleHeader, articleShell, titleFromBody } from "./shared/index.ts";
+import { articleTools } from "./shared/page-tools.ts";
 
 /** The keys under `list` front matter this layout reads. The engine reads the rest. */
 export const OPTIONS = ["view", "date", "columns"] as const;
@@ -323,17 +323,20 @@ function blogArticle(props: LayoutProps, feed: string | undefined): ComponentChi
   const posts = postsOf(props.page);
   return h(
     "article",
-    { class: "list blog", "data-pagefind-body": true },
-    breadcrumb(props) as ComponentChildren,
-    blogHeading(props),
-    feed === undefined ? null : h("p", { class: "list-feed" }, blogSubscribe(feed, props.page.lang)),
+    { class: "doc list blog", "data-pagefind-body": true },
+    articleHeader(props, {
+      tools: articleTools(props, feed === undefined ? null : h("p", { class: "list-feed" }, blogSubscribe(feed, props.page.lang))),
+      notices: blogHeading(props),
+      title: null,
+      description: null,
+    }),
     props.page.html === ""
       ? null
       : h("div", { class: "list-intro", dangerouslySetInnerHTML: { __html: pageHtml(props.page.html, props.page.lang) } }),
     posts.length === 0
       ? stateView({ kind: "empty", description: t(props.page.lang, "blog_empty") })
       : h("ul", { class: "blog-list" }, posts.map((post) => blogItem(props, post))),
-    h("div", { class: "doc-actions" }, pageFooter(props) as ComponentChildren),
+    docPageFooter(props) as ComponentChildren,
   );
 }
 
@@ -372,35 +375,39 @@ function article(props: LayoutProps, blogFeed: string | undefined): ComponentChi
   const count = expanded ? groups.reduce((total, group) => total + group.count, 0) : list?.records.length ?? 0;
   return h(
     "article",
-    { class: "list", "data-pagefind-body": true },
-    breadcrumb(props) as ComponentChildren,
-    titleFromBody(props) ? null : h("h1", null, props.page.title),
+    { class: "doc list", "data-pagefind-body": true },
+    articleHeader(props, {
+      tools: articleTools(
+        props,
+        collectionDownloads(props, { inline: true }),
+        list === undefined
+          ? null
+          : subscribePanel(
+              {
+                ...(list.calendars === undefined ? {} : { calendars: list.calendars }),
+                groups: list.groups,
+              },
+              props.page.lang,
+              { inline: true },
+            ),
+        list?.feed === undefined
+          ? null
+          : h(
+              "p",
+              { class: "list-feed" },
+              h(
+                "a",
+                { class: "list-feed-link", href: list.feed },
+                h("span", { class: "list-feed-icon", "aria-hidden": "true" }, icon({ node: Rss })),
+                t(props.page.lang, "dated_list_feed"),
+              ),
+            ),
+        collectionFeeds(props),
+      ),
+    }),
     h("div", { class: "list-intro", dangerouslySetInnerHTML: { __html: pageHtml(props.page.html, props.page.lang) } }),
     list === undefined ? null : summaryOf(props, count),
-    collectionDownloads(props),
     collectionApi(props),
-    list === undefined
-      ? null
-      : subscribePanel(
-          {
-            ...(list.calendars === undefined ? {} : { calendars: list.calendars }),
-            groups: list.groups,
-          },
-          props.page.lang,
-        ),
-    list?.feed === undefined
-      ? null
-      : h(
-          "p",
-          { class: "list-feed" },
-          h(
-            "a",
-            { class: "list-feed-link", href: list.feed },
-            h("span", { class: "list-feed-icon", "aria-hidden": "true" }, icon({ node: Rss })),
-            t(props.page.lang, "dated_list_feed"),
-          ),
-        ),
-    collectionFeeds(props),
     list !== undefined && list.pagination.next !== undefined && viewOf(props) === "dated"
       ? h(
           "p",
@@ -417,7 +424,7 @@ function article(props: LayoutProps, blogFeed: string | undefined): ComponentChi
     list === undefined
       ? null
       : (pagination({ url: props.page.url, lang: props.page.lang, pagination: list.pagination }) as ComponentChildren),
-    h("div", { class: "doc-actions" }, pageFooter(props) as ComponentChildren),
+    docPageFooter(props) as ComponentChildren,
   );
 }
 
@@ -450,7 +457,7 @@ const list: Layout = (props) => {
       : { ...props.head, links: [...props.head.links, ...paginationLinks(props.list.pagination)] };
   const blogFeed = blogFeedHref(props);
   return articleShell(props, {
-    base: { head: withBlogFeed(head, blogFeed, props.site.config.url), islands },
+    base: { head: withBlogFeed(head, blogFeed, props.site.config.url), islands, showSourceMode: false },
     main: article(props, blogFeed),
     aside: toc(tocFor(props)) as ComponentChildren,
   });

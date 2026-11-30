@@ -2,10 +2,10 @@ import { h } from "preact";
 import { isRecord } from "../src/guards.ts";
 import type { ComponentChildren } from "preact";
 import type { Layout, LayoutProps } from "@velella/mizzen/contracts";
-import breadcrumb from "../chrome/breadcrumb/index.ts";
 import { t } from "../i18n/index.ts";
 import { articleHtml, imageZoom } from "../src/article-html.ts";
-import { articleShell } from "./shared/index.ts";
+import { articleHeader, articleShell } from "./shared/index.ts";
+import { articleTools } from "./shared/page-tools.ts";
 import { methodClassOf } from "./shared/api-method.ts";
 
 /**
@@ -166,16 +166,18 @@ function content(props: LayoutProps, model: ApiReferenceIndex): ComponentChildre
   return h(
     "article",
     { class: "doc api-reference-index", "data-pagefind-body": true },
-    breadcrumb(props) as ComponentChildren,
-    h("h1", null, model.title || props.page.title),
-    h(
-      "p",
-      { class: "api-reference-index-version" },
-      h("span", { class: "api-reference-index-label" }, t(lang, "api_version")),
-      " ",
-      h("code", { dir: "ltr" }, model.version),
-    ),
-    model.description === undefined ? null : h("p", { class: "api-reference-description" }, model.description),
+    articleHeader(props, {
+      tools: articleTools(props),
+      title: model.title || props.page.title,
+      description: model.description ?? null,
+      meta: h(
+        "p",
+        { class: "api-reference-index-version" },
+        h("span", { class: "api-reference-index-label" }, t(lang, "api_version")),
+        " ",
+        h("code", { dir: "ltr" }, model.version),
+      ),
+    }),
     model.navigation.length === 0
       ? null
       : h(
@@ -193,8 +195,7 @@ function fallback(props: LayoutProps): ComponentChildren {
   return h(
     "article",
     { class: "doc api-reference-index", "data-pagefind-body": true },
-    breadcrumb(props) as ComponentChildren,
-    h("h1", null, props.page.title),
+    articleHeader(props, { tools: articleTools(props) }),
     h("div", { class: "doc-body", dangerouslySetInnerHTML: { __html: articleHtml(props.page.html, props.page.lang, imageZoom(props.site.config.theme.options)) } }),
   );
 }
@@ -202,7 +203,7 @@ function fallback(props: LayoutProps): ComponentChildren {
 /** The API reference index page: the docs shell around the generated navigation. */
 const apiReferenceIndex: Layout = (props) => {
   const model = indexOf(props.page.frontMatter);
-  return articleShell(props, { main: model === undefined ? fallback(props) : content(props, model) });
+  return articleShell(props, { base: { showSourceMode: false }, main: model === undefined ? fallback(props) : content(props, model) });
 };
 
 export default apiReferenceIndex;

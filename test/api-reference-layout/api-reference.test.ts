@@ -79,7 +79,7 @@ test("the minimal operation still has method, path, title, and its response, and
 
 test("a page without the operation model falls back to its title and body instead of a blank article", () => {
   const page = render(pageWith({ title: "Hand-written reference", html: "<p>Authored body.</p>", markdown: "Authored body." }));
-  assert.match(page, /<article class="doc api-reference" data-pagefind-body="true"><h1>Hand-written reference<\/h1><div class="doc-body"><p>Authored body\.<\/p><\/div>/);
+  assert.match(page, /<article class="doc api-reference" data-pagefind-body="true"><div class="doc-header">[\s\S]*?<h1>Hand-written reference<\/h1><\/div><div class="doc-body"><p>Authored body\.<\/p><\/div>/);
 });
 
 test("titles, descriptions, schema text, and example values are escaped", () => {
@@ -146,7 +146,7 @@ test("the index renders its title, version, description, groups, and untagged op
   assert.match(page, /<article class="doc api-reference-index" data-pagefind-body="true">/);
   assert.match(page, /<h1>Widget API<\/h1>/);
   assert.match(page, /<span class="api-reference-index-label">Version<\/span> <code dir="ltr">1\.4\.0<\/code>/);
-  assert.match(page, /<p class="api-reference-description">A small API\.<\/p>/);
+  assert.match(page, /<p class="doc-description dek">A small API\.<\/p>/);
   assert.match(page, /<nav class="api-reference-index-nav" aria-labelledby="api-reference-index-nav-title"><h2 id="api-reference-index-nav-title">Operations<\/h2>/);
   assert.match(page, /<h3 class="api-reference-index-group-title">Widgets<\/h3><ul class="api-reference-index-list grid gap-3"><li><a class="api-reference-index-link" href="\/reference\/createWidget\/">Create a widget<\/a><\/li><\/ul>/);
   assert.match(page, /<h3 class="api-reference-index-group-title">Other operations<\/h3><ul class="api-reference-index-list grid gap-3"><li><a class="api-reference-index-link" href="\/reference\/ping\/">GET \/ping<\/a><\/li><\/ul>/);
@@ -218,7 +218,7 @@ test("an operation without a description keeps its request line and title", () =
 
 test("an index without the engine model falls back to its title and body", () => {
   const page = renderIndex(pageWith({ title: "Reference", html: "<p>Authored.</p>" }));
-  assert.match(page, /<h1>Reference<\/h1><div class="doc-body"><p>Authored\.<\/p><\/div>/);
+  assert.match(page, /<h1>Reference<\/h1><\/div><div class="doc-body"><p>Authored\.<\/p><\/div>/);
 });
 
 test("the index uses the page language and leaves out the nav when the model has no entries", () => {
