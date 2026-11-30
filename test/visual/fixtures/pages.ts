@@ -41,8 +41,8 @@ export const ALL_LANGS: readonly FixtureLang[] = ["en", "fa", "ar"];
 /** The fixture's pages: the layouts, the accessibility pages and the component gallery. */
 export const PAGES: readonly FixturePage[] = [
   ...shared("home", "index", "home", ALL_LANGS).map((p) => (p.lang === "en" ? p : { ...p, layout: "doc" as const })),
-  ...shared("document", "doc", "doc", ["en"]),
-  ...shared("api", "api", "api", ["en"]),
+  ...shared("document", "doc", "doc", ["en", "fa"]),
+  ...shared("api", "api", "api", ["en", "fa"]),
   ...shared("changelog", "changelog", "changelog", ["en"]),
   ...shared("search results", "search", "search-results", ["en"]),
   ...shared("tutorial", "tutorial", "tutorial", ["en"]),

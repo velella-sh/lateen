@@ -1,6 +1,6 @@
 import { h, type ComponentChildren } from "preact";
 import type { Chrome } from "@velella/mizzen/contracts";
-import { X } from "lucide";
+import { Moon, Sun, X } from "lucide";
 import { t } from "../../i18n/index.ts";
 import { icon } from "../../src/icon.ts";
 import { resolveNetworkOptions } from "../../src/options.ts";
@@ -37,6 +37,15 @@ const drawer: Chrome = (props) => {
       ),
     ),
     selectors,
+    // The bar below 768 px keeps only search and the menu, so the theme control lives here. The script
+    // forwards a press to the header's own toggle, which owns the stored choice.
+    h(
+      "button",
+      { type: "button", class: "drawer-theme", "data-drawer-theme": true, hidden: true },
+      icon({ node: Sun, class: "theme-toggle-icon theme-toggle-icon-light" }),
+      icon({ node: Moon, class: "theme-toggle-icon theme-toggle-icon-dark" }),
+      h("span", null, t(lang, "theme")),
+    ),
     nav as ComponentChildren,
   );
 };

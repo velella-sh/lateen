@@ -135,7 +135,7 @@ const shell = (props: Parameters<Chrome>[0] & SourceModeVisibility) => {
         brand(config),
         h(
           "nav",
-          { class: "top-nav sections", "aria-label": "Sections" },
+          { class: "top-nav sections", "aria-label": t(page.lang, "sections") },
           sections.map((item) =>
             h(
               "a",

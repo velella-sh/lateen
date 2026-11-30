@@ -254,6 +254,8 @@ function normalize(text: string): { head: string; body: string } {
   for (const element of [...document.querySelectorAll(".not-found")]) element.classList.remove("lonely");
   for (const element of [...document.querySelectorAll(".not-found-code")]) element.classList.remove("code-mark");
   for (const element of [...document.querySelectorAll(".not-found > .lead")]) element.classList.remove("lead");
+  // The mobile drawer gains a theme row (the bar keeps only search and the menu on phones); the sidebar inside it is unchanged.
+  for (const element of [...document.querySelectorAll("[data-drawer-theme]")]) element.remove();
   // The state unit gives the 404 and the list's empty note one shared set of class names. Both sides are
   // reduced to the same bare markup: the old `not-found*` and `list-empty` classes and the new `state*`
   // classes are removed, and a class attribute left empty is dropped. Text, order, roles and links stay.
