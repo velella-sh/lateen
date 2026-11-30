@@ -520,3 +520,16 @@ test("code direction stays with the RTL sheet", () => {
   const rtl = readFileSync(new URL("../styles/rtl.css", import.meta.url), "utf8");
   assert.match(rtl, /\[dir="rtl"\] :where\(pre, code, kbd, samp, var\):not\(\[dir\]\) \{[^}]*direction:\s*ltr/);
 });
+
+test("a file name bar above the block moves into the header, which is then marked titled", () => {
+  const block = new FakeBlock({ "data-lang": "ts" }, "const a = 1;");
+  const title = { classList: { contains: (name: string) => name === "code-title" } };
+  (block as unknown as { previousElementSibling: unknown }).previousElementSibling = title;
+  const doc = new FakeDoc([block]);
+  activate(doc, { clipboard: clipboard(), schedule: timers().schedule });
+
+  const frame = block.inserted[0] as FakeNode;
+  const bar = frame.children[0] as FakeNode;
+  assert.equal(bar.attrs["data-titled"], "");
+  assert.equal(bar.children[0], title);
+});

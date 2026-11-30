@@ -60,3 +60,23 @@ test("forced colors keep the frames, the diff signs and the annotation dots", ()
   assert.match(forced, /\.diff-block-removed\)::before/);
   assert.match(forced, /\.code-annotations-item::before/);
 });
+
+test("a file name folds into the header row, so a titled block has one header", () => {
+  assert.match(css, /\.code-copy-bar > \.code-title \{[^}]*border: 0/);
+  assert.match(css, /\[data-lang="text"\], \[data-titled\]/);
+});
+
+test("the tab strip carries the copy control in its corner and keeps tabs clear of it", () => {
+  assert.match(css, /\.code-tabs\[data-enhanced\] \.code-copy-bar \{\s*position: absolute;\s*inset-block-start: 0;\s*inset-inline-end: 0/);
+  assert.match(css, /\.code-tabs\[data-enhanced\] > \[role="tablist"\] \{[^}]*padding-inline: var\(--space-2\) 6\.5rem/);
+});
+
+test("a closed long example previews its first lines under a fade", () => {
+  const closed = rule(".code-details:not([open])::details-content");
+  assert.match(closed, /content-visibility: visible/);
+  assert.match(closed, /mask-image: linear-gradient/);
+});
+
+test("touch gets a 44px copy target at full text colour", () => {
+  assert.match(css, /@media \(pointer: coarse\) \{\s*:is\(\.code-copy[^{]*\{\s*min-block-size: 2\.75rem/);
+});

@@ -91,6 +91,8 @@ export interface CopyBlock {
   classList: { toggle?(name: string, force?: boolean): unknown; add?(name: string): void; remove?(name: string): void };
   querySelector(selector: string): { textContent: string | null } | null;
   before(node: CopyNode): void;
+  /** The element before the block; a file name bar here is folded into the header. */
+  previousElementSibling?: { classList?: { contains(name: string): boolean } } | null;
 }
 
 /** A line the fragment names. */
@@ -310,6 +312,12 @@ function attach(
   size.setAttribute("class", "copy-status-size");
   size.setAttribute("aria-hidden", "true");
   size.textContent = labels.failed;
+  // A file name bar above the block becomes the header's label, so a titled block has one header, not two.
+  const title = block.previousElementSibling;
+  if (title?.classList?.contains("code-title") === true) {
+    bar.setAttribute("data-titled", "");
+    bar.append(title);
+  }
   bar.append(button, status, size);
 
   const frame = doc.createElement("div");

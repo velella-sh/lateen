@@ -21,9 +21,29 @@
     unicode-bidi: isolate;
   }
 
+  /* Inside the frame the file name is the header's label: no second bar, border, or fill of its own. */
+  .code-copy-bar > .code-title {
+    grid-area: 1 / 1;
+    justify-self: start;
+    min-inline-size: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+
   /* A long example opens on demand; the code and its copy stay complete in the DOM. */
   .code-details {
     @apply max-w-full;
+  }
+
+  /* Closed, a long example still shows its first lines under a fade, so the reader sees what is there
+     before opening it. Browsers without ::details-content keep the plain closed disclosure. */
+  .code-details:not([open])::details-content {
+    content-visibility: visible;
+    block-size: 11rem;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent);
   }
 
   .code-details-summary {
@@ -105,7 +125,7 @@
     grid-template: auto / minmax(0, 1fr) auto;
   }
 
-  .code-copy-bar[data-lang]:not([data-lang="text"], :has(> .code-copy-status:not(:empty)))::before {
+  .code-copy-bar[data-lang]:not([data-lang="text"], [data-titled], :has(> .code-copy-status:not(:empty)))::before {
     content: attr(data-lang);
     grid-area: 1 / 1;
     justify-self: start;
@@ -375,6 +395,7 @@
   /* ---- Tabs sit on the frame: the strip is the frame's header and the active tab is marked in brand. ---- */
 
   .code-tabs[data-enhanced] {
+    position: relative;
     margin-block: 1.125rem;
   }
 
@@ -382,7 +403,8 @@
     flex-wrap: nowrap;
     overflow-x: auto;
     gap: 0;
-    padding-inline: var(--space-2);
+    padding-inline: var(--space-2) 6.5rem;
+    scrollbar-width: none;
     border: 1px solid var(--code-border);
     border-block-end-color: var(--code-border);
     border-start-start-radius: var(--radius-card);
@@ -409,15 +431,27 @@
     border-block-end-color: var(--color-link);
   }
 
-  /* The strip already names the block, so the frame's own bar keeps only the controls. */
+  /* The strip already names the block, so the frame's own bar keeps only the controls, lifted into the strip's corner. */
   .code-tabs[data-enhanced] .code-copy-bar {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+    z-index: 1;
+    min-block-size: 2.25rem;
     background: transparent;
     border-block-end: 0;
-    min-block-size: 2rem;
   }
 
   .code-tabs[data-enhanced] .code-copy-bar[data-lang]:not([data-lang="text"], :has(> .code-copy-status:not(:empty)))::before {
     content: none;
+  }
+
+  /* Touch has no hover to reveal a quiet control, so Copy gets full text colour and a 44px target. */
+  @media (pointer: coarse) {
+    :is(.code-copy, .terminal-copy, .output-block-copy, .diff-block-copy) {
+      min-block-size: 2.75rem;
+      color: var(--color-text);
+    }
   }
 
   /* ---- Terminal: inverse surface, no empty bar. The copy control floats in the corner. ---- */
