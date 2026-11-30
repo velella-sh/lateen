@@ -73,22 +73,22 @@ test("API reference introductions keep the method text intact and let a long pat
 
 test("document typography and metadata follow the Sailcloth prose contract", () => {
   const doc = bodyOf(ui, /^\.doc$/);
-  assert.match(doc, /--doc-title-space:\s*var\(--space-2\)/);
+  assert.match(doc, /--doc-title-space:\s*var\(--space-6\)/);
   const title = bodyOf(ui, /\.doc-body > h1:first-child,/);
   assert.match(title, /font-size:\s*var\(--type-size-3xl\)/);
   assert.match(title, /line-height:\s*var\(--type-leading-display\)/);
   assert.match(title, /text-wrap:\s*balance/);
 
   const description = bodyOf(ui, /^\.doc-description$/);
-  assert.match(description, /margin-block:\s*var\(--space-2\) 0/);
+  assert.match(description, /margin-block:\s*var\(--doc-description-space,\s*var\(--space-4\)\) 0/);
   assert.match(description, /max-inline-size:\s*var\(--type-measure\)/);
-  assert.match(description, /font-size:\s*var\(--type-size-base\)/);
-  assert.match(description, /line-height:\s*var\(--type-leading-ui\)/);
+  assert.match(description, /font-size:\s*var\(--type-size-xl\)/);
+  assert.match(description, /line-height:\s*var\(--type-leading-snug\)/);
 
   const meta = bodyOf(ui, /^\.doc-meta$/);
   assert.match(meta, /display:\s*flex/);
   assert.match(meta, /flex-wrap:\s*wrap/);
-  assert.match(meta, /margin-block-start:\s*0\.5rem/);
+  assert.match(meta, /margin-block-start:\s*var\(--doc-meta-space,\s*var\(--space-5\)\)/);
   assert.match(meta, /font-size:\s*var\(--type-size-xs\)/);
   assert.match(bodyOf(ui, /^\.doc-meta:empty$/), /display:\s*none/);
   assert.match(bodyOf(ui, /^\.doc-meta \.trust-panel$/), /margin:\s*0/);

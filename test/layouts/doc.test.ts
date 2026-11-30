@@ -110,7 +110,7 @@ test("the article carries data-pagefind-body and sits in the main landmark", () 
 
 test("the layout renders the h1 when the body has no top-level heading", () => {
   const page = out(pageWith());
-  assert.match(page, /<article class="doc"[^>]*><div class="doc-context">[\s\S]*?<h1>Install<\/h1>/);
+  assert.match(page, /<article class="doc"[^>]*><div class="doc-header"><div class="doc-context">[\s\S]*?<h1>Install<\/h1>/);
 });
 
 test("doc renders its authored description and groups quiet metadata", () => {
@@ -173,7 +173,7 @@ test("the breadcrumb leads the article and repeats the trail, end at the current
     { title: "Install", url: "/guide/install/" },
   ];
   const page = out(pageWith(), [], trail);
-  assert.match(page, /<article class="doc"[^>]*><div class="doc-context"><nav class="breadcrumb" aria-label="Breadcrumbs"><ol class="breadcrumb-list"><li class="breadcrumb-item"><a href="\/guide\/"><bdi class="breadcrumb-title">Guides<\/bdi><\/a><\/li>/);
+  assert.match(page, /<article class="doc"[^>]*><div class="doc-header"><div class="doc-context"><nav class="breadcrumb" aria-label="Breadcrumbs"><ol class="breadcrumb-list"><li class="breadcrumb-item"><a href="\/guide\/"><bdi class="breadcrumb-title">Guides<\/bdi><\/a><\/li>/);
   assert.match(page, /<span aria-current="page"><bdi class="breadcrumb-title">Install<\/bdi><\/span><\/li><\/ol><\/nav><details class="doc-tools"[\s\S]*?<h1>Install<\/h1>/);
 });
 
@@ -312,7 +312,7 @@ test("the status banner from front matter sits between the breadcrumb and the ti
   const page = out(pageWith({ frontMatter: { status: "beta" } }));
   assert.match(
     page,
-    /<article class="doc"[^>]*><div class="doc-context">[\s\S]*?<div class="page-status page-status-beta" role="note"><strong class="page-status-label">Beta<\/strong>[\s\S]*?<\/div><h1>Install<\/h1>/,
+    /<article class="doc"[^>]*><div class="doc-header"><div class="doc-context">[\s\S]*?<div class="page-status page-status-beta" role="note"><strong class="page-status-label">Beta<\/strong>[\s\S]*?<\/div><h1>Install<\/h1>/,
   );
 });
 
@@ -374,7 +374,7 @@ test("the banner renders above the body's own h1, which the layout still leaves 
 test("a status with no banner, and a non-string `since`, leave the page as they found it", () => {
   const page = out(pageWith({ frontMatter: { status: "accepted", since: 3 } }));
   assert.doesNotMatch(page, /page-status/);
-  assert.match(page, /<article class="doc"[^>]*><div class="doc-context">[\s\S]*?<h1>Install<\/h1>/);
+  assert.match(page, /<article class="doc"[^>]*><div class="doc-header"><div class="doc-context">[\s\S]*?<h1>Install<\/h1>/);
 });
 
 test("a page with tool: renders the tool, its module, and its fallback", () => {
