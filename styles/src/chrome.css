@@ -373,30 +373,35 @@
     padding-block: 0 var(--space-8);
   }
   .site-footer {
-    @apply border-t border-border py-5;
-    background: color-mix(in srgb, var(--color-canvas) 65%, var(--color-surface));
+    padding-block: var(--space-8) var(--space-6);
+    background: var(--color-canvas);
   }
   .footer-inner {
-    @apply flex flex-wrap items-center justify-between gap-x-8 gap-y-3 text-muted-foreground;
+    @apply flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 text-muted-foreground;
+    inline-size: min(100% - 3rem, 72rem);
+    padding-block-start: var(--space-5);
+    border-block-start: 1px solid var(--color-border);
   }
   .footer-inner :is(.sections, .tools) {
-    @apply flex flex-wrap items-center gap-y-1;
+    @apply flex flex-wrap items-baseline gap-y-1;
   }
   .footer-inner .sections {
-    @apply gap-x-5;
+    @apply gap-x-6;
   }
   .site-footer a {
-    @apply inline-flex min-h-6 items-center rounded-sm font-semibold no-underline;
+    @apply inline-flex min-h-6 items-center rounded-sm no-underline;
     font-size: var(--type-size-sm);
+    font-weight: 450;
     line-height: var(--type-leading-ui);
   }
   .site-footer a:hover {
     @apply text-foreground underline underline-offset-4;
   }
   .footer-inner .tools {
-    @apply gap-x-3;
+    @apply gap-x-4;
     font-size: var(--type-size-xs);
     line-height: var(--type-leading-ui);
+    font-variant-numeric: tabular-nums;
   }
   /* The network footer continues the site footer: one quiet row holding one button for this project.
      The other projects open in a popover above it, so the footer stays a single line. */
