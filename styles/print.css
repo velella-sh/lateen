@@ -226,6 +226,14 @@
     min-inline-size: 0;
   }
 
+  /* A table, a figure or a quote that fits on one page is not split across two (#1315). */
+  .table-scroll,
+  .doc-body figure,
+  .doc-body blockquote,
+  .doc-body tr {
+    break-inside: avoid;
+  }
+
   .table-scroll th:first-child,
   .table-scroll td:first-child {
     position: static;
@@ -348,5 +356,39 @@
   :where(p, li) {
     orphans: 3;
     widows: 3;
+  }
+  /* Browsers drop background colours on paper unless told to keep them. Bars keep theirs, and every bar also
+     has a border or a pattern: a segment's fill pattern, and a predicted range as a dashed border, so the
+     difference between declared and predicted survives a black and white printout. */
+  .progress-bar,
+  .progress-track,
+  .progress-seg,
+  .timeline-bar {
+    print-color-adjust: exact;
+  }
+
+  .progress-bar,
+  .progress-track {
+    border: thin solid var(--color-text);
+  }
+
+  .progress-seg {
+    border: thin solid var(--color-text);
+  }
+
+  .timeline-bar {
+    border: thin solid var(--color-text);
+  }
+
+  .timeline-bar-predicted {
+    background: none;
+    border-block: medium dashed var(--color-text);
+    border-inline: 0;
+  }
+
+  .progress-meter,
+  .timeline-legend {
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }

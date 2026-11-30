@@ -330,6 +330,12 @@ A page outside the default version states its version and links to the equivalen
 
 ::quote{text="یک نقل‌قول بدون ارجاع."}
 
+## progress
+
+::progress{value=6 max=10 label="صفحه‌های منتقل‌شده"}
+
+::progress{label="آمادگی انتشار" max=10 segments='[{"label":"انجام شد","value":4,"status":"done"},{"label":"در بررسی","value":2,"status":"review"},{"label":"دیر","value":1,"status":"late"},{"label":"در انتظار","value":2,"status":"pending"}]'}
+
 ## reading-time
 
 ::reading-time{minutes=3 words=600 showWords}

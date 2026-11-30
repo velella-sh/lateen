@@ -52,13 +52,15 @@
     letter-spacing: 0.06em;
   }
   .markdown-table-scroll {
-    margin-block: 1.125rem;
+    max-inline-size: 100%;
+    margin-block: 0 var(--space-5);
+    overflow-x: auto;
     outline-offset: -3px;
   }
   .markdown-table-scroll > table {
     margin: 0;
+    inline-size: 100%;
     line-height: var(--type-leading-ui);
-    overflow-wrap: break-word;
   }
   /* Leave room for prose in multi-column grids and let narrow viewports scroll the grid. */
   .markdown-table-scroll > table:has(> thead th:nth-child(3)) {
@@ -68,9 +70,14 @@
     padding: var(--space-2) var(--space-3);
     border-block-end-color: color-mix(in srgb, var(--color-border) 75%, transparent);
   }
-  .markdown-table-scroll :is(th, td)[align="left"] { text-align: left; }
+  /* Markdown's `:--` and `--:` mean the start and end edge, so they follow the reading direction. */
+  .markdown-table-scroll :is(th, td)[align="left"] { text-align: start; }
   .markdown-table-scroll :is(th, td)[align="center"] { text-align: center; }
-  .markdown-table-scroll :is(th, td)[align="right"] { text-align: right; }
+  .markdown-table-scroll :is(th, td)[align="right"] {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
   .markdown-table-scroll thead th {
     background: var(--color-surface);
     color: var(--color-text);
@@ -79,7 +86,11 @@
     letter-spacing: normal;
     text-transform: none;
   }
-  .markdown-table-scroll :is(a, code) {
+  /* A link keeps its words whole; only a long unbroken token (a path, a hash) may break. */
+  .markdown-table-scroll a {
+    overflow-wrap: break-word;
+  }
+  .markdown-table-scroll code {
     overflow-wrap: anywhere;
   }
   .markdown-table-scroll td:first-child > code:only-child {
@@ -462,5 +473,111 @@
     justify-content: center;
     gap: var(--space-2);
     padding: var(--space-3);
+  }
+
+  /* ---- Headings (#1309) ------------------------------------------------------------------
+     One ladder: size steps down the scale, weight steps down with it, and the space above a
+     heading is at least twice the space below, so it reads as the start of what follows. */
+  .doc-body h2 {
+    font-weight: var(--type-weight-bold);
+  }
+  .doc-body h3 {
+    font-weight: 650;
+    letter-spacing: var(--type-tracking-heading);
+  }
+  .doc-body h4 {
+    margin-block: var(--space-6) var(--space-2);
+    font-size: var(--type-size-base);
+    font-weight: 650;
+    line-height: var(--type-leading-heading);
+    max-inline-size: var(--type-measure);
+  }
+
+  /* ---- Lists (#1310) -------------------------------------------------------------------- */
+  .doc-body :is(ul, ol):not([class]) > li {
+    padding-inline-start: 0.2em;
+  }
+  .doc-body ol:not([class]) > li::marker {
+    font-variant-numeric: tabular-nums;
+  }
+  /* A task list drops its bullet; the checkbox sits on the first line of the item. */
+  .doc-body :is(ul, ol):has(> li > input[type="checkbox"]) {
+    list-style: none;
+    padding-inline-start: 0;
+  }
+  .doc-body li:has(> input[type="checkbox"]) {
+    padding-inline-start: 0;
+  }
+  .doc-body li > input[type="checkbox"] {
+    inline-size: 1em;
+    block-size: 1em;
+    margin-inline: 0 0.5em;
+    vertical-align: -0.125em;
+    accent-color: var(--color-link);
+  }
+
+  /* ---- Inline code, keys and links (#1312) ---------------------------------------------- */
+  /* Inline code never changes the line box: its unitless line height applies to a smaller size, so a line with code is as tall as one without. */
+  .doc-body :is(p, li, th, td, figcaption, dd) code:not(pre code),
+  .doc-body :is(h2, h3, h4) code:not(pre code) {
+    line-height: var(--type-leading-body);
+    vertical-align: baseline;
+  }
+  .doc-body :is(p, li, th, td, figcaption, dd) a:visited {
+    color: var(--color-link-visited, var(--color-link));
+  }
+  .doc-body :is(p, li, th, td, figcaption) > a {
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.2em;
+    transition: text-decoration-thickness 120ms ease-out, text-underline-offset 120ms ease-out;
+  }
+  .doc-body :is(p, li, th, td, figcaption) > a:hover {
+    text-decoration-thickness: 0.12em;
+    text-underline-offset: 0.28em;
+  }
+  kbd,
+  .kbd {
+    font-weight: 500;
+    line-height: var(--type-leading-tight);
+    vertical-align: baseline;
+    box-shadow: inset 0 -1px 0 var(--color-border);
+  }
+
+  /* ---- Quotes, rules, figures and images (#1313) ---------------------------------------- */
+  .doc-body blockquote:not([class]):not(.quote *) {
+    padding-inline: var(--space-4) 0;
+    border-inline-start-width: 3px;
+    max-inline-size: var(--type-measure);
+  }
+  .doc-body hr {
+    margin-block: var(--space-8);
+    border: 0;
+    border-block-start: 1px solid var(--color-border);
+  }
+  .doc-body :is(p, figure:not([class])) > :is(img, a > img),
+  .figure-img {
+    border-radius: var(--radius-card);
+  }
+  [data-theme="dark"] .doc-body :is(p, figure:not([class])) > :is(img, a > img),
+  [data-theme="dark"] .figure-img {
+    outline: 1px solid var(--color-border);
+    outline-offset: -1px;
+  }
+
+  /* ---- Persian and Arabic (#1314) --------------------------------------------------------
+     Arabic-script prose is set a touch larger with a looser line, and never letter-spaced, since
+     tracking breaks the joins between letters. Latin runs and inline code stay isolated so
+     punctuation next to them keeps its place. */
+  :root:is(:lang(fa), :lang(ar)) .doc-body :is(p, li, td, th, blockquote, figcaption) {
+    letter-spacing: 0;
+    line-height: var(--type-leading-body);
+  }
+  :root:is(:lang(fa), :lang(ar)) .doc-body :is(h1, h2, h3, h4) {
+    letter-spacing: 0;
+    line-height: var(--type-leading-snug);
+  }
+  :root:is(:lang(fa), :lang(ar)) .doc-body :is(p, li, td, th, figcaption, h2, h3, h4) code:not(pre code) {
+    unicode-bidi: isolate;
+    direction: ltr;
   }
 }

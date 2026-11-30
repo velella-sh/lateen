@@ -18,6 +18,15 @@
     "label": "Release",
     "start": "2026-03-02",
     "end": "2026-03-06",
-    "status": "done"
+    "status": "review"
+  },
+  {
+    "id": "ga",
+    "label": "General availability",
+    "start": "2026-04-06",
+    "end": "2026-04-10",
+    "status": "pending",
+    "predicted": "2026-05-04",
+    "confidence": "medium"
   }
 ]

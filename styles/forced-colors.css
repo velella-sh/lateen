@@ -387,4 +387,57 @@
   .network-footer-link[aria-current="true"] {
     border: solid ButtonText;
   }
+  /* Progress and timeline bars are filled with a token colour, which the system palette replaces with the
+     page background. Draw them from system colours instead, and keep the patterns that tell them apart:
+     a segment's fill pattern, and a predicted range as a dashed border rather than a filled bar. */
+  .progress-bar,
+  .progress-track {
+    forced-color-adjust: none;
+    border: thin solid CanvasText;
+    background: Canvas;
+  }
+
+  .progress-bar::-webkit-progress-bar {
+    background: Canvas;
+  }
+
+  .progress-bar::-webkit-progress-value,
+  .progress-bar::-moz-progress-bar {
+    background: Highlight;
+  }
+
+  .progress-seg {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+    border: thin solid CanvasText;
+  }
+
+  .progress-seg[data-pattern="hatch"] {
+    background-image: repeating-linear-gradient(135deg, Canvas 0 50%, CanvasText 50% 100%);
+  }
+
+  .progress-seg[data-pattern="dots"] {
+    background-image: radial-gradient(Canvas 30%, CanvasText 32%);
+  }
+
+  .progress-seg[data-pattern="empty"] {
+    background-color: Canvas;
+    box-shadow: none;
+  }
+
+  .timeline-bar {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
+
+  .timeline-bar-predicted {
+    background: none;
+    border-block: medium dashed CanvasText;
+  }
+
+  .timeline-today,
+  .timeline-today-sample {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
 }
