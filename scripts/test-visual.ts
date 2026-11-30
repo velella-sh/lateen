@@ -178,6 +178,10 @@ export async function captureStates(
     const at = entry.page === undefined ? url : new URL(entry.page, url).toString();
     for (const state of entry.states) {
       await settle(page, at);
+      // Controls inside the Page tools disclosure are hidden until it opens; open it so the state can be reached.
+      await page.evaluate(() => {
+        for (const details of (globalThis as unknown as { document: { querySelectorAll(selector: string): Iterable<{ open: boolean }> } }).document.querySelectorAll("details.doc-tools")) details.open = true;
+      });
       const action = state === "focus" ? entry.focusSelector ?? entry.selector : state === "disabled" ? entry.disabledSelector ?? entry.selector : entry.selector;
       await applyState(page, action, state);
       const file = join(dir, `${entry.name}-${state}.png`);
