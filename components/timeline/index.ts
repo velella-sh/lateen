@@ -9,11 +9,14 @@ import { selectRecords } from "../../src/records.ts";
 import { DEFAULT_TONE, type StatusTone } from "../status/index.ts";
 import { resolveStatus } from "../status/values.ts";
 import table from "../table/index.ts";
+import { confidenceOf } from "./confidence.ts";
 import {
   type Axis,
   type Segment,
   overlaps,
   phasesOf,
+  predictedDayOf,
+  predictedSegmentOf,
   rangeOf,
   segmentOf,
   segmentsOf,
@@ -75,6 +78,12 @@ export const OPEN_START_CLASS = "timeline-bar-open-start";
 /** Class on the text that says a date has no known value. */
 export const ONGOING_CLASS = "timeline-ongoing";
 
+/** Class on a bar that is a prediction, drawn dashed; its confidence level is appended: `timeline-confidence-low`. */
+export const PREDICTED_CLASS = "timeline-bar-predicted";
+
+/** Class on the text that gives a prediction's confidence. */
+export const CONFIDENCE_CLASS = "timeline-confidence";
+
 /** Class on the message that reports overlapping phases in one row. */
 export const OVERLAP_CLASS = "timeline-overlap";
 
@@ -94,6 +103,10 @@ export type TimelineProps = {
   end?: string;
   /** The field holding a row's status; defaults to `status`. */
   status?: string;
+  /** The field holding a row's predicted end date; defaults to `predicted`. A row without it has no prediction. */
+  predicted?: string;
+  /** The field holding a prediction's confidence: high, medium, low, or a number; defaults to `confidence`. */
+  confidence?: string;
   /** The table's caption, also its accessible name. */
   caption?: string;
 };
@@ -107,6 +120,8 @@ export const OPTIONS = [
   "start",
   "end",
   "status",
+  "predicted",
+  "confidence",
   "caption",
 ] as const satisfies readonly (keyof TimelineProps)[];
 
@@ -148,6 +163,8 @@ type Fields = {
   readonly end: string;
   readonly status: string;
   readonly phases: string;
+  readonly predicted: string;
+  readonly confidence: string;
 };
 
 /** A phase's name in the legend and the overlap message. */
@@ -225,6 +242,24 @@ function cell(
   return formatField(value, kind, lang, config);
 }
 
+/** The predicted column's cell: the predicted date and its confidence as text, or a dash when the row has none. */
+function predictedCell(
+  row: Row,
+  fields: Fields,
+  lang: string,
+  config: SiteConfig | undefined,
+): ComponentChildren {
+  const value = row.fields[fields.predicted];
+  if (!Object.hasOwn(row.fields, fields.predicted) || isEmpty(value)) {
+    return h("span", { class: "timeline-none" }, "\u2014");
+  }
+  const confidence = confidenceOf(row.fields[fields.confidence], lang);
+  return [
+    cell(row, fields.predicted, "date", lang, config),
+    confidence === undefined ? null : h("span", { class: CONFIDENCE_CLASS }, confidence.text),
+  ];
+}
+
 /**
  * Timeline rows as a readable table: label, start, end and status. Rows come from a collection
  * (`from`) or from a JSON `items` attribute. An unknown collection, a missing field and a date that
@@ -240,6 +275,8 @@ export default function timeline({ props, page, site }: ComponentProps<Readonly<
     end: fieldName(input.end, "end"),
     status: fieldName(input.status, "status"),
     phases: fieldName(input.phases, "phases"),
+    predicted: fieldName(input.predicted, "predicted"),
+    confidence: fieldName(input.confidence, "confidence"),
   };
 
   const from = typeof input.from === "string" ? input.from.trim() : "";
@@ -283,6 +320,10 @@ export default function timeline({ props, page, site }: ComponentProps<Readonly<
           "data-label": t(lang, "timeline_today"),
         };
   const legend = legendOf(phaseRows, fields, lang, config);
+  // The predicted column and its legend entry exist only when some row has the field.
+  const predictedRows = rows.map((row) => Object.hasOwn(row.fields, fields.predicted));
+  const hasPrediction = predictedRows.some(Boolean);
+  const columns = 4 + (hasPrediction ? 1 : 0) + (scaled === undefined ? 0 : 1);
   const head = h(
     "thead",
     null,
@@ -293,6 +334,7 @@ export default function timeline({ props, page, site }: ComponentProps<Readonly<
         ...[t(lang, "timeline_label"), t(lang, "timeline_start"), t(lang, "timeline_end"), t(lang, "timeline_status")].map(
           (label) => h("th", { scope: "col" }, label),
         ),
+        hasPrediction ? h("th", { scope: "col" }, t(lang, "timeline_predicted")) : null,
         // The axis is decoration over the dates the row cells state, so it names no column.
         scaled === undefined
           ? null
@@ -335,6 +377,7 @@ export default function timeline({ props, page, site }: ComponentProps<Readonly<
           h("td", { class: "timeline-cell", "data-field": "start" }, cell(row, fields.start, "date", lang, config)),
           h("td", { class: "timeline-cell", "data-field": "end" }, cell(row, fields.end, "date", lang, config)),
           h("td", { class: "timeline-cell", "data-field": "status" }, cell(row, fields.status, "status", lang, config)),
+          hasPrediction ? h("td", { class: "timeline-cell", "data-field": "predicted" }, predictedCell(row, fields, lang, config)) : null,
           scaled === undefined || axis === undefined
             ? null
             : h(
@@ -343,14 +386,23 @@ export default function timeline({ props, page, site }: ComponentProps<Readonly<
                 h(
                   "div",
                   { class: TRACK_CLASS, "aria-hidden": "true" },
-                  phases.length === 0
-                    ? bar(segmentOf(row, fields, axis), toneOfRow(row, fields.status, lang, config))
+                  [
+                    phases.length === 0
+                    ? predictedDayOf(row, fields) !== undefined && isEmpty(row.fields[fields.end])
+                      ? null
+                      : bar(segmentOf(row, fields, axis), toneOfRow(row, fields.status, lang, config))
                     : segments.map((segment, phaseIndex) => {
                         const phase = phases[phaseIndex];
                         return phase === undefined
                           ? null
                           : bar(segment, toneOfRow(phase, fields.status, lang, config), PHASE_CLASS);
                       }),
+                    bar(
+                      predictedSegmentOf(row, fields, axis),
+                      toneOfRow(row, fields.status, lang, config),
+                      [PREDICTED_CLASS, `timeline-confidence-${confidenceOf(row.fields[fields.confidence], lang)?.level ?? "unknown"}`].join(" "),
+                    ),
+                  ],
                 ),
               ),
         ),
@@ -361,7 +413,7 @@ export default function timeline({ props, page, site }: ComponentProps<Readonly<
               null,
               h(
                 "td",
-                { colspan: scaled === undefined ? 4 : 5 },
+                { colspan: columns },
                 h(
                   "span",
                   { class: OVERLAP_CLASS, role: "note" },
@@ -385,12 +437,12 @@ export default function timeline({ props, page, site }: ComponentProps<Readonly<
     "div",
     { class: TIMELINE_CLASS },
     chart,
-    legend.length === 0
+    legend.length === 0 && !hasPrediction
       ? null
       : h(
           "div",
           { class: LEGEND_CLASS, [LEGEND_ATTRIBUTE]: "", ...today },
-          h("p", { class: "timeline-legend-title" }, t(lang, "timeline_legend")),
+          legend.length === 0 ? null : h("p", { class: "timeline-legend-title" }, t(lang, "timeline_legend")),
           h(
             "ul",
             null,
@@ -402,6 +454,14 @@ export default function timeline({ props, page, site }: ComponentProps<Readonly<
                 entry.label,
               ),
             ),
+            hasPrediction
+              ? h(
+                  "li",
+                  null,
+                  h("span", { class: `${BAR_CLASS} ${BAR_CLASS}-neutral ${PREDICTED_CLASS} timeline-confidence-high`, "aria-hidden": "true" }),
+                  t(lang, "timeline_predicted_legend"),
+                )
+              : null,
           ),
         ),
   );

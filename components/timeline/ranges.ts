@@ -15,8 +15,8 @@ export { DAY, dayOf, iso };
 /** One row's or phase's fields as data; where its page lives is the renderer's concern. */
 export type DateRow = { readonly fields: Readonly<Record<string, unknown>> };
 
-/** The field names holding a row's start and end dates. */
-export type DateFields = { readonly start: string; readonly end: string };
+/** The field names holding a row's start and end dates, and optionally its predicted end date. */
+export type DateFields = { readonly start: string; readonly end: string; readonly predicted?: string };
 
 /** The axis a segment is placed on: its first day and its length, in epoch milliseconds. */
 export type Axis = { readonly from: number; readonly span: number };
@@ -45,14 +45,22 @@ export function rangeOf(
   phases: readonly DateRow[],
   fields: DateFields,
 ): { start: string; end: string } | undefined {
-  const spans = [spanOf(row, fields), ...phases.map((phase) => spanOf(phase, fields))].filter(
-    (span): span is Span => span !== undefined,
-  );
+  const guess = predictedDayOf(row, fields);
+  const spans = [
+    spanOf(row, fields),
+    ...phases.map((phase) => spanOf(phase, fields)),
+    guess === undefined ? undefined : { from: guess, to: guess },
+  ].filter((span): span is Span => span !== undefined);
   if (spans.length === 0) return undefined;
   return {
     start: iso(Math.min(...spans.map((span) => span.from))),
     end: iso(Math.max(...spans.map((span) => span.to))),
   };
+}
+
+/** The day a row predicts it will end, from its predicted field; undefined when it has none or the value is not a date. */
+export function predictedDayOf(row: DateRow, fields: DateFields): number | undefined {
+  return fields.predicted === undefined ? undefined : dayOf(row.fields[fields.predicted]);
 }
 
 /** A bar on the axis, with the ends that no date closes left open. */
@@ -80,6 +88,37 @@ export function segmentOf(row: DateRow, fields: DateFields, axis: Axis): Segment
     length: percentOf(to - from, 0, axis.span),
     openStart,
     openEnd,
+  };
+}
+
+/**
+ * The dashed range of a row that predicts its end. It starts the day after the declared end and runs to the
+ * predicted day; a prediction at or before the declared end covers the days from the prediction to that end;
+ * a row with no declared end is predicted whole, from its start. The bar is placed only from the dates the
+ * data holds: nothing is calculated and the clock is never read.
+ */
+export function predictedSegmentOf(row: DateRow, fields: DateFields, axis: Axis): Segment | undefined {
+  const guess = predictedDayOf(row, fields);
+  if (guess === undefined) return undefined;
+  const end = dayOf(row.fields[fields.end]);
+  const start = dayOf(row.fields[fields.start]);
+  let from: number;
+  let to: number;
+  if (end === undefined) {
+    from = Math.min(start ?? guess, guess);
+    to = guess + DAY;
+  } else if (guess > end) {
+    from = end + DAY;
+    to = guess + DAY;
+  } else {
+    from = guess;
+    to = end + DAY;
+  }
+  return {
+    start: percentOf(from - axis.from, 0, axis.span),
+    length: percentOf(to - from, 0, axis.span),
+    openStart: false,
+    openEnd: false,
   };
 }
 
