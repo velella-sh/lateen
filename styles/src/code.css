@@ -291,10 +291,10 @@
 
   /* ---- One frame family (#1260): header row, body, quiet controls. ---- */
 
-  /* The header is a step darker than the body, so the name or language reads as a label, not a stripe. */
+  /* The header shares the body's color; the border under it is the only divider. */
   :is(.code-copy-bar, .output-block-bar, .diff-block-bar, .code-title),
   .code-tabs[data-enhanced] > [role="tablist"] {
-    background: color-mix(in srgb, var(--doc-code-bg) 91%, var(--color-text));
+    background: var(--doc-code-bg);
   }
 
   :is(.diff-block, .output-block, .file-tree[role="tree"]) {
