@@ -351,6 +351,11 @@
     color: var(--color-text);
     cursor: pointer;
   }
+  @media print {
+    .step-tick {
+      display: none;
+    }
+  }
   .step-tick:has(:checked) {
     border-color: var(--status-positive-border);
     background: var(--status-positive-bg);
