@@ -524,6 +524,3 @@ a.home-btn-primary,
     opacity: 1;
   }
 }
-
-/* DELIBERATE BREAK for #1370 proof; reverted next commit */
-.prose p { letter-spacing: 0.3em !important; }
