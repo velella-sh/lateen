@@ -16,6 +16,7 @@ const codeCopy: Chrome = ({ page }) => {
     "data-copy": t(lang, "copy"),
     "data-copied": t(lang, "copied"),
     "data-failed": t(lang, "copy_failed_select"),
+    "data-collapse": t(lang, "code_collapse"),
     "data-copy-icon": JSON.stringify(Copy),
     "data-check-icon": JSON.stringify(Check),
   });

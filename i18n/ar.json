@@ -129,6 +129,7 @@
   "code_annotations": "الشروح ({count})",
   "code_block": "شيفرة",
   "code_block_language": "شيفرة: {lang}",
+  "code_collapse": "عرض أقل",
   "code_line_link": "رابط السطر {line}",
   "collection_feed_atom": "خلاصة Atom",
   "collection_feed_choice": "{title}، {format}",

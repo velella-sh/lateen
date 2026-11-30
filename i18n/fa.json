@@ -129,6 +129,7 @@
   "code_annotations": "توضیحات ({count})",
   "code_block": "کد",
   "code_block_language": "کد: {lang}",
+  "code_collapse": "نمایش کمتر",
   "code_line_link": "پیوند به خط {line}",
   "collection_feed_atom": "خوراک Atom",
   "collection_feed_choice": "{title}، {format}",

@@ -76,6 +76,9 @@ const SHELL = new Set(["bash", "shell", "sh", "zsh"]);
 /** Languages whose lines may start with a Python prompt (`>>> ` or `... `). */
 const PYTHON = new Set(["py", "pycon", "python", "python3"]);
 
+/** The label on the button that closes an opened long example, when the page gives none. */
+const DEFAULT_COLLAPSE = "Show less";
+
 /** A node the island builds or writes to. */
 export interface CopyNode {
   setAttribute(name: string, value: string): void;
@@ -337,11 +340,46 @@ function attach(
   return ui;
 }
 
+/**
+ * The fragment a shift-click on a line's link makes: the range between the line already in the URL and
+ * the clicked one, in one block. `undefined` when there is no earlier line, or it is in another block, so a
+ * plain click or a stray shift-click keeps the link's own single-line fragment.
+ */
+export function rangeFragment(current: string, clicked: string): string | undefined {
+  const from = parseLineFragment(current);
+  const to = parseLineFragment(clicked);
+  if (from === undefined || to === undefined || from.block !== to.block) return undefined;
+  const first = Math.min(from.from, to.from);
+  const last = Math.max(from.to, to.to);
+  return first === last ? `#${to.block}-L${first}` : `#${to.block}-L${first}-L${last}`;
+}
+
+/** Class on the button that closes an opened long example from its end. */
+export const COLLAPSE_BUTTON_CLASS = "code-details-close";
+
+/** Gives each long example a button at its end, so a reader who scrolled to the end need not scroll back to close it. */
+export function addCollapseButtons(doc: Document, label: string): void {
+  for (const details of doc.querySelectorAll<HTMLDetailsElement>("details.code-details")) {
+    if (details.querySelector(`.${COLLAPSE_BUTTON_CLASS}`) !== null) continue;
+    const button = doc.createElement("button");
+    button.type = "button";
+    button.className = COLLAPSE_BUTTON_CLASS;
+    button.textContent = label;
+    button.addEventListener("click", () => {
+      details.open = false;
+      const summary = details.querySelector<HTMLElement>("summary");
+      summary?.focus();
+      summary?.scrollIntoView?.({ block: "nearest" });
+    });
+    details.append(button);
+  }
+}
+
 /** The browser environment: the page's document, clipboard, and timer. */
 const globals = globalThis as unknown as {
   document?: CopyDocument;
   navigator?: { clipboard?: Clipboard };
-  location?: { readonly hash: string };
+  location?: { hash: string };
   addEventListener?(type: "hashchange", listener: () => void): void;
 };
 
@@ -357,4 +395,19 @@ if (globals.document) {
   };
   mark();
   globals.addEventListener?.("hashchange", mark);
+
+  const live = globals.document as unknown as Document;
+  addCollapseButtons(
+    live,
+    live.querySelector(TEMPLATE_SELECTOR)?.getAttribute("data-collapse") ?? DEFAULT_COLLAPSE,
+  );
+  // A shift-click on a line's link extends the line already in the URL to a range, like a code host's gutter.
+  live.addEventListener("click", (event) => {
+    const link = (event.target as Element | null)?.closest?.("a.line-link");
+    if (!event.shiftKey || !link || !globals.location) return;
+    const range = rangeFragment(globals.location.hash, link.getAttribute("href") ?? "");
+    if (range === undefined) return;
+    event.preventDefault();
+    globals.location.hash = range;
+  });
 }

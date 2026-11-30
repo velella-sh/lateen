@@ -46,6 +46,29 @@
     mask-image: linear-gradient(to bottom, #000 55%, transparent);
   }
 
+  /* The close button sits at the end of an opened example, in the summary's voice; closed, the preview has none. */
+  .code-details-close {
+    @apply cursor-pointer text-muted-foreground;
+    display: block;
+    margin-block-start: var(--space-2);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: var(--type-size-sm);
+    line-height: var(--type-leading-ui);
+  }
+
+  .code-details-close:hover {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .code-details:not([open]) > .code-details-close {
+    display: none;
+  }
+
   .code-details-summary {
     @apply cursor-pointer text-muted-foreground;
     font-size: var(--type-size-sm);
@@ -444,6 +467,20 @@
 
   .code-tabs[data-enhanced] .code-copy-bar[data-lang]:not([data-lang="text"], :has(> .code-copy-status:not(:empty)))::before {
     content: none;
+  }
+
+  /* The check settles in rather than appearing: a short rise from slightly smaller. */
+  @media (prefers-reduced-motion: no-preference) {
+    .code-copy > svg:nth-child(2):not([hidden]) {
+      animation: code-copy-confirm 160ms ease-out;
+    }
+  }
+
+  @keyframes code-copy-confirm {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
   }
 
   /* Touch has no hover to reveal a quiet control, so Copy gets full text colour and a 44px target. */

@@ -80,3 +80,12 @@ test("a closed long example previews its first lines under a fade", () => {
 test("touch gets a 44px copy target at full text colour", () => {
   assert.match(css, /@media \(pointer: coarse\) \{\s*:is\(\.code-copy[^{]*\{\s*min-block-size: 2\.75rem/);
 });
+
+test("the copy check settles in with a short motion that reduced-motion turns off", () => {
+  assert.match(css, /@media \(prefers-reduced-motion: no-preference\) \{\s*\.code-copy > svg:nth-child\(2\):not\(\[hidden\]\) \{\s*animation: code-copy-confirm 160ms/);
+  assert.match(css, /@keyframes code-copy-confirm/);
+});
+
+test("an opened long example gets a close button that a closed preview does not show", () => {
+  assert.match(css, /\.code-details:not\(\[open\]\) > \.code-details-close \{\s*display: none/);
+});

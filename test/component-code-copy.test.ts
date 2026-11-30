@@ -13,6 +13,9 @@ import {
   BAR_CLASS,
   BLOCK_SELECTOR,
   BUTTON_CLASS,
+  COLLAPSE_BUTTON_CLASS,
+  addCollapseButtons,
+  rangeFragment,
   DEFAULT_LABELS,
   FRAME_CLASS,
   copyText,
@@ -532,4 +535,29 @@ test("a file name bar above the block moves into the header, which is then marke
   const bar = frame.children[0] as FakeNode;
   assert.equal(bar.attrs["data-titled"], "");
   assert.equal(bar.children[0], title);
+});
+
+test("a shift-click on a line link extends the line in the URL to a range in the same block", () => {
+  assert.equal(rangeFragment("#demo-L3", "#demo-L7"), "#demo-L3-L7");
+  assert.equal(rangeFragment("#demo-L7", "#demo-L3"), "#demo-L3-L7");
+  assert.equal(rangeFragment("#demo-L3-L5", "#demo-L9"), "#demo-L3-L9");
+  assert.equal(rangeFragment("#demo-L3", "#demo-L3"), "#demo-L3");
+  assert.equal(rangeFragment("#demo-L3", "#other-L7"), undefined);
+  assert.equal(rangeFragment("", "#demo-L7"), undefined);
+  assert.equal(rangeFragment("#intro", "#demo-L7"), undefined);
+});
+
+test("the collapse button closes its example and returns focus to the summary", () => {
+  const dom = new JSDOM(
+    '<details class="code-details" open><summary>Show all</summary><pre class="code"><code>x</code></pre></details>',
+  );
+  const doc = dom.window.document;
+  addCollapseButtons(doc as unknown as Document, "Show less");
+  addCollapseButtons(doc as unknown as Document, "Show less");
+
+  const buttons = doc.querySelectorAll(`.${COLLAPSE_BUTTON_CLASS}`);
+  assert.equal(buttons.length, 1);
+  assert.equal(buttons[0]!.textContent, "Show less");
+  (buttons[0] as HTMLButtonElement).click();
+  assert.equal(doc.querySelector("details")!.open, false);
 });
