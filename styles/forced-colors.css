@@ -203,6 +203,20 @@
     border-inline-start-color: Canvas !important;
   }
 
+  /* The gutter sign survives the washes, which forced colors remove. */
+  :is(.diff-block-added, .diff-block-removed)::before {
+    color: CanvasText !important;
+  }
+
+  :is(.code-copy-bar, .output-block-bar, .diff-block-bar, .code-tabs-list, .file-tree-group) {
+    border-color: ButtonBorder !important;
+  }
+
+  .code-annotations-item::before {
+    background: ButtonText !important;
+    color: ButtonFace !important;
+  }
+
   .diff-block-marker,
   :is(.diff-block-added, .diff-block-removed) > .diff-block-marker {
     color: CanvasText !important;

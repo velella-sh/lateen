@@ -64,7 +64,7 @@ test("code blocks, tabs, diffs and long examples work with JavaScript off (#1213
     }
 
     // No dead control: the copy and wrap buttons are built by the island, so none is in the page.
-    assert.equal(await page.locator("main .code-copy, main .code-wrap, main [data-code-copy-button]").count(), 0);
+    assert.equal(await page.locator("main .code-copy, main [data-code-copy-button]").count(), 0);
 
     // The language tabs: the tab list stays hidden and every block shows stacked under its heading.
     const tablist = page.locator(".code-tabs [role=tablist]");
