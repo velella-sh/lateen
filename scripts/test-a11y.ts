@@ -731,8 +731,10 @@ async function runJourney(
       await article.waitFor({ state: "visible" });
       if (!((await article.textContent()) ?? "").includes("Install")) throw new Error("the prose is missing without JavaScript");
       if ((await page.locator(".code-copy").count()) !== 0) throw new Error("a copy control appeared without its island");
-      if ((await page.locator("[data-search-open]").getAttribute("hidden")) === null) {
-        throw new Error("the search trigger is visible without its island");
+      // A site with a results page offers the trigger as a link to it; otherwise the trigger stays hidden.
+      const trigger = page.locator("[data-search-open]");
+      if ((await trigger.getAttribute("hidden")) === null && !((await trigger.getAttribute("href")) ?? "").endsWith("/search/")) {
+        throw new Error("the search trigger is visible without its island and does not lead to /search/");
       }
     }
     return { name, theme, result: "pass" };

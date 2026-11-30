@@ -203,7 +203,7 @@ test("the dialog carries the ask panel's data and a hidden slot, with no panel b
 
 test("the dialog carries a hidden all-results link with no address and the page language's label", () => {
   const out = html(search(props()));
-  const link = /<p class="search-foot"><a class="search-all" data-search-all(?:="")? hidden>([^<]*)<\/a><\/p>/.exec(out);
+  const link = /<div class="search-foot">.*?<a class="search-all" data-search-all(?:="")? hidden>([^<]*)<\/a><\/div>/.exec(out);
 
   assert.equal(link?.[1], "See all results");
   assert.doesNotMatch(out, /<a class="search-all"[^>]* href=/);
@@ -530,8 +530,8 @@ test("a result keeps its heading fragment and names the real heading", () => {
   const nodes = drawnNodes(optionList([record], []));
 
   assert.equal(optionsOf(nodes)[0]?.attrs.href, "/guide/install/#deploy", "the fragment stays in the link");
-  assert.equal(textOf(findClass(nodes, "search-result-heading")!), "Deploy");
-  assert.equal(findClass(nodes, "search-result-heading")?.children[0]?.tag, "bdi");
+  assert.equal(textOf(findClass(nodes, "search-result-path")!), "Deploy");
+  assert.equal(findClass(nodes, "search-result-path")?.children[0]?.tag, "bdi");
   assert.deepEqual(marks(nodes).map(textOf), ["deploy"]);
   assert.equal(resultHeading(record.url, record), "Deploy");
 });
@@ -546,7 +546,7 @@ test("a result without a fragment gets no heading, even when Pagefind lists subs
   const nodes = drawnNodes(optionList([record], []));
 
   assert.equal(optionsOf(nodes)[0]?.attrs.href, "/guide/install/");
-  assert.equal(nodes.some((node) => node.attrs.class === "search-result-heading"), false);
+  assert.equal(nodes.some((node) => node.attrs.class === "search-result-path"), false);
   assert.equal(resultHeading(record.url, record), undefined, "a fragment is never invented");
 });
 
@@ -562,7 +562,7 @@ test("the heading is the anchor the URL names, not the first one Pagefind lists"
   };
   const nodes = drawnNodes(optionList([record], []));
 
-  assert.equal(textOf(findClass(nodes, "search-result-heading")!), "Errors");
+  assert.equal(textOf(findClass(nodes, "search-result-path")!), "Errors");
   assert.equal(resultHeading("/reference/#missing", record), undefined);
 });
 
@@ -576,8 +576,8 @@ test("a right-to-left result keeps its localized heading text and highlight", ()
   const nodes = drawnNodes(optionList([record], []));
 
   assert.equal(optionsOf(nodes)[0]?.attrs.href, "/راهنما/نصب/#نشر");
-  assert.equal(textOf(findClass(nodes, "search-result-heading")!), "انتشار");
-  assert.equal(findClass(nodes, "search-result-heading")?.children[0]?.tag, "bdi");
+  assert.equal(textOf(findClass(nodes, "search-result-path")!), "انتشار");
+  assert.equal(findClass(nodes, "search-result-path")?.children[0]?.tag, "bdi");
   assert.deepEqual(marks(nodes).map(textOf), ["نشر"]);
 });
 
@@ -1182,6 +1182,7 @@ function messagesFor(lang: "fa" | "ar"): SearchMessages {
     askHeading: text.ask_agent_heading ?? "",
     askLabel: text.ask_agent_label ?? "",
     askHint: text.ask_agent_hint ?? "",
+    recent: text.search_recent ?? "",
     counts: {
       zero: text.search_count_zero ?? "",
       one: text.search_count_one ?? "",

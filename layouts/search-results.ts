@@ -265,33 +265,35 @@ function itemOf(record, path) {
   const link = document.createElement(href === undefined ? "span" : "a");
   link.className = "search-results-link";
   if (href !== undefined) link.setAttribute("href", href);
-  if (path !== "") {
-    const breadcrumb = document.createElement("span");
-    breadcrumb.className = "search-results-path";
-    const bdi = document.createElement("bdi");
-    bdi.textContent = path;
-    breadcrumb.append(bdi);
-    link.append(breadcrumb);
-  }
+  // The same row as the dialog: a type icon, then the title, one meta line, and the excerpt.
+  const headingText = resultHeading(record);
+  const icon = document.createElement("span");
+  icon.className = "search-type";
+  icon.setAttribute("data-type", headingText === undefined ? "page" : "heading");
+  icon.setAttribute("aria-hidden", "true");
+  link.append(icon);
+  const body = document.createElement("span");
+  body.className = "search-results-body";
+  link.append(body);
   const title = document.createElement("span");
   title.className = "search-results-title";
   title.textContent = record.meta && record.meta.title ? record.meta.title : record.url;
-  link.append(title);
-  const headingText = resultHeading(record);
-  if (headingText !== undefined) {
-    const heading = document.createElement("span");
-    heading.className = "search-results-heading";
+  body.append(title);
+  const where = [path, headingText].filter((part) => part !== undefined && part !== "");
+  if (where.length > 0) {
+    const meta = document.createElement("span");
+    meta.className = "search-results-path";
     const bdi = document.createElement("bdi");
-    bdi.textContent = headingText;
-    heading.append(bdi);
-    link.append(heading);
+    bdi.textContent = where.join(" › ");
+    meta.append(bdi);
+    body.append(meta);
   }
   const excerpt = document.createElement("span");
   excerpt.className = "search-results-excerpt";
   const template = document.createElement("template");
   template.innerHTML = record.excerpt || "";
   copyExcerpt(template.content, excerpt);
-  link.append(excerpt);
+  body.append(excerpt);
   const item = document.createElement("li");
   ${networkSearch ? `if (record.projectLabel !== undefined) {
     const project = document.createElement("span");
@@ -299,7 +301,7 @@ function itemOf(record, path) {
     const label = document.createElement("bdi");
     label.textContent = record.projectLabel;
     project.append(label);
-    link.prepend(project);
+    body.prepend(project);
   }
   ` : ""}item.append(link);
   return item;

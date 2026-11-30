@@ -1,7 +1,7 @@
 import { h } from "preact";
 import type { ComponentChildren } from "preact";
 import type { Chrome } from "@velella/mizzen/contracts";
-import { Search, X } from "lucide";
+import { ArrowDown, ArrowUp, CornerDownLeft, Search, X } from "lucide";
 import { patternOf, t } from "../../i18n/index.ts";
 import { icon } from "../../src/icon.ts";
 import { resolveNetworkOptions } from "../../src/options.ts";
@@ -71,6 +71,7 @@ const search = (props: Parameters<Chrome>[0] & SourceModeVisibility) => {
       "data-search-ask-heading": t(props.page.lang, "ask_agent_heading"),
       "data-search-ask-label": patternOf(props.page.lang, "ask_agent_label"),
       "data-search-ask-hint": t(props.page.lang, "ask_agent_hint"),
+      "data-search-recent": t(props.page.lang, "search_recent"),
       "aria-label": t(props.page.lang, "search"),
       hidden: true,
     },
@@ -110,7 +111,7 @@ const search = (props: Parameters<Chrome>[0] & SourceModeVisibility) => {
             hidden: true,
             disabled: true,
           },
-          h("span", { "aria-hidden": "true" }, "×"),
+          icon({ node: X }),
         ),
         h(
           "button",
@@ -164,8 +165,16 @@ const search = (props: Parameters<Chrome>[0] & SourceModeVisibility) => {
       // Hidden until `client.ts` has a query to carry to the results page; the href keeps the
       // control a real link before the island runs, but only when the site builds that page.
       h(
-        "p",
+        "div",
         { class: "search-foot" },
+        // The keys a keyboard reader can use; a touch screen has no keys, so the row hides there.
+        h(
+          "div",
+          { class: "search-keys", "aria-hidden": "true" },
+          h("span", null, h("kbd", null, icon({ node: ArrowUp })), h("kbd", null, icon({ node: ArrowDown })), t(props.page.lang, "search_hint_navigate")),
+          h("span", null, h("kbd", null, icon({ node: CornerDownLeft })), t(props.page.lang, "search_hint_open")),
+          h("span", null, h("kbd", null, "Esc"), t(props.page.lang, "search_hint_close")),
+        ),
         h(
           "a",
           {

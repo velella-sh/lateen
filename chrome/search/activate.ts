@@ -8,6 +8,7 @@ import type { PaletteAction, PaletteRun } from "../command-palette/actions.ts";
 import { withBase } from "../../src/url.ts";
 import { activeIndexOf, optionList, wordCount, type SearchRecord } from "./options.ts";
 import { filterActions, parsePalette } from "./palette.ts";
+import { readRecent, rememberRecent, browserStorage } from "./recent.ts";
 import { renderOptions, type RenderedOption } from "./render.ts";
 import { fillMessage, MESSAGES, resultsMessage } from "./messages.ts";
 import { createIndexLoader, indexUrl } from "./loader.ts";
@@ -122,6 +123,8 @@ export function activate(parts: SearchParts, env: SearchEnv): () => void {
   const index = createIndexLoader(env.load);
   const network = env.network;
   const url = indexUrl(base, env.indexFolder);
+  // Recent searches stay in this browser; a store that is missing or blocked just means none.
+  const storage = "recent" in env ? env.recent : browserStorage();
   const chosenScope = (): string | null => scope?.value ?? env.scope ?? null;
   const scopedNetwork = () => chosenScope() === "all" ? network : undefined;
   let sequence = 0;
@@ -159,6 +162,12 @@ export function activate(parts: SearchParts, env: SearchEnv): () => void {
   /** Runs one action in the browser; a copy result is announced on the status region. */
   const execute = (command: PaletteRun): void => {
     if (!live) return;
+    if (command.kind === "query") {
+      input.value = command.text;
+      input.focus();
+      run();
+      return;
+    }
     if (command.kind === "theme") {
       handlers.theme?.(command.choice);
       return;
@@ -224,11 +233,16 @@ export function activate(parts: SearchParts, env: SearchEnv): () => void {
       askHandler !== undefined && wordCount(question) >= 2
         ? { question, label: fillMessage(messages.askLabel, { query: question }), hint: messages.askHint }
         : undefined;
+    // Only an empty field offers its recent queries: once a reader types, the results take the room.
+    const recent = question === ""
+      ? readRecent(storage).map((text, at) => ({ id: `recent:${at}`, label: text, run: { kind: "query", text } as const }))
+      : [];
     const list = optionList(
       records,
       matched,
       { otherSection: messages.otherSection, actionsLabel: palette.label, askHeading: messages.askHeading },
       ask,
+      { heading: messages.recent, actions: recent },
     );
     options = renderOptions(results, list, {
       doc: env.document,
@@ -398,6 +412,7 @@ export function activate(parts: SearchParts, env: SearchEnv): () => void {
   // One click listener for the whole list: an action or ask row runs from the row's own model entry,
   // so a click and Enter share one activation and no control registers a listener per row.
   attach(results as unknown as Listenable, "click", (event) => {
+    if (closestIn(event, ".search-result-link") !== null) rememberRecent(storage, input.value);
     const pressed = closestIn(event, "[data-palette-action], [data-ask-agent-open]");
     if (pressed === null) return;
     const key = pressed.getAttribute("data-search-option");
@@ -447,6 +462,7 @@ export function activate(parts: SearchParts, env: SearchEnv): () => void {
       const option = active >= 0 ? options[active] : options[0];
       if (option === undefined) return;
       event.preventDefault();
+      if (option.kind === "result") rememberRecent(storage, input.value);
       option.activate();
       return;
     }

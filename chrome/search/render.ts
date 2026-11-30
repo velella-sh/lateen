@@ -14,7 +14,7 @@
  */
 
 import type { PaletteAction, PaletteRun } from "../command-palette/actions.ts";
-import type { AskOption, OptionList, OptionRow, SearchRecord } from "./options.ts";
+import type { AskOption, OptionKind, OptionList, OptionRow, SearchRecord } from "./options.ts";
 
 /** A node in the result list; the browser supplies real nodes, tests a small tree. */
 export interface SearchNode {}
@@ -95,22 +95,21 @@ function excerptNode(excerpt: string, doc: SearchDocument): SearchElement {
   return span;
 }
 
+/** The glyph that says what kind of row this is; drawn by the stylesheet, so it adds no markup weight. */
+function typeIcon(kind: string, doc: SearchDocument): SearchElement {
+  const span = doc.createElement("span");
+  span.setAttribute("class", "search-type");
+  span.setAttribute("data-type", kind);
+  span.setAttribute("aria-hidden", "true");
+  return span;
+}
+
 /** A result's section path, kept in its own bidi island so an RTL line does not reorder it. */
 function pathNode(path: string, doc: SearchDocument): SearchElement {
   const span = doc.createElement("span");
   span.setAttribute("class", "search-result-path");
   const bdi = doc.createElement("bdi");
   bdi.append(doc.createTextNode(path));
-  span.append(bdi);
-  return span;
-}
-
-/** The heading a result's fragment points at, kept in its own bidi island. */
-function headingNode(heading: string, doc: SearchDocument): SearchElement {
-  const span = doc.createElement("span");
-  span.setAttribute("class", "search-result-heading");
-  const bdi = doc.createElement("bdi");
-  bdi.append(doc.createTextNode(heading));
   span.append(bdi);
   return span;
 }
@@ -144,18 +143,26 @@ function resultContent(row: OptionRow, record: SearchRecord, doc: SearchDocument
   if (row.href !== undefined) link.setAttribute("href", row.href);
   // The control is the option, so a pointer, a keyboard, and assistive tech all meet the same element.
   optionAttributes(link, row);
+  let projectLabel: SearchElement | undefined;
   if (record.projectLabel !== undefined) {
     const project = doc.createElement("span");
     project.setAttribute("class", "search-result-project");
     const label = doc.createElement("bdi");
     label.append(doc.createTextNode(record.projectLabel));
     project.append(label);
-    link.append(project);
+    projectLabel = project;
   }
-  link.append(titleNode(record, doc));
-  if (row.heading !== undefined) link.append(headingNode(row.heading, doc));
-  if (row.path !== undefined && row.path !== "") link.append(pathNode(row.path, doc));
-  link.append(excerptNode(record.excerpt, doc));
+  // A page is a document; a hit on a heading inside it is a section of that document.
+  link.append(typeIcon(row.heading === undefined ? "page" : "heading", doc));
+  const body = doc.createElement("span");
+  body.setAttribute("class", "search-result-body");
+  if (projectLabel !== undefined) body.append(projectLabel);
+  body.append(titleNode(record, doc));
+  // The meta line names the path that tells this page apart and the heading that matched.
+  const where = [row.path, row.heading].filter((part): part is string => part !== undefined && part !== "");
+  if (where.length > 0) body.append(pathNode(where.join(" › "), doc));
+  body.append(excerptNode(record.excerpt, doc));
+  link.append(body);
   return link;
 }
 
@@ -167,6 +174,7 @@ function actionContent(row: OptionRow, action: PaletteAction, doc: SearchDocumen
   button.setAttribute("data-palette-action", action.id);
   optionAttributes(button, row);
 
+  button.append(typeIcon(action.run?.kind === "query" ? "recent" : "action", doc));
   const label = doc.createElement("span");
   label.setAttribute("class", "search-action-label");
   label.append(doc.createTextNode(action.label));
@@ -189,6 +197,7 @@ function askContent(row: OptionRow, ask: AskOption, doc: SearchDocument): Search
   button.setAttribute("data-ask-agent-open", "");
   optionAttributes(button, row);
 
+  button.append(typeIcon("ask", doc));
   const label = doc.createElement("span");
   label.setAttribute("class", "search-action-label");
   label.append(doc.createTextNode(ask.label));
@@ -246,6 +255,8 @@ export interface RenderedOption {
   readonly id: string;
   /** The identity that survives a redraw, so the active row can be found again. */
   readonly key: string;
+  /** What the row is, so the dialog can remember a query only when a reader opens a page. */
+  readonly kind: OptionKind;
   /** The option element itself: the row's link or button, which is what a reader chooses. */
   readonly element: SearchElement;
   /** Runs the option as a pointer click on it would, without moving the list. */
@@ -318,6 +329,7 @@ export function renderOptions(
       drawn.push({
         id: row.id,
         key: row.key,
+        kind: row.kind,
         element: option,
         press,
         activate() {

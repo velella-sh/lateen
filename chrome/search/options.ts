@@ -101,6 +101,12 @@ export interface OptionLabels {
   readonly askHeading?: string | undefined;
 }
 
+/** The reader's remembered queries, shown above the actions while the field is empty. */
+export interface RecentGroup {
+  readonly heading: string;
+  readonly actions: readonly PaletteAction[];
+}
+
 /** The ask row: the reader's question, its label, and the hint that says what it does. */
 export interface AskOption {
   readonly question: string;
@@ -175,6 +181,7 @@ export function optionList(
   actions: readonly PaletteAction[],
   labels: OptionLabels = {},
   ask?: AskOption | undefined,
+  recent?: RecentGroup | undefined,
 ): OptionList {
   const otherSection = labels.otherSection ?? OTHER_SECTION;
   const actionsLabel = labels.actionsLabel ?? ACTIONS_LABEL;
@@ -219,6 +226,18 @@ export function optionList(
         record,
         path: pathOf.get(record.url),
         heading: resultHeading(record.url, record),
+      });
+    }
+  }
+
+  if (recent !== undefined && recent.actions.length > 0) {
+    open("action", recent.heading);
+    for (const action of recent.actions) {
+      add({
+        id: optionId(rows.length),
+        key: actionKey(action.id, occurrence(`action:${action.id}`)),
+        kind: "action",
+        action,
       });
     }
   }
