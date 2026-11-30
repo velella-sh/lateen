@@ -239,6 +239,35 @@
     @apply list-none p-0;
   }
 
+  /* The subscribe panel and the feed link live in Page tools as plain rows, not as a framed card. */
+  .article-tool-panel :is(.list-subscribe, .list-feed) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .article-tool-panel .list-subscribe-item {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .article-tool-panel .list-subscribe-address {
+    color: var(--color-muted);
+    font-family: var(--type-font-mono);
+    font-size: var(--type-size-xs);
+    overflow-wrap: anywhere;
+  }
+
+  .article-tool-panel .list-subscribe-sr {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
   .article-tool-panel .copy-markdown {
     display: grid;
   }

@@ -3,7 +3,8 @@ import type { ComponentChildren } from "preact";
 import type { Layout, LayoutProps, Page } from "@velella/mizzen/contracts";
 import { factsOf } from "../components/guide-summary/index.ts";
 import { t } from "../i18n/index.ts";
-import { articleShell } from "./shared/index.ts";
+import { articleHeader, articleShell } from "./shared/index.ts";
+import { articleTools } from "./shared/page-tools.ts";
 
 /** One index group: a tag and its guides, or the untagged guides when `tag` is undefined. */
 export interface GuideGroup {
@@ -114,8 +115,8 @@ function group({ tag, guides }: GuideGroup, lang: string): ComponentChildren {
 function content(props: LayoutProps): ComponentChildren {
   return h(
     "article",
-    { class: "guide-index", "data-pagefind-body": true },
-    h("h1", { class: "guide-index-title" }, props.page.title),
+    { class: "doc guide-index", "data-pagefind-body": true },
+    articleHeader(props, { tools: articleTools(props) }),
     ...groupsOf(props.site.pages).map((guides) => group(guides, props.page.lang)),
   );
 }
@@ -126,6 +127,6 @@ function content(props: LayoutProps): ComponentChildren {
  * risk. Untagged guides come last. It reads `site.pages`, so nothing is fetched.
  */
 const guideIndex: Layout = (props) =>
-  articleShell(props, { main: content(props), aside: null });
+  articleShell(props, { base: { showSourceMode: false }, main: content(props), aside: null });
 
 export default guideIndex;

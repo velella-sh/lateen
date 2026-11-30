@@ -1,7 +1,6 @@
 import { h } from "preact";
 import type { ComponentChildren } from "preact";
 import type { Heading, Island, Layout, LayoutProps, RecordProps } from "@velella/mizzen/contracts";
-import breadcrumb from "../chrome/breadcrumb/index.ts";
 import toc from "../chrome/toc/index.ts";
 import cards from "../components/cards/index.ts";
 import galleryFilters, { type GalleryFacet } from "../components/gallery-filters/index.ts";
@@ -16,7 +15,8 @@ import { latestReportOf, reportRunCard } from "../src/report-archive.ts";
 import { baseOf } from "../src/url.ts";
 import { pageHtml } from "../src/article-html.ts";
 import { cardOf, groupsOf } from "./shared/record-list.ts";
-import { articleShell, titleFromBody } from "./shared/index.ts";
+import { articleHeader, articleShell } from "./shared/index.ts";
+import { articleTools } from "./shared/page-tools.ts";
 
 /* A gallery page names no directive, so the engine does not ship its island. The island reads only
    the links and cards in the page, and the links work on their own.
@@ -216,9 +216,8 @@ function article(props: LayoutProps, latestId: string | undefined): ComponentChi
 
   return h(
     "article",
-    { class: "gallery", "data-pagefind-body": true },
-    breadcrumb(props) as ComponentChildren,
-    titleFromBody(props) ? null : h("h1", null, props.page.title),
+    { class: "doc gallery", "data-pagefind-body": true },
+    articleHeader(props, { tools: articleTools(props) }),
     h("div", { class: "gallery-intro", dangerouslySetInnerHTML: { __html: pageHtml(props.page.html, props.page.lang) } }),
     list === undefined ? null : h(
       "div",
@@ -265,7 +264,7 @@ const gallery: Layout = (props) => {
     if (!islands.some((island) => island.src === filterIsland.src)) islands.push(filterIsland);
   }
   return articleShell(props, {
-    base: { islands },
+    base: { islands, showSourceMode: false },
     main: article(props, latestId),
     aside: toc(tocFor(props)) as ComponentChildren,
   });

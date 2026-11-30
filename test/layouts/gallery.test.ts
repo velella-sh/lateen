@@ -74,7 +74,7 @@ const cards = (out: string) => [...out.matchAll(/<a class="card" href="([^"]*)">
 
 test("the layout renders a card grid inside the page frame, with the title and the intro", () => {
   const out = render(props({}, list([record("alpha", { title: "Alpha", summary: "First." }), record("beta", { title: "Beta" })])));
-  assert.match(out, /<main[^>]*>[\s\S]*?<article class="gallery" data-pagefind-body="true">/);
+  assert.match(out, /<main[^>]*>[\s\S]*?<article class="doc gallery" data-pagefind-body="true">/);
   assert.match(out, /<h1>Gallery<\/h1>/);
   assert.match(out, /<div class="gallery-intro"><p>Everything in the catalogue, one card each.<\/p><\/div>/);
   assert.match(out, /<div class="cards">/);
@@ -124,7 +124,7 @@ test("the data site builds a gallery page with a card per record", () => {
     ].join("\n"),
   });
   const html = site.html("/gallery/");
-  assert.match(html, /<article class="gallery" data-pagefind-body="true">/);
+  assert.match(html, /<article class="doc gallery" data-pagefind-body="true">/);
   assert.match(html, /<h1>Catalogue gallery<\/h1>/);
   assert.match(html, /<div class="gallery-intro"><p[^>]*>Every component in the catalogue, one card each.<\/p><\/div>/);
   assert.match(html, /<div class="cards">/);

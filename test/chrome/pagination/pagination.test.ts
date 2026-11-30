@@ -193,7 +193,7 @@ test("the list layout draws the unit after the records and adds the head links",
     } as never) as never,
   );
 
-  const article = html.slice(html.indexOf('<article class="list"'), html.indexOf("</article>"));
+  const article = html.slice(html.indexOf('<article class="doc list"'), html.indexOf("</article>"));
   assert.match(article, /<nav class="pagination" aria-label="Pagination">/);
   assert.match(article, /pagination-next" href="\/books\/page\/3\/" rel="next"/);
   assert.match(html, /<link rel="prev" href="\/books\/"\s*\/?>/);

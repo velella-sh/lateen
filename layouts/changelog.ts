@@ -11,7 +11,8 @@ import { isRecord } from "../src/guards.ts";
 import { componentProps } from "../src/component-props.ts";
 import { pageHtml } from "../src/article-html.ts";
 import { t } from "../i18n/index.ts";
-import { articleShell, titleFromBody } from "./shared/index.ts";
+import { articleHeader, articleShell } from "./shared/index.ts";
+import { articleTools } from "./shared/page-tools.ts";
 
 /** Class on the page's article. */
 export const ARTICLE_CLASS = "changelog";
@@ -216,8 +217,8 @@ function article(props: LayoutProps): ComponentChildren {
   if (releases.length === 0) {
     return h(
       "article",
-      { class: ARTICLE_CLASS, "data-pagefind-body": true },
-      titleFromBody(props) ? null : h("h1", { class: "changelog-title" }, page.title),
+      { class: `doc ${ARTICLE_CLASS}`, "data-pagefind-body": true },
+      articleHeader(props, { tools: articleTools(props) }),
       staleSlot(props),
       h("div", { class: BODY_CLASS, dangerouslySetInnerHTML: { __html: pageHtml(page.html, page.lang) } }),
     );
@@ -227,8 +228,8 @@ function article(props: LayoutProps): ComponentChildren {
 
   return h(
     "article",
-    { class: ARTICLE_CLASS, "data-pagefind-body": true },
-    h("h1", { class: "changelog-title" }, page.title),
+    { class: `doc ${ARTICLE_CLASS}`, "data-pagefind-body": true },
+    articleHeader(props, { tools: articleTools(props) }),
     staleSlot(props),
     versionToc(entries, page.lang),
     h(
@@ -244,6 +245,6 @@ function article(props: LayoutProps): ComponentChildren {
  * sidebar, and the release list. `styles/src/ui.css` styles the version contents and the page.
  */
 const changelog: Layout = (props) =>
-  articleShell(props, { main: article(props) });
+  articleShell(props, { base: { showSourceMode: false }, main: article(props) });
 
 export default changelog;
