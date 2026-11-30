@@ -1,0 +1,1 @@
+Add the tool island: a `::tool-island` directive that draws the inputs (file, paste, address fragment), the working and cancel states, the result records and the downloads for a page whose logic is one Mizzen tool module, with a result display spec and a sample site.

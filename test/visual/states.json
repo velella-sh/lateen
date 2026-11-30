@@ -295,6 +295,15 @@
       ]
     },
     {
+      "name": "tool-island",
+      "selector": "[data-tool-run]",
+      "states": [
+        "hover",
+        "focus",
+        "pressed"
+      ]
+    },
+    {
       "name": "variables-form",
       "selector": ".variables-form-input",
       "states": [
