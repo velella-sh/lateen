@@ -295,9 +295,6 @@ jobs:
         timeout-minutes: 8
         env:
           VISUAL_CHECKS: strict
-          # Report-only for pixels during the redesign (docs/design/visual-gates.md); the layout
-          # checks above stay blocking. Remove this line in visual-regression-8.
-          VISUAL_PIXELS: report
       - name: Design check
         run: npm run check:design
         working-directory: lateen
