@@ -63,7 +63,10 @@ test("responses render every status, its description, content, schemas, and exam
   assert.match(page, /<h2>Responses<\/h2>/);
   assert.match(page, /<h3><code class="api-reference-status" dir="ltr">201<\/code><span class="api-reference-response-description"> The widget was created\.<\/span><\/h3>/);
   assert.match(page, /<h4 class="api-reference-media-type"><code dir="ltr">application\/json<\/code><\/h4>/);
-  assert.match(page, /<h5 class="api-reference-examples-title">Examples<\/h5>/);
+  // Examples are gathered into one status-tabbed frame under the heading, not repeated per response.
+  assert.match(page, /<h3 class="tabs-title">Response examples<\/h3>|Response examples/);
+  assert.match(page, /api-reference-response-examples/);
+  assert.match(page, /data-tone="success"[^>]*>201</);
   assert.match(page, /<code class="api-reference-example-name" dir="ltr">created<\/code>/);
   assert.match(page, /<h3><code class="api-reference-status" dir="ltr">500<\/code><span class="api-reference-response-description"> The service failed\.<\/span><\/h3>/);
 });

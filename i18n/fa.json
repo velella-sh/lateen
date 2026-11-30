@@ -40,6 +40,8 @@
   "api_optional": "اختیاری",
   "api_other_operations": "سایر عملیات",
   "api_request_body": "بدنهٔ درخواست",
+  "api_request_samples": "نمونه‌های درخواست",
+  "api_response_examples": "نمونه‌های پاسخ",
   "api_responses": "پاسخ‌ها",
   "api_server": "سرور",
   "api_version": "نسخه",
