@@ -84,7 +84,7 @@ test("the article carries data-pagefind-body and sits in the main landmark", () 
 
 test("the layout renders the h1 from the page title when the body has no top-level heading", () => {
   const page = out(pageWith());
-  assert.match(page, /<article class="doc"[^>]*><h1>Charges<\/h1>/);
+  assert.match(page, /<article class="doc"[^>]*><div class="doc-header"><h1>Charges<\/h1>/);
 });
 
 test("the layout skips its h1 when a depth-1 heading exists, even with a front-matter title", () => {

@@ -14,7 +14,7 @@
   max-inline-size: 54rem;
 }
 
-.doc:has(> .doc-body > .brand-studio:first-child) > :is(.toc-fold, .doc-meta) {
+.doc:has(> .doc-body > .brand-studio:first-child) :is(.toc-fold, .doc-meta) {
   display: none;
 }
 
