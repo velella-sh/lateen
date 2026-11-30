@@ -12,6 +12,7 @@ import { renderDriftBanner } from "../../components/drift-banner/render.ts";
 import { pageToolSlot } from "./page-tool.ts";
 import { pageTools } from "./page-tools.ts";
 import { renderPageStatus } from "../../components/page-status/render.ts";
+import reportViewer from "./report-viewer.ts";
 import { renderReadingTime } from "../../components/reading-time/render.ts";
 import { renderVersionNotice } from "../../components/version-notice/render.ts";
 import { renderTrustPanel } from "../../components/trust-panel/render.ts";
@@ -51,7 +52,9 @@ function article(props: LayoutProps): ComponentChildren {
     }),
     staleSlot(props),
     tocFold(props) as ComponentChildren,
-    h("div", { class: "doc-body", "data-quickstart": quickstart || undefined, dangerouslySetInnerHTML: { __html: highlightFences(articleHtml(page.html, page.lang, imageZoom(props.site.config.theme.options)), backdrops, page.lang, page.source.file) } }),
+    page.reportView === undefined
+      ? h("div", { class: "doc-body", "data-quickstart": quickstart || undefined, dangerouslySetInnerHTML: { __html: highlightFences(articleHtml(page.html, page.lang, imageZoom(props.site.config.theme.options)), backdrops, page.lang, page.source.file) } })
+      : h("div", { class: "doc-body" }, reportViewer(props)),
     pageToolSlot(props),
     docPageFooter(props) as ComponentChildren,
     pager(props) as ComponentChildren,
