@@ -88,6 +88,7 @@ test("component reference leads with its complete alphabetized inventory", () =>
     "output-block",
     "page-status",
     "preset-preview",
+    "progress",
     "reading-time",
     "record-history",
     "report-issue",

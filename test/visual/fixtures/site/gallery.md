@@ -333,6 +333,12 @@ The text wraps inside the column instead of being clipped on a narrow screen.
 
 ::quote{text="An unattributed quotation stays a plain blockquote."}
 
+## progress
+
+::progress{value=6 max=10 label="Pages moved"}
+
+::progress{label="Release readiness" max=10 segments='[{"label":"Done","value":4,"status":"done"},{"label":"In review","value":2,"status":"review"},{"label":"Late","value":1,"status":"late"},{"label":"Pending","value":2,"status":"pending"}]'}
+
 ## reading-time
 
 ::reading-time{minutes=3 words=600 showWords}

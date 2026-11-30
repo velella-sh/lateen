@@ -77,6 +77,7 @@
     { "name": "performance-chart", "selector": "figure.performance-chart" },
     { "name": "preset-preview", "selector": ".preset-preview" },
     { "name": "quote", "selector": "figure.quote" },
+    { "name": "progress", "selector": ".progress-meter", "variants": ["progress-segmented"] },
     { "name": "reading-time", "selector": ".reading-time" },
     { "name": "record-history", "selector": ".record-history", "page": "/inventory/" },
     { "name": "record-table", "selector": "div.record-table-sortable" },
