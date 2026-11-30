@@ -130,7 +130,6 @@
   "code_block": "کد",
   "code_block_language": "کد: {lang}",
   "code_line_link": "پیوند به خط {line}",
-  "code_wrap": "شکستن خطوط",
   "collection_feed_atom": "خوراک Atom",
   "collection_feed_choice": "{title}، {format}",
   "collection_feed_json": "خوراک JSON",

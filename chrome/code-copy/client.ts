@@ -1,5 +1,5 @@
-/* Code block copy and wrap controls: copies a block's code without diff markers or shell prompts,
- * confirms with a short text change and a live message, and wraps long lines on demand. The controls
+/* Code block copy control: copies a block's code without diff markers or shell prompts,
+ * confirms with a short text change and a live message,. The controls
  * are made here, so a visitor without JavaScript gets no control that would do nothing. It also marks
  * the lines a `#<block>-L3-L7` fragment names, a range no `:target` rule can select on its own. */
 
@@ -10,12 +10,6 @@ import { createResultFlash, writeClipboard, type Clipboard, type ResultFlash } f
 /** Class on the copy button. */
 export const BUTTON_CLASS = "code-copy";
 
-/** Class on the wrap toggle. */
-export const WRAP_BUTTON_CLASS = "code-wrap";
-
-/** Class the toggle puts on the block; `ui.css` turns it into wrapped lines, never different text. */
-export const WRAPPED_CLASS = "is-wrapped";
-
 /** Class on the wrapper that holds the button and the live message, placed over the block. */
 export const BAR_CLASS = "code-copy-bar";
 
@@ -25,8 +19,8 @@ export const FRAME_CLASS = "code-frame";
 /** Class on the live region that announces the result. */
 export const STATUS_CLASS = "code-copy-status";
 
-/** Class on the code block the island works on (`CODE_CLASS` in `index.ts`). Terminal bodies also use `pre.code` but own their copy control. */
-export const BLOCK_SELECTOR = "pre.code:not(.terminal-body)";
+/** Class on the code block the island works on (`CODE_CLASS` in `index.ts`). Terminal and output bodies also use `pre.code` but own their copy control. */
+export const BLOCK_SELECTOR = "pre.code:not(.terminal-body, .output-block-body)";
 
 /** How long the result stays on the button before its label comes back. */
 export const RESET_MS = 2000;
@@ -39,7 +33,6 @@ export interface CopyLabels {
   readonly copy: string;
   readonly copied: string;
   readonly failed: string;
-  readonly wrap: string;
 }
 
 const SVG_NS = "http://www.w3.org/2000/svg";
@@ -72,7 +65,6 @@ export const DEFAULT_LABELS: CopyLabels = {
   copy: "Copy",
   copied: "Copied",
   failed: "Copy failed. Select the text and copy it by hand.",
-  wrap: "Wrap lines",
 };
 
 /** Languages for a recorded console session: only prompted lines are command input; the rest is output. */
@@ -264,7 +256,6 @@ export function labelsOf(doc: CopyDocument): CopyLabels {
     copy: read("data-copy", DEFAULT_LABELS.copy),
     copied: read("data-copied", DEFAULT_LABELS.copied),
     failed: read("data-failed", DEFAULT_LABELS.failed),
-    wrap: read("data-wrap", DEFAULT_LABELS.wrap),
   };
 }
 
@@ -315,24 +306,11 @@ function attach(
   checkIcon.setAttribute("hidden", "");
   button.append(copyIcon, checkIcon, labels.copy);
 
-  // A real button, so Enter and Space work without a key handler. It changes only the block's class.
-  const wrap = doc.createElement("button");
-  wrap.setAttribute("type", "button");
-  wrap.setAttribute("class", WRAP_BUTTON_CLASS);
-  wrap.setAttribute("aria-pressed", "false");
-  wrap.textContent = labels.wrap;
-  let wrapped = false;
-  wrap.addEventListener("click", () => {
-    wrapped = !wrapped;
-    wrap.setAttribute("aria-pressed", wrapped ? "true" : "false");
-    block.classList.toggle?.(WRAPPED_CLASS, wrapped);
-  });
-
   const size = doc.createElement("span");
   size.setAttribute("class", "copy-status-size");
   size.setAttribute("aria-hidden", "true");
   size.textContent = labels.failed;
-  bar.append(button, status, wrap, size);
+  bar.append(button, status, size);
 
   const frame = doc.createElement("div");
   frame.setAttribute("class", FRAME_CLASS);
