@@ -4,6 +4,8 @@
     display: grid;
     grid-template-columns: var(--space-sidebar) minmax(0, var(--space-content)) var(--space-toc);
     column-gap: var(--space-gutter-toc);
+    /* The rail grows to hold all three tracks, so the article keeps its measure at 1280px. */
+    inline-size: min(100% - 3rem, calc(var(--space-sidebar) + var(--space-content) + var(--space-toc) + 2 * var(--space-gutter-toc)));
     align-items: start;
     justify-content: center;
     padding: 0.75rem 0 6rem;

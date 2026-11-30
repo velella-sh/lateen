@@ -632,7 +632,7 @@
     color: var(--color-muted);
     font-size: var(--type-size-xs);
     font-weight: 500;
-    line-height: 1.4;
+    line-height: var(--type-leading-ui);
   }
   .language-switcher-current {
     background: color-mix(in srgb, var(--color-link) 16%, transparent);
