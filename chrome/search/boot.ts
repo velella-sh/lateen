@@ -60,6 +60,17 @@ if (typeof document !== "undefined") {
   const askRoot = within("[data-ask-agent]");
   const askSource = within("[data-ask-agent-config]") as SearchPaletteSource | null;
   if (dialog && button && close && input && results && status) {
+    // Without JavaScript the trigger is a link to the results page; with it, the link opens the dialog.
+    const trigger = button as unknown as {
+      getAttribute(name: string): string | null;
+      setAttribute(name: string, value: string): void;
+      addEventListener(type: "click", listener: (event: { preventDefault(): void }) => void): void;
+    };
+    if (trigger.getAttribute("href") !== null) {
+      trigger.setAttribute("role", "button");
+      trigger.setAttribute("aria-haspopup", "dialog");
+      trigger.addEventListener("click", (event) => event.preventDefault());
+    }
     const source = dialog as unknown as MessageSource;
     const messages = messagesFrom(source);
     const askAgent =

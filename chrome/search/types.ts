@@ -10,6 +10,7 @@ import type { PagefindApi } from "./loader.ts";
 import type { SearchRecord } from "./options.ts";
 import type { SearchDocument, SearchResults } from "./render.ts";
 import type { SearchMessages } from "./messages.ts";
+import type { RecentStorage } from "./recent.ts";
 
 /** The path of the dedicated search page the all-results link opens. */
 export const SEARCH_PAGE_PATH = "/search/";
@@ -148,4 +149,6 @@ export interface SearchEnv {
   network?: SiteNetwork | undefined;
   /** Opens the ask panel with the question and the results the dialog currently shows. */
   ask?: ((question: string, records: readonly SearchRecord[]) => void) | undefined;
+  /** Where recent searches are kept; the island uses the browser's storage, tests pass their own or none. */
+  recent?: RecentStorage | undefined;
 }

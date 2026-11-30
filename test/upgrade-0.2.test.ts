@@ -268,7 +268,7 @@ function normalize(text: string): { head: string; body: string } {
   }
   // A failed index load gained its own messages and a retry control, both removed as intended differences.
   for (const element of [...document.querySelectorAll("[data-search]")]) {
-    for (const name of ["data-search-ready", "data-search-retry-failed"]) element.removeAttribute(name);
+    for (const name of ["data-search-ready", "data-search-retry-failed", "data-search-recent"]) element.removeAttribute(name);
   }
   // Every code block is a named group, so a keyboard user who lands on its scrollable region hears
   // its language or title. The block, its text, and its other attributes are unchanged.

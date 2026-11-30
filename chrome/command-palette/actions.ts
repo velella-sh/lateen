@@ -20,7 +20,9 @@ export type PaletteRun =
   | { readonly kind: "theme"; readonly choice: ThemeChoice }
   | { readonly kind: "copy"; readonly url: string }
   | { readonly kind: "section"; readonly id: string }
-  | { readonly kind: "source" };
+  | { readonly kind: "source" }
+  /** Puts a remembered query back in the field; built in the browser, never sent by the server. */
+  | { readonly kind: "query"; readonly text: string };
 
 /** One row of the palette: a stable id, the label a reader sees, an optional hint, and what it runs. */
 export interface PaletteAction {

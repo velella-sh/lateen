@@ -16,6 +16,7 @@
     font-size: var(--type-size-sm);
     font-weight: 500;
     white-space: nowrap;
+    text-decoration: none;
     cursor: pointer;
   }
   .site-header .search-trigger:is(:hover, :focus-visible) {
@@ -41,19 +42,20 @@
     display: none;
   }
   dialog.search {
-    inline-size: min(40rem, calc(100dvw - 2rem - env(safe-area-inset-left) - env(safe-area-inset-right)));
+    inline-size: min(42rem, calc(100dvw - 2rem - env(safe-area-inset-left) - env(safe-area-inset-right)));
     max-block-size: min(80dvh, 40rem);
     margin-block: max(10svh, env(safe-area-inset-top)) auto;
     margin-inline: auto;
     padding: 0;
     border: 1px solid var(--color-border);
-    border-radius: 1.25rem;
-    background: color-mix(in srgb, var(--color-canvas) 92%, var(--color-surface-card));
+    border-radius: 1rem;
+    background: var(--color-canvas);
     color: var(--color-text);
     overflow: hidden;
     box-shadow:
-      0 24px 64px -16px rgb(0 0 0 / 0.45),
-      0 0 0 1px color-mix(in srgb, var(--color-text) 6%, transparent);
+      0 1px 2px rgb(0 0 0 / 0.08),
+      0 12px 32px -8px rgb(0 0 0 / 0.28),
+      0 32px 80px -24px rgb(0 0 0 / 0.4);
   }
   dialog.search::backdrop {
     background: rgb(0 0 0 / 0.4);
@@ -69,20 +71,20 @@
     flex: none;
     align-items: center;
     gap: 0.65rem;
-    padding: 0.5rem 0.875rem;
+    padding: 0.375rem 1rem;
     border-bottom: 1px solid var(--color-border);
     color: var(--color-muted);
   }
   .search-field input {
     flex: 1;
     min-inline-size: 0;
-    block-size: 2.75rem;
+    block-size: 3.25rem;
     /* The value keeps its own direction inside a dialog that stays in the page language. */
     unicode-bidi: plaintext;
     border: 0;
     background: transparent;
     color: var(--color-text);
-    font-size: var(--type-size-base);
+    font-size: var(--type-size-lg);
   }
   /* The field row carries the focus ring, so the input itself needs no box inside the dialog: a
      second frame around a bare input read as a stray outline. A 2px accent rule under the row stays
@@ -197,23 +199,20 @@
     inset-block-start: 0;
     z-index: 1;
     margin: 0;
-    padding: 0.7rem 0.75rem 0.35rem;
+    padding: 0.75rem 0.75rem 0.3rem;
     border-block-end: 0;
     /* The heading stays legible over the rows it scrolls past, so it repeats the dialog's surface. */
-    background: color-mix(in srgb, var(--color-canvas) 92%, var(--color-surface-card));
+    background: var(--color-canvas);
     color: var(--color-muted);
     font-size: var(--type-size-xs);
-    font-weight: 700;
-    letter-spacing: 0.06em;
+    font-weight: 600;
     line-height: var(--type-leading-ui);
-    text-transform: uppercase;
   }
   .search-result-link {
     display: flex;
     flex-direction: column;
     gap: 0.125rem;
     padding: 0.625rem 0.875rem;
-    border-inline-start: 2px solid transparent;
     border-block-end: 1px solid var(--color-border);
     color: var(--color-text);
     text-decoration: none;
@@ -221,13 +220,6 @@
   }
   .search-result-path,
   .search-results-path {
-    color: var(--color-muted);
-    font-size: var(--type-size-xs);
-    line-height: var(--type-leading-ui);
-    unicode-bidi: isolate;
-  }
-  .search-result-heading,
-  .search-results-heading {
     color: var(--color-muted);
     font-size: var(--type-size-xs);
     line-height: var(--type-leading-ui);
@@ -268,27 +260,128 @@
   }
   dialog.search .search-result-link {
     display: block;
-    padding: 0.7rem 0.9rem;
-    border-inline-start-width: 3px;
-    border-block-end-color: transparent;
-    border-radius: 0.75rem;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.6rem 0.75rem;
+    border: 0;
+    border-radius: 0.625rem;
+  }
+  .search-result-body {
+    display: block;
+    min-inline-size: 0;
+    flex: 1;
+  }
+  /* The type icon: a Lucide glyph drawn as a mask, so one rule colours it with the row's text. */
+  .search-type {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+    background: var(--color-surface-card);
+    color: var(--color-muted);
+  }
+  .search-type::before {
+    content: "";
+    inline-size: 0.95rem;
+    block-size: 0.95rem;
+    background: currentColor;
+    mask: var(--search-glyph) center / contain no-repeat;
+  }
+  .search-type[data-type="page"] {
+    --search-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8'/%3E%3C/svg%3E");
+  }
+  .search-type[data-type="heading"] {
+    --search-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9h16M4 15h16M10 3 8 21M16 3l-2 18'/%3E%3C/svg%3E");
+  }
+  .search-type[data-type="action"] {
+    --search-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z'/%3E%3C/svg%3E");
+  }
+  .search-type[data-type="recent"] {
+    --search-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8'/%3E%3Cpath d='M3 3v5h5M12 7v5l4 2'/%3E%3C/svg%3E");
+  }
+  .search-type[data-type="ask"] {
+    --search-glyph: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.94 14.06 8 20l-1.94-5.94L0 12l6.06-2.06L8 4l1.94 5.94L16 12ZM20 3v4M22 5h-4'/%3E%3C/svg%3E");
+  }
+  .search [role="option"][aria-selected="true"] .search-type {
+    border-color: transparent;
+    background: color-mix(in srgb, var(--color-brand) 16%, var(--color-canvas));
+    color: var(--color-brand);
+  }
+  /* The results page draws the dialog's row: the same icon, title, meta line and excerpt, as one
+     link per result, so the two surfaces read as one search. */
+  .search-results-list {
+    display: grid;
+    gap: 0.25rem;
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .search-results-link {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: 0.625rem;
+    color: var(--color-text);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  a.search-results-link:is(:hover, :focus-visible, [aria-current="true"]) {
+    background: var(--color-brand-subtle);
+  }
+  a.search-results-link:is(:hover, :focus-visible, [aria-current="true"]) .search-type {
+    border-color: transparent;
+    color: var(--color-brand);
+  }
+  .search-results-body {
+    display: block;
+    min-inline-size: 0;
+    flex: 1;
+  }
+  .search-results-title {
+    display: block;
+    font-size: var(--type-size-sm);
+    font-weight: 700;
+  }
+  .search-results-path {
+    display: block;
+  }
+  .search-results-excerpt {
+    display: block;
+    color: var(--color-muted);
+    font-size: var(--type-size-sm);
+    line-height: var(--type-leading-ui);
+    unicode-bidi: isolate;
+  }
+  .search-results-excerpt mark {
+    border-radius: 0.25rem;
+    background: var(--color-selection);
+    color: var(--color-text);
   }
   dialog.search .search-result-title {
     display: block;
     font-size: var(--type-size-sm);
   }
-  /* The heading and the path read as one quiet line, a hairline between them, whether the index
-     supplies one, the other, or both. */
-  dialog.search :is(.search-result-heading, .search-result-path) {
+  /* The path and the matching heading read as one quiet line under the title. */
+  dialog.search .search-result-path {
     display: inline;
   }
-  dialog.search .search-result-heading + .search-result-path {
-    padding-inline-start: 0.55rem;
-    border-inline-start: 1px solid var(--color-border);
-  }
   dialog.search .search-result-excerpt {
+    display: -webkit-box;
+    margin-block-start: 0.2rem;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+  dialog.search .search-result-path {
     display: block;
-    margin-block-start: 0.3rem;
+    margin-block-start: 0.1rem;
   }
   .search :is(.search-action-button, .search-ask-button) {
     display: flex;
@@ -298,7 +391,6 @@
     inline-size: 100%;
     padding: 0.5rem 0.75rem;
     border: 0;
-    border-inline-start: 2px solid transparent;
     background: transparent;
     color: var(--color-text);
     font-size: var(--type-size-sm);
@@ -309,12 +401,14 @@
   .search [role="option"]:hover {
     background: var(--color-surface);
   }
+  /* The active row is a full tint of the brand colour, not a bar down one side. */
   .search [role="option"][aria-selected="true"] {
-    border-inline-start-color: var(--state-focus-ring);
     background: var(--color-brand-subtle);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-brand) 28%, transparent);
 
     @media (forced-colors: active) {
-      border-inline-start-color: Highlight;
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
     }
   }
   .search-action-hint {
@@ -324,12 +418,16 @@
   /* The dialog's action and ask rows line up with the result rows above them: one label, one hint,
      the same inset, and the same hairline between rows. */
   dialog.search :is(.search-action-button, .search-ask-button) {
-    padding: 0.7rem 0.9rem;
-    border-block-end: 1px solid transparent;
-    border-radius: 0.75rem;
-    border-inline-start-width: 3px;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.625rem;
     font-size: var(--type-size-sm);
     font-weight: 600;
+  }
+  dialog.search .search-action-hint {
+    margin-inline-start: auto;
   }
   dialog.search .search-action-hint {
     font-size: var(--type-size-xs);
@@ -363,6 +461,16 @@
     font-weight: 500;
     text-align: center;
     text-wrap: balance;
+    align-content: center;
+    justify-items: center;
+    gap: 0.75rem;
+  }
+  dialog.search .search-panel:has(> .search-results:empty) > .search-status:not(:empty)::before {
+    content: "";
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    background: var(--color-border-strong, var(--color-muted));
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3M8 11h6'/%3E%3C/svg%3E") center / contain no-repeat;
   }
   .search-foot {
     flex: none;
@@ -370,14 +478,82 @@
     border-top: 1px solid var(--color-border);
     font-size: var(--type-size-sm);
   }
-  .search-foot:has([hidden]) {
+  .search-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--color-muted);
+    font-size: var(--type-size-xs);
+  }
+  .search-keys {
+    display: flex;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .search-keys > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .search-keys kbd {
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: 1.4rem;
+    block-size: 1.4rem;
+    padding-inline: 0.3rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-card);
+    font-family: var(--type-font-mono);
+    font-size: var(--type-size-xs);
+  }
+  .search-keys kbd svg {
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+  }
+  .search-all[hidden] {
     display: none;
+  }
+  @media (hover: none), (pointer: coarse) {
+    .search-keys {
+      display: none;
+    }
   }
   .search-all {
     display: inline-flex;
     align-items: center;
     min-block-size: 1.5rem;
     color: var(--color-link);
+  }
+  /* On a phone the dialog is a full-screen sheet: the field stays under the thumb's reach at the top,
+     and the list takes every pixel the keyboard leaves. */
+  @media (max-width: 640px) {
+    .search-keys {
+      display: none;
+    }
+    dialog.search {
+      inline-size: 100dvw;
+      max-inline-size: none;
+      block-size: 100dvh;
+      max-block-size: none;
+      margin: 0;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .search-panel {
+      block-size: 100%;
+      max-block-size: none;
+    }
+    .search-field {
+      padding-block-start: max(0.375rem, env(safe-area-inset-top));
+    }
+    .search-field input {
+      font-size: var(--type-size-base);
+    }
   }
   @media (max-width: 960px) {
     .site-header .search-trigger {

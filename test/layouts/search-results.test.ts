@@ -315,7 +315,7 @@ test("the module reads the heading a result's fragment names, and invents none",
   );
 
   const script = scriptOf(out());
-  assert.match(script, /className = "search-results-heading"/);
+  assert.match(script, /className = "search-results-path"/);
   assert.match(script, /createElement\("bdi"\)/);
   assert.match(script, /const headingText = resultHeading\(record\)/);
 });
