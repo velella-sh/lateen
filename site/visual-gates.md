@@ -37,10 +37,10 @@ bundled fonts, and shoots every layout in light and dark at three widths, plus t
 document, API and list pages right-to-left. A test fails when a new layout has no default-look case,
 or when a theme unit renders in no captured page without a recorded reason.
 
-While the 0.2.6 redesign is under way the CI `visual` job runs in report-only mode for pixels: a
-difference is printed, summarised and uploaded as an artifact, but does not fail the job. The layout
-checks, a missing baseline and the label rule still block, and report-only mode ends when the new
-baselines are recorded.
+The CI `visual` job is blocking: a pixel difference, a layout finding, a missing baseline, or a
+changed baseline without the `visual-change` label fails it. The baselines for both fixtures were
+recorded on CI. Setting `VISUAL_PIXELS=report` prints each pixel difference without failing, for a
+local look; CI does not use it.
 
 ## See the change
 

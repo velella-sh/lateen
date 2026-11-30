@@ -91,15 +91,15 @@ pages and images are generated on each deploy and never committed (`site/redesig
 combination, so the gallery works without a script. Each page states the commit and the capture date.
 Each page asks the engine for a share card (`social: redesign`). The script writes the template `_templates/social/redesign.svg` (the page title, the home page in the release and in the commit, side by side) and Mizzen 0.2.8 draws it from the theme-independent template; the theme renders nothing. The font is the shipped Source Sans 3, set bold, in `site/fonts/social/`. The step is `continue-on-error`: a failed capture drops the gallery, not the deploy.
 
-## Report-only pixels during the redesign
+## Report-only pixels (off in CI)
 
-While the 0.2.6 redesign is under way, the visual job sets `VISUAL_PIXELS=report`. A pixel
-difference from a baseline then prints as `DIFF`, appears in the step summary table and uploads its
-before, after and diff images as the `visual-out` artifact, but the job stays green, so parallel
-pull requests do not conflict on baseline files. The layout checks (`VISUAL_CHECKS=strict`), the
-design check, a missing baseline and the `visual-change` label rule stay blocking. Report-only mode
-ends in `visual-regression-8`, which records the new baselines and removes `VISUAL_PIXELS` from
-`.github/workflows/ci.yml`.
+During the 0.2.6 redesign the visual job ran with `VISUAL_PIXELS=report`, so parallel pull requests
+did not conflict on baseline files. That ended once the new baselines were recorded on CI
+(`visual-regression-8`): the job no longer sets the variable, and a pixel difference, a layout
+finding, a missing baseline or a changed baseline without the `visual-change` label fails it.
+`test/visual/baselines/` holds baselines for both fixtures and the full matrix, recorded on the
+pinned runner. The switch stays in `scripts/test-visual.ts` for a local look: `VISUAL_PIXELS=report`
+prints each `DIFF` and keeps the exit code green. It is not a default and CI does not use it.
 
 ## Comparer
 
