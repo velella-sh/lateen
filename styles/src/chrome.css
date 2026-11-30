@@ -25,7 +25,7 @@
   .progress {
     position: fixed;
     top: 0;
-    left: 0;
+    inset-inline-start: 0;
     height: 2px;
     width: 100%;
     transform: scaleX(0);
@@ -34,6 +34,11 @@
     background: var(--color-link);
     opacity: 0;
     pointer-events: none;
+  }
+  /* The reading bar fills from the reading-order edge, so a right-to-left page fills from the right. */
+  :dir(rtl) > .progress,
+  [dir="rtl"] .progress {
+    transform-origin: right center;
   }
   .progress.is-on {
     opacity: 1;
@@ -366,6 +371,37 @@
     font-size: var(--type-size-xs);
     line-height: var(--type-leading-ui);
   }
+  .drawer-theme {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    inline-size: 100%;
+    box-sizing: border-box;
+    min-block-size: 2.75rem;
+    margin-block-end: var(--space-3);
+    padding-inline: var(--space-3);
+    border-radius: 999px;
+    background: var(--color-surface-card);
+    box-shadow: inset 0 0 0 1px var(--color-border);
+    color: var(--color-text);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .drawer-theme:focus-visible {
+    outline: 2px solid var(--state-focus-ring);
+    outline-offset: 2px;
+  }
+  .drawer-theme svg {
+    inline-size: 1.05rem;
+    block-size: 1.05rem;
+  }
+  .drawer-theme .theme-toggle-icon {
+    display: none;
+  }
+  :root[data-theme="light"] .drawer-theme .theme-toggle-icon-light,
+  :root[data-theme="dark"] .drawer-theme .theme-toggle-icon-dark {
+    display: block;
+  }
   .drawer .sidebar-nav {
     position: static;
     max-height: none;
@@ -486,13 +522,24 @@
     .site-header .theme-toggle {
       flex: none;
     }
-    .site-header .header-inner:has(.language-switcher) {
+    /* Without the script the drawer is absent and the header keeps the language menu, so it may wrap.
+       With the script the bar is one row: logo, search, menu button. */
+    :root:not([data-js]) .site-header .header-inner:has(.language-switcher) {
       flex-wrap: wrap;
     }
-    .site-header .header-actions:has(.language-switcher) {
+    :root:not([data-js]) .site-header .header-actions:has(.language-switcher) {
       flex: 1 1 100%;
       flex-wrap: wrap;
       justify-content: flex-end;
+    }
+    :root[data-js] .site-header .brand {
+      min-inline-size: 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    /* The drawer holds the theme control on phones, so the bar keeps only search and the menu. */
+    :root[data-js] .site-header .theme-toggle {
+      display: none;
     }
   }
   @media (max-width: 40rem) {

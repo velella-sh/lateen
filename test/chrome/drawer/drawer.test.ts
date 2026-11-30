@@ -736,3 +736,9 @@ test("keys other than Tab and Escape are not touched", () => {
   assert.equal(event.prevented, false);
 });
 
+
+test("the drawer holds a theme row for the bar that keeps only search and the menu", () => {
+  const out = html(drawer(props(tree, "/guide/install/")));
+  assert.match(out, /<button type="button" class="drawer-theme" data-drawer-theme hidden>/);
+  assert.ok(out.indexOf("drawer-theme") < out.indexOf("sidebar-nav"), "theme row comes before the sidebar");
+});

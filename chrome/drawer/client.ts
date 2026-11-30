@@ -241,6 +241,14 @@ if (typeof document !== "undefined") {
       };
     };
 
+    // The drawer's theme row presses the header's toggle, which owns the stored choice and its announcement.
+    const themeRow = document.querySelector("[data-drawer-theme]") as (DrawerControl & { click(): void }) | null;
+    const headerToggle = document.querySelector("[data-theme-toggle] .theme-toggle-button") as { click(): void } | null;
+    if (themeRow && headerToggle) {
+      themeRow.hidden = false;
+      themeRow.addEventListener("click", () => headerToggle.click());
+    }
+
     activate(
       {
         dialog: dialog as DrawerDialog,

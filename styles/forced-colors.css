@@ -248,6 +248,37 @@
     text-decoration: underline;
   }
 
+  /* The shell: the bar and the menus keep their edges, and every current marker stays visible
+     (a filled Highlight with an underline, not the brand colour alone). */
+  .translation-notice,
+  .language-switcher-list,
+  .mobile-selector-summary,
+  .mobile-selector-list,
+  .drawer,
+  .drawer-theme,
+  .toc-fold {
+    border-color: CanvasText !important;
+    background-color: Canvas !important;
+    color: CanvasText !important;
+  }
+
+  .top-nav a[aria-current="page"],
+  .language-switcher-link[aria-current],
+  .mobile-selector-link[aria-current="true"] {
+    background-color: Highlight !important;
+    color: HighlightText !important;
+    text-decoration: underline;
+  }
+
+  .top-nav a[aria-current="page"]::after,
+  .mobile-selector-link[aria-current="true"]::before {
+    background-color: HighlightText !important;
+  }
+
+  :is(.shell-menu, .drawer-close, .drawer-theme, .language-switcher-summary, .mobile-selector-summary, .toc-fold > summary):focus-visible {
+    outline-color: Highlight !important;
+  }
+
   /* The toc and the tabs draw the current state as an edge; keep that edge on the highlight. */
   .toc a[aria-current="true"] {
     border-inline-start-color: HighlightText !important;
