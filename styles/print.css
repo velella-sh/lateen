@@ -226,6 +226,14 @@
     min-inline-size: 0;
   }
 
+  /* A table, a figure or a quote that fits on one page is not split across two (#1315). */
+  .table-scroll,
+  .doc-body figure,
+  .doc-body blockquote,
+  .doc-body tr {
+    break-inside: avoid;
+  }
+
   .table-scroll th:first-child,
   .table-scroll td:first-child {
     position: static;
