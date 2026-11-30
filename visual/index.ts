@@ -428,3 +428,9 @@ export async function visualCheck(options: VisualCheckOptions): Promise<VisualCh
   const { lines, ok } = formatReview(reports);
   return { ok, reports, lines, shots };
 }
+
+// The site policy check and the unstyled-element check, beside the screenshot flow (org-sites-1, #1398).
+export { checkSitePolicy, POLICY_RULES, readOverridePaths, SKIPPED_FOLDERS } from "./site-policy.ts";
+export type { PolicyFinding, PolicyRule, SitePolicyOptions, SitePolicyReport } from "./site-policy.ts";
+export { findUnstyled, LAYOUT_CONTAINERS, RULES as UNSTYLED_RULES } from "./unstyled.ts";
+export type { Box, LayoutExpectation, UnstyledFinding, UnstyledOptions, UnstyledRule } from "./unstyled.ts";
