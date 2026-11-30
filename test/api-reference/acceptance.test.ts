@@ -128,7 +128,10 @@ test("the minimal operation still renders its status and description with no opt
   assert.equal(textOf(page.querySelector(".api-reference-status")), "200");
   assert.match(textOf(page.querySelector(".api-reference-response")), /The service is up\./);
   assert.equal(page.querySelector(".api-reference-table"), null);
-  assert.equal(page.querySelectorAll(".api-reference-section").length, 1);
+  // The only optional section is the generated request sample; no parameters, body or schemas.
+  assert.equal(page.querySelectorAll(".api-reference-section").length, 2);
+  assert.ok(page.querySelector(".api-reference-samples"));
+  assert.equal(page.querySelector(".api-reference-response-examples"), null);
 });
 
 test("the data API output still exists beside the reference and is a different document", () => {

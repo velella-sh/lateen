@@ -353,6 +353,37 @@
     font-size: var(--type-size-sm);
   }
 
+  /* ── Tabbed samples and response examples ───────────────────────────────────────────────────
+     The tabs island shows one panel; its title is the tab, so it hides once the island runs. */
+  .api-reference-tabs[data-enhanced] > [role="tabpanel"] > .tabs-title {
+    display: none;
+  }
+  .api-reference-tabs [role="tab"] {
+    font-family: var(--type-font-mono);
+    font-size: var(--type-size-sm);
+  }
+  .api-reference-tabs [role="tab"][data-tone] {
+    font-weight: 600;
+  }
+  .api-reference-tabs [role="tab"][data-tone="success"]::before,
+  .api-reference-tabs [role="tab"][data-tone="client"]::before,
+  .api-reference-tabs [role="tab"][data-tone="server"]::before {
+    content: "";
+    display: inline-block;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    margin-inline-end: var(--space-2);
+    border-radius: var(--radius-full);
+    background: var(--tone, var(--color-muted));
+  }
+  .api-reference-tabs [role="tab"][data-tone="success"] { --tone: var(--color-success); }
+  .api-reference-tabs [role="tab"][data-tone="client"] { --tone: var(--color-warning); }
+  .api-reference-tabs [role="tab"][data-tone="server"] { --tone: var(--color-danger); }
+  .api-reference-samples .api-reference-example-code,
+  .api-reference-response-examples .api-reference-example-code {
+    margin: 0;
+  }
+
   /* ── Reference index ────────────────────────────────────────────────────────────────────────
      One bordered row per operation; the whole row is the link. */
   .api-reference-index-nav h2 {

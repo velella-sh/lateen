@@ -40,6 +40,8 @@
   "api_optional": "اختياري",
   "api_other_operations": "عمليات أخرى",
   "api_request_body": "جسم الطلب",
+  "api_request_samples": "أمثلة الطلب",
+  "api_response_examples": "أمثلة الاستجابة",
   "api_responses": "الاستجابات",
   "api_server": "الخادم",
   "api_version": "الإصدار",

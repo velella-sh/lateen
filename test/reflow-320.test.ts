@@ -191,7 +191,7 @@ test("API reference examples have room on desktop and parameter tables stack ins
 
     await page.setViewportSize({ width: 1440, height: 900 });
     const examples = await page.locator(".api-reference-example-code").evaluateAll((elements) =>
-      elements.map((element) => element.getBoundingClientRect().width),
+      elements.map((element) => element.getBoundingClientRect().width).filter((width) => width > 0),
     );
     assert.ok(examples.length >= 2);
     // At 1440px the examples sit in a sticky column beside the schema, wide enough to read.

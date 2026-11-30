@@ -40,6 +40,8 @@
   "api_optional": "Optional",
   "api_other_operations": "Other operations",
   "api_request_body": "Request body",
+  "api_request_samples": "Request samples",
+  "api_response_examples": "Response examples",
   "api_responses": "Responses",
   "api_server": "Server",
   "api_version": "Version",
