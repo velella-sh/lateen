@@ -13,14 +13,15 @@ import {
   BAR_CLASS,
   BLOCK_SELECTOR,
   BUTTON_CLASS,
+  COLLAPSE_BUTTON_CLASS,
+  addCollapseButtons,
+  rangeFragment,
   DEFAULT_LABELS,
   FRAME_CLASS,
   copyText,
   RESET_MS,
   STATUS_CLASS,
   TEMPLATE_SELECTOR,
-  WRAPPED_CLASS,
-  WRAP_BUTTON_CLASS,
   type Clipboard,
   type CopyBlock,
   type CopyDocument,
@@ -131,7 +132,7 @@ class FakeDoc implements CopyDocument {
   }
 
   querySelectorAll(selector: string): FakeBlock[] {
-    assert.equal(selector, "pre.code:not(.terminal-body)");
+    assert.equal(selector, "pre.code:not(.terminal-body, .output-block-body)");
     return this.blocks;
   }
 
@@ -282,16 +283,16 @@ test("copyText takes the Python prompts off and keeps the code", () => {
   assert.equal(copyText(">>> x = 1\n... y = 2\nprint(x)", "python"), "x = 1\ny = 2\nprint(x)");
 });
 
-test("the server output has no copy or wrap control: they appear only when the island runs", () => {
+test("the server output has no copy control: they appear only when the island runs", () => {
   const input = { props: { lang: "ts" }, html: "const a = 1;", page: {}, site: {} };
   const out = renderToString(code(input as unknown as ComponentProps<never>) as never);
   assert.doesNotMatch(out, /code-copy/);
-  assert.doesNotMatch(out, /code-wrap|is-wrapped|aria-pressed/);
+  assert.doesNotMatch(out, /aria-pressed/);
   assert.doesNotMatch(out, /<button/);
 });
 
 test("the block selector skips terminal bodies that already have their own copy control", () => {
-  assert.equal(BLOCK_SELECTOR, "pre.code:not(.terminal-body)");
+  assert.equal(BLOCK_SELECTOR, "pre.code:not(.terminal-body, .output-block-body)");
 });
 
 test("activate wraps each block with a labelled copy button and separate language label", () => {
@@ -364,7 +365,7 @@ test("the live message is a status region that starts empty", () => {
   assert.equal(status.attrs.class, STATUS_CLASS);
   assert.equal(status.attrs.role, "status");
   assert.equal(status.textContent, "");
-  const size = bar.children[3] as FakeNode;
+  const size = bar.children[2] as FakeNode;
   assert.equal(size.attrs["aria-hidden"], "true");
   assert.equal(size.textContent, FAILED);
 });
@@ -510,77 +511,53 @@ test("the control's words come from the page template", () => {
   assert.equal(button.children[2], "کپی");
 });
 
-test("the wrap toggle adds the wrapping class and reports its pressed state", () => {
-  const { block, bar } = page("const a = 1;", "ts", clipboard());
-  const wrap = bar.children[2] as FakeNode;
-
-  assert.equal(wrap.tag, "button");
-  assert.equal(wrap.attrs.type, "button");
-  assert.equal(wrap.attrs.class, WRAP_BUTTON_CLASS);
-  assert.equal(wrap.attrs["aria-pressed"], "false");
-  assert.equal(wrap.textContent, DEFAULT_LABELS.wrap);
-  assert.equal(block.classes.has(WRAPPED_CLASS), false);
-
-  wrap.click();
-  assert.equal(wrap.attrs["aria-pressed"], "true");
-  assert.equal(block.classes.has(WRAPPED_CLASS), true);
-
-  wrap.click();
-  assert.equal(wrap.attrs["aria-pressed"], "false");
-  assert.equal(block.classes.has(WRAPPED_CLASS), false);
-});
-
-test("wrapping a block never changes the text a copy takes", async () => {
-  const clip = clipboard();
-  const text = "const message = 'a very long line that wraps in the view';\n\treturn message;";
-  const { block, bar, button } = page(text, "ts", clip);
-
-  (bar.children[2] as FakeNode).click();
-  assert.equal(block.classes.has(WRAPPED_CLASS), true);
-
-  button.click();
-  await flush();
-  assert.deepEqual(clip.written, [text]);
-});
-
-test("the wrap label comes from the page language", () => {
+test("the copy label comes from the page language", () => {
   const template = (lang: string, quickstart = false): string =>
     renderToString(codeCopy({ page: { lang, frontMatter: { quickstart } } } as unknown as ChromeProps) as never);
 
   assert.match(template("en", true), /data-copy="Copy"/);
   assert.match(template("en"), /data-copy="Copy"/);
-  assert.match(template("en"), /data-wrap="Wrap lines"/);
-  assert.match(template("fa"), new RegExp(`data-wrap="${t("fa", "code_wrap")}"`));
-  assert.match(template("ar"), new RegExp(`data-wrap="${t("ar", "code_wrap")}"`));
-  assert.notEqual(t("fa", "code_wrap"), t("en", "code_wrap"));
-  assert.notEqual(t("ar", "code_wrap"), t("en", "code_wrap"));
 });
 
-test("the wrap toggle is a focusable native button that keyboard users can press", () => {
-  const dom = new JSDOM('<pre class="code" data-lang="ts"><code>const a = 1;</code></pre>');
-  const document = dom.window.document;
-  activate(document as unknown as CopyDocument, { clipboard: clipboard(), schedule: timers().schedule });
-
-  const wrap = document.querySelector<HTMLButtonElement>(`.${WRAP_BUTTON_CLASS}`);
-  assert.ok(wrap);
-  assert.equal(wrap.getAttribute("type"), "button");
-  assert.equal(wrap.tabIndex, 0);
-  wrap.focus();
-  assert.equal(document.activeElement, wrap);
-
-  wrap.click();
-  assert.equal(wrap.getAttribute("aria-pressed"), "true");
-  assert.ok(document.querySelector("pre.code")?.classList.contains(WRAPPED_CLASS));
-});
-
-test("the wrap rule is presentation-only and leaves direction to the RTL sheet", () => {
-  const ui = readUiCss();
-  const code = /\.code\.is-wrapped code \{([^}]*)\}/.exec(ui)?.[1] ?? "";
-  assert.match(code, /white-space:\s*pre-wrap/);
-  assert.match(code, /overflow-wrap:\s*anywhere/);
-  assert.doesNotMatch(code, /direction|unicode-bidi|text-align|(?:margin|padding|border)-(?:left|right)/);
-  assert.match(ui, /\.code\.is-wrapped \{[^}]*overflow-x:\s*hidden/);
-
+test("code direction stays with the RTL sheet", () => {
   const rtl = readFileSync(new URL("../styles/rtl.css", import.meta.url), "utf8");
   assert.match(rtl, /\[dir="rtl"\] :where\(pre, code, kbd, samp, var\):not\(\[dir\]\) \{[^}]*direction:\s*ltr/);
+});
+
+test("a file name bar above the block moves into the header, which is then marked titled", () => {
+  const block = new FakeBlock({ "data-lang": "ts" }, "const a = 1;");
+  const title = { classList: { contains: (name: string) => name === "code-title" } };
+  (block as unknown as { previousElementSibling: unknown }).previousElementSibling = title;
+  const doc = new FakeDoc([block]);
+  activate(doc, { clipboard: clipboard(), schedule: timers().schedule });
+
+  const frame = block.inserted[0] as FakeNode;
+  const bar = frame.children[0] as FakeNode;
+  assert.equal(bar.attrs["data-titled"], "");
+  assert.equal(bar.children[0], title);
+});
+
+test("a shift-click on a line link extends the line in the URL to a range in the same block", () => {
+  assert.equal(rangeFragment("#demo-L3", "#demo-L7"), "#demo-L3-L7");
+  assert.equal(rangeFragment("#demo-L7", "#demo-L3"), "#demo-L3-L7");
+  assert.equal(rangeFragment("#demo-L3-L5", "#demo-L9"), "#demo-L3-L9");
+  assert.equal(rangeFragment("#demo-L3", "#demo-L3"), "#demo-L3");
+  assert.equal(rangeFragment("#demo-L3", "#other-L7"), undefined);
+  assert.equal(rangeFragment("", "#demo-L7"), undefined);
+  assert.equal(rangeFragment("#intro", "#demo-L7"), undefined);
+});
+
+test("the collapse button closes its example and returns focus to the summary", () => {
+  const dom = new JSDOM(
+    '<details class="code-details" open><summary>Show all</summary><pre class="code"><code>x</code></pre></details>',
+  );
+  const doc = dom.window.document;
+  addCollapseButtons(doc as unknown as Document, "Show less");
+  addCollapseButtons(doc as unknown as Document, "Show less");
+
+  const buttons = doc.querySelectorAll(`.${COLLAPSE_BUTTON_CLASS}`);
+  assert.equal(buttons.length, 1);
+  assert.equal(buttons[0]!.textContent, "Show less");
+  (buttons[0] as HTMLButtonElement).click();
+  assert.equal(doc.querySelector("details")!.open, false);
 });

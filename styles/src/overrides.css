@@ -18,7 +18,7 @@
 }
 
 /* A long diff wraps inside its own block; the sign column stays put, so mobile never scrolls the page. */
-.diff-block { overflow-x: auto; }
+.diff-block-lines { overflow-x: auto; }
 .diff-block-line { display: block; padding-inline-start: 1.25rem; text-indent: -1.25rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 .diff-block-line::before { display: inline-block; inline-size: 1.25rem; text-indent: 0; }
 .diff-block-added::before { content: "+"; }
@@ -272,7 +272,7 @@ html[data-js] .source-mode-switch[hidden] {
 
 .code .highlighted,
 .code-frame .highlighted {
-  background-color: var(--code-line-highlight);
+  background-color: color-mix(in srgb, var(--color-link) 11%, transparent);
   /* A non-colour marker, and a marker-sized inset that keeps the text on the same column. */
   border-inline-start: 2px solid var(--mist);
   padding-inline-start: 0.5rem;

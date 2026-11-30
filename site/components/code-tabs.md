@@ -49,7 +49,7 @@ pnpm add mizzen
 
 ## Notes
 
-- The tab list starts `hidden`; without JavaScript the panels stack, each under its label.
+- The copy button sits in the tab strip's corner, so the strip is the block's only header. The tab list starts `hidden`; without JavaScript the panels stack, each under its label.
 - An annotated example keeps its notes inside its own panel; a hidden panel's notes stay out of the
   accessibility tree, and selecting a tab whose panel held focus moves focus to that tab.
 - Arrow keys move between tabs, `Home` and `End` go to the ends, and the arrows follow the reading direction in right-to-left pages.
