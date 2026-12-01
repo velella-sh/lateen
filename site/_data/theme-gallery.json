@@ -1,0 +1,951 @@
+{
+  "version": 1,
+  "layouts": [
+    "home",
+    "doc",
+    "api",
+    "record"
+  ],
+  "directions": [
+    "ltr",
+    "rtl"
+  ],
+  "presets": [
+    {
+      "name": "clay",
+      "description": "Warm, roomy, and rounded: an earth accent with large corners.",
+      "snippet": "theme:\n  options:\n    preset: clay\n",
+      "studio": "/theme-studio/?preset=clay",
+      "cells": [
+        {
+          "id": "clay",
+          "layout": "home",
+          "direction": "ltr",
+          "url": "/themes/clay/",
+          "images": {
+            "light": "themes/clay/shot-light.jpg",
+            "dark": "themes/clay/shot-dark.jpg",
+            "lightMobile": "themes/clay/shot-light-mobile.jpg",
+            "darkMobile": "themes/clay/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "clay/fa",
+          "layout": "home",
+          "direction": "rtl",
+          "url": "/themes/clay/fa/",
+          "images": {
+            "light": "themes/clay/fa/shot-light.jpg",
+            "dark": "themes/clay/fa/shot-dark.jpg",
+            "lightMobile": "themes/clay/fa/shot-light-mobile.jpg",
+            "darkMobile": "themes/clay/fa/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "clay/doc",
+          "layout": "doc",
+          "direction": "ltr",
+          "url": "/themes/clay/doc/",
+          "images": {
+            "light": "themes/clay/doc/shot-light.jpg",
+            "dark": "themes/clay/doc/shot-dark.jpg",
+            "lightMobile": "themes/clay/doc/shot-light-mobile.jpg",
+            "darkMobile": "themes/clay/doc/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "clay/fa/doc",
+          "layout": "doc",
+          "direction": "rtl",
+          "url": "/themes/clay/fa/doc/",
+          "images": {
+            "light": "themes/clay/fa/doc/shot-light.jpg",
+            "dark": "themes/clay/fa/doc/shot-dark.jpg",
+            "lightMobile": "themes/clay/fa/doc/shot-light-mobile.jpg",
+            "darkMobile": "themes/clay/fa/doc/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "clay/api",
+          "layout": "api",
+          "direction": "ltr",
+          "url": "/themes/clay/api/",
+          "images": {
+            "light": "themes/clay/api/shot-light.jpg",
+            "dark": "themes/clay/api/shot-dark.jpg",
+            "lightMobile": "themes/clay/api/shot-light-mobile.jpg",
+            "darkMobile": "themes/clay/api/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "clay/fa/api",
+          "layout": "api",
+          "direction": "rtl",
+          "url": "/themes/clay/fa/api/",
+          "images": {
+            "light": "themes/clay/fa/api/shot-light.jpg",
+            "dark": "themes/clay/fa/api/shot-dark.jpg",
+            "lightMobile": "themes/clay/fa/api/shot-light-mobile.jpg",
+            "darkMobile": "themes/clay/fa/api/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "clay/record/tide-gauge",
+          "layout": "record",
+          "direction": "ltr",
+          "url": "/themes/clay/record/tide-gauge/",
+          "images": {
+            "light": "themes/clay/record/tide-gauge/shot-light.jpg",
+            "dark": "themes/clay/record/tide-gauge/shot-dark.jpg",
+            "lightMobile": "themes/clay/record/tide-gauge/shot-light-mobile.jpg",
+            "darkMobile": "themes/clay/record/tide-gauge/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "clay/fa/record/tide-gauge",
+          "layout": "record",
+          "direction": "rtl",
+          "url": "/themes/clay/fa/record/tide-gauge/",
+          "images": {
+            "light": "themes/clay/fa/record/tide-gauge/shot-light.jpg",
+            "dark": "themes/clay/fa/record/tide-gauge/shot-dark.jpg",
+            "lightMobile": "themes/clay/fa/record/tide-gauge/shot-light-mobile.jpg",
+            "darkMobile": "themes/clay/fa/record/tide-gauge/shot-dark-mobile.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "name": "ebb",
+      "description": "A teal accent on the shared family page, panel and text colours.",
+      "snippet": "theme:\n  options:\n    preset: ebb\n",
+      "studio": "/theme-studio/?preset=ebb",
+      "cells": [
+        {
+          "id": "ebb",
+          "layout": "home",
+          "direction": "ltr",
+          "url": "/themes/ebb/",
+          "images": {
+            "light": "themes/ebb/shot-light.jpg",
+            "dark": "themes/ebb/shot-dark.jpg",
+            "lightMobile": "themes/ebb/shot-light-mobile.jpg",
+            "darkMobile": "themes/ebb/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "ebb/fa",
+          "layout": "home",
+          "direction": "rtl",
+          "url": "/themes/ebb/fa/",
+          "images": {
+            "light": "themes/ebb/fa/shot-light.jpg",
+            "dark": "themes/ebb/fa/shot-dark.jpg",
+            "lightMobile": "themes/ebb/fa/shot-light-mobile.jpg",
+            "darkMobile": "themes/ebb/fa/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "ebb/doc",
+          "layout": "doc",
+          "direction": "ltr",
+          "url": "/themes/ebb/doc/",
+          "images": {
+            "light": "themes/ebb/doc/shot-light.jpg",
+            "dark": "themes/ebb/doc/shot-dark.jpg",
+            "lightMobile": "themes/ebb/doc/shot-light-mobile.jpg",
+            "darkMobile": "themes/ebb/doc/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "ebb/fa/doc",
+          "layout": "doc",
+          "direction": "rtl",
+          "url": "/themes/ebb/fa/doc/",
+          "images": {
+            "light": "themes/ebb/fa/doc/shot-light.jpg",
+            "dark": "themes/ebb/fa/doc/shot-dark.jpg",
+            "lightMobile": "themes/ebb/fa/doc/shot-light-mobile.jpg",
+            "darkMobile": "themes/ebb/fa/doc/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "ebb/api",
+          "layout": "api",
+          "direction": "ltr",
+          "url": "/themes/ebb/api/",
+          "images": {
+            "light": "themes/ebb/api/shot-light.jpg",
+            "dark": "themes/ebb/api/shot-dark.jpg",
+            "lightMobile": "themes/ebb/api/shot-light-mobile.jpg",
+            "darkMobile": "themes/ebb/api/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "ebb/fa/api",
+          "layout": "api",
+          "direction": "rtl",
+          "url": "/themes/ebb/fa/api/",
+          "images": {
+            "light": "themes/ebb/fa/api/shot-light.jpg",
+            "dark": "themes/ebb/fa/api/shot-dark.jpg",
+            "lightMobile": "themes/ebb/fa/api/shot-light-mobile.jpg",
+            "darkMobile": "themes/ebb/fa/api/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "ebb/record/tide-gauge",
+          "layout": "record",
+          "direction": "ltr",
+          "url": "/themes/ebb/record/tide-gauge/",
+          "images": {
+            "light": "themes/ebb/record/tide-gauge/shot-light.jpg",
+            "dark": "themes/ebb/record/tide-gauge/shot-dark.jpg",
+            "lightMobile": "themes/ebb/record/tide-gauge/shot-light-mobile.jpg",
+            "darkMobile": "themes/ebb/record/tide-gauge/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "ebb/fa/record/tide-gauge",
+          "layout": "record",
+          "direction": "rtl",
+          "url": "/themes/ebb/fa/record/tide-gauge/",
+          "images": {
+            "light": "themes/ebb/fa/record/tide-gauge/shot-light.jpg",
+            "dark": "themes/ebb/fa/record/tide-gauge/shot-dark.jpg",
+            "lightMobile": "themes/ebb/fa/record/tide-gauge/shot-light-mobile.jpg",
+            "darkMobile": "themes/ebb/fa/record/tide-gauge/shot-dark-mobile.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "name": "graphite",
+      "description": "Grey, dense, and square: a neutral accent for reference-heavy sites.",
+      "snippet": "theme:\n  options:\n    preset: graphite\n",
+      "studio": "/theme-studio/?preset=graphite",
+      "cells": [
+        {
+          "id": "graphite",
+          "layout": "home",
+          "direction": "ltr",
+          "url": "/themes/graphite/",
+          "images": {
+            "light": "themes/graphite/shot-light.jpg",
+            "dark": "themes/graphite/shot-dark.jpg",
+            "lightMobile": "themes/graphite/shot-light-mobile.jpg",
+            "darkMobile": "themes/graphite/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "graphite/fa",
+          "layout": "home",
+          "direction": "rtl",
+          "url": "/themes/graphite/fa/",
+          "images": {
+            "light": "themes/graphite/fa/shot-light.jpg",
+            "dark": "themes/graphite/fa/shot-dark.jpg",
+            "lightMobile": "themes/graphite/fa/shot-light-mobile.jpg",
+            "darkMobile": "themes/graphite/fa/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "graphite/doc",
+          "layout": "doc",
+          "direction": "ltr",
+          "url": "/themes/graphite/doc/",
+          "images": {
+            "light": "themes/graphite/doc/shot-light.jpg",
+            "dark": "themes/graphite/doc/shot-dark.jpg",
+            "lightMobile": "themes/graphite/doc/shot-light-mobile.jpg",
+            "darkMobile": "themes/graphite/doc/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "graphite/fa/doc",
+          "layout": "doc",
+          "direction": "rtl",
+          "url": "/themes/graphite/fa/doc/",
+          "images": {
+            "light": "themes/graphite/fa/doc/shot-light.jpg",
+            "dark": "themes/graphite/fa/doc/shot-dark.jpg",
+            "lightMobile": "themes/graphite/fa/doc/shot-light-mobile.jpg",
+            "darkMobile": "themes/graphite/fa/doc/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "graphite/api",
+          "layout": "api",
+          "direction": "ltr",
+          "url": "/themes/graphite/api/",
+          "images": {
+            "light": "themes/graphite/api/shot-light.jpg",
+            "dark": "themes/graphite/api/shot-dark.jpg",
+            "lightMobile": "themes/graphite/api/shot-light-mobile.jpg",
+            "darkMobile": "themes/graphite/api/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "graphite/fa/api",
+          "layout": "api",
+          "direction": "rtl",
+          "url": "/themes/graphite/fa/api/",
+          "images": {
+            "light": "themes/graphite/fa/api/shot-light.jpg",
+            "dark": "themes/graphite/fa/api/shot-dark.jpg",
+            "lightMobile": "themes/graphite/fa/api/shot-light-mobile.jpg",
+            "darkMobile": "themes/graphite/fa/api/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "graphite/record/tide-gauge",
+          "layout": "record",
+          "direction": "ltr",
+          "url": "/themes/graphite/record/tide-gauge/",
+          "images": {
+            "light": "themes/graphite/record/tide-gauge/shot-light.jpg",
+            "dark": "themes/graphite/record/tide-gauge/shot-dark.jpg",
+            "lightMobile": "themes/graphite/record/tide-gauge/shot-light-mobile.jpg",
+            "darkMobile": "themes/graphite/record/tide-gauge/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "graphite/fa/record/tide-gauge",
+          "layout": "record",
+          "direction": "rtl",
+          "url": "/themes/graphite/fa/record/tide-gauge/",
+          "images": {
+            "light": "themes/graphite/fa/record/tide-gauge/shot-light.jpg",
+            "dark": "themes/graphite/fa/record/tide-gauge/shot-dark.jpg",
+            "lightMobile": "themes/graphite/fa/record/tide-gauge/shot-light-mobile.jpg",
+            "darkMobile": "themes/graphite/fa/record/tide-gauge/shot-dark-mobile.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "name": "harbor",
+      "description": "Cool and calm: a blue accent with the shipped corner scale.",
+      "snippet": "theme:\n  options:\n    preset: harbor\n",
+      "studio": "/theme-studio/?preset=harbor",
+      "cells": [
+        {
+          "id": "harbor",
+          "layout": "home",
+          "direction": "ltr",
+          "url": "/themes/harbor/",
+          "images": {
+            "light": "themes/harbor/shot-light.jpg",
+            "dark": "themes/harbor/shot-dark.jpg",
+            "lightMobile": "themes/harbor/shot-light-mobile.jpg",
+            "darkMobile": "themes/harbor/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "harbor/fa",
+          "layout": "home",
+          "direction": "rtl",
+          "url": "/themes/harbor/fa/",
+          "images": {
+            "light": "themes/harbor/fa/shot-light.jpg",
+            "dark": "themes/harbor/fa/shot-dark.jpg",
+            "lightMobile": "themes/harbor/fa/shot-light-mobile.jpg",
+            "darkMobile": "themes/harbor/fa/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "harbor/doc",
+          "layout": "doc",
+          "direction": "ltr",
+          "url": "/themes/harbor/doc/",
+          "images": {
+            "light": "themes/harbor/doc/shot-light.jpg",
+            "dark": "themes/harbor/doc/shot-dark.jpg",
+            "lightMobile": "themes/harbor/doc/shot-light-mobile.jpg",
+            "darkMobile": "themes/harbor/doc/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "harbor/fa/doc",
+          "layout": "doc",
+          "direction": "rtl",
+          "url": "/themes/harbor/fa/doc/",
+          "images": {
+            "light": "themes/harbor/fa/doc/shot-light.jpg",
+            "dark": "themes/harbor/fa/doc/shot-dark.jpg",
+            "lightMobile": "themes/harbor/fa/doc/shot-light-mobile.jpg",
+            "darkMobile": "themes/harbor/fa/doc/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "harbor/api",
+          "layout": "api",
+          "direction": "ltr",
+          "url": "/themes/harbor/api/",
+          "images": {
+            "light": "themes/harbor/api/shot-light.jpg",
+            "dark": "themes/harbor/api/shot-dark.jpg",
+            "lightMobile": "themes/harbor/api/shot-light-mobile.jpg",
+            "darkMobile": "themes/harbor/api/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "harbor/fa/api",
+          "layout": "api",
+          "direction": "rtl",
+          "url": "/themes/harbor/fa/api/",
+          "images": {
+            "light": "themes/harbor/fa/api/shot-light.jpg",
+            "dark": "themes/harbor/fa/api/shot-dark.jpg",
+            "lightMobile": "themes/harbor/fa/api/shot-light-mobile.jpg",
+            "darkMobile": "themes/harbor/fa/api/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "harbor/record/tide-gauge",
+          "layout": "record",
+          "direction": "ltr",
+          "url": "/themes/harbor/record/tide-gauge/",
+          "images": {
+            "light": "themes/harbor/record/tide-gauge/shot-light.jpg",
+            "dark": "themes/harbor/record/tide-gauge/shot-dark.jpg",
+            "lightMobile": "themes/harbor/record/tide-gauge/shot-light-mobile.jpg",
+            "darkMobile": "themes/harbor/record/tide-gauge/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "harbor/fa/record/tide-gauge",
+          "layout": "record",
+          "direction": "rtl",
+          "url": "/themes/harbor/fa/record/tide-gauge/",
+          "images": {
+            "light": "themes/harbor/fa/record/tide-gauge/shot-light.jpg",
+            "dark": "themes/harbor/fa/record/tide-gauge/shot-dark.jpg",
+            "lightMobile": "themes/harbor/fa/record/tide-gauge/shot-light-mobile.jpg",
+            "darkMobile": "themes/harbor/fa/record/tide-gauge/shot-dark-mobile.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "name": "lateen",
+      "description": "A blue accent on the shared family page, panel and text colours.",
+      "snippet": "theme:\n  options:\n    preset: lateen\n",
+      "studio": "/theme-studio/?preset=lateen",
+      "cells": [
+        {
+          "id": "lateen",
+          "layout": "home",
+          "direction": "ltr",
+          "url": "/themes/lateen/",
+          "images": {
+            "light": "themes/lateen/shot-light.jpg",
+            "dark": "themes/lateen/shot-dark.jpg",
+            "lightMobile": "themes/lateen/shot-light-mobile.jpg",
+            "darkMobile": "themes/lateen/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "lateen/fa",
+          "layout": "home",
+          "direction": "rtl",
+          "url": "/themes/lateen/fa/",
+          "images": {
+            "light": "themes/lateen/fa/shot-light.jpg",
+            "dark": "themes/lateen/fa/shot-dark.jpg",
+            "lightMobile": "themes/lateen/fa/shot-light-mobile.jpg",
+            "darkMobile": "themes/lateen/fa/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "lateen/doc",
+          "layout": "doc",
+          "direction": "ltr",
+          "url": "/themes/lateen/doc/",
+          "images": {
+            "light": "themes/lateen/doc/shot-light.jpg",
+            "dark": "themes/lateen/doc/shot-dark.jpg",
+            "lightMobile": "themes/lateen/doc/shot-light-mobile.jpg",
+            "darkMobile": "themes/lateen/doc/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "lateen/fa/doc",
+          "layout": "doc",
+          "direction": "rtl",
+          "url": "/themes/lateen/fa/doc/",
+          "images": {
+            "light": "themes/lateen/fa/doc/shot-light.jpg",
+            "dark": "themes/lateen/fa/doc/shot-dark.jpg",
+            "lightMobile": "themes/lateen/fa/doc/shot-light-mobile.jpg",
+            "darkMobile": "themes/lateen/fa/doc/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "lateen/api",
+          "layout": "api",
+          "direction": "ltr",
+          "url": "/themes/lateen/api/",
+          "images": {
+            "light": "themes/lateen/api/shot-light.jpg",
+            "dark": "themes/lateen/api/shot-dark.jpg",
+            "lightMobile": "themes/lateen/api/shot-light-mobile.jpg",
+            "darkMobile": "themes/lateen/api/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "lateen/fa/api",
+          "layout": "api",
+          "direction": "rtl",
+          "url": "/themes/lateen/fa/api/",
+          "images": {
+            "light": "themes/lateen/fa/api/shot-light.jpg",
+            "dark": "themes/lateen/fa/api/shot-dark.jpg",
+            "lightMobile": "themes/lateen/fa/api/shot-light-mobile.jpg",
+            "darkMobile": "themes/lateen/fa/api/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "lateen/record/tide-gauge",
+          "layout": "record",
+          "direction": "ltr",
+          "url": "/themes/lateen/record/tide-gauge/",
+          "images": {
+            "light": "themes/lateen/record/tide-gauge/shot-light.jpg",
+            "dark": "themes/lateen/record/tide-gauge/shot-dark.jpg",
+            "lightMobile": "themes/lateen/record/tide-gauge/shot-light-mobile.jpg",
+            "darkMobile": "themes/lateen/record/tide-gauge/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "lateen/fa/record/tide-gauge",
+          "layout": "record",
+          "direction": "rtl",
+          "url": "/themes/lateen/fa/record/tide-gauge/",
+          "images": {
+            "light": "themes/lateen/fa/record/tide-gauge/shot-light.jpg",
+            "dark": "themes/lateen/fa/record/tide-gauge/shot-dark.jpg",
+            "lightMobile": "themes/lateen/fa/record/tide-gauge/shot-light-mobile.jpg",
+            "darkMobile": "themes/lateen/fa/record/tide-gauge/shot-dark-mobile.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "name": "mizzen",
+      "description": "An amber accent on the shared family page, panel and text colours.",
+      "snippet": "theme:\n  options:\n    preset: mizzen\n",
+      "studio": "/theme-studio/?preset=mizzen",
+      "cells": [
+        {
+          "id": "mizzen",
+          "layout": "home",
+          "direction": "ltr",
+          "url": "/themes/mizzen/",
+          "images": {
+            "light": "themes/mizzen/shot-light.jpg",
+            "dark": "themes/mizzen/shot-dark.jpg",
+            "lightMobile": "themes/mizzen/shot-light-mobile.jpg",
+            "darkMobile": "themes/mizzen/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "mizzen/fa",
+          "layout": "home",
+          "direction": "rtl",
+          "url": "/themes/mizzen/fa/",
+          "images": {
+            "light": "themes/mizzen/fa/shot-light.jpg",
+            "dark": "themes/mizzen/fa/shot-dark.jpg",
+            "lightMobile": "themes/mizzen/fa/shot-light-mobile.jpg",
+            "darkMobile": "themes/mizzen/fa/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "mizzen/doc",
+          "layout": "doc",
+          "direction": "ltr",
+          "url": "/themes/mizzen/doc/",
+          "images": {
+            "light": "themes/mizzen/doc/shot-light.jpg",
+            "dark": "themes/mizzen/doc/shot-dark.jpg",
+            "lightMobile": "themes/mizzen/doc/shot-light-mobile.jpg",
+            "darkMobile": "themes/mizzen/doc/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "mizzen/fa/doc",
+          "layout": "doc",
+          "direction": "rtl",
+          "url": "/themes/mizzen/fa/doc/",
+          "images": {
+            "light": "themes/mizzen/fa/doc/shot-light.jpg",
+            "dark": "themes/mizzen/fa/doc/shot-dark.jpg",
+            "lightMobile": "themes/mizzen/fa/doc/shot-light-mobile.jpg",
+            "darkMobile": "themes/mizzen/fa/doc/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "mizzen/api",
+          "layout": "api",
+          "direction": "ltr",
+          "url": "/themes/mizzen/api/",
+          "images": {
+            "light": "themes/mizzen/api/shot-light.jpg",
+            "dark": "themes/mizzen/api/shot-dark.jpg",
+            "lightMobile": "themes/mizzen/api/shot-light-mobile.jpg",
+            "darkMobile": "themes/mizzen/api/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "mizzen/fa/api",
+          "layout": "api",
+          "direction": "rtl",
+          "url": "/themes/mizzen/fa/api/",
+          "images": {
+            "light": "themes/mizzen/fa/api/shot-light.jpg",
+            "dark": "themes/mizzen/fa/api/shot-dark.jpg",
+            "lightMobile": "themes/mizzen/fa/api/shot-light-mobile.jpg",
+            "darkMobile": "themes/mizzen/fa/api/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "mizzen/record/tide-gauge",
+          "layout": "record",
+          "direction": "ltr",
+          "url": "/themes/mizzen/record/tide-gauge/",
+          "images": {
+            "light": "themes/mizzen/record/tide-gauge/shot-light.jpg",
+            "dark": "themes/mizzen/record/tide-gauge/shot-dark.jpg",
+            "lightMobile": "themes/mizzen/record/tide-gauge/shot-light-mobile.jpg",
+            "darkMobile": "themes/mizzen/record/tide-gauge/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "mizzen/fa/record/tide-gauge",
+          "layout": "record",
+          "direction": "rtl",
+          "url": "/themes/mizzen/fa/record/tide-gauge/",
+          "images": {
+            "light": "themes/mizzen/fa/record/tide-gauge/shot-light.jpg",
+            "dark": "themes/mizzen/fa/record/tide-gauge/shot-dark.jpg",
+            "lightMobile": "themes/mizzen/fa/record/tide-gauge/shot-light-mobile.jpg",
+            "darkMobile": "themes/mizzen/fa/record/tide-gauge/shot-dark-mobile.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "name": "offing",
+      "description": "A violet accent on the shared family page, panel and text colours.",
+      "snippet": "theme:\n  options:\n    preset: offing\n",
+      "studio": "/theme-studio/?preset=offing",
+      "cells": [
+        {
+          "id": "offing",
+          "layout": "home",
+          "direction": "ltr",
+          "url": "/themes/offing/",
+          "images": {
+            "light": "themes/offing/shot-light.jpg",
+            "dark": "themes/offing/shot-dark.jpg",
+            "lightMobile": "themes/offing/shot-light-mobile.jpg",
+            "darkMobile": "themes/offing/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "offing/fa",
+          "layout": "home",
+          "direction": "rtl",
+          "url": "/themes/offing/fa/",
+          "images": {
+            "light": "themes/offing/fa/shot-light.jpg",
+            "dark": "themes/offing/fa/shot-dark.jpg",
+            "lightMobile": "themes/offing/fa/shot-light-mobile.jpg",
+            "darkMobile": "themes/offing/fa/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "offing/doc",
+          "layout": "doc",
+          "direction": "ltr",
+          "url": "/themes/offing/doc/",
+          "images": {
+            "light": "themes/offing/doc/shot-light.jpg",
+            "dark": "themes/offing/doc/shot-dark.jpg",
+            "lightMobile": "themes/offing/doc/shot-light-mobile.jpg",
+            "darkMobile": "themes/offing/doc/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "offing/fa/doc",
+          "layout": "doc",
+          "direction": "rtl",
+          "url": "/themes/offing/fa/doc/",
+          "images": {
+            "light": "themes/offing/fa/doc/shot-light.jpg",
+            "dark": "themes/offing/fa/doc/shot-dark.jpg",
+            "lightMobile": "themes/offing/fa/doc/shot-light-mobile.jpg",
+            "darkMobile": "themes/offing/fa/doc/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "offing/api",
+          "layout": "api",
+          "direction": "ltr",
+          "url": "/themes/offing/api/",
+          "images": {
+            "light": "themes/offing/api/shot-light.jpg",
+            "dark": "themes/offing/api/shot-dark.jpg",
+            "lightMobile": "themes/offing/api/shot-light-mobile.jpg",
+            "darkMobile": "themes/offing/api/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "offing/fa/api",
+          "layout": "api",
+          "direction": "rtl",
+          "url": "/themes/offing/fa/api/",
+          "images": {
+            "light": "themes/offing/fa/api/shot-light.jpg",
+            "dark": "themes/offing/fa/api/shot-dark.jpg",
+            "lightMobile": "themes/offing/fa/api/shot-light-mobile.jpg",
+            "darkMobile": "themes/offing/fa/api/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "offing/record/tide-gauge",
+          "layout": "record",
+          "direction": "ltr",
+          "url": "/themes/offing/record/tide-gauge/",
+          "images": {
+            "light": "themes/offing/record/tide-gauge/shot-light.jpg",
+            "dark": "themes/offing/record/tide-gauge/shot-dark.jpg",
+            "lightMobile": "themes/offing/record/tide-gauge/shot-light-mobile.jpg",
+            "darkMobile": "themes/offing/record/tide-gauge/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "offing/fa/record/tide-gauge",
+          "layout": "record",
+          "direction": "rtl",
+          "url": "/themes/offing/fa/record/tide-gauge/",
+          "images": {
+            "light": "themes/offing/fa/record/tide-gauge/shot-light.jpg",
+            "dark": "themes/offing/fa/record/tide-gauge/shot-dark.jpg",
+            "lightMobile": "themes/offing/fa/record/tide-gauge/shot-light-mobile.jpg",
+            "darkMobile": "themes/offing/fa/record/tide-gauge/shot-dark-mobile.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "name": "orchard",
+      "description": "Green and compact-cornered: a calm accent for guides and handbooks.",
+      "snippet": "theme:\n  options:\n    preset: orchard\n",
+      "studio": "/theme-studio/?preset=orchard",
+      "cells": [
+        {
+          "id": "orchard",
+          "layout": "home",
+          "direction": "ltr",
+          "url": "/themes/orchard/",
+          "images": {
+            "light": "themes/orchard/shot-light.jpg",
+            "dark": "themes/orchard/shot-dark.jpg",
+            "lightMobile": "themes/orchard/shot-light-mobile.jpg",
+            "darkMobile": "themes/orchard/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "orchard/fa",
+          "layout": "home",
+          "direction": "rtl",
+          "url": "/themes/orchard/fa/",
+          "images": {
+            "light": "themes/orchard/fa/shot-light.jpg",
+            "dark": "themes/orchard/fa/shot-dark.jpg",
+            "lightMobile": "themes/orchard/fa/shot-light-mobile.jpg",
+            "darkMobile": "themes/orchard/fa/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "orchard/doc",
+          "layout": "doc",
+          "direction": "ltr",
+          "url": "/themes/orchard/doc/",
+          "images": {
+            "light": "themes/orchard/doc/shot-light.jpg",
+            "dark": "themes/orchard/doc/shot-dark.jpg",
+            "lightMobile": "themes/orchard/doc/shot-light-mobile.jpg",
+            "darkMobile": "themes/orchard/doc/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "orchard/fa/doc",
+          "layout": "doc",
+          "direction": "rtl",
+          "url": "/themes/orchard/fa/doc/",
+          "images": {
+            "light": "themes/orchard/fa/doc/shot-light.jpg",
+            "dark": "themes/orchard/fa/doc/shot-dark.jpg",
+            "lightMobile": "themes/orchard/fa/doc/shot-light-mobile.jpg",
+            "darkMobile": "themes/orchard/fa/doc/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "orchard/api",
+          "layout": "api",
+          "direction": "ltr",
+          "url": "/themes/orchard/api/",
+          "images": {
+            "light": "themes/orchard/api/shot-light.jpg",
+            "dark": "themes/orchard/api/shot-dark.jpg",
+            "lightMobile": "themes/orchard/api/shot-light-mobile.jpg",
+            "darkMobile": "themes/orchard/api/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "orchard/fa/api",
+          "layout": "api",
+          "direction": "rtl",
+          "url": "/themes/orchard/fa/api/",
+          "images": {
+            "light": "themes/orchard/fa/api/shot-light.jpg",
+            "dark": "themes/orchard/fa/api/shot-dark.jpg",
+            "lightMobile": "themes/orchard/fa/api/shot-light-mobile.jpg",
+            "darkMobile": "themes/orchard/fa/api/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "orchard/record/tide-gauge",
+          "layout": "record",
+          "direction": "ltr",
+          "url": "/themes/orchard/record/tide-gauge/",
+          "images": {
+            "light": "themes/orchard/record/tide-gauge/shot-light.jpg",
+            "dark": "themes/orchard/record/tide-gauge/shot-dark.jpg",
+            "lightMobile": "themes/orchard/record/tide-gauge/shot-light-mobile.jpg",
+            "darkMobile": "themes/orchard/record/tide-gauge/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "orchard/fa/record/tide-gauge",
+          "layout": "record",
+          "direction": "rtl",
+          "url": "/themes/orchard/fa/record/tide-gauge/",
+          "images": {
+            "light": "themes/orchard/fa/record/tide-gauge/shot-light.jpg",
+            "dark": "themes/orchard/fa/record/tide-gauge/shot-dark.jpg",
+            "lightMobile": "themes/orchard/fa/record/tide-gauge/shot-light-mobile.jpg",
+            "darkMobile": "themes/orchard/fa/record/tide-gauge/shot-dark-mobile.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "name": "plum",
+      "description": "A soft violet accent with the shipped corner scale.",
+      "snippet": "theme:\n  options:\n    preset: plum\n",
+      "studio": "/theme-studio/?preset=plum",
+      "cells": [
+        {
+          "id": "plum",
+          "layout": "home",
+          "direction": "ltr",
+          "url": "/themes/plum/",
+          "images": {
+            "light": "themes/plum/shot-light.jpg",
+            "dark": "themes/plum/shot-dark.jpg",
+            "lightMobile": "themes/plum/shot-light-mobile.jpg",
+            "darkMobile": "themes/plum/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "plum/fa",
+          "layout": "home",
+          "direction": "rtl",
+          "url": "/themes/plum/fa/",
+          "images": {
+            "light": "themes/plum/fa/shot-light.jpg",
+            "dark": "themes/plum/fa/shot-dark.jpg",
+            "lightMobile": "themes/plum/fa/shot-light-mobile.jpg",
+            "darkMobile": "themes/plum/fa/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "plum/doc",
+          "layout": "doc",
+          "direction": "ltr",
+          "url": "/themes/plum/doc/",
+          "images": {
+            "light": "themes/plum/doc/shot-light.jpg",
+            "dark": "themes/plum/doc/shot-dark.jpg",
+            "lightMobile": "themes/plum/doc/shot-light-mobile.jpg",
+            "darkMobile": "themes/plum/doc/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "plum/fa/doc",
+          "layout": "doc",
+          "direction": "rtl",
+          "url": "/themes/plum/fa/doc/",
+          "images": {
+            "light": "themes/plum/fa/doc/shot-light.jpg",
+            "dark": "themes/plum/fa/doc/shot-dark.jpg",
+            "lightMobile": "themes/plum/fa/doc/shot-light-mobile.jpg",
+            "darkMobile": "themes/plum/fa/doc/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "plum/api",
+          "layout": "api",
+          "direction": "ltr",
+          "url": "/themes/plum/api/",
+          "images": {
+            "light": "themes/plum/api/shot-light.jpg",
+            "dark": "themes/plum/api/shot-dark.jpg",
+            "lightMobile": "themes/plum/api/shot-light-mobile.jpg",
+            "darkMobile": "themes/plum/api/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "plum/fa/api",
+          "layout": "api",
+          "direction": "rtl",
+          "url": "/themes/plum/fa/api/",
+          "images": {
+            "light": "themes/plum/fa/api/shot-light.jpg",
+            "dark": "themes/plum/fa/api/shot-dark.jpg",
+            "lightMobile": "themes/plum/fa/api/shot-light-mobile.jpg",
+            "darkMobile": "themes/plum/fa/api/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "plum/record/tide-gauge",
+          "layout": "record",
+          "direction": "ltr",
+          "url": "/themes/plum/record/tide-gauge/",
+          "images": {
+            "light": "themes/plum/record/tide-gauge/shot-light.jpg",
+            "dark": "themes/plum/record/tide-gauge/shot-dark.jpg",
+            "lightMobile": "themes/plum/record/tide-gauge/shot-light-mobile.jpg",
+            "darkMobile": "themes/plum/record/tide-gauge/shot-dark-mobile.jpg"
+          }
+        },
+        {
+          "id": "plum/fa/record/tide-gauge",
+          "layout": "record",
+          "direction": "rtl",
+          "url": "/themes/plum/fa/record/tide-gauge/",
+          "images": {
+            "light": "themes/plum/fa/record/tide-gauge/shot-light.jpg",
+            "dark": "themes/plum/fa/record/tide-gauge/shot-dark.jpg",
+            "lightMobile": "themes/plum/fa/record/tide-gauge/shot-light-mobile.jpg",
+            "darkMobile": "themes/plum/fa/record/tide-gauge/shot-dark-mobile.jpg"
+          }
+        }
+      ]
+    }
+  ]
+}

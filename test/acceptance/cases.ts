@@ -264,6 +264,15 @@ export const CASES: readonly AcceptanceCase[] = [
     },
   },
   {
+    name: "theme-gallery-public",
+    path: "/theme-gallery/",
+    javaScript: false,
+    expect: [
+      { selector: "main table a[href]", count: 4 },
+      { selector: "main pre code", text: "preset: harbor" },
+    ],
+  },
+  {
     name: "check-report-trend",
     path: "/checks/",
     javaScript: false,

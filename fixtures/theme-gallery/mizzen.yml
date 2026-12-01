@@ -1,0 +1,42 @@
+# One generic site that the theme gallery builds once for every preset. Every name and sentence is invented.
+title: Fieldnotes
+description: Fieldnotes is an invented notebook for small field teams, used to show a theme on real content.
+lang: en
+url: https://example.com
+base: ""
+languages:
+  - code: en
+    name: English
+    prefix: ""
+  - code: fa
+    name: فارسی
+    prefix: /fa
+search: { text: 300 }
+repository:
+  url: https://github.com/example/fieldnotes
+  branch: main
+  dir: ""
+collections:
+  entries:
+    source: _data/entries.yml
+    id: id
+    template: _templates/entry.md
+    permalink: /record/{id}/
+    index:
+      fields: [id, name, area, status]
+theme:
+  name: "@velella/lateen"
+  options:
+    status:
+      values:
+        open:
+          tone: positive
+          label: Open
+          description: Ready to use.
+        review:
+          tone: caution
+          label: In review
+          description: Waiting on a second pair of eyes.
+    footer:
+      copyright: "© Example"
+      license: "MIT license"

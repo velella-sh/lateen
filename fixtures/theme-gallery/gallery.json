@@ -1,0 +1,12 @@
+{
+  "layouts": [
+    { "layout": "home", "path": "" },
+    { "layout": "doc", "path": "doc/" },
+    { "layout": "api", "path": "api/" },
+    { "layout": "record", "path": "record/tide-gauge/" }
+  ],
+  "directions": [
+    { "direction": "ltr", "prefix": "" },
+    { "direction": "rtl", "prefix": "fa/" }
+  ]
+}
