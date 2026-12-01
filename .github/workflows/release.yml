@@ -276,6 +276,7 @@ jobs:
         working-directory: lateen
         env:
           VERSION: ${{ needs.acceptance.outputs.version }}
+          README_REGISTRY_CHECK: "1"
         run: npm run test:acceptance -- --theme "@velella/lateen@$VERSION" --report ../published/report.json
       # Installs the published version into a clean folder and checks the registry signatures and
       # provenance attestations of it and everything it pulled in.

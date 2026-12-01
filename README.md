@@ -1,24 +1,36 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/velella-sh/lateen/main/.github/assets/mark-night.svg">
-    <img src="https://raw.githubusercontent.com/velella-sh/lateen/main/.github/assets/mark-day.svg" width="96" height="96" alt="Lateen">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/velella-sh/lateen/v0.2.7/.github/assets/mark-night.svg">
+    <img src="https://raw.githubusercontent.com/velella-sh/lateen/v0.2.7/.github/assets/mark-day.svg" width="96" height="96" alt="Lateen">
   </picture>
 </p>
 
 <h1 align="center">Lateen</h1>
 
 <p align="center">
-  <strong>Easy to read. Safe to edit.</strong><br>
-  A docs theme for people and agents, built on Mizzen.
+  <a href="https://velella.sh/lateen/">Lateen</a> is a documentation theme for <a href="https://github.com/velella-sh/mizzen">Mizzen</a>, for people and for agents.
 </p>
 
 <p align="center">
   <a href="https://github.com/velella-sh/lateen/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/velella-sh/lateen/ci.yml?branch=main&label=CI&logo=github&logoColor=white&labelColor=1F1F28&color=4C6F9A&style=flat"></a>
   <a href="https://www.npmjs.com/package/@velella/lateen"><img alt="npm" src="https://img.shields.io/npm/v/@velella/lateen?label=npm&logo=npm&logoColor=white&labelColor=1F1F28&color=4C6F9A&style=flat"></a>
+  <a href="https://www.npmjs.com/package/@velella/lateen#provenance"><img alt="npm provenance" src="https://img.shields.io/badge/npm-provenance-4C6F9A?logo=npm&logoColor=white&labelColor=1F1F28&style=flat"></a>
   <a href="https://github.com/velella-sh/lateen/actions/workflows/ci.yml"><img alt="coverage" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fvelella-sh%2Flateen%2Fbadges%2Fcoverage.json&labelColor=1F1F28&style=flat"></a>
-  <a href="https://scorecard.dev/viewer/?uri=github.com/velella-sh/lateen"><img alt="OpenSSF Scorecard" src="https://img.shields.io/ossf-scorecard/github.com/velella-sh/lateen?label=scorecard&logo=openssf&logoColor=white&labelColor=1F1F28&color=4C6F9A&style=flat"></a>
+  <a href="https://velella.sh/lateen/scorecard/"><img alt="Lateen scorecard" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fvelella.sh%2Flateen%2Fscorecard%2Fbadge.json&labelColor=1F1F28&style=flat"></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/velella-sh/lateen"><img alt="OpenSSF Scorecard" src="https://img.shields.io/ossf-scorecard/github.com/velella-sh/lateen?label=OpenSSF&logo=openssf&logoColor=white&labelColor=1F1F28&color=4C6F9A&style=flat"></a>
   <a href="https://skills.sh/velella-sh/lateen/lateen"><img alt="skills.sh" src="https://skills.sh/b/velella-sh/lateen"></a>
 </p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/velella-sh/lateen/v0.2.7/.github/assets/readme/hero-dark.jpg">
+    <img src="https://raw.githubusercontent.com/velella-sh/lateen/v0.2.7/.github/assets/readme/hero-light.jpg" alt="A Lateen documentation page with the sidebar, the article and the page outline.">
+  </picture>
+</p>
+
+- [Accessible, light and right-to-left first, as numbers](https://velella.sh/lateen/scorecard/): axe, no-JavaScript, right-to-left and size results from one report you can rerun.
+- [Every preset on the same pages](https://velella.sh/lateen/themes/): left to right and right to left, in light and dark.
+- [Tested against WCAG 2.2 AA](https://velella.sh/lateen/accessibility/): the keyboard, contrast and right-to-left gates.
 
 <p align="center">
   <a href="https://velella.sh/lateen/install/">Quick start</a> ·
@@ -27,38 +39,55 @@
   <a href="https://github.com/velella-sh/mizzen">Mizzen</a>
 </p>
 
----
+## See it
 
-A docs theme for people and agents, built on Mizzen: layouts, chrome, components, design tokens, and styles. The engine reads it only by listing the folders below; adding a unit never edits a shared index file.
+Every image has a light and a dark version and follows your color scheme. Select the still below to play a short clip that opens the Page tools menu and then switches the page to right to left.
+
+<p align="center">
+  <a href="https://raw.githubusercontent.com/velella-sh/lateen/v0.2.7/.github/assets/readme/motion.gif"><img src="https://raw.githubusercontent.com/velella-sh/lateen/v0.2.7/.github/assets/readme/motion-still.jpg" alt="A Lateen page. Select to play a short clip that opens the Page tools menu and then switches the page to right to left." width="640"></a>
+</p>
+
+<table>
+  <tr>
+    <td>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/velella-sh/lateen/v0.2.7/.github/assets/readme/rtl-dark.jpg">
+    <img src="https://raw.githubusercontent.com/velella-sh/lateen/v0.2.7/.github/assets/readme/rtl-light.jpg" alt="The same page in Persian, mirrored for right-to-left reading." width="400">
+  </picture>
+    </td>
+    <td>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/velella-sh/lateen/v0.2.7/.github/assets/readme/agent-menu-dark.jpg">
+    <img src="https://raw.githubusercontent.com/velella-sh/lateen/v0.2.7/.github/assets/readme/agent-menu-light.jpg" alt="The Page tools menu open, with copy as Markdown and open-in-an-agent actions." width="400">
+  </picture>
+    </td>
+    <td>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/velella-sh/lateen/v0.2.7/.github/assets/readme/api-dark.jpg">
+    <img src="https://raw.githubusercontent.com/velella-sh/lateen/v0.2.7/.github/assets/readme/api-light.jpg" alt="An API reference page with the request, parameters and response." width="400">
+  </picture>
+    </td>
+  </tr>
+</table>
+
+## Quick start
+
+```bash
+npm init -y
+npm install @velella/mizzen @velella/lateen
+npx mizzen init my-site --theme node_modules/@velella/lateen --starter docs
+```
+
+`--list` names the starters. The [install guide](https://velella.sh/lateen/install/) shows the whole path from an empty folder to a built site.
 
 ## Why Lateen
 
 - **Easy to read.** An editorial layout with a sidebar, table of contents, and search that works for people and for agents.
 - **Safe to edit.** Every visual decision is a design token, and a component is a folder, so a change stays in one place.
-- **Accessible.** Tested against WCAG 2.2 AA, with a keyboard gate, a contrast gate, and an RTL gate.
+- **Accessible.** Tested against [WCAG 2.2 AA](https://velella.sh/lateen/accessibility/), with a keyboard gate, a contrast gate, and an RTL gate.
 - **Right-to-left ready.** Direction, language, and mirrored icons are handled for RTL languages.
 
-Run `npm ci` to install the published [Mizzen](https://github.com/velella-sh/mizzen) used by the tests and docs site. See the [contributor setup](CONTRIBUTING.md#set-up) to test against a local engine checkout.
-
-The theme may `import type` from `@velella/mizzen/contracts`, by package name and never by relative path, and imports nothing else from the engine. Preact is a peer dependency, with `jsx: react-jsx` and `jsxImportSource: preact` in `tsconfig.json`.
-
-## Folders
-
-| Folder | One unit is | Guide |
-| --- | --- | --- |
-| `layouts/` | `<name>.ts` | [layouts/README.md](layouts/README.md) |
-| `chrome/` | `<name>/` | [chrome/README.md](chrome/README.md) |
-| `components/` | `<name>/` | [components/README.md](components/README.md) |
-| `tokens/` | `<group>.json` | [tokens/README.md](tokens/README.md) |
-| `styles/` | `<name>.css` | [styles/README.md](styles/README.md) |
-| `starters/` | `<name>/` | [starters/README.md](starters/README.md) |
-
-## Commands
-
-- `npm test`
-- `npm run typecheck`
-- `npm run tokens` writes `styles/tokens.css` from `tokens/*.json`; `tokens:check` fails when it is stale.
-- `npx mizzen init my-site --theme node_modules/@velella/lateen --starter docs` starts a site from one of the starters in `starters/`; `--list` names them.
+To work on the theme itself, see [Contributing](#contributing).
 
 ## Layouts
 
@@ -153,27 +182,9 @@ theme:
 | `status.values` | The site's map from a data value to a `tone`, a `label` (one string or one per language), and the legend's `description`. An unmapped value shows as written in the neutral tone. |
 | `glossary.collection`, `glossary.page` | The data collection with `term`, `definition`, and `aliases`, and the page that carries `::glossary` (one address per language allowed). |
 
-## Add a component
-
-A site cannot add a component without changing the theme or its fork: components are theme units, not content files. Adding one never edits a shared index file, because the registry discovers `components/<name>/` by listing the folder.
-
-1. Make `components/<name>/`, using lowercase kebab-case. The folder name is the component's name and the directive an author writes.
-2. Add `index.ts` with the Preact component written with `h()`, never JSX, and a default export typed by the engine's component contract. The props arrive as strings from the directive's attributes, and the directive's body arrives as rendered HTML.
-3. Add `style.css` only when the component has styles. Read tokens with `var(--…)`, use logical properties, and name classes after the component: the root is `<name>`, its parts add a suffix such as `<name>-title`.
-4. Add `client.ts` only when the component needs the browser. It is an island: it ships only on pages that use the component, and every control it enhances starts `hidden` so the page still reads without JavaScript.
-5. Add `test/component-<name>.test.ts` beside the other component tests. Test the rendered element, each variant, escaping, and the source position.
-6. Run `npm run typecheck` and `npm test`. The registry finds the new folder, and an unknown directive or a missing default export becomes a diagnostic naming the file.
-
-The full rules for a unit are in [components/README.md](components/README.md).
-
-## Layout
-
-- `src/index.ts`: exports the theme manifest (`name` and `folders`) and nothing else.
-- `test/`: `*.test.ts` files for `node --test`.
-
 ## Contributing
 
-Bug reports, fixes, and docs improvements are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) to get started.
+Bug reports, fixes, and docs improvements are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) to get started. It has the [folder guide](CONTRIBUTING.md#folders), the [commands](CONTRIBUTING.md#commands) and the steps to [add a component](CONTRIBUTING.md#add-a-component).
 
 ## License
 

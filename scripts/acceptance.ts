@@ -17,6 +17,7 @@ import { fileURLToPath } from "node:url";
 import { chromium, type Browser, type Page } from "playwright";
 import { API_CASE_NAMES, runApiReportStable, runApiStabilityExternal } from "../test/acceptance/api-stability.ts";
 import { FAMILY_CASE_NAMES, runFamilyIdentity } from "../test/acceptance/family-identity.ts";
+import { README_CASE_NAMES, runReadmeAssets } from "../test/acceptance/readme-assets.ts";
 import { CASES, type Expectation, type Journey } from "../test/acceptance/cases.ts";
 import { gateProblems, ledgerProblems, changelogProblems, type AcceptanceReport, type FeatureLedger } from "../test/acceptance/ledger.ts";
 import { waitFor } from "../test/helpers/wait.ts";
@@ -165,7 +166,7 @@ if (gate !== undefined) {
   }
   const expected = { ...identities(), commit: argument("--commit") ?? commit(), digest: sha256(tarball), mizzen: mizzenVersion() };
   const report = JSON.parse(readFileSync(resolve(gate), "utf8")) as AcceptanceReport;
-  const problems = gateProblems(report, expected, LEDGER, [...FAMILY_CASE_NAMES, ...API_CASE_NAMES]);
+  const problems = gateProblems(report, expected, LEDGER, [...FAMILY_CASE_NAMES, ...API_CASE_NAMES, ...README_CASE_NAMES]);
   if (problems.length > 0) {
     console.error(`The acceptance report cannot gate publishing:\n  ${problems.join("\n  ")}`);
     process.exit(1);
@@ -175,7 +176,7 @@ if (gate !== undefined) {
 }
 
 const problems = [
-  ...ledgerProblems(LEDGER, CASES, [...FAMILY_CASE_NAMES, ...API_CASE_NAMES]),
+  ...ledgerProblems(LEDGER, CASES, [...FAMILY_CASE_NAMES, ...API_CASE_NAMES, ...README_CASE_NAMES]),
   ...changelogProblems(LEDGER, readFileSync(join(ROOT, "CHANGELOG.md"), "utf8")),
 ];
 if (problems.length > 0) {
@@ -215,6 +216,7 @@ await withCleanup(async (cleanup) => {
     ...await runFamilyIdentity(browser, ROOT, project),
     runApiReportStable(ROOT, project, work),
     runApiStabilityExternal(ROOT, project),
+    await runReadmeAssets(ROOT, project),
   ];
   const report: AcceptanceReport = {
     ...identities(),
