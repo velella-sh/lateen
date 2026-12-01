@@ -8,12 +8,14 @@ main:
         url: /install/
       - title: Starters
         url: /starters/
-      - title: Upgrade from 0.2.2
+      - title: Upgrade guide
         url: /upgrade/
       - title: Layouts
         url: /layouts/
       - title: Family sites
         url: /family/
+      - title: Redesign gallery
+        url: https://velella.sh/lateen/redesign/
       - title: Changelog
         url: /changelog/
       - title: List layout
@@ -113,6 +115,8 @@ main:
         url: /components/terminal/
       - title: Timeline
         url: /components/timeline/
+      - title: Tool island
+        url: /components/tool-island/
   - title: Customize
     tab: true
     children:
