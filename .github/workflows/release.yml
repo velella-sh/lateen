@@ -115,7 +115,9 @@ jobs:
       - name: Set up npm
         if: hashFiles('lateen/.node-version') != ''
         working-directory: lateen
-        run: npm install --global "$(node -p "require('./package.json').packageManager")" --no-audit --no-fund
+        run: |
+          npm ci --prefix tools/npm --ignore-scripts --no-audit --no-fund
+          echo "$PWD/tools/npm/node_modules/.bin" >> "$GITHUB_PATH"
       - name: Check the tag target and choose the dist-tag
         id: meta
         working-directory: lateen
@@ -187,7 +189,9 @@ jobs:
       - name: Set up npm
         if: hashFiles('lateen/.node-version') != ''
         working-directory: lateen
-        run: npm install --global "$(node -p "require('./package.json').packageManager")" --no-audit --no-fund
+        run: |
+          npm ci --prefix tools/npm --ignore-scripts --no-audit --no-fund
+          echo "$PWD/tools/npm/node_modules/.bin" >> "$GITHUB_PATH"
       - name: Install
         run: npm ci --no-audit --no-fund
         working-directory: lateen
@@ -242,7 +246,9 @@ jobs:
       - name: Set up npm
         if: hashFiles('lateen/.node-version') != ''
         working-directory: lateen
-        run: npm install --global "$(node -p "require('./package.json').packageManager")" --no-audit --no-fund
+        run: |
+          npm ci --prefix tools/npm --ignore-scripts --no-audit --no-fund
+          echo "$PWD/tools/npm/node_modules/.bin" >> "$GITHUB_PATH"
       - name: Install
         run: npm ci --no-audit --no-fund
         working-directory: lateen

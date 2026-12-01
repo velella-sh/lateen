@@ -1,0 +1,8 @@
+{
+  "name": "lateen-ci-npm",
+  "private": true,
+  "description": "Pins the npm CLI the workflows run, with an integrity hash in the lockfile. Keep the version equal to packageManager in the root package.json; test/npm-pin.test.ts checks it.",
+  "dependencies": {
+    "npm": "12.2.3"
+  }
+}

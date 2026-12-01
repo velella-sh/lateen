@@ -27,7 +27,9 @@ runs:
     - name: Set up npm
       shell: bash
       working-directory: ${{ inputs.path }}
-      run: npm install --global "$(node -p "require('./package.json').packageManager")" --no-audit --no-fund
+      run: |
+        npm ci --prefix tools/npm --ignore-scripts --no-audit --no-fund
+        echo "$PWD/tools/npm/node_modules/.bin" >> "$GITHUB_PATH"
     - name: Install
       shell: bash
       working-directory: ${{ inputs.path }}
