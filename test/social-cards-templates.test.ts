@@ -15,7 +15,7 @@ test("the theme ships the default, doc, record and home cards", () => {
 
 for (const file of TEMPLATES) {
   const svg = readFileSync(new URL(file, FOLDER), "utf8");
-  const markup = svg.replace(/<!--[\s\S]*?-->/g, "");
+  const markup = svg.split(/<!--|-->/).filter((_, index) => index % 2 === 0).join("");
 
   test(`${file} is a 1200 by 630 card`, () => {
     assert.match(markup, /<svg[^>]* width="1200" height="630" viewBox="0 0 1200 630"/);

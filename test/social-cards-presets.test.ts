@@ -21,7 +21,7 @@ const ratio = (a: string | undefined, b: string | undefined): number => {
 
 /** The text colour and the surface it is drawn on, for each template, read from the template itself. */
 function pairs(template: string, tokens: Record<string, string | undefined>): Array<[string, number]> {
-  const svg = readFileSync(join(root, "social", `${template}.svg`), "utf8").replace(/<!--[\s\S]*?-->/g, "");
+  const svg = readFileSync(join(root, "social", `${template}.svg`), "utf8").split(/<!--|-->/).filter((_, index) => index % 2 === 0).join("");
   const colour = (name: string): string | undefined => tokens[name.replace(/^token\(|\)$/g, "")];
   const rects = [...svg.matchAll(/<rect[^>]*fill="(token\(color-[a-z-]+\))"/g)].map((match) => match[1] ?? "");
   const surface = svg.includes("color-surface-raised") ? "token(color-surface-raised)" : (rects[0] ?? "");
