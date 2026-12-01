@@ -5,14 +5,13 @@
   "keywords": [
     "docs",
     "documentation",
-    "markdown",
-    "static-site",
-    "agents",
-    "velella",
+    "docs-theme",
     "theme",
     "rtl",
     "accessibility",
-    "wcag"
+    "ai-agents",
+    "mizzen",
+    "velella"
   ],
   "homepage": "https://velella.sh/lateen/",
   "bugs": {

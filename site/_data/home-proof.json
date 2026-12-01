@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "gallery": [
+    {
+      "id": "lateen",
+      "label": "Lateen",
+      "url": "/themes/lateen/",
+      "image": "themes/lateen/shot-light.jpg",
+      "alt": "Lateen preset, Home layout, left to right, light theme."
+    },
+    {
+      "id": "lateen/fa",
+      "label": "Lateen, right to left",
+      "url": "/themes/lateen/fa/",
+      "image": "themes/lateen/fa/shot-light.jpg",
+      "alt": "Lateen preset, Home layout, right to left, light theme."
+    },
+    {
+      "id": "harbor",
+      "label": "Harbor",
+      "url": "/themes/harbor/",
+      "image": "themes/harbor/shot-light.jpg",
+      "alt": "Harbor preset, Home layout, left to right, light theme."
+    },
+    {
+      "id": "graphite",
+      "label": "Graphite",
+      "url": "/themes/graphite/",
+      "image": "themes/graphite/shot-light.jpg",
+      "alt": "Graphite preset, Home layout, left to right, light theme."
+    }
+  ],
+  "scorecard": {
+    "id": "0.2.6-94024b6",
+    "line": "0 axe findings · RTL 5/5 · no-JS 3/4",
+    "url": "/scorecard/"
+  }
+}

@@ -15,6 +15,46 @@ npm run ui:build
 
 The tests and docs check use the published Mizzen installed by `npm ci`. To try a local engine change, clone Mizzen as `../mizzen`, run `npm ci` there, then run `node ../mizzen/bin/mizzen.ts check site --theme .` from Lateen.
 
+## Repository guide
+
+The theme may `import type` from `@velella/mizzen/contracts`, by package name and never by relative path, and imports nothing else from the engine. Preact is a peer dependency, with `jsx: react-jsx` and `jsxImportSource: preact` in `tsconfig.json`. The engine reads the theme only by listing the folders below; adding a unit never edits a shared index file.
+
+### Folders
+
+| Folder | One unit is | Guide |
+| --- | --- | --- |
+| `layouts/` | `<name>.ts` | [layouts/README.md](layouts/README.md) |
+| `chrome/` | `<name>/` | [chrome/README.md](chrome/README.md) |
+| `components/` | `<name>/` | [components/README.md](components/README.md) |
+| `tokens/` | `<group>.json` | [tokens/README.md](tokens/README.md) |
+| `styles/` | `<name>.css` | [styles/README.md](styles/README.md) |
+| `starters/` | `<name>/` | [starters/README.md](starters/README.md) |
+
+### Commands
+
+- `npm test`
+- `npm run typecheck`
+- `npm run tokens` writes `styles/tokens.css` from `tokens/*.json`; `tokens:check` fails when it is stale.
+- `npx mizzen init my-site --theme node_modules/@velella/lateen --starter docs` starts a site from one of the starters in `starters/`; `--list` names them.
+
+### Add a component
+
+A site cannot add a component without changing the theme or its fork: components are theme units, not content files. Adding one never edits a shared index file, because the registry discovers `components/<name>/` by listing the folder.
+
+1. Make `components/<name>/`, using lowercase kebab-case. The folder name is the component's name and the directive an author writes.
+2. Add `index.ts` with the Preact component written with `h()`, never JSX, and a default export typed by the engine's component contract. The props arrive as strings from the directive's attributes, and the directive's body arrives as rendered HTML.
+3. Add `style.css` only when the component has styles. Read tokens with `var(--…)`, use logical properties, and name classes after the component: the root is `<name>`, its parts add a suffix such as `<name>-title`.
+4. Add `client.ts` only when the component needs the browser. It is an island: it ships only on pages that use the component, and every control it enhances starts `hidden` so the page still reads without JavaScript.
+5. Add `test/component-<name>.test.ts` beside the other component tests. Test the rendered element, each variant, escaping, and the source position.
+6. Run `npm run typecheck` and `npm test`. The registry finds the new folder, and an unknown directive or a missing default export becomes a diagnostic naming the file.
+
+The full rules for a unit are in [components/README.md](components/README.md).
+
+### Source layout
+
+- `src/index.ts`: exports the theme manifest (`name` and `folders`) and nothing else.
+- `test/`: `*.test.ts` files for `node --test`.
+
 ## Before you open a pull request
 
 ```bash

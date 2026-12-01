@@ -362,6 +362,12 @@ jobs:
             *" visual-change "*) echo "baseline changes carry the visual-change label" ;;
             *) echo "::error::test/visual/baselines changed without the visual-change label"; echo "$changed"; exit 1 ;;
           esac
+      - name: README images and home proof are current
+        run: |
+          npm run ui:build
+          node scripts/home-proof.ts --check
+          node scripts/readme-assets.ts --check
+        working-directory: lateen
       - name: Visual gate
         run: npm run test:visual
         working-directory: lateen

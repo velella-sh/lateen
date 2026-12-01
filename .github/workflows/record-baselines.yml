@@ -56,6 +56,9 @@ jobs:
         working-directory: lateen
         env:
           CI: "true"
+      - name: Record the README images
+        run: node scripts/readme-assets.ts --write
+        working-directory: lateen
       - name: Commit the changed baselines
         id: commit
         working-directory: lateen
@@ -63,7 +66,7 @@ jobs:
           BRANCH: ${{ github.head_ref || github.ref_name }}
         run: |
           set -euo pipefail
-          git add -A test/visual/baselines
+          git add -A test/visual/baselines .github/assets/readme
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "The baselines already match this branch; nothing to commit." >> "$GITHUB_STEP_SUMMARY"
