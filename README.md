@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/velella-sh/lateen/v0.2.7/.github/assets/mark-night.svg">
-    <img src="https://raw.githubusercontent.com/velella-sh/lateen/v0.2.7/.github/assets/mark-day.svg" width="96" height="96" alt="Lateen">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/velella-sh/lateen/main/.github/assets/mark-night.svg">
+    <img src="https://raw.githubusercontent.com/velella-sh/lateen/main/.github/assets/mark-day.svg" width="96" height="96" alt="Lateen">
   </picture>
 </p>
 
@@ -14,17 +14,15 @@
 <p align="center">
   <a href="https://github.com/velella-sh/lateen/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/velella-sh/lateen/ci.yml?branch=main&label=CI&logo=github&logoColor=white&labelColor=1F1F28&color=4C6F9A&style=flat"></a>
   <a href="https://www.npmjs.com/package/@velella/lateen"><img alt="npm" src="https://img.shields.io/npm/v/@velella/lateen?label=npm&logo=npm&logoColor=white&labelColor=1F1F28&color=4C6F9A&style=flat"></a>
-  <a href="https://www.npmjs.com/package/@velella/lateen#provenance"><img alt="npm provenance" src="https://img.shields.io/badge/npm-provenance-4C6F9A?logo=npm&logoColor=white&labelColor=1F1F28&style=flat"></a>
   <a href="https://github.com/velella-sh/lateen/actions/workflows/ci.yml"><img alt="coverage" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fvelella-sh%2Flateen%2Fbadges%2Fcoverage.json&labelColor=1F1F28&style=flat"></a>
-  <a href="https://velella.sh/lateen/scorecard/"><img alt="Lateen scorecard" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fvelella.sh%2Flateen%2Fscorecard%2Fbadge.json&labelColor=1F1F28&style=flat"></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/velella-sh/lateen"><img alt="OpenSSF Scorecard" src="https://img.shields.io/ossf-scorecard/github.com/velella-sh/lateen?label=OpenSSF&logo=openssf&logoColor=white&labelColor=1F1F28&color=4C6F9A&style=flat"></a>
   <a href="https://skills.sh/velella-sh/lateen/lateen"><img alt="skills.sh" src="https://skills.sh/b/velella-sh/lateen"></a>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/velella-sh/lateen/v0.2.7/.github/assets/readme/hero-dark.jpg">
-    <img src="https://raw.githubusercontent.com/velella-sh/lateen/v0.2.7/.github/assets/readme/hero-light.jpg" alt="A Lateen documentation page with the sidebar, the article and the page outline.">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/velella-sh/lateen/main/.github/assets/readme/hero-dark.jpg">
+    <img src="https://raw.githubusercontent.com/velella-sh/lateen/main/.github/assets/readme/hero-light.jpg" alt="A Lateen documentation page with the sidebar, the article and the page outline.">
   </picture>
 </p>
 
@@ -44,27 +42,27 @@
 Every image has a light and a dark version and follows your color scheme. Select the still below to play a short clip that opens the Page tools menu and then switches the page to right to left.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/velella-sh/lateen/v0.2.7/.github/assets/readme/motion.gif"><img src="https://raw.githubusercontent.com/velella-sh/lateen/v0.2.7/.github/assets/readme/motion-still.jpg" alt="A Lateen page. Select to play a short clip that opens the Page tools menu and then switches the page to right to left." width="640"></a>
+  <a href="https://raw.githubusercontent.com/velella-sh/lateen/main/.github/assets/readme/motion.gif"><img src="https://raw.githubusercontent.com/velella-sh/lateen/main/.github/assets/readme/motion-still.jpg" alt="A Lateen page. Select to play a short clip that opens the Page tools menu and then switches the page to right to left." width="640"></a>
 </p>
 
 <table>
   <tr>
     <td>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/velella-sh/lateen/v0.2.7/.github/assets/readme/rtl-dark.jpg">
-    <img src="https://raw.githubusercontent.com/velella-sh/lateen/v0.2.7/.github/assets/readme/rtl-light.jpg" alt="The same page in Persian, mirrored for right-to-left reading." width="400">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/velella-sh/lateen/main/.github/assets/readme/rtl-dark.jpg">
+    <img src="https://raw.githubusercontent.com/velella-sh/lateen/main/.github/assets/readme/rtl-light.jpg" alt="The same page in Persian, mirrored for right-to-left reading." width="400">
   </picture>
     </td>
     <td>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/velella-sh/lateen/v0.2.7/.github/assets/readme/agent-menu-dark.jpg">
-    <img src="https://raw.githubusercontent.com/velella-sh/lateen/v0.2.7/.github/assets/readme/agent-menu-light.jpg" alt="The Page tools menu open, with copy as Markdown and open-in-an-agent actions." width="400">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/velella-sh/lateen/main/.github/assets/readme/agent-menu-dark.jpg">
+    <img src="https://raw.githubusercontent.com/velella-sh/lateen/main/.github/assets/readme/agent-menu-light.jpg" alt="The Page tools menu open, with copy as Markdown and open-in-an-agent actions." width="400">
   </picture>
     </td>
     <td>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/velella-sh/lateen/v0.2.7/.github/assets/readme/api-dark.jpg">
-    <img src="https://raw.githubusercontent.com/velella-sh/lateen/v0.2.7/.github/assets/readme/api-light.jpg" alt="An API reference page with the request, parameters and response." width="400">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/velella-sh/lateen/main/.github/assets/readme/api-dark.jpg">
+    <img src="https://raw.githubusercontent.com/velella-sh/lateen/main/.github/assets/readme/api-light.jpg" alt="An API reference page with the request, parameters and response." width="400">
   </picture>
     </td>
   </tr>
