@@ -296,7 +296,9 @@ test("the attest job signs the tested tarball and the release attaches that same
   assert.equal(step?.with?.["subject-path"], "${{ steps.tarball.outputs.path }}");
   assert.match(attest.steps.find((item) => item.id === "tarball")?.run ?? "", /scripts\/release-tarball\.ts --dir \.\.\/acceptance --report/);
   const release = job("github-release").steps.find((item) => item.id === "release")?.run ?? "";
-  assert.match(release, /gh attestation verify "\.\.\/\$tarball" --repo "\$GH_REPO"/);
-  assert.match(release, /gh release upload "\$TAG" "\.\.\/\$tarball"/);
+  assert.match(release, /gh attestation verify "\$tarball" --repo "\$GH_REPO"/);
+  assert.match(release, /gh release upload "\$TAG" "\$tarball"/);
+  const attestRun = attest.steps.find((item) => item.id === "tarball")?.run ?? "";
+  assert.match(attestRun, /path=\$\{tarball#\.\.\/\}/, "the attested path is repository-relative, with no .. segment");
   assert.doesNotMatch(JSON.stringify([attest, job("github-release")]), /npm pack|npm publish/, "no second tarball is built");
 });
