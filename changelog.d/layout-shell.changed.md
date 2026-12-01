@@ -1,1 +1,0 @@
-Rework the shell: three-column document grid from the layout tokens, a single-row header with a language menu, the untranslated-page notice moved to a bar under the header, and a table of contents that honours `{.no-toc}` and page ranges.

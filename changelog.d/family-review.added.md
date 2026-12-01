@@ -1,1 +1,0 @@
-Add `scripts/family-review.ts`, which builds each family site from its public repository with the current theme, shoots its key pages, runs the layout, unstyled-element and site policy checks, adds the shots to the redesign gallery at `/redesign/family/` and writes a findings report.

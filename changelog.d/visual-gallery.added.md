@@ -1,1 +1,0 @@
-Shoot every layout in the default look, in both themes at three widths, with a test that fails when a layout or a rendered unit has no case. `scripts/visual-capture.ts` shoots the default-look fixture with a published release or the checkout, and the deploy turns two captures into a public before-and-after gallery at `/redesign/`.
