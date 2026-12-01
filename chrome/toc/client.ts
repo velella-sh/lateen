@@ -37,6 +37,7 @@ export interface TocScroller {
 /** The collapse button; it ships `hidden` and carries `aria-expanded`. */
 export interface TocToggle {
   hidden: boolean;
+  getAttribute(name: string): string | null;
   setAttribute(name: string, value: string): void;
   addEventListener(type: "click", listener: () => void): void;
   removeEventListener(type: "click", listener: () => void): void;
@@ -123,15 +124,18 @@ function remembered(storage: TocStorage | undefined): { read(): boolean; write(c
 
 /** Wires the collapse button: reveals it, restores the session's choice, and keeps `aria-expanded` true to the state. */
 function collapse(document: TocDocument, storage: TocStorage | undefined): () => void {
-  const toggle = document.querySelector(TOGGLE_SELECTOR) as unknown as TocToggle | null;
+  const toggles = Array.from(document.querySelectorAll(TOGGLE_SELECTOR) as unknown as Iterable<TocToggle>);
   const panel = document.querySelector(SCROLLER_SELECTOR);
-  if (!toggle || !panel) return () => {};
+  if (toggles.length === 0 || !panel) return () => {};
+  /* The Page tools row is the control while the outline is open; the outline's own button then only
+     shows the way back from the rail. */
+  if (toggles.some((toggle) => toggle.getAttribute("data-toc-toggle") === "tools")) panel.setAttribute("data-toc-tools", "");
   const memory = remembered(storage);
 
   const apply = (collapsed: boolean) => {
     if (collapsed) panel.setAttribute("data-collapsed", "");
     else panel.removeAttribute("data-collapsed");
-    toggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
+    for (const toggle of toggles) toggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
   };
   let collapsed = memory.read();
   const onClick = () => {
@@ -141,9 +145,13 @@ function collapse(document: TocDocument, storage: TocStorage | undefined): () =>
   };
 
   apply(collapsed);
-  toggle.hidden = false;
-  toggle.addEventListener("click", onClick);
-  return () => toggle.removeEventListener("click", onClick);
+  for (const toggle of toggles) {
+    toggle.hidden = false;
+    toggle.addEventListener("click", onClick);
+  }
+  return () => {
+    for (const toggle of toggles) toggle.removeEventListener("click", onClick);
+  };
 }
 
 /** Marks the heading in view and runs the collapse button; returns a stop function. */

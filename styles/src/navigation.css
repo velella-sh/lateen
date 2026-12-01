@@ -36,7 +36,7 @@
     @apply sr-only;
   }
 
-  :is(.copy-markdown-button, .copy-markdown-link, .page-agent-menu-summary, .page-agent-menu-copy, .page-agent-menu-view, .page-agent-menu-provider, .page-footer-copy) {
+  :is(.copy-markdown-button, .copy-markdown-link, .page-agent-menu-summary, .page-agent-menu-copy, .page-agent-menu-view, .page-agent-menu-provider, .page-footer-copy, .page-tools-outline) {
     @apply inline-flex cursor-pointer items-center gap-2 rounded-md border px-3 py-1.5 font-medium no-underline;
     font-size: var(--type-size-sm);
     line-height: var(--type-leading-ui);
@@ -176,7 +176,7 @@
     inline-size: max-content;
     max-inline-size: min(20rem, calc(100vw - 2rem));
 
-    :is(.copy-markdown-button, .copy-markdown-link, .page-agent-menu-copy, .page-agent-menu-view, .page-agent-menu-provider, .page-footer-copy, .edit-page-link, .source-mode-button, a) {
+    :is(.copy-markdown-button, .copy-markdown-link, .page-agent-menu-copy, .page-agent-menu-view, .page-agent-menu-provider, .page-footer-copy, .page-tools-outline, .edit-page-link, .source-mode-button, a) {
       @apply flex w-full items-center gap-2.5 rounded-md border-0 bg-transparent px-2.5 py-1.5 text-start font-medium whitespace-nowrap text-foreground no-underline;
       font-size: var(--type-size-sm);
       line-height: var(--type-leading-ui);

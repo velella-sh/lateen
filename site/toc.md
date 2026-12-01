@@ -12,7 +12,7 @@ The "On this page" outline sits beside the article on wide screens and in a clos
 
 ## Collapse the outline
 
-On wide screens the outline has a **Hide outline** button. It folds the outline into a one-button rail and gives the width to the text. The button is a native `<button>` with `aria-expanded`, so Enter and Space work, and the choice lasts for the browser session: the next page opens the way you left it. In right-to-left languages the rail sits on the left and the arrow points the other way.
+On wide screens the **Page tools** menu has a **Hide outline** row. It folds the outline into a one-button rail, labelled **Show outline**, and gives the width to the text. The row is a native `<button>` with `aria-expanded`, so Enter and Space work, and the choice lasts for the browser session: the next page opens the way you left it. In right-to-left languages the rail sits on the left and the arrow points the other way.
 
 A site that does not want the button turns it off:
 

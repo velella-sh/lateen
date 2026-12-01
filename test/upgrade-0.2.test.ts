@@ -127,6 +127,10 @@ const INTENDED = [
     reason: "0.2.3 exposes the local section list at the start of an article on mobile.",
   },
   {
+    selector: ".toc",
+    reason: "The side outline gains a head row with a collapse button and an id on its list (epic #1275); its entries are unchanged.",
+  },
+  {
     selector: ".back-to-top",
     reason: "0.2.3 adds a back-to-top link to the page footer.",
   },

@@ -119,6 +119,7 @@ class FakeDocument implements TocDocument {
   }
 
   querySelectorAll(selector: string): FakeElement[] {
+    if (selector === "[data-toc-toggle]") return [];
     this.queries.push(selector);
     return selector === LABEL_SELECTOR ? this.labels : this.links;
   }
@@ -234,7 +235,7 @@ function assertDocumentUnscrolled(links: readonly FakeElement[]): void {
 test("asks for both TOC link sets, the scrolling column, and the sticky header, then observes each heading once", () => {
   const { doc, observer } = spy(["pick", "gem", "build"]);
   assert.deepEqual(doc.queries, [LINK_SELECTOR, LABEL_SELECTOR]);
-  assert.deepEqual(doc.singleQueries, ["[data-toc-toggle]", SCROLLER_SELECTOR, SCROLLER_SELECTOR, HEADER_SELECTOR]);
+  assert.deepEqual(doc.singleQueries, [SCROLLER_SELECTOR, SCROLLER_SELECTOR, HEADER_SELECTOR]);
   assert.deepEqual(
     observer.observed.map((heading) => heading.id),
     ["pick", "gem", "build"],

@@ -304,8 +304,35 @@
     scale: 1 1;
   }
   .toc-toggle[aria-expanded="true"] .toc-toggle-show,
-  .toc-toggle[aria-expanded="false"] .toc-toggle-hide {
+  .toc-toggle[aria-expanded="false"] .toc-toggle-hide,
+  .page-tools-outline[aria-expanded="true"] .toc-toggle-show,
+  .page-tools-outline[aria-expanded="false"] .toc-toggle-hide {
     display: none;
+  }
+  /* With the Page tools row, the outline's own button shows only on the rail. */
+  .toc[data-toc-tools]:not([data-collapsed]) .toc-toggle {
+    display: none;
+  }
+  .toc[data-toc-tools]:not([data-collapsed]) .toc-head {
+    margin-block-end: 0.25rem;
+  }
+  .page-tools-outline[hidden] {
+    display: none;
+  }
+  /* Narrow pages have no side outline to hide. */
+  @media (width <= 74rem) {
+    .page-tools-outline {
+      display: none;
+    }
+  }
+  .page-tools-outline:dir(rtl) .toc-toggle-icon {
+    scale: -1 1;
+  }
+  .page-tools-outline[aria-expanded="false"] .toc-toggle-icon {
+    scale: -1 1;
+  }
+  .page-tools-outline[aria-expanded="false"]:dir(rtl) .toc-toggle-icon {
+    scale: 1 1;
   }
   /* Collapsed: only the button remains, set on its side so its label fits the rail. */
   .toc[data-collapsed] {

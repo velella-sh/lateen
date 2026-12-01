@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { renderToString } from "preact-render-to-string";
 import type { ChromeProps, Heading, Page, Site, SourcePos } from "@velella/mizzen/contracts";
-import toc, { tocFold } from "../chrome/toc/index.ts";
+import toc, { outlineToggle, tocFold } from "../chrome/toc/index.ts";
 import scrollspy, { type TocDocument, type TocElement, type TocScroller, type TocToggle } from "../chrome/toc/client.ts";
 import { tocCollapsible } from "../src/options.ts";
 import { readUiCss } from "./ui-css-helpers.ts";
@@ -88,6 +88,12 @@ class Button implements TocToggle {
   hidden = true;
   attrs = new Map<string, string>([["aria-expanded", "true"]]);
   listeners = new Set<() => void>();
+  constructor(kind = "") {
+    this.attrs.set("data-toc-toggle", kind);
+  }
+  getAttribute(name: string) {
+    return this.attrs.get(name) ?? null;
+  }
   setAttribute(name: string, value: string) {
     this.attrs.set(name, value);
   }
@@ -103,11 +109,11 @@ class Button implements TocToggle {
   }
 }
 
-function page(button: Button | null, panel: Panel | null) {
+function page(buttons: Button | Button[] | null, panel: Panel | null) {
+  const list = buttons === null ? [] : Array.isArray(buttons) ? buttons : [buttons];
   const document = {
-    querySelectorAll: (): TocElement[] => [],
-    querySelector: (selector: string) =>
-      (selector === "[data-toc-toggle]" ? button : panel) as unknown as TocScroller | null,
+    querySelectorAll: (selector: string) => (selector === "[data-toc-toggle]" ? list : []) as unknown as TocElement[],
+    querySelector: (_selector: string) => panel as unknown as TocScroller | null,
     getElementById: () => null,
   } satisfies TocDocument;
   return document;
@@ -176,4 +182,27 @@ test("without a button (option off) or without scripting support the outline is 
   scrollspy({ document: page(null, panel), sessionStorage: memory("1") });
   assert.equal(panel.getAttribute("data-collapsed"), null);
   assert.equal(typeof scrollspy({}), "function");
+});
+
+test("the Page tools row is the same control: markup, narrow-page hiding, and one state for both buttons", () => {
+  const out = renderToString(outlineToggle(props()) as never);
+  assert.match(out, /<button type="button" class="page-tools-outline" hidden aria-expanded="true" aria-controls="toc-list" data-toc-toggle="tools">/);
+  assert.match(out, /Hide outline<\/span><span class="toc-toggle-show">Show outline/);
+  assert.equal(outlineToggle(props({ toc: { collapsible: false } })), null);
+  const css = readUiCss();
+  assert.match(css, /\.toc\[data-toc-tools\]:not\(\[data-collapsed\]\) \.toc-toggle\s*\{\s*display: none/);
+
+  const own = new Button();
+  const row = new Button("tools");
+  const panel = new Panel();
+  scrollspy({ document: page([own, row], panel), sessionStorage: memory() });
+  assert.equal(panel.getAttribute("data-toc-tools"), "", "the outline's own button yields to the row");
+  assert.equal(row.hidden, false);
+  row.click();
+  assert.equal(panel.getAttribute("data-collapsed"), "");
+  assert.equal(own.attrs.get("aria-expanded"), "false");
+  assert.equal(row.attrs.get("aria-expanded"), "false");
+  own.click();
+  assert.equal(panel.getAttribute("data-collapsed"), null);
+  assert.equal(row.attrs.get("aria-expanded"), "true");
 });

@@ -62,6 +62,30 @@ function collapseButton(lang: string) {
 }
 
 /**
+ * The same control as a row of the Page tools menu, for the doc layout: it hides the outline while the
+ * outline is open, so the outline column keeps only its list. Like the outline's own button it starts
+ * `hidden` and the island reveals it; it is `null` when the page lists no outline or the site turns
+ * the button off.
+ */
+export const outlineToggle: Chrome = ({ site, page }) => {
+  if (entries(page).length < 2 || !tocCollapsible(site.config.theme.options)) return null;
+  return h(
+    "button",
+    {
+      type: "button",
+      class: "page-tools-outline",
+      hidden: true,
+      "aria-expanded": "true",
+      "aria-controls": LIST_ID,
+      "data-toc-toggle": "tools",
+    },
+    icon({ node: PanelRightClose, class: "row-icon toc-toggle-icon" }),
+    h("span", { class: "toc-toggle-hide" }, t(page.lang, "toc_hide")),
+    h("span", { class: "toc-toggle-show" }, t(page.lang, "toc_show")),
+  );
+};
+
+/**
  * On this page: the sticky navigation landmark shown beside the article on wide screens. When the
  * outline lists level 4, `data-toc-deep` lets the scroll-spy keep only the branch being read open.
  */

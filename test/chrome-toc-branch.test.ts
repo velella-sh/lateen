@@ -79,7 +79,7 @@ function run(panel: Panel) {
   };
   const heading: TocElement = { ...link, id: "a", getAttribute: () => null };
   const document = {
-    querySelectorAll: (): TocElement[] => [link],
+    querySelectorAll: (selector: string): TocElement[] => (selector === "[data-toc-toggle]" ? [] : [link]),
     querySelector: (selector: string) => (selector === ".toc" ? panel : null),
     getElementById: () => heading,
   } satisfies TocDocument;

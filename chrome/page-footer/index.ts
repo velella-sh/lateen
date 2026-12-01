@@ -8,6 +8,7 @@ import copyMarkdown from "../copy-markdown/index.ts";
 import editPage from "../edit-page/index.ts";
 import pageAgentMenu from "../page-agent-menu/index.ts";
 import { reportHref } from "../report-issue/index.ts";
+import { outlineToggle } from "../toc/index.ts";
 
 /** The button that copies a prompt asking an agent to edit this page; `client.ts` reveals it. */
 function agentAction(site: Site, page: Page, withIcon = false) {
@@ -73,7 +74,8 @@ export function docPageTools(props: Parameters<Chrome>[0], ...extra: ComponentCh
           icon({ node: Flag, class: "row-icon" }),
           t(page.lang, page.record === undefined ? "report_issue" : "report_data"),
         );
-  return [...(menu === null ? [copyMarkdown(props) as ComponentChildren, action] : [menu]), ...extra, reportLink];
+  const outline = outlineToggle(props) as ComponentChildren;
+  return [...(menu === null ? [copyMarkdown(props) as ComponentChildren, action] : [menu]), ...extra, outline, reportLink];
 }
 
 /** The doc layout's article end: one quiet row with the edit link and Back to top. */
