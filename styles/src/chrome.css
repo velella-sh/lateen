@@ -498,7 +498,8 @@
       display: inline-grid;
     }
   }
-  @media (max-width: 48rem) {
+  /* Strictly below 768px, the same cut as the menu button above: at exactly 768px the header shows the theme toggle and no menu button. */
+  @media (width < 48rem) {
   /* Keep the compact navigation controls inside the narrow header. */
     .site-header .header-inner {
       gap: var(--space-2);

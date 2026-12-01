@@ -62,3 +62,16 @@ test("the checkout is captured into a folder with one shot per case and an index
     rmSync(out, { recursive: true, force: true });
   }
 });
+
+test("unknownLayoutFiles names the pages an older theme has no layout for, and nothing else", async () => {
+  const { unknownLayoutFiles } = await import("./fixtures/build.ts");
+  const output = [
+    'book.md:11:1  render.unknown-layout  Page /default-look/book/ names the layout "book", which the theme does not have.',
+    "  help: Use a layout from the theme's layouts/ folder.",
+    'book.md:12:1  render.unknown-layout  Page /default-look/book/ names the layout "book", which the theme does not have.',
+    '_data/record-table.json:2:3  render.unknown-layout  Page /default-look/ar/books/a/ names the layout "record", which the theme does not have.',
+    'gallery.md:66:1  render.unknown-component  Unknown component "bleed".',
+  ].join("\n");
+  assert.deepEqual(unknownLayoutFiles(output), ["book.md"]);
+  assert.deepEqual(unknownLayoutFiles("nothing to report"), []);
+});

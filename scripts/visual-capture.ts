@@ -110,7 +110,7 @@ export async function captureVersion(options: CaptureOptions): Promise<CaptureIn
   try {
     const theme = themeFolder(options.version, work);
     const site = join(work, "site");
-    buildFixture(join(site, DEFAULT_LOOK_BASE), join(work, "staging"), "default", theme);
+    buildFixture(join(site, DEFAULT_LOOK_BASE), join(work, "staging"), "default", theme, options.version !== CURRENT);
     rmSync(out, { recursive: true, force: true });
     mkdirSync(out, { recursive: true });
 

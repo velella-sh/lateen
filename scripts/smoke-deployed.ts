@@ -11,7 +11,7 @@ import { chromium, type Browser, type Page } from "playwright";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { reportPath, root, schemaAt, writeReport } from "./report.ts";
-import { findUnstyled } from "../visual/unstyled.ts";
+import { LAYOUT_CONTAINERS, findUnstyled } from "../visual/unstyled.ts";
 
 export const REPORT_FILE = join(root, "test/smoke/out/deployed.json");
 
@@ -237,7 +237,9 @@ export function buildDeployedReport(input: DeployedReportInput): Readonly<Record
 
 /** Elements still in browser defaults, or sticking out of the header or the viewport. */
 async function checkLayout(page: Page, fail: (message: string) => void): Promise<void> {
-  const findings = await findUnstyled(page);
+  // `api.css` gives .api-page its grid from 80rem (1280px); below that the examples stack under the article by design.
+  const wide = (page.viewportSize()?.width ?? 0) >= 1280;
+  const findings = await findUnstyled(page, wide ? {} : { containers: LAYOUT_CONTAINERS.filter((c) => c.selector !== ".api-page") });
   for (const item of findings.slice(0, 3)) fail(`${item.rule}: ${item.selector}`);
   const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   if (scrollWidth > 1) fail(`the page scrolls sideways by ${scrollWidth}px`);
