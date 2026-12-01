@@ -4,7 +4,7 @@ name: record-baselines
 # Baselines made on a developer machine are never stored (docs/design/visual-gates.md), so this is
 # the one-click way to update them: run the workflow on the branch, then wait for the pushed commit.
 # It refuses `main` and any branch from a fork, labels the pull request `visual-change`, and
-# commits only files under test/visual/baselines.
+# commits only files under test/visual/baselines and .github/assets/readme.
 on:
   workflow_dispatch:
   # Adding the `record-baselines` label to a pull request from this repository does the same, so a
