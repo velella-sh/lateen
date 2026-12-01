@@ -98,13 +98,17 @@ test("the gate fails when the edge never serves its commit, and keeps polling th
   assert.equal(reads, 2, "a failed read is retried");
 });
 
-test("seven public routes are visited, and only the missing page expects a 404", () => {
+test("eleven public routes are visited, and only the missing page expects a 404", () => {
   assert.deepEqual(
     DEPLOYED_CASES.map((item) => [item.name, item.path, item.status]),
     [
       ["home", "/", 200],
+      ["layouts", "/layouts/", 200],
+      ["api layout", "/layouts/api/", 200],
       ["presets", "/presets/", 200],
       ["components", "/components/", 200],
+      ["tokens", "/tokens/", 200],
+      ["redesign", "/redesign/", 200],
       ["search", "/search/?q=install&scope=all", 200],
       ["changelog", "/changelog/", 200],
       ["data", "/books/alpha/", 200],
@@ -119,6 +123,7 @@ test("seven public routes are visited, and only the missing page expects a 404",
     VIEWPORTS.map((item) => [item.name, item.width, item.height]),
     [
       ["desktop", 1280, 800],
+      ["tablet", 768, 900],
       ["mobile", 390, 844],
     ],
   );
@@ -203,7 +208,7 @@ test("the report holds every visit, keeps the first failure, and passes its sche
   assert.equal(report.ok, true);
   assert.deepEqual(
     (report.cases as readonly DeployedResult[]).map((item) => `${item.name}/${item.viewport}/${item.scheme}`).slice(0, 4),
-    ["home/desktop/light", "home/desktop/dark", "home/mobile/light", "home/mobile/dark"],
+    ["home/desktop/light", "home/desktop/dark", "home/tablet/light", "home/tablet/dark"],
   );
   assert.equal((report.cases as readonly DeployedResult[]).length, DEPLOYED_CASES.length * VIEWPORTS.length * SCHEMES.length);
   assert.deepEqual(validate(schema, report), []);

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://velella.sh/lateen/schema/deployed-smoke.schema.json",
   "title": "Lateen deployed smoke report",
-  "description": "What the post-deployment smoke gate saw on the public site: every route at desktop and mobile width in light and dark, the HTTP status of its document, and the first failure when a visit failed. The base and commit name the deployment, so the report records which commit is live. Cases are in execution order and carry no wall-clock time.",
+  "description": "What the post-deployment smoke gate saw on the public site: every route at desktop, tablet and mobile width in light and dark, the HTTP status of its document, and the first failure when a visit failed. The base and commit name the deployment, so the report records which commit is live. Cases are in execution order and carry no wall-clock time.",
   "type": "object",
   "required": ["tool", "version", "base", "commit", "ok", "cases"],
   "additionalProperties": false,
@@ -33,7 +33,7 @@
         "properties": {
           "name": { "type": "string" },
           "path": { "type": "string" },
-          "viewport": { "type": "string", "enum": ["desktop", "mobile"] },
+          "viewport": { "type": "string", "enum": ["desktop", "tablet", "mobile"] },
           "scheme": { "type": "string", "enum": ["light", "dark"] },
           "status": {
             "type": "integer",
