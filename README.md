@@ -14,9 +14,7 @@
 <p align="center">
   <a href="https://github.com/velella-sh/lateen/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/velella-sh/lateen/ci.yml?branch=main&label=CI&logo=github&logoColor=white&labelColor=1F1F28&color=4C6F9A&style=flat"></a>
   <a href="https://www.npmjs.com/package/@velella/lateen"><img alt="npm" src="https://img.shields.io/npm/v/@velella/lateen?label=npm&logo=npm&logoColor=white&labelColor=1F1F28&color=4C6F9A&style=flat"></a>
-  <a href="https://www.npmjs.com/package/@velella/lateen#provenance"><img alt="npm provenance" src="https://img.shields.io/badge/npm-provenance-4C6F9A?logo=npm&logoColor=white&labelColor=1F1F28&style=flat"></a>
   <a href="https://github.com/velella-sh/lateen/actions/workflows/ci.yml"><img alt="coverage" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fvelella-sh%2Flateen%2Fbadges%2Fcoverage.json&labelColor=1F1F28&style=flat"></a>
-  <a href="https://velella.sh/lateen/scorecard/"><img alt="Lateen scorecard" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fvelella.sh%2Flateen%2Fscorecard%2Fbadge.json&labelColor=1F1F28&style=flat"></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/velella-sh/lateen"><img alt="OpenSSF Scorecard" src="https://img.shields.io/ossf-scorecard/github.com/velella-sh/lateen?label=OpenSSF&logo=openssf&logoColor=white&labelColor=1F1F28&color=4C6F9A&style=flat"></a>
   <a href="https://skills.sh/velella-sh/lateen/lateen"><img alt="skills.sh" src="https://skills.sh/b/velella-sh/lateen"></a>
 </p>
