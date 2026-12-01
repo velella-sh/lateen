@@ -609,6 +609,8 @@
   "timeline_today": "اليوم",
   "timeline_unknown_collection": "لا يحتوي الموقع على مجموعة باسم \"{name}\".",
   "timeline_unknown_field": "لا يوجد حقل باسم \"{name}\".",
+  "toc_hide": "إخفاء الفهرس",
+  "toc_show": "إظهار الفهرس",
   "tool_island_bad_fragment": "يحمل العنوان إدخالًا تعذّرت قراءته.",
   "tool_island_cancel": "إلغاء",
   "tool_island_cancelled": "أُلغي. لم يتغير شيء.",

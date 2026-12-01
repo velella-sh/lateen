@@ -58,6 +58,19 @@ class FakeScroller implements TocScroller {
   scrollTop = 0;
   top = 0;
   height = 300;
+  readonly attrs = new Map<string, string>();
+
+  getAttribute(name: string): string | null {
+    return this.attrs.get(name) ?? null;
+  }
+
+  setAttribute(name: string, value: string): void {
+    this.attrs.set(name, value);
+  }
+
+  removeAttribute(name: string): void {
+    this.attrs.delete(name);
+  }
 
   getBoundingClientRect(): { top: number; bottom: number; height: number } {
     return { top: this.top, bottom: this.top + this.height, height: this.height };
@@ -106,12 +119,14 @@ class FakeDocument implements TocDocument {
   }
 
   querySelectorAll(selector: string): FakeElement[] {
+    if (selector === "[data-toc-toggle]") return [];
     this.queries.push(selector);
     return selector === LABEL_SELECTOR ? this.labels : this.links;
   }
 
   querySelector(selector: string): TocScroller | null {
     this.singleQueries.push(selector);
+    if (selector === "[data-toc-toggle]") return null;
     return selector === HEADER_SELECTOR ? this.header : this.scroller;
   }
 
@@ -220,7 +235,7 @@ function assertDocumentUnscrolled(links: readonly FakeElement[]): void {
 test("asks for both TOC link sets, the scrolling column, and the sticky header, then observes each heading once", () => {
   const { doc, observer } = spy(["pick", "gem", "build"]);
   assert.deepEqual(doc.queries, [LINK_SELECTOR, LABEL_SELECTOR]);
-  assert.deepEqual(doc.singleQueries, [SCROLLER_SELECTOR, HEADER_SELECTOR]);
+  assert.deepEqual(doc.singleQueries, [SCROLLER_SELECTOR, SCROLLER_SELECTOR, HEADER_SELECTOR]);
   assert.deepEqual(
     observer.observed.map((heading) => heading.id),
     ["pick", "gem", "build"],

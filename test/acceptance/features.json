@@ -19,7 +19,8 @@
     { "feature": "public theme gallery", "issues": [1271, 1414, 1415, 1416, 1417, 1418, 1419, 1420, 1421], "case": "theme-gallery-public" },
     { "feature": "migration landing components", "issues": [1274, 1442, 1443, 1444, 1445, 1446], "case": "migration-landing" },
     { "feature": "default share card for every preset", "issues": [1276, 1458, 1459, 1460, 1461, 1462, 1463], "case": "social-card-default" },
-    { "feature": "print a section as a book", "issues": [1278, 1471, 1472, 1473, 1474, 1475, 1476, 1477], "case": "print-book" }
+    { "feature": "print a section as a book", "issues": [1278, 1471, 1472, 1473, 1474, 1475, 1476, 1477], "case": "print-book" },
+    { "feature": "page outline control", "issues": [1275, 1453, 1454, 1455, 1456, 1457], "case": "toc-control" }
   ],
   "deferred": [
     { "feature": "version switching and old-version routing", "issues": [597, 599], "reason": "The feature ships, but the shared acceptance site has no version folders to route; the docs-versions fixture proves it end to end." },

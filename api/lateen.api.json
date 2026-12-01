@@ -534,6 +534,8 @@
     {"id":"option:stale.show","kind":"option","name":"stale.show","level":"experimental"},
     {"id":"option:status","kind":"option","name":"status","level":"stable"},
     {"id":"option:status.values","kind":"option","name":"status.values","level":"stable"},
+    {"id":"option:toc","kind":"option","name":"toc","level":"experimental"},
+    {"id":"option:toc.collapsible","kind":"option","name":"toc.collapsible","level":"experimental"},
     {"id":"option:trust","kind":"option","name":"trust","level":"experimental"},
     {"id":"option:trust.contextPackUrl","kind":"option","name":"trust.contextPackUrl","level":"experimental"},
     {"id":"option:trust.suggestEditUrl","kind":"option","name":"trust.suggestEditUrl","level":"experimental"},

@@ -18,6 +18,8 @@ main:
         url: /stability/
       - title: Layouts
         url: /layouts/
+      - title: Page outline
+        url: /toc/
       - title: Share cards
         url: /social-cards/
       - title: Family sites

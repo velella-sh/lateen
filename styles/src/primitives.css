@@ -351,6 +351,9 @@
   :is(.sidebar-nav, .toc, .toc-fold) :is(a, summary):focus-visible {
     outline-offset: -3px;
   }
+  .toc-toggle:focus-visible {
+    outline-offset: -2px;
+  }
   :is(.list, .post) .list-feed-link:is(:hover, :focus-visible) {
     text-decoration: underline;
   }

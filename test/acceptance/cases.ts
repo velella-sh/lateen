@@ -226,6 +226,34 @@ export const CASES: readonly AcceptanceCase[] = [
     ],
   },
   {
+    name: "toc-control",
+    path: "/toc/",
+    expect: [
+      // The list holds six links; a deep outline shows only the branch being read, so the visible count is smaller.
+      { selector: ".toc a", count: 6, visible: false },
+      { selector: '.toc a[href="#first-deep"]', count: 1, visible: false },
+      { selector: '.toc a[href="#left-out"]', count: 0 },
+      { selector: "#left-out", count: 1 },
+      { selector: ".toc-fold a", count: 6, visible: false },
+    ],
+    journeys: [
+      { name: "with script", javaScript: true, steps: [
+          {"focus": ".doc-tools > summary"},
+          {"press": "Enter"},
+          {"expect": [{"selector": ".page-tools-outline[aria-expanded=\"true\"]", "count": 1}]},
+          {"focus": ".page-tools-outline"},
+          {"press": "Enter"},
+          {"expect": [{"selector": ".toc[data-collapsed]", "count": 1}, {"selector": ".page-tools-outline[aria-expanded=\"false\"]", "count": 1}, {"selector": ".toc a", "count": 0}, {"selector": ".toc-toggle[aria-expanded=\"false\"]", "count": 1}]},
+          {"focus": ".toc-toggle"},
+          {"press": "Space"},
+          {"expect": [{"selector": ".toc[data-collapsed]", "count": 0}, {"selector": ".page-tools-outline[aria-expanded=\"true\"]", "count": 1}, {"selector": ".toc a", "count": 6, "visible": false}]},
+        ] },
+      { name: "without script", javaScript: false, steps: [
+          {"expect": [{"selector": ".toc-toggle", "count": 0}, {"selector": ".page-tools-outline", "count": 0}, {"selector": ".toc a", "count": 6}, {"selector": ".toc[data-collapsed]", "count": 0}]},
+        ] },
+    ],
+  },
+  {
     name: "check-report-run",
     path: "/checks/runs/after/",
     javaScript: false,

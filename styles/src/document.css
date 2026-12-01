@@ -1,6 +1,9 @@
 @layer components {
 /* Document frame: doc layout, sidebar, toc, breadcrumb, doc header, prose. */
   .doc-layout {
+    /* The width of the one-button rail a collapsed outline leaves, and the measure the text grows to. */
+    --toc-rail: 2.75rem;
+    --toc-collapsed-measure: 47.75rem;
     display: grid;
     grid-template-columns: var(--space-sidebar) minmax(0, var(--space-content)) var(--space-toc);
     column-gap: var(--space-gutter-toc);
@@ -16,6 +19,19 @@
       inset-block-start: calc(var(--space-header) + 1.25rem);
       max-inline-size: var(--space-toc);
       margin-block-start: var(--doc-aside-offset, 0rem);
+    }
+  }
+  /* A collapsed outline leaves a one-button rail; the track it gave up goes to the text, which grows to a longer
+     measure. The docs grid in `api.css` has its own tracks, so it repeats this rule with them. */
+  @media screen and (width > 74rem) {
+    .doc-layout:has(.toc[data-collapsed]) {
+      grid-template-columns: var(--space-sidebar) minmax(0, var(--toc-collapsed-measure)) var(--toc-rail);
+    }
+    .doc-layout:has(.toc[data-collapsed]) > .aside {
+      max-inline-size: var(--toc-rail);
+    }
+    .doc-layout:has(.toc[data-collapsed]) :is(.doc, main > article) {
+      max-inline-size: var(--toc-collapsed-measure);
     }
   }
   .doc-layout:has(.doc-context) {
@@ -240,6 +256,106 @@
   }
   .toc ul ul a[aria-current="true"] {
     font-weight: 600;
+  }
+  /* The head row: the outline's name with the collapse button, which the island reveals. */
+  .toc-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: var(--space-2);
+    margin-block-end: 0.5rem;
+  }
+  .toc-head h2 {
+    margin-block-end: 0;
+  }
+  .toc-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.5rem;
+    border: 0;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-muted);
+    font: inherit;
+    font-size: var(--type-size-xs);
+    line-height: var(--type-leading-ui);
+    cursor: pointer;
+  }
+  .toc-toggle[hidden] {
+    display: none;
+  }
+  .toc-toggle:hover {
+    background: var(--state-hover-bg);
+    color: var(--color-text);
+  }
+  .toc-toggle-icon {
+    inline-size: 1rem;
+    block-size: 1rem;
+    flex: none;
+  }
+  /* The arrow points toward the edge the outline folds into: mirrored when collapsed, and in right-to-left. */
+  .toc-toggle[aria-expanded="false"] .toc-toggle-icon,
+  .toc-toggle:dir(rtl) .toc-toggle-icon {
+    scale: -1 1;
+  }
+  .toc-toggle[aria-expanded="false"]:dir(rtl) .toc-toggle-icon {
+    scale: 1 1;
+  }
+  .toc-toggle[aria-expanded="true"] .toc-toggle-show,
+  .toc-toggle[aria-expanded="false"] .toc-toggle-hide,
+  .page-tools-outline[aria-expanded="true"] .toc-toggle-show,
+  .page-tools-outline[aria-expanded="false"] .toc-toggle-hide {
+    display: none;
+  }
+  /* With the Page tools row, the outline's own button shows only on the rail. */
+  .toc[data-toc-tools]:not([data-collapsed]) .toc-toggle {
+    display: none;
+  }
+  .toc[data-toc-tools]:not([data-collapsed]) .toc-head {
+    margin-block-end: 0.25rem;
+  }
+  .page-tools-outline[hidden] {
+    display: none;
+  }
+  /* Narrow pages have no side outline to hide. */
+  @media (width <= 74rem) {
+    .page-tools-outline {
+      display: none;
+    }
+  }
+  .page-tools-outline:dir(rtl) .toc-toggle-icon {
+    scale: -1 1;
+  }
+  .page-tools-outline[aria-expanded="false"] .toc-toggle-icon {
+    scale: -1 1;
+  }
+  .page-tools-outline[aria-expanded="false"]:dir(rtl) .toc-toggle-icon {
+    scale: 1 1;
+  }
+  /* Collapsed: only the button remains, set on its side so its label fits the rail. */
+  .toc[data-collapsed] {
+    overflow: visible;
+    padding-inline-end: 0;
+  }
+  .toc[data-collapsed] :is(h2, ul) {
+    display: none;
+  }
+  .toc[data-collapsed] .toc-head {
+    margin-block-end: 0;
+  }
+  .toc[data-collapsed] .toc-toggle {
+    writing-mode: vertical-rl;
+    padding-block: 0.5rem;
+  }
+  /* A level-4 outline keeps only the branch being read open: the list under the current heading and
+     under each of its ancestors. The island sets `data-toc-branch`, so without it every level is open. */
+  .toc[data-toc-branch] li > ul {
+    display: none;
+  }
+  .toc[data-toc-branch] li:is(:focus-within, :has(a[aria-current="true"])) > ul {
+    display: grid;
   }
   .toc-fold {
     display: none;

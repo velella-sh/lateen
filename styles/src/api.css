@@ -428,6 +428,10 @@
       column-gap: 4.5rem;
       --doc-aside-offset: 2.875rem;
     }
+    /* A collapsed outline gives its track to the text (see `document.css`). */
+    .doc-layout:has(> main > .doc:not(.api-reference, .api-reference-index)):not(:has(> main [data-compare])):has(.toc[data-collapsed]) {
+      grid-template-columns: 12.5rem minmax(0, var(--toc-collapsed-measure)) var(--toc-rail);
+    }
   }
   @media screen and (width >= 80rem) {
     /* The API page and the operation page own a wider main column. */
