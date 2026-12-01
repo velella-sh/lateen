@@ -37,10 +37,10 @@ test("print: the expansion shows once, after the first use on a page", () => {
   assert.match(render(pageOf(), { title: TITLE }), /abbr-print/, "a new page starts again");
 });
 
-test("the css hides the print text on screen and shows it in print", () => {
+test("the css hides the print text on screen only, so print shows it", () => {
   const css = readFileSync(new URL("../styles/src/components.css", import.meta.url), "utf8");
-  assert.match(css, /\.abbr-print\s*\{\s*display:\s*none/);
-  assert.match(css, /@media print\s*\{[\s\S]*\.abbr-print\s*\{\s*display:\s*inline/);
+  assert.match(css, /@media screen\s*\{\s*\.abbr-print\s*\{\s*display:\s*none/);
+  assert.equal(css.match(/\.abbr-print\s*\{/g)?.length, 1, "one rule, inside the screen query");
 });
 
 test("a missing explanation is a visible error, translated", () => {

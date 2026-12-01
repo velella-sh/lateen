@@ -24,14 +24,14 @@ test("renders the body in a block with a side class", () => {
 
 test("growth uses logical properties only, so RTL reaches the correct side", () => {
   const block = css.slice(css.indexOf(".bleed {"), css.indexOf(".key-value {"));
-  assert.match(block, /margin-inline:\s*calc\(-1 \* var\(--bleed-reach\)\)/);
+  assert.match(block, /margin-inline:\s*var\(--r\)/);
   assert.match(block, /margin-inline-start:/);
   assert.match(block, /margin-inline-end:/);
   assert.doesNotMatch(block, /margin-(left|right)|\b(left|right):/);
 });
 
 test("it grows only on wide screens and stops at the gutter, never into the sidebar or table of contents", () => {
-  assert.match(css, /@media screen and \(width > 74rem\)\s*\{[^}]*\.bleed\s*\{[^}]*--bleed-reach:\s*calc\(var\(--space-gutter-toc\) - var\(--space-4\)\)/);
+  assert.match(css, /@media screen and \(width > 74rem\)\s*\{[^}]*\.bleed\s*\{[^}]*--r:\s*calc\(var\(--space-4\) - var\(--space-gutter-toc\)\)/);
 });
 
 test("print puts it back in the column", () => {
