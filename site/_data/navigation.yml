@@ -14,6 +14,8 @@ main:
         url: /stability/
       - title: Layouts
         url: /layouts/
+      - title: Share cards
+        url: /social-cards/
       - title: Family sites
         url: /family/
       - title: Redesign gallery

@@ -337,6 +337,30 @@ export const CASES: readonly AcceptanceCase[] = [
     },
   },
   {
+    name: "social-card-default",
+    path: "/social-card/",
+    javaScript: false,
+    expect: [
+      { selector: "meta[property='og:image'][content$='/assets/social/social-card.png']", visible: false },
+      { selector: "meta[property='og:image:width'][content='1200']", visible: false },
+      { selector: "meta[property='og:image:height'][content='630']", visible: false },
+      { selector: "meta[name='twitter:card'][content='summary_large_image']", visible: false },
+    ],
+    async verify(page) {
+      // The card is a real 1200 by 630 PNG that the installed theme's template and fonts drew.
+      const image = await page.request.get(new URL("/assets/social/social-card.png", page.url()).href);
+      assert.equal(image.ok(), true, "the share card is served");
+      const bytes = await image.body();
+      assert.equal(bytes.subarray(1, 4).toString("latin1"), "PNG");
+      assert.equal(bytes.readUInt32BE(16), 1200, "the card is 1200 pixels wide");
+      assert.equal(bytes.readUInt32BE(20), 630, "the card is 630 pixels tall");
+      assert.ok(bytes.length > 8000, "the card has a title, a description and a footer drawn on it");
+      // A page that names no template gets the theme's default card, not no card.
+      const home = await page.request.get(new URL("/assets/social/index.png", page.url()).href);
+      assert.equal(home.ok(), true, "a page that names no template still has a card");
+    },
+  },
+  {
     name: "scorecard-reproduce",
     path: "/scorecard/",
     javaScript: false,

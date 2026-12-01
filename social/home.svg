@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!--
+    The card of a home page: the brand colour as the ground and the text centred, so the card reads the same in both
+    directions. The rings are symmetric about the centre line. Text is the on-brand colour, which every preset holds
+    to the text contrast ratio on the brand colour.
+  -->
+  <rect width="1200" height="630" fill="token(color-brand)"/>
+  <circle cx="600" cy="315" r="680" fill="none" stroke="token(color-on-brand)" stroke-opacity="0.12" stroke-width="2"/>
+  <circle cx="600" cy="315" r="480" fill="none" stroke="token(color-on-brand)" stroke-opacity="0.12" stroke-width="2"/>
+  <text data-slot="title" x="120" y="270" data-width="960" font-size="96" data-min-size="56" data-max-lines="2" data-line-height="1.15" data-align="center" font-family="token(font-latin), token(font-arabic), token(font-hebrew)" font-weight="700" fill="token(color-on-brand)">Title</text>
+  <text data-slot="description" x="120" y="446" data-width="960" font-size="34" data-min-size="28" data-max-lines="2" data-line-height="1.4" data-align="center" font-family="token(font-latin), token(font-arabic), token(font-hebrew)" font-weight="700" fill="token(color-on-brand)">Description</text>
+</svg>

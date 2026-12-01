@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!--
+    The card of a documentation page. Every colour is a theme token and every slot starts on the side the text is
+    read from, so a Persian, Arabic or Hebrew title starts on the right. The shapes are symmetric: the top band
+    spans the width and the rules run edge to edge, so nothing has to mirror.
+  -->
+  <rect width="1200" height="630" fill="token(color-canvas)"/>
+  <rect width="1200" height="14" fill="token(color-brand)"/>
+  <text data-slot="section" x="80" y="104" data-width="1040" font-size="28" data-min-size="22" font-family="token(font-latin), token(font-arabic), token(font-hebrew)" font-weight="700" fill="token(color-brand)">Section</text>
+  <text data-slot="title" x="80" y="200" data-width="1040" font-size="88" data-min-size="48" data-max-lines="2" data-line-height="1.15" font-family="token(font-latin), token(font-arabic), token(font-hebrew)" font-weight="700" fill="token(color-heading)">Title</text>
+  <text data-slot="description" x="80" y="440" data-width="1040" font-size="30" data-min-size="26" data-max-lines="2" data-line-height="1.4" font-family="token(font-latin), token(font-arabic), token(font-hebrew)" font-weight="700" fill="token(color-muted)">Description</text>
+  <rect x="80" y="544" width="1040" height="2" fill="token(color-border)"/>
+  <text data-slot="site" x="80" y="594" data-width="1040" font-size="28" data-min-size="22" font-family="token(font-latin), token(font-arabic), token(font-hebrew)" font-weight="700" fill="token(color-brand)">Site</text>
+</svg>

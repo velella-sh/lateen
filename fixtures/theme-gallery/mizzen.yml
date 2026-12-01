@@ -12,6 +12,7 @@ languages:
     name: فارسی
     prefix: /fa
 search: { text: 300 }
+social: {}
 repository:
   url: https://github.com/example/fieldnotes
   branch: main
