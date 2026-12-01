@@ -298,6 +298,7 @@
   /* The report tables are static content: they shrink to the page and keep their rows whole. */
   .a11y-report-scroll,
   .budget-report-scroll,
+  .scorecard-report-scroll,
   .wcag-checklist-scroll {
     max-inline-size: none;
     overflow: visible;
@@ -306,6 +307,7 @@
 
   .a11y-report-table,
   .budget-report-table,
+  .scorecard-report-table,
   .wcag-checklist-table {
     inline-size: 100%;
     min-inline-size: 0;
@@ -313,6 +315,7 @@
 
   .a11y-report-table tr,
   .budget-report-table tr,
+  .scorecard-report-table tr,
   .wcag-checklist-table tr {
     break-inside: avoid;
   }

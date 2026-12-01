@@ -37,6 +37,20 @@ the JavaScript and CSS totals per route.
 - `targets` — optional per-route limits in gzip bytes, as `{"js":20000,"css":15000}` or
   `js=20000,css=15000`. A route over a limit says so in words; no route is hidden.
 
+## `scorecard-report`
+
+The public scorecard: Lateen next to the default themes of other docs tools, measured on one shared
+corpus. It shows a results table, the places where Lateen is behind, and a link to the raw report behind
+every number. Parts: `results` (default), `checks` (the no-JS and RTL rows) and `versions` (every exact
+version).
+
+::scorecard-report{from=scorecard/latest}
+
+**Options**
+
+- `from` — the `/`-separated path in `site.data` that holds the report. Default: `scorecard/latest`.
+- `part` — `results`, `checks` or `versions`. Default: `results`.
+
 ## `wcag-checklist`
 
 Every WCAG 2.2 level A and AA success criterion, grouped by principle, with how it is checked and the

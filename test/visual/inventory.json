@@ -83,6 +83,7 @@
     { "name": "record-history", "selector": ".record-history", "page": "/inventory/" },
     { "name": "record-table", "selector": "div.record-table-sortable" },
     { "name": "related-guides", "selector": "p" },
+    { "name": "scorecard-report", "selector": "section.scorecard-report" },
     { "name": "schema-table", "selector": ".schema-table-scroll" },
     { "name": "search-result", "selector": "ul.search-result" },
     { "name": "stacked-bar", "selector": "figure.stacked-bar" },

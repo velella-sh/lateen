@@ -1,0 +1,134 @@
+[
+  {
+    "url": "/en/01-index/",
+    "rows": [
+      {
+        "id": "content",
+        "label": "The page text is in the HTML",
+        "ok": true,
+        "checked": "At least 400 characters of text and a heading in the main area with scripts off",
+        "seen": "2227 characters, 7 visible headings"
+      },
+      {
+        "id": "navigation",
+        "label": "Navigation links work",
+        "ok": true,
+        "checked": "At least three links to other pages inside a nav or sidebar with scripts off",
+        "seen": "46 links"
+      },
+      {
+        "id": "search",
+        "label": "Search is usable",
+        "ok": false,
+        "checked": "A visible search form or search input that needs no script",
+        "seen": "no search control is visible"
+      },
+      {
+        "id": "skip-link",
+        "label": "A skip link is present",
+        "ok": true,
+        "checked": "A link to the main content for keyboard readers",
+        "seen": "present"
+      }
+    ]
+  },
+  {
+    "url": "/en/05-reading-data/",
+    "rows": [
+      {
+        "id": "content",
+        "label": "The page text is in the HTML",
+        "ok": true,
+        "checked": "At least 400 characters of text and a heading in the main area with scripts off",
+        "seen": "2317 characters, 8 visible headings"
+      },
+      {
+        "id": "navigation",
+        "label": "Navigation links work",
+        "ok": true,
+        "checked": "At least three links to other pages inside a nav or sidebar with scripts off",
+        "seen": "47 links"
+      },
+      {
+        "id": "search",
+        "label": "Search is usable",
+        "ok": false,
+        "checked": "A visible search form or search input that needs no script",
+        "seen": "no search control is visible"
+      },
+      {
+        "id": "skip-link",
+        "label": "A skip link is present",
+        "ok": true,
+        "checked": "A link to the main content for keyboard readers",
+        "seen": "present"
+      }
+    ]
+  },
+  {
+    "url": "/en/12-reference-index/",
+    "rows": [
+      {
+        "id": "content",
+        "label": "The page text is in the HTML",
+        "ok": true,
+        "checked": "At least 400 characters of text and a heading in the main area with scripts off",
+        "seen": "6666 characters, 44 visible headings"
+      },
+      {
+        "id": "navigation",
+        "label": "Navigation links work",
+        "ok": true,
+        "checked": "At least three links to other pages inside a nav or sidebar with scripts off",
+        "seen": "47 links"
+      },
+      {
+        "id": "search",
+        "label": "Search is usable",
+        "ok": false,
+        "checked": "A visible search form or search input that needs no script",
+        "seen": "no search control is visible"
+      },
+      {
+        "id": "skip-link",
+        "label": "A skip link is present",
+        "ok": true,
+        "checked": "A link to the main content for keyboard readers",
+        "seen": "present"
+      }
+    ]
+  },
+  {
+    "url": "/fa/01-index/",
+    "rows": [
+      {
+        "id": "content",
+        "label": "The page text is in the HTML",
+        "ok": true,
+        "checked": "At least 400 characters of text and a heading in the main area with scripts off",
+        "seen": "1409 characters, 6 visible headings"
+      },
+      {
+        "id": "navigation",
+        "label": "Navigation links work",
+        "ok": true,
+        "checked": "At least three links to other pages inside a nav or sidebar with scripts off",
+        "seen": "47 links"
+      },
+      {
+        "id": "search",
+        "label": "Search is usable",
+        "ok": false,
+        "checked": "A visible search form or search input that needs no script",
+        "seen": "no search control is visible"
+      },
+      {
+        "id": "skip-link",
+        "label": "A skip link is present",
+        "ok": true,
+        "checked": "A link to the main content for keyboard readers",
+        "seen": "present"
+      }
+    ]
+  }
+]

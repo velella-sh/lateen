@@ -144,6 +144,10 @@ main:
         url: /accessibility/
       - title: Performance
         url: /performance/
+      - title: Scorecard
+        url: /scorecard/
+      - title: Scorecard method
+        url: /scorecard/method/
       - title: Visual gates
         url: /visual-gates/
       - title: Reports

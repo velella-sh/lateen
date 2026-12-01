@@ -394,6 +394,7 @@ html[data-js] .source-mode-switch[hidden] {
 
 .schema-table th,
 .budget-report-table th,
+.scorecard-report-table th,
 .a11y-report-table th,
 .compare th {
   color: var(--color-text);
@@ -523,4 +524,25 @@ a.home-btn-primary,
   [data-heading-anchor] > .heading-anchor {
     opacity: 1;
   }
+}
+
+/* The scorecard says pass or fail in words; the mark only repeats it, and the numbers keep their own direction. */
+.scorecard-report-table th,
+.scorecard-report-table td {
+  vertical-align: top;
+}
+
+.scorecard-report-table td a,
+.scorecard-report-table td code {
+  unicode-bidi: isolate;
+  white-space: nowrap;
+}
+
+.scorecard-report-fail {
+  font-weight: 600;
+}
+
+.scorecard-report-summary,
+.scorecard-report-raw {
+  color: var(--color-muted);
 }

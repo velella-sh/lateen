@@ -1,0 +1,5 @@
+{
+  "approved": false,
+  "issue": "https://github.com/velella-sh/lateen/issues/1432",
+  "note": "The page shows only Lateen rows until the owner has reviewed how each competitor was set up and sets `approved` to true, with `by` and `date`."
+}

@@ -1,0 +1,317 @@
+{
+  "tool": "lateen/scorecard",
+  "version": 1,
+  "id": "1.2.3-abcdef0",
+  "commit": "abcdef0123456789abcdef0123456789abcdef01",
+  "date": "2026-11-30",
+  "tools": {
+    "node": "24.0.0",
+    "playwright": "1.65.1",
+    "axe": "4.14.1",
+    "lighthouse": "13.6.0",
+    "chromium": "159.0.0.0"
+  },
+  "corpus": {
+    "pages": 20,
+    "english": 15,
+    "persian": 5
+  },
+  "lighthouse": {
+    "formFactor": "mobile",
+    "rttMs": 150,
+    "throughputKbps": 1638.4,
+    "cpuSlowdownMultiplier": 4,
+    "runs": 3,
+    "pages": [
+      "01-index"
+    ]
+  },
+  "sites": [
+    {
+      "name": "lateen",
+      "label": "Lateen",
+      "theme": "the default lateen theme",
+      "versions": [
+        {
+          "package": "@velella/lateen",
+          "version": "1.2.3"
+        }
+      ],
+      "axe": {
+        "pages": 20,
+        "rules": {
+          "minor": 0,
+          "moderate": 0,
+          "serious": 0,
+          "critical": 0
+        },
+        "nodes": {
+          "minor": 0,
+          "moderate": 0,
+          "serious": 0,
+          "critical": 0
+        },
+        "raw": "raw/lateen/axe.json"
+      },
+      "size": {
+        "pages": [
+          {
+            "url": "/en/01-index/",
+            "js": {
+              "raw": 120000,
+              "gzip": 40000
+            },
+            "css": {
+              "raw": 9000,
+              "gzip": 3000
+            },
+            "font": {
+              "raw": 4000,
+              "gzip": 4000
+            }
+          }
+        ],
+        "mean": {
+          "js": {
+            "raw": 120000,
+            "gzip": 40000
+          },
+          "css": {
+            "raw": 9000,
+            "gzip": 3000
+          },
+          "font": {
+            "raw": 4000,
+            "gzip": 4000
+          }
+        },
+        "raw": "raw/lateen/size.json"
+      },
+      "lighthouse": {
+        "pages": [
+          {
+            "url": "/en/01-index/",
+            "runs": 3,
+            "performance": {
+              "min": 95,
+              "median": 96,
+              "max": 97
+            },
+            "accessibility": {
+              "min": 99,
+              "median": 100,
+              "max": 101
+            },
+            "fcp": {
+              "min": 1199,
+              "median": 1200,
+              "max": 1201
+            },
+            "lcp": {
+              "min": 1499,
+              "median": 1500,
+              "max": 1501
+            },
+            "tbt": {
+              "min": -1,
+              "median": 0,
+              "max": 1
+            },
+            "cls": {
+              "min": -1,
+              "median": 0,
+              "max": 1
+            },
+            "speedIndex": {
+              "min": 1299,
+              "median": 1300,
+              "max": 1301
+            }
+          }
+        ],
+        "raw": "raw/lateen/lighthouse.json"
+      },
+      "noJs": {
+        "rows": [
+          {
+            "id": "content",
+            "label": "Check content",
+            "ok": true,
+            "checked": "What content checks",
+            "seen": "as expected"
+          },
+          {
+            "id": "search",
+            "label": "Check search",
+            "ok": false,
+            "checked": "What search checks",
+            "seen": "not as expected"
+          }
+        ],
+        "raw": "raw/lateen/no-js.json"
+      },
+      "rtl": {
+        "rows": [
+          {
+            "id": "direction",
+            "label": "Check direction",
+            "ok": true,
+            "checked": "What direction checks",
+            "seen": "as expected"
+          },
+          {
+            "id": "sidebar-side",
+            "label": "Check sidebar-side",
+            "ok": true,
+            "checked": "What sidebar-side checks",
+            "seen": "as expected"
+          }
+        ],
+        "raw": "raw/lateen/rtl.json"
+      }
+    },
+    {
+      "name": "other",
+      "label": "Other",
+      "theme": "the default other theme",
+      "versions": [
+        {
+          "package": "other-core",
+          "version": "1.2.3"
+        }
+      ],
+      "axe": {
+        "pages": 20,
+        "rules": {
+          "minor": 0,
+          "moderate": 0,
+          "serious": 2,
+          "critical": 0
+        },
+        "nodes": {
+          "minor": 0,
+          "moderate": 0,
+          "serious": 5,
+          "critical": 0
+        },
+        "raw": "raw/other/axe.json"
+      },
+      "size": {
+        "pages": [
+          {
+            "url": "/en/01-index/",
+            "js": {
+              "raw": 60000,
+              "gzip": 20000
+            },
+            "css": {
+              "raw": 9000,
+              "gzip": 3000
+            },
+            "font": {
+              "raw": 4000,
+              "gzip": 4000
+            }
+          }
+        ],
+        "mean": {
+          "js": {
+            "raw": 60000,
+            "gzip": 20000
+          },
+          "css": {
+            "raw": 9000,
+            "gzip": 3000
+          },
+          "font": {
+            "raw": 4000,
+            "gzip": 4000
+          }
+        },
+        "raw": "raw/other/size.json"
+      },
+      "lighthouse": {
+        "pages": [
+          {
+            "url": "/en/01-index/",
+            "runs": 3,
+            "performance": {
+              "min": 95,
+              "median": 96,
+              "max": 97
+            },
+            "accessibility": {
+              "min": 99,
+              "median": 100,
+              "max": 101
+            },
+            "fcp": {
+              "min": 1199,
+              "median": 1200,
+              "max": 1201
+            },
+            "lcp": {
+              "min": 1499,
+              "median": 1500,
+              "max": 1501
+            },
+            "tbt": {
+              "min": -1,
+              "median": 0,
+              "max": 1
+            },
+            "cls": {
+              "min": -1,
+              "median": 0,
+              "max": 1
+            },
+            "speedIndex": {
+              "min": 1299,
+              "median": 1300,
+              "max": 1301
+            }
+          }
+        ],
+        "raw": "raw/other/lighthouse.json"
+      },
+      "noJs": {
+        "rows": [
+          {
+            "id": "content",
+            "label": "Check content",
+            "ok": true,
+            "checked": "What content checks",
+            "seen": "as expected"
+          },
+          {
+            "id": "search",
+            "label": "Check search",
+            "ok": false,
+            "checked": "What search checks",
+            "seen": "not as expected"
+          }
+        ],
+        "raw": "raw/other/no-js.json"
+      },
+      "rtl": {
+        "rows": [
+          {
+            "id": "direction",
+            "label": "Check direction",
+            "ok": true,
+            "checked": "What direction checks",
+            "seen": "as expected"
+          },
+          {
+            "id": "sidebar-side",
+            "label": "Check sidebar-side",
+            "ok": false,
+            "checked": "What sidebar-side checks",
+            "seen": "not as expected"
+          }
+        ],
+        "raw": "raw/other/rtl.json"
+      }
+    }
+  ]
+}

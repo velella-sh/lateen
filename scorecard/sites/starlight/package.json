@@ -1,0 +1,10 @@
+{
+  "name": "scorecard-starlight",
+  "private": true,
+  "type": "module",
+  "description": "The Starlight row of the scorecard: the default theme, exact versions; see adapter.ts.",
+  "dependencies": {
+    "@astrojs/starlight": "0.43.2",
+    "astro": "7.4.13"
+  }
+}

@@ -1,0 +1,202 @@
+[
+  {
+    "url": "/fa/01-index/",
+    "rows": [
+      {
+        "id": "direction",
+        "label": "Text runs right to left",
+        "ok": true,
+        "checked": "The computed direction of a paragraph on a Persian page",
+        "seen": "rtl; dir=rtl set on html"
+      },
+      {
+        "id": "language",
+        "label": "The page declares its language",
+        "ok": true,
+        "checked": "The lang attribute on the root element",
+        "seen": "lang=\"fa\""
+      },
+      {
+        "id": "sidebar-side",
+        "label": "The sidebar is on the right",
+        "ok": true,
+        "checked": "The horizontal centre of the first navigation with three links or more",
+        "seen": "centre at 1116 of 1280 pixels"
+      },
+      {
+        "id": "no-overflow",
+        "label": "Nothing scrolls sideways",
+        "ok": true,
+        "checked": "The page is not wider than the window",
+        "seen": "0 pixels of overflow"
+      },
+      {
+        "id": "code-ltr",
+        "label": "Code stays left to right",
+        "ok": true,
+        "checked": "The computed direction of the first code block",
+        "seen": "ltr"
+      }
+    ]
+  },
+  {
+    "url": "/fa/02-install/",
+    "rows": [
+      {
+        "id": "direction",
+        "label": "Text runs right to left",
+        "ok": true,
+        "checked": "The computed direction of a paragraph on a Persian page",
+        "seen": "rtl; dir=rtl set on html"
+      },
+      {
+        "id": "language",
+        "label": "The page declares its language",
+        "ok": true,
+        "checked": "The lang attribute on the root element",
+        "seen": "lang=\"fa\""
+      },
+      {
+        "id": "sidebar-side",
+        "label": "The sidebar is on the right",
+        "ok": true,
+        "checked": "The horizontal centre of the first navigation with three links or more",
+        "seen": "centre at 1116 of 1280 pixels"
+      },
+      {
+        "id": "no-overflow",
+        "label": "Nothing scrolls sideways",
+        "ok": true,
+        "checked": "The page is not wider than the window",
+        "seen": "0 pixels of overflow"
+      },
+      {
+        "id": "code-ltr",
+        "label": "Code stays left to right",
+        "ok": true,
+        "checked": "The computed direction of the first code block",
+        "seen": "ltr"
+      }
+    ]
+  },
+  {
+    "url": "/fa/03-data/",
+    "rows": [
+      {
+        "id": "direction",
+        "label": "Text runs right to left",
+        "ok": true,
+        "checked": "The computed direction of a paragraph on a Persian page",
+        "seen": "rtl; dir=rtl set on html"
+      },
+      {
+        "id": "language",
+        "label": "The page declares its language",
+        "ok": true,
+        "checked": "The lang attribute on the root element",
+        "seen": "lang=\"fa\""
+      },
+      {
+        "id": "sidebar-side",
+        "label": "The sidebar is on the right",
+        "ok": true,
+        "checked": "The horizontal centre of the first navigation with three links or more",
+        "seen": "centre at 1116 of 1280 pixels"
+      },
+      {
+        "id": "no-overflow",
+        "label": "Nothing scrolls sideways",
+        "ok": true,
+        "checked": "The page is not wider than the window",
+        "seen": "0 pixels of overflow"
+      },
+      {
+        "id": "code-ltr",
+        "label": "Code stays left to right",
+        "ok": true,
+        "checked": "The computed direction of the first code block",
+        "seen": "ltr"
+      }
+    ]
+  },
+  {
+    "url": "/fa/04-troubleshooting/",
+    "rows": [
+      {
+        "id": "direction",
+        "label": "Text runs right to left",
+        "ok": true,
+        "checked": "The computed direction of a paragraph on a Persian page",
+        "seen": "rtl; dir=rtl set on html"
+      },
+      {
+        "id": "language",
+        "label": "The page declares its language",
+        "ok": true,
+        "checked": "The lang attribute on the root element",
+        "seen": "lang=\"fa\""
+      },
+      {
+        "id": "sidebar-side",
+        "label": "The sidebar is on the right",
+        "ok": true,
+        "checked": "The horizontal centre of the first navigation with three links or more",
+        "seen": "centre at 1116 of 1280 pixels"
+      },
+      {
+        "id": "no-overflow",
+        "label": "Nothing scrolls sideways",
+        "ok": true,
+        "checked": "The page is not wider than the window",
+        "seen": "0 pixels of overflow"
+      },
+      {
+        "id": "code-ltr",
+        "label": "Code stays left to right",
+        "ok": true,
+        "checked": "The computed direction of the first code block",
+        "seen": "ltr"
+      }
+    ]
+  },
+  {
+    "url": "/fa/05-glossary/",
+    "rows": [
+      {
+        "id": "direction",
+        "label": "Text runs right to left",
+        "ok": true,
+        "checked": "The computed direction of a paragraph on a Persian page",
+        "seen": "rtl; dir=rtl set on html"
+      },
+      {
+        "id": "language",
+        "label": "The page declares its language",
+        "ok": true,
+        "checked": "The lang attribute on the root element",
+        "seen": "lang=\"fa\""
+      },
+      {
+        "id": "sidebar-side",
+        "label": "The sidebar is on the right",
+        "ok": true,
+        "checked": "The horizontal centre of the first navigation with three links or more",
+        "seen": "centre at 1116 of 1280 pixels"
+      },
+      {
+        "id": "no-overflow",
+        "label": "Nothing scrolls sideways",
+        "ok": true,
+        "checked": "The page is not wider than the window",
+        "seen": "0 pixels of overflow"
+      },
+      {
+        "id": "code-ltr",
+        "label": "Code stays left to right",
+        "ok": true,
+        "checked": "The computed direction of the first code block",
+        "seen": "ltr"
+      }
+    ]
+  }
+]

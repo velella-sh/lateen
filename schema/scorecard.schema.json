@@ -1,0 +1,724 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://velella.sh/lateen/schema/scorecard.schema.json",
+  "title": "Lateen scorecard report",
+  "description": "What one run of the scorecard measured: the same corpus built with Lateen and with other documentation tools, with accessibility findings, shipped bytes, Lighthouse numbers, and the no-JavaScript and right-to-left rows. Findings and bytes are exact; Lighthouse numbers carry the range of their runs. Every measure names the raw report it was computed from.",
+  "type": "object",
+  "required": [
+    "tool",
+    "version",
+    "id",
+    "commit",
+    "date",
+    "tools",
+    "corpus",
+    "lighthouse",
+    "sites"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "tool": {
+      "type": "string",
+      "enum": [
+        "lateen/scorecard"
+      ]
+    },
+    "version": {
+      "type": "integer",
+      "enum": [
+        1
+      ]
+    },
+    "id": {
+      "type": "string",
+      "description": "The run: the Lateen version and the short commit, for example `0.2.6-ab12cd3`."
+    },
+    "commit": {
+      "type": "string",
+      "pattern": "[0-9a-f]{7,40}"
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "description": "The day of the run (UTC)."
+    },
+    "tools": {
+      "type": "object",
+      "required": [
+        "node",
+        "playwright",
+        "axe",
+        "lighthouse",
+        "chromium"
+      ],
+      "additionalProperties": false,
+      "description": "The exact version of every measuring tool.",
+      "properties": {
+        "node": {
+          "type": "string"
+        },
+        "playwright": {
+          "type": "string"
+        },
+        "axe": {
+          "type": "string"
+        },
+        "lighthouse": {
+          "type": "string"
+        },
+        "chromium": {
+          "type": "string"
+        }
+      }
+    },
+    "corpus": {
+      "type": "object",
+      "required": [
+        "pages",
+        "english",
+        "persian"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "pages": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "english": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "persian": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "lighthouse": {
+      "type": "object",
+      "required": [
+        "formFactor",
+        "rttMs",
+        "throughputKbps",
+        "cpuSlowdownMultiplier",
+        "runs",
+        "pages"
+      ],
+      "additionalProperties": false,
+      "description": "The fixed throttling every Lighthouse run used.",
+      "properties": {
+        "formFactor": {
+          "type": "string"
+        },
+        "rttMs": {
+          "type": "number",
+          "minimum": 0
+        },
+        "throughputKbps": {
+          "type": "number",
+          "minimum": 0
+        },
+        "cpuSlowdownMultiplier": {
+          "type": "number",
+          "minimum": 0
+        },
+        "runs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "sites": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "label",
+          "theme",
+          "versions",
+          "axe",
+          "size",
+          "lighthouse",
+          "noJs",
+          "rtl"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "theme": {
+            "type": "string",
+            "description": "The theme the row measured, as built with no tuning."
+          },
+          "versions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "package",
+                "version"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "package": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string"
+                }
+              }
+            },
+            "minItems": 1
+          },
+          "axe": {
+            "type": "object",
+            "required": [
+              "pages",
+              "rules",
+              "nodes",
+              "raw"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "pages": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "rules": {
+                "type": "object",
+                "required": [
+                  "minor",
+                  "moderate",
+                  "serious",
+                  "critical"
+                ],
+                "additionalProperties": false,
+                "description": "Violated rules summed over every page, by impact.",
+                "properties": {
+                  "minor": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "moderate": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "serious": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "critical": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              },
+              "nodes": {
+                "type": "object",
+                "required": [
+                  "minor",
+                  "moderate",
+                  "serious",
+                  "critical"
+                ],
+                "additionalProperties": false,
+                "description": "Violating elements summed over every page, by impact.",
+                "properties": {
+                  "minor": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "moderate": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "serious": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "critical": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              },
+              "raw": {
+                "type": "string",
+                "description": "Path of the raw axe output, relative to the report."
+              }
+            }
+          },
+          "size": {
+            "type": "object",
+            "required": [
+              "pages",
+              "mean",
+              "raw"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "pages": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "url",
+                    "js",
+                    "css",
+                    "font"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "url": {
+                      "type": "string"
+                    },
+                    "js": {
+                      "type": "object",
+                      "required": [
+                        "raw",
+                        "gzip"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "raw": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "gzip": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      }
+                    },
+                    "css": {
+                      "type": "object",
+                      "required": [
+                        "raw",
+                        "gzip"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "raw": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "gzip": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      }
+                    },
+                    "font": {
+                      "type": "object",
+                      "required": [
+                        "raw",
+                        "gzip"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "raw": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "gzip": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      }
+                    }
+                  }
+                },
+                "minItems": 1
+              },
+              "mean": {
+                "type": "object",
+                "required": [
+                  "js",
+                  "css",
+                  "font"
+                ],
+                "additionalProperties": false,
+                "description": "The mean per page, rounded to whole bytes.",
+                "properties": {
+                  "js": {
+                    "type": "object",
+                    "required": [
+                      "raw",
+                      "gzip"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "raw": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "gzip": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  },
+                  "css": {
+                    "type": "object",
+                    "required": [
+                      "raw",
+                      "gzip"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "raw": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "gzip": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  },
+                  "font": {
+                    "type": "object",
+                    "required": [
+                      "raw",
+                      "gzip"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "raw": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "gzip": {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    }
+                  }
+                }
+              },
+              "raw": {
+                "type": "string"
+              }
+            }
+          },
+          "lighthouse": {
+            "type": "object",
+            "required": [
+              "pages",
+              "raw"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "pages": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "url",
+                    "runs",
+                    "performance",
+                    "accessibility",
+                    "fcp",
+                    "lcp",
+                    "tbt",
+                    "cls",
+                    "speedIndex"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "url": {
+                      "type": "string"
+                    },
+                    "runs": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "performance": {
+                      "type": "object",
+                      "required": [
+                        "min",
+                        "median",
+                        "max"
+                      ],
+                      "additionalProperties": false,
+                      "description": "The lowest, middle and highest of the runs.",
+                      "properties": {
+                        "min": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "median": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "max": {
+                          "type": "number",
+                          "minimum": 0
+                        }
+                      }
+                    },
+                    "accessibility": {
+                      "type": "object",
+                      "required": [
+                        "min",
+                        "median",
+                        "max"
+                      ],
+                      "additionalProperties": false,
+                      "description": "The lowest, middle and highest of the runs.",
+                      "properties": {
+                        "min": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "median": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "max": {
+                          "type": "number",
+                          "minimum": 0
+                        }
+                      }
+                    },
+                    "fcp": {
+                      "type": "object",
+                      "required": [
+                        "min",
+                        "median",
+                        "max"
+                      ],
+                      "additionalProperties": false,
+                      "description": "The lowest, middle and highest of the runs.",
+                      "properties": {
+                        "min": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "median": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "max": {
+                          "type": "number",
+                          "minimum": 0
+                        }
+                      }
+                    },
+                    "lcp": {
+                      "type": "object",
+                      "required": [
+                        "min",
+                        "median",
+                        "max"
+                      ],
+                      "additionalProperties": false,
+                      "description": "The lowest, middle and highest of the runs.",
+                      "properties": {
+                        "min": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "median": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "max": {
+                          "type": "number",
+                          "minimum": 0
+                        }
+                      }
+                    },
+                    "tbt": {
+                      "type": "object",
+                      "required": [
+                        "min",
+                        "median",
+                        "max"
+                      ],
+                      "additionalProperties": false,
+                      "description": "The lowest, middle and highest of the runs.",
+                      "properties": {
+                        "min": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "median": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "max": {
+                          "type": "number",
+                          "minimum": 0
+                        }
+                      }
+                    },
+                    "cls": {
+                      "type": "object",
+                      "required": [
+                        "min",
+                        "median",
+                        "max"
+                      ],
+                      "additionalProperties": false,
+                      "description": "The lowest, middle and highest of the runs.",
+                      "properties": {
+                        "min": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "median": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "max": {
+                          "type": "number",
+                          "minimum": 0
+                        }
+                      }
+                    },
+                    "speedIndex": {
+                      "type": "object",
+                      "required": [
+                        "min",
+                        "median",
+                        "max"
+                      ],
+                      "additionalProperties": false,
+                      "description": "The lowest, middle and highest of the runs.",
+                      "properties": {
+                        "min": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "median": {
+                          "type": "number",
+                          "minimum": 0
+                        },
+                        "max": {
+                          "type": "number",
+                          "minimum": 0
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "raw": {
+                "type": "string"
+              }
+            }
+          },
+          "noJs": {
+            "type": "object",
+            "required": [
+              "rows",
+              "raw"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "rows": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "label",
+                    "ok",
+                    "checked",
+                    "seen"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string",
+                      "description": "What was checked, in a sentence."
+                    },
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "checked": {
+                      "type": "string",
+                      "description": "What the check looked at."
+                    },
+                    "seen": {
+                      "type": "string",
+                      "description": "What the check saw."
+                    }
+                  }
+                },
+                "minItems": 1
+              },
+              "raw": {
+                "type": "string"
+              }
+            }
+          },
+          "rtl": {
+            "type": "object",
+            "required": [
+              "rows",
+              "raw"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "rows": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "label",
+                    "ok",
+                    "checked",
+                    "seen"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string",
+                      "description": "What was checked, in a sentence."
+                    },
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "checked": {
+                      "type": "string",
+                      "description": "What the check looked at."
+                    },
+                    "seen": {
+                      "type": "string",
+                      "description": "What the check saw."
+                    }
+                  }
+                },
+                "minItems": 1
+              },
+              "raw": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "minItems": 1
+    }
+  }
+}

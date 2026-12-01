@@ -1,0 +1,90 @@
+name: public-scorecard
+
+# Rebuilds the public scorecard (site/scorecard/) on a schedule: every tool's default theme builds the shared
+# corpus, the runner measures each build, and a pull request proposes the new report. Nothing is published
+# without review. The job that runs the competitors' packages has read-only access and no secrets; the job that
+# writes the pull request never installs or runs them. (The OpenSSF Scorecard workflow is scorecard.yml.)
+on:
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: public-scorecard
+  cancel-in-progress: false
+
+jobs:
+  measure:
+    name: measure
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: lateen
+          persist-credentials: false
+      - uses: ./lateen/.github/actions/setup
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+        working-directory: lateen
+      - name: Install the runner's dependencies
+        run: npm ci
+        working-directory: lateen/scorecard
+      - name: Build every site from its own lockfile
+        run: node scorecard/build.ts
+        working-directory: lateen
+      - name: Measure
+        run: node scorecard/run.ts --report "$RUNNER_TEMP/scorecard-report"
+        working-directory: lateen
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: scorecard-report
+          path: ${{ runner.temp }}/scorecard-report
+          if-no-files-found: error
+          retention-days: 30
+
+  propose:
+    name: propose
+    needs: measure
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: lateen
+          persist-credentials: true
+      - uses: ./lateen/.github/actions/setup
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: scorecard-report
+          path: ${{ runner.temp }}/scorecard-report
+      - name: Publish into the site data
+        # Only the Lateen row is published until scorecard/approval.json records the owner's review.
+        run: node scorecard/publish.ts "$RUNNER_TEMP/scorecard-report"
+        working-directory: lateen
+      - name: Open a pull request
+        working-directory: lateen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain site)" ]; then
+            echo "The scorecard did not change; nothing to propose." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          branch="scorecard/${GITHUB_RUN_ID}"
+          git checkout -b "$branch"
+          git add site/_data/scorecard site/scorecard
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit --quiet -m "docs(scorecard): publish the scheduled scorecard run"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "docs(scorecard): publish the scheduled scorecard run" \
+            --body "A scheduled run of \`node scorecard/run.ts\`. The raw reports are in the diff; the method is at /scorecard/method/."

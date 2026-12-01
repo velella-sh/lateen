@@ -1,0 +1,20 @@
+{
+  "js": [
+    {
+      "site": "Lateen",
+      "value": 38610
+    }
+  ],
+  "css": [
+    {
+      "site": "Lateen",
+      "value": 38547
+    }
+  ],
+  "performance": [
+    {
+      "site": "Lateen",
+      "value": 97
+    }
+  ]
+}
