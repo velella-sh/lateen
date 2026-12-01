@@ -4,7 +4,8 @@ description: A docs theme for people and agents, built on Mizzen.
 lang: en
 url: https://velella.sh
 social:
-  # No default template: only a page that names one gets a card. The font is the shipped Source Sans 3, set bold.
+  # Every page gets the theme's default card, the home page its `home` card, and the visual-gates pages their own
+  # `redesign` card, drawn in the shipped Source Sans 3, set bold. The theme brings its own fonts for the default cards.
   fonts: [fonts/social/source-sans-3-bold.ttf]
 base: /lateen
 network:
