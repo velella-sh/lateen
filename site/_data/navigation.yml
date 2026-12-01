@@ -132,6 +132,8 @@ main:
         url: /refinement/
       - title: Presets
         url: /presets/
+      - title: Theme gallery
+        url: /themes/
       - title: Theme Studio
         url: /theme-studio/
       - title: Add a component
