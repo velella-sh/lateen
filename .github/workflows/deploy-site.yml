@@ -51,6 +51,10 @@ jobs:
       - name: Require both reports
         run: test -s site/_data/accessibility-report.json && test -s site/_data/performance-report.json
         working-directory: lateen
+      - name: Require the scorecard data
+        # The scorecard page reads the committed run published by scorecard/publish.ts; the build fails on a missing report.
+        run: test -s site/_data/scorecard/latest.json && test -s site/scorecard/badge.json
+        working-directory: lateen
       - name: Shoot the redesign gallery
         # The same default-look fixture is shot with the last release and with this commit, and the pairs become
         # the pages of /redesign/. The shots are generated here and never committed. A failure only drops the gallery.

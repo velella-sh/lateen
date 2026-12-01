@@ -1,0 +1,578 @@
+{
+  "tool": "lateen/scorecard",
+  "version": 1,
+  "id": "0.2.6-94024b6",
+  "commit": "94024b68deb6c03c5411f1b8d006420618ff6987",
+  "date": "2026-12-01",
+  "tools": {
+    "node": "24.22.3",
+    "playwright": "1.65.1",
+    "axe": "4.14.1",
+    "lighthouse": "13.6.0",
+    "chromium": "159.0.8154.6"
+  },
+  "corpus": {
+    "pages": 20,
+    "english": 15,
+    "persian": 5
+  },
+  "lighthouse": {
+    "formFactor": "mobile",
+    "rttMs": 150,
+    "throughputKbps": 1638.4,
+    "cpuSlowdownMultiplier": 4,
+    "runs": 3,
+    "pages": [
+      "01-index",
+      "12-reference-index",
+      "01-index"
+    ]
+  },
+  "sites": [
+    {
+      "name": "lateen",
+      "label": "Lateen",
+      "theme": "the default `lateen` preset, with no overrides",
+      "versions": [
+        {
+          "package": "@velella/lateen",
+          "version": "0.2.6"
+        },
+        {
+          "package": "@velella/mizzen",
+          "version": "0.2.8"
+        }
+      ],
+      "axe": {
+        "pages": 20,
+        "rules": {
+          "minor": 0,
+          "moderate": 0,
+          "serious": 0,
+          "critical": 0
+        },
+        "nodes": {
+          "minor": 0,
+          "moderate": 0,
+          "serious": 0,
+          "critical": 0
+        },
+        "raw": "raw/lateen/axe.json"
+      },
+      "size": {
+        "pages": [
+          {
+            "url": "/en/01-index/",
+            "js": {
+              "raw": 103132,
+              "gzip": 38610
+            },
+            "css": {
+              "raw": 219466,
+              "gzip": 38547
+            },
+            "font": {
+              "raw": 63532,
+              "gzip": 63629
+            }
+          },
+          {
+            "url": "/en/02-getting-started/",
+            "js": {
+              "raw": 103132,
+              "gzip": 38610
+            },
+            "css": {
+              "raw": 219466,
+              "gzip": 38547
+            },
+            "font": {
+              "raw": 63532,
+              "gzip": 63629
+            }
+          },
+          {
+            "url": "/en/03-installing-sensors/",
+            "js": {
+              "raw": 103132,
+              "gzip": 38610
+            },
+            "css": {
+              "raw": 219466,
+              "gzip": 38547
+            },
+            "font": {
+              "raw": 63532,
+              "gzip": 63629
+            }
+          },
+          {
+            "url": "/en/04-calibration/",
+            "js": {
+              "raw": 103132,
+              "gzip": 38610
+            },
+            "css": {
+              "raw": 219466,
+              "gzip": 38547
+            },
+            "font": {
+              "raw": 63532,
+              "gzip": 63629
+            }
+          },
+          {
+            "url": "/en/05-reading-data/",
+            "js": {
+              "raw": 103132,
+              "gzip": 38610
+            },
+            "css": {
+              "raw": 219466,
+              "gzip": 38547
+            },
+            "font": {
+              "raw": 85440,
+              "gzip": 85565
+            }
+          },
+          {
+            "url": "/en/06-data-formats/",
+            "js": {
+              "raw": 103132,
+              "gzip": 38610
+            },
+            "css": {
+              "raw": 219466,
+              "gzip": 38547
+            },
+            "font": {
+              "raw": 63532,
+              "gzip": 63629
+            }
+          },
+          {
+            "url": "/en/07-units/",
+            "js": {
+              "raw": 103132,
+              "gzip": 38610
+            },
+            "css": {
+              "raw": 219466,
+              "gzip": 38547
+            },
+            "font": {
+              "raw": 63532,
+              "gzip": 63629
+            }
+          },
+          {
+            "url": "/en/08-storage/",
+            "js": {
+              "raw": 103132,
+              "gzip": 38610
+            },
+            "css": {
+              "raw": 219466,
+              "gzip": 38547
+            },
+            "font": {
+              "raw": 85440,
+              "gzip": 85565
+            }
+          },
+          {
+            "url": "/en/09-alerts/",
+            "js": {
+              "raw": 103132,
+              "gzip": 38610
+            },
+            "css": {
+              "raw": 219466,
+              "gzip": 38547
+            },
+            "font": {
+              "raw": 63532,
+              "gzip": 63629
+            }
+          },
+          {
+            "url": "/en/10-networking/",
+            "js": {
+              "raw": 103132,
+              "gzip": 38610
+            },
+            "css": {
+              "raw": 219466,
+              "gzip": 38547
+            },
+            "font": {
+              "raw": 85440,
+              "gzip": 85565
+            }
+          },
+          {
+            "url": "/en/11-troubleshooting/",
+            "js": {
+              "raw": 103132,
+              "gzip": 38610
+            },
+            "css": {
+              "raw": 219466,
+              "gzip": 38547
+            },
+            "font": {
+              "raw": 63532,
+              "gzip": 63629
+            }
+          },
+          {
+            "url": "/en/12-reference-index/",
+            "js": {
+              "raw": 103132,
+              "gzip": 38610
+            },
+            "css": {
+              "raw": 219466,
+              "gzip": 38547
+            },
+            "font": {
+              "raw": 63532,
+              "gzip": 63629
+            }
+          },
+          {
+            "url": "/en/13-long-notes/",
+            "js": {
+              "raw": 103132,
+              "gzip": 38610
+            },
+            "css": {
+              "raw": 219466,
+              "gzip": 38547
+            },
+            "font": {
+              "raw": 63532,
+              "gzip": 63629
+            }
+          },
+          {
+            "url": "/en/14-maintenance/",
+            "js": {
+              "raw": 103132,
+              "gzip": 38610
+            },
+            "css": {
+              "raw": 219466,
+              "gzip": 38547
+            },
+            "font": {
+              "raw": 63532,
+              "gzip": 63629
+            }
+          },
+          {
+            "url": "/en/15-questions/",
+            "js": {
+              "raw": 103132,
+              "gzip": 38610
+            },
+            "css": {
+              "raw": 219466,
+              "gzip": 38547
+            },
+            "font": {
+              "raw": 63532,
+              "gzip": 63629
+            }
+          },
+          {
+            "url": "/fa/01-index/",
+            "js": {
+              "raw": 103132,
+              "gzip": 38610
+            },
+            "css": {
+              "raw": 219466,
+              "gzip": 38547
+            },
+            "font": {
+              "raw": 128140,
+              "gzip": 128303
+            }
+          },
+          {
+            "url": "/fa/02-install/",
+            "js": {
+              "raw": 103132,
+              "gzip": 38610
+            },
+            "css": {
+              "raw": 219466,
+              "gzip": 38547
+            },
+            "font": {
+              "raw": 150048,
+              "gzip": 150239
+            }
+          },
+          {
+            "url": "/fa/03-data/",
+            "js": {
+              "raw": 103132,
+              "gzip": 38610
+            },
+            "css": {
+              "raw": 219466,
+              "gzip": 38547
+            },
+            "font": {
+              "raw": 150048,
+              "gzip": 150239
+            }
+          },
+          {
+            "url": "/fa/04-troubleshooting/",
+            "js": {
+              "raw": 103132,
+              "gzip": 38610
+            },
+            "css": {
+              "raw": 219466,
+              "gzip": 38547
+            },
+            "font": {
+              "raw": 128140,
+              "gzip": 128303
+            }
+          },
+          {
+            "url": "/fa/05-glossary/",
+            "js": {
+              "raw": 103132,
+              "gzip": 38610
+            },
+            "css": {
+              "raw": 219466,
+              "gzip": 38547
+            },
+            "font": {
+              "raw": 128140,
+              "gzip": 128303
+            }
+          }
+        ],
+        "mean": {
+          "js": {
+            "raw": 103132,
+            "gzip": 38610
+          },
+          "css": {
+            "raw": 219466,
+            "gzip": 38547
+          },
+          "font": {
+            "raw": 85161,
+            "gzip": 85282
+          }
+        },
+        "raw": "raw/lateen/size.json"
+      },
+      "lighthouse": {
+        "pages": [
+          {
+            "url": "/en/01-index/",
+            "runs": 3,
+            "performance": {
+              "min": 98,
+              "median": 98,
+              "max": 98
+            },
+            "accessibility": {
+              "min": 100,
+              "median": 100,
+              "max": 100
+            },
+            "fcp": {
+              "min": 1954,
+              "median": 1955,
+              "max": 1955
+            },
+            "lcp": {
+              "min": 1954,
+              "median": 1955,
+              "max": 1955
+            },
+            "tbt": {
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "cls": {
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "speedIndex": {
+              "min": 1954,
+              "median": 1955,
+              "max": 1955
+            }
+          },
+          {
+            "url": "/en/12-reference-index/",
+            "runs": 3,
+            "performance": {
+              "min": 96,
+              "median": 96,
+              "max": 96
+            },
+            "accessibility": {
+              "min": 100,
+              "median": 100,
+              "max": 100
+            },
+            "fcp": {
+              "min": 2253,
+              "median": 2254,
+              "max": 2254
+            },
+            "lcp": {
+              "min": 2253,
+              "median": 2254,
+              "max": 2254
+            },
+            "tbt": {
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "cls": {
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "speedIndex": {
+              "min": 2253,
+              "median": 2254,
+              "max": 2254
+            }
+          },
+          {
+            "url": "/fa/01-index/",
+            "runs": 3,
+            "performance": {
+              "min": 98,
+              "median": 98,
+              "max": 98
+            },
+            "accessibility": {
+              "min": 100,
+              "median": 100,
+              "max": 100
+            },
+            "fcp": {
+              "min": 1954,
+              "median": 1956,
+              "max": 1958
+            },
+            "lcp": {
+              "min": 1954,
+              "median": 1956,
+              "max": 1958
+            },
+            "tbt": {
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "cls": {
+              "min": 0,
+              "median": 0,
+              "max": 0
+            },
+            "speedIndex": {
+              "min": 1954,
+              "median": 1956,
+              "max": 1958
+            }
+          }
+        ],
+        "raw": "raw/lateen/lighthouse.json"
+      },
+      "noJs": {
+        "rows": [
+          {
+            "id": "content",
+            "label": "The page text is in the HTML",
+            "ok": true,
+            "checked": "At least 400 characters of text and a heading in the main area with scripts off",
+            "seen": "2227 characters, 7 visible headings"
+          },
+          {
+            "id": "navigation",
+            "label": "Navigation links work",
+            "ok": true,
+            "checked": "At least three links to other pages inside a nav or sidebar with scripts off",
+            "seen": "46 links"
+          },
+          {
+            "id": "search",
+            "label": "Search is usable",
+            "ok": false,
+            "checked": "A visible search form or search input that needs no script",
+            "seen": "4 of 4 pages failed: no search control is visible"
+          },
+          {
+            "id": "skip-link",
+            "label": "A skip link is present",
+            "ok": true,
+            "checked": "A link to the main content for keyboard readers",
+            "seen": "present"
+          }
+        ],
+        "raw": "raw/lateen/no-js.json"
+      },
+      "rtl": {
+        "rows": [
+          {
+            "id": "direction",
+            "label": "Text runs right to left",
+            "ok": true,
+            "checked": "The computed direction of a paragraph on a Persian page",
+            "seen": "rtl; dir=rtl set on html"
+          },
+          {
+            "id": "language",
+            "label": "The page declares its language",
+            "ok": true,
+            "checked": "The lang attribute on the root element",
+            "seen": "lang=\"fa\""
+          },
+          {
+            "id": "sidebar-side",
+            "label": "The sidebar is on the right",
+            "ok": true,
+            "checked": "The horizontal centre of the first navigation with three links or more",
+            "seen": "centre at 1116 of 1280 pixels"
+          },
+          {
+            "id": "no-overflow",
+            "label": "Nothing scrolls sideways",
+            "ok": true,
+            "checked": "The page is not wider than the window",
+            "seen": "0 pixels of overflow"
+          },
+          {
+            "id": "code-ltr",
+            "label": "Code stays left to right",
+            "ok": true,
+            "checked": "The computed direction of the first code block",
+            "seen": "ltr"
+          }
+        ],
+        "raw": "raw/lateen/rtl.json"
+      }
+    }
+  ]
+}

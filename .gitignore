@@ -16,3 +16,6 @@ site/_templates/social/redesign.svg
 test/family-review/out/
 site/redesign/family.md
 site/_data/family-review.json
+scorecard/work/
+scorecard/out/
+scorecard/node_modules/

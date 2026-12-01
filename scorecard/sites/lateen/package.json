@@ -1,0 +1,6 @@
+{
+  "name": "scorecard-lateen",
+  "private": true,
+  "type": "module",
+  "description": "The Lateen row of the scorecard. The theme is installed from the tarball of this commit and Mizzen at the exact version the checkout pins; see adapter.ts."
+}

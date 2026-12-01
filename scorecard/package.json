@@ -1,0 +1,9 @@
+{
+  "name": "scorecard-runner",
+  "private": true,
+  "type": "module",
+  "description": "Tools only the scorecard runner needs. Not part of the published theme; the competitor sites have their own folders under sites/.",
+  "dependencies": {
+    "lighthouse": "13.6.0"
+  }
+}

@@ -289,4 +289,20 @@ export const CASES: readonly AcceptanceCase[] = [
       assert.equal(await table.isVisible(), true, "The trend table prints from a closed disclosure");
     },
   },
+  {
+    name: "scorecard-reproduce",
+    path: "/scorecard/",
+    javaScript: false,
+    expect: [
+      { selector: "section.scorecard-report table.scorecard-report-table" },
+      { selector: ".scorecard-report-table a[href*='/scorecard/reports/1.2.3-abcdef0/raw/lateen/axe.json']" },
+      { selector: ".scorecard-report [data-measure='js']", text: "JavaScript" },
+      { selector: "pre code", text: "node scorecard/run.ts" },
+    ],
+    async verify(page) {
+      const table = page.getByRole("table", { name: /Every number links to its raw report/ });
+      assert.equal(await table.isVisible(), true, "the results table is a visible table without script");
+      assert.equal(await page.getByRole("heading", { name: "Where Lateen is behind" }).isVisible(), true);
+    },
+  },
 ];

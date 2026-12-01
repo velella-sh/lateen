@@ -61,6 +61,10 @@ const dir = "dist";
 
 ::budget-report{from=report-example/performance targets="js=8000,css=7000"}
 
+## scorecard-report
+
+::scorecard-report{from=scorecard-example}
+
 ## family-sites
 
 ::family-sites{from=family-review}

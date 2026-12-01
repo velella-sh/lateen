@@ -4,6 +4,7 @@ import { test } from "node:test";
 import { OPTIONS as A11Y_OPTIONS } from "../components/a11y-report/index.ts";
 import { OPTIONS as BUDGET_OPTIONS } from "../components/budget-report/index.ts";
 import { OPTIONS as FAMILY_OPTIONS } from "../components/family-sites/index.ts";
+import { OPTIONS as SCORECARD_OPTIONS } from "../components/scorecard-report/index.ts";
 import { OPTIONS as WCAG_OPTIONS } from "../components/wcag-checklist/index.ts";
 
 const page = readFileSync(new URL("../site/components/reports.md", import.meta.url), "utf8");
@@ -28,6 +29,7 @@ test("every option a report component exports is documented in its own section",
     ["a11y-report", A11Y_OPTIONS],
     ["budget-report", BUDGET_OPTIONS],
     ["family-sites", FAMILY_OPTIONS],
+    ["scorecard-report", SCORECARD_OPTIONS],
     ["wcag-checklist", WCAG_OPTIONS],
   ] as const) {
     const body = section(name);
@@ -40,6 +42,7 @@ test("every attribute the page writes on a report example is one the component r
     ["a11y-report", A11Y_OPTIONS],
     ["budget-report", BUDGET_OPTIONS],
     ["family-sites", FAMILY_OPTIONS],
+    ["scorecard-report", SCORECARD_OPTIONS],
     ["wcag-checklist", WCAG_OPTIONS],
   ] as const) {
     for (const attribute of directiveAttributes(name)) {

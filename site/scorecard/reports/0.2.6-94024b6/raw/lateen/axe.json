@@ -1,0 +1,82 @@
+[
+  {
+    "url": "/en/01-index/",
+    "violations": []
+  },
+  {
+    "url": "/en/02-getting-started/",
+    "violations": []
+  },
+  {
+    "url": "/en/03-installing-sensors/",
+    "violations": []
+  },
+  {
+    "url": "/en/04-calibration/",
+    "violations": []
+  },
+  {
+    "url": "/en/05-reading-data/",
+    "violations": []
+  },
+  {
+    "url": "/en/06-data-formats/",
+    "violations": []
+  },
+  {
+    "url": "/en/07-units/",
+    "violations": []
+  },
+  {
+    "url": "/en/08-storage/",
+    "violations": []
+  },
+  {
+    "url": "/en/09-alerts/",
+    "violations": []
+  },
+  {
+    "url": "/en/10-networking/",
+    "violations": []
+  },
+  {
+    "url": "/en/11-troubleshooting/",
+    "violations": []
+  },
+  {
+    "url": "/en/12-reference-index/",
+    "violations": []
+  },
+  {
+    "url": "/en/13-long-notes/",
+    "violations": []
+  },
+  {
+    "url": "/en/14-maintenance/",
+    "violations": []
+  },
+  {
+    "url": "/en/15-questions/",
+    "violations": []
+  },
+  {
+    "url": "/fa/01-index/",
+    "violations": []
+  },
+  {
+    "url": "/fa/02-install/",
+    "violations": []
+  },
+  {
+    "url": "/fa/03-data/",
+    "violations": []
+  },
+  {
+    "url": "/fa/04-troubleshooting/",
+    "violations": []
+  },
+  {
+    "url": "/fa/05-glossary/",
+    "violations": []
+  }
+]

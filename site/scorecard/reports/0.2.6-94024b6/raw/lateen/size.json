@@ -1,0 +1,302 @@
+[
+  {
+    "url": "/en/01-index/",
+    "js": {
+      "raw": 103132,
+      "gzip": 38610
+    },
+    "css": {
+      "raw": 219466,
+      "gzip": 38547
+    },
+    "font": {
+      "raw": 63532,
+      "gzip": 63629
+    }
+  },
+  {
+    "url": "/en/02-getting-started/",
+    "js": {
+      "raw": 103132,
+      "gzip": 38610
+    },
+    "css": {
+      "raw": 219466,
+      "gzip": 38547
+    },
+    "font": {
+      "raw": 63532,
+      "gzip": 63629
+    }
+  },
+  {
+    "url": "/en/03-installing-sensors/",
+    "js": {
+      "raw": 103132,
+      "gzip": 38610
+    },
+    "css": {
+      "raw": 219466,
+      "gzip": 38547
+    },
+    "font": {
+      "raw": 63532,
+      "gzip": 63629
+    }
+  },
+  {
+    "url": "/en/04-calibration/",
+    "js": {
+      "raw": 103132,
+      "gzip": 38610
+    },
+    "css": {
+      "raw": 219466,
+      "gzip": 38547
+    },
+    "font": {
+      "raw": 63532,
+      "gzip": 63629
+    }
+  },
+  {
+    "url": "/en/05-reading-data/",
+    "js": {
+      "raw": 103132,
+      "gzip": 38610
+    },
+    "css": {
+      "raw": 219466,
+      "gzip": 38547
+    },
+    "font": {
+      "raw": 85440,
+      "gzip": 85565
+    }
+  },
+  {
+    "url": "/en/06-data-formats/",
+    "js": {
+      "raw": 103132,
+      "gzip": 38610
+    },
+    "css": {
+      "raw": 219466,
+      "gzip": 38547
+    },
+    "font": {
+      "raw": 63532,
+      "gzip": 63629
+    }
+  },
+  {
+    "url": "/en/07-units/",
+    "js": {
+      "raw": 103132,
+      "gzip": 38610
+    },
+    "css": {
+      "raw": 219466,
+      "gzip": 38547
+    },
+    "font": {
+      "raw": 63532,
+      "gzip": 63629
+    }
+  },
+  {
+    "url": "/en/08-storage/",
+    "js": {
+      "raw": 103132,
+      "gzip": 38610
+    },
+    "css": {
+      "raw": 219466,
+      "gzip": 38547
+    },
+    "font": {
+      "raw": 85440,
+      "gzip": 85565
+    }
+  },
+  {
+    "url": "/en/09-alerts/",
+    "js": {
+      "raw": 103132,
+      "gzip": 38610
+    },
+    "css": {
+      "raw": 219466,
+      "gzip": 38547
+    },
+    "font": {
+      "raw": 63532,
+      "gzip": 63629
+    }
+  },
+  {
+    "url": "/en/10-networking/",
+    "js": {
+      "raw": 103132,
+      "gzip": 38610
+    },
+    "css": {
+      "raw": 219466,
+      "gzip": 38547
+    },
+    "font": {
+      "raw": 85440,
+      "gzip": 85565
+    }
+  },
+  {
+    "url": "/en/11-troubleshooting/",
+    "js": {
+      "raw": 103132,
+      "gzip": 38610
+    },
+    "css": {
+      "raw": 219466,
+      "gzip": 38547
+    },
+    "font": {
+      "raw": 63532,
+      "gzip": 63629
+    }
+  },
+  {
+    "url": "/en/12-reference-index/",
+    "js": {
+      "raw": 103132,
+      "gzip": 38610
+    },
+    "css": {
+      "raw": 219466,
+      "gzip": 38547
+    },
+    "font": {
+      "raw": 63532,
+      "gzip": 63629
+    }
+  },
+  {
+    "url": "/en/13-long-notes/",
+    "js": {
+      "raw": 103132,
+      "gzip": 38610
+    },
+    "css": {
+      "raw": 219466,
+      "gzip": 38547
+    },
+    "font": {
+      "raw": 63532,
+      "gzip": 63629
+    }
+  },
+  {
+    "url": "/en/14-maintenance/",
+    "js": {
+      "raw": 103132,
+      "gzip": 38610
+    },
+    "css": {
+      "raw": 219466,
+      "gzip": 38547
+    },
+    "font": {
+      "raw": 63532,
+      "gzip": 63629
+    }
+  },
+  {
+    "url": "/en/15-questions/",
+    "js": {
+      "raw": 103132,
+      "gzip": 38610
+    },
+    "css": {
+      "raw": 219466,
+      "gzip": 38547
+    },
+    "font": {
+      "raw": 63532,
+      "gzip": 63629
+    }
+  },
+  {
+    "url": "/fa/01-index/",
+    "js": {
+      "raw": 103132,
+      "gzip": 38610
+    },
+    "css": {
+      "raw": 219466,
+      "gzip": 38547
+    },
+    "font": {
+      "raw": 128140,
+      "gzip": 128303
+    }
+  },
+  {
+    "url": "/fa/02-install/",
+    "js": {
+      "raw": 103132,
+      "gzip": 38610
+    },
+    "css": {
+      "raw": 219466,
+      "gzip": 38547
+    },
+    "font": {
+      "raw": 150048,
+      "gzip": 150239
+    }
+  },
+  {
+    "url": "/fa/03-data/",
+    "js": {
+      "raw": 103132,
+      "gzip": 38610
+    },
+    "css": {
+      "raw": 219466,
+      "gzip": 38547
+    },
+    "font": {
+      "raw": 150048,
+      "gzip": 150239
+    }
+  },
+  {
+    "url": "/fa/04-troubleshooting/",
+    "js": {
+      "raw": 103132,
+      "gzip": 38610
+    },
+    "css": {
+      "raw": 219466,
+      "gzip": 38547
+    },
+    "font": {
+      "raw": 128140,
+      "gzip": 128303
+    }
+  },
+  {
+    "url": "/fa/05-glossary/",
+    "js": {
+      "raw": 103132,
+      "gzip": 38610
+    },
+    "css": {
+      "raw": 219466,
+      "gzip": 38547
+    },
+    "font": {
+      "raw": 128140,
+      "gzip": 128303
+    }
+  }
+]
