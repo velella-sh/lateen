@@ -207,3 +207,19 @@ test("formatting the same date twice is deterministic", () => {
     assert.deepEqual(calendarDate(DAY, lang), first, lang);
   }
 });
+
+test("calendarMonth follows a configured calendar and refuses a month Jalali cannot place", () => {
+  assert.equal(calendarMonth("2026", "fa", "jalali"), undefined);
+  assert.equal(calendarMonth("2026-11", "fa", "jalali"), undefined);
+  const jalali = calendarMonth(DAY, "fa", "jalali");
+  assert.equal(jalali?.key, "8/1405");
+  assert.match(jalali?.text ?? "", /۱۴۰۵/);
+  const gregorian = calendarMonth("2026-11", "en", "gregorian");
+  assert.equal(gregorian?.key, "11/2026");
+});
+
+test("year zero is not a date, and calendarParts and calendarYear follow a configured calendar", () => {
+  assert.equal(calendarDate("0000-01-01", "en"), undefined);
+  assert.deepEqual(calendarParts(DAY, "fa", "jalali"), { year: 1405, month: 8, day: 18 });
+  assert.equal(calendarYear(DAY, "fa", "jalali"), "۱۴۰۵");
+});

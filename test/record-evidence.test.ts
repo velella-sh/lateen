@@ -218,3 +218,15 @@ test("claims from a private evidence field are omitted", () => {
   } } } };
   assert.deepEqual(claimsOf(site, "components", "button", "name"), []);
 });
+
+test("claimsOf returns nothing for a field the collection does not publish", () => {
+  const site = siteWith({ evidence: { name: [{ id: "n1", title: "Notes", url: "/notes/" }] } });
+  const hidden = {
+    ...site,
+    config: {
+      ...site.config,
+      collections: { components: { ...site.config.collections.components, public: ["pages"] } },
+    },
+  } as unknown as Site;
+  assert.deepEqual(claimsOf(hidden, "components", "button", "name"), []);
+});
