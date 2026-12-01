@@ -13,9 +13,7 @@ on:
     types: [labeled]
 
 permissions:
-  contents: write
-  pull-requests: write
-  actions: write
+  contents: read
 
 concurrency:
   group: record-baselines-${{ github.head_ref || github.ref }}
@@ -31,6 +29,11 @@ jobs:
       github.event.pull_request.head.repo.full_name == github.repository))
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    # Write access is scoped to this job; the workflow default is read-only.
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
