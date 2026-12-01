@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/velella-sh/lateen/v0.2.7/.github/assets/mark-night.svg">
-    <img src="https://raw.githubusercontent.com/velella-sh/lateen/v0.2.7/.github/assets/mark-day.svg" width="96" height="96" alt="Lateen">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/velella-sh/lateen/main/.github/assets/mark-night.svg">
+    <img src="https://raw.githubusercontent.com/velella-sh/lateen/main/.github/assets/mark-day.svg" width="96" height="96" alt="Lateen">
   </picture>
 </p>
 
@@ -21,8 +21,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/velella-sh/lateen/v0.2.7/.github/assets/readme/hero-dark.jpg">
-    <img src="https://raw.githubusercontent.com/velella-sh/lateen/v0.2.7/.github/assets/readme/hero-light.jpg" alt="A Lateen documentation page with the sidebar, the article and the page outline.">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/velella-sh/lateen/main/.github/assets/readme/hero-dark.jpg">
+    <img src="https://raw.githubusercontent.com/velella-sh/lateen/main/.github/assets/readme/hero-light.jpg" alt="A Lateen documentation page with the sidebar, the article and the page outline.">
   </picture>
 </p>
 
@@ -42,27 +42,27 @@
 Every image has a light and a dark version and follows your color scheme. Select the still below to play a short clip that opens the Page tools menu and then switches the page to right to left.
 
 <p align="center">
-  <a href="https://raw.githubusercontent.com/velella-sh/lateen/v0.2.7/.github/assets/readme/motion.gif"><img src="https://raw.githubusercontent.com/velella-sh/lateen/v0.2.7/.github/assets/readme/motion-still.jpg" alt="A Lateen page. Select to play a short clip that opens the Page tools menu and then switches the page to right to left." width="640"></a>
+  <a href="https://raw.githubusercontent.com/velella-sh/lateen/main/.github/assets/readme/motion.gif"><img src="https://raw.githubusercontent.com/velella-sh/lateen/main/.github/assets/readme/motion-still.jpg" alt="A Lateen page. Select to play a short clip that opens the Page tools menu and then switches the page to right to left." width="640"></a>
 </p>
 
 <table>
   <tr>
     <td>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/velella-sh/lateen/v0.2.7/.github/assets/readme/rtl-dark.jpg">
-    <img src="https://raw.githubusercontent.com/velella-sh/lateen/v0.2.7/.github/assets/readme/rtl-light.jpg" alt="The same page in Persian, mirrored for right-to-left reading." width="400">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/velella-sh/lateen/main/.github/assets/readme/rtl-dark.jpg">
+    <img src="https://raw.githubusercontent.com/velella-sh/lateen/main/.github/assets/readme/rtl-light.jpg" alt="The same page in Persian, mirrored for right-to-left reading." width="400">
   </picture>
     </td>
     <td>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/velella-sh/lateen/v0.2.7/.github/assets/readme/agent-menu-dark.jpg">
-    <img src="https://raw.githubusercontent.com/velella-sh/lateen/v0.2.7/.github/assets/readme/agent-menu-light.jpg" alt="The Page tools menu open, with copy as Markdown and open-in-an-agent actions." width="400">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/velella-sh/lateen/main/.github/assets/readme/agent-menu-dark.jpg">
+    <img src="https://raw.githubusercontent.com/velella-sh/lateen/main/.github/assets/readme/agent-menu-light.jpg" alt="The Page tools menu open, with copy as Markdown and open-in-an-agent actions." width="400">
   </picture>
     </td>
     <td>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/velella-sh/lateen/v0.2.7/.github/assets/readme/api-dark.jpg">
-    <img src="https://raw.githubusercontent.com/velella-sh/lateen/v0.2.7/.github/assets/readme/api-light.jpg" alt="An API reference page with the request, parameters and response." width="400">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/velella-sh/lateen/main/.github/assets/readme/api-dark.jpg">
+    <img src="https://raw.githubusercontent.com/velella-sh/lateen/main/.github/assets/readme/api-light.jpg" alt="An API reference page with the request, parameters and response." width="400">
   </picture>
     </td>
   </tr>

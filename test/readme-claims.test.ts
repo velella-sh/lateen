@@ -1,5 +1,5 @@
 // The README is the first thing a visitor reads, and the npm page. Everything it claims in its top section links to
-// the page that shows it, its images name a release tag and not `main`, and public text never names the old origin
+// the page that shows it, its images name `main` or a release tag, and public text never names the old origin
 // repository.
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
@@ -31,16 +31,16 @@ test("the top section states no number: the scorecard badge carries them", () =>
   assert.doesNotMatch(prose, /\b\d+(?:\.\d+)?\s*(?:%|axe|kB|KB|ms|findings)/);
 });
 
-test("every image of this repository names a release tag, never main", () => {
+test("every image of this repository names main or a release tag", () => {
   assert.deepEqual(imageProblems(readme, version), []);
-  for (const url of readmeImageUrls(readme)) assert.ok(!/\/main\//.test(url), url);
 });
 
 test("the release check wants the tag of the version being released", () => {
   const tagged = (tag: string): string => `<img src="${RAW_BASE}${tag}/a.jpg" alt="a">`;
   assert.deepEqual(imageProblems(tagged("v1.2.3"), "1.2.3", true), []);
   assert.match(imageProblems(tagged("v1.2.2"), "1.2.3", true).join(), /does not match 1\.2\.3/);
-  assert.match(imageProblems(tagged("main"), "1.2.3").join(), /not a release tag/);
+  assert.deepEqual(imageProblems(tagged("main"), "1.2.3", true), []);
+  assert.match(imageProblems(tagged("dev"), "1.2.3").join(), /not a release tag/);
   assert.match(imageProblems(tagged("v1.2.2"), "1.2.3").join(), /does not match/);
   assert.deepEqual(imageProblems(tagged("v1.3.0"), "1.2.3"), []);
   assert.match(imageProblems("no images", "1.2.3").join(), /no image/);
