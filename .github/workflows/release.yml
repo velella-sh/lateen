@@ -277,6 +277,18 @@ jobs:
         env:
           VERSION: ${{ needs.acceptance.outputs.version }}
         run: npm run test:acceptance -- --theme "@velella/lateen@$VERSION" --report ../published/report.json
+      # Installs the published version into a clean folder and checks the registry signatures and
+      # provenance attestations of it and everything it pulled in.
+      - name: Verify registry signatures and provenance
+        env:
+          VERSION: ${{ needs.acceptance.outputs.version }}
+        run: |
+          set -euo pipefail
+          dir="$(mktemp -d)"
+          cd "$dir"
+          npm init -y >/dev/null
+          npm install --no-fund "@velella/lateen@$VERSION"
+          npm audit signatures
       - name: Prove the published tarball is the tested tarball
         id: verify
         working-directory: lateen
