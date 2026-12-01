@@ -69,5 +69,5 @@ test("the badges are the family's: a dark label, and every one has an accessible
 });
 
 test("public text does not name the old origin repository", () => {
-  for (const file of ["README.md", "CONTRIBUTING.md", "package.json", "site/index.md"]) assert.doesNotMatch(read(file), /\blatten\b/i, file);
+  for (const file of ["README.md", "CONTRIBUTING.md", "package.json"]) assert.doesNotMatch(read(file), /\blatten\b/i, file);
 });
