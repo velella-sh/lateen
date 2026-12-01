@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { SOCIAL_COLOR_ROLES, SOCIAL_FONT_TOKENS } from "../src/social.ts";
+import { withoutComments } from "./helpers/svg-comments.ts";
 
 const FOLDER = new URL("../social/", import.meta.url);
 const TEMPLATES = readdirSync(FOLDER).filter((file) => file.endsWith(".svg")).sort();
@@ -15,7 +16,7 @@ test("the theme ships the default, doc, record and home cards", () => {
 
 for (const file of TEMPLATES) {
   const svg = readFileSync(new URL(file, FOLDER), "utf8");
-  const markup = svg.split(/<!--|-->/).filter((_, index) => index % 2 === 0).join("");
+  const markup = withoutComments(svg);
 
   test(`${file} is a 1200 by 630 card`, () => {
     assert.match(markup, /<svg[^>]* width="1200" height="630" viewBox="0 0 1200 630"/);

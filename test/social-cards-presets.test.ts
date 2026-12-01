@@ -9,6 +9,7 @@ import { presetNames } from "../src/brand.ts";
 import { contrast, parseHex } from "../src/color.ts";
 import { resolveSocial } from "../src/social.ts";
 import { build, root, tempDir } from "./integration-helpers.ts";
+import { withoutComments } from "./helpers/svg-comments.ts";
 
 const PRESETS = presetNames();
 
@@ -21,7 +22,7 @@ const ratio = (a: string | undefined, b: string | undefined): number => {
 
 /** The text colour and the surface it is drawn on, for each template, read from the template itself. */
 function pairs(template: string, tokens: Record<string, string | undefined>): Array<[string, number]> {
-  const svg = readFileSync(join(root, "social", `${template}.svg`), "utf8").split(/<!--|-->/).filter((_, index) => index % 2 === 0).join("");
+  const svg = withoutComments(readFileSync(join(root, "social", `${template}.svg`), "utf8"));
   const colour = (name: string): string | undefined => tokens[name.replace(/^token\(|\)$/g, "")];
   const rects = [...svg.matchAll(/<rect[^>]*fill="(token\(color-[a-z-]+\))"/g)].map((match) => match[1] ?? "");
   const surface = svg.includes("color-surface-raised") ? "token(color-surface-raised)" : (rects[0] ?? "");
