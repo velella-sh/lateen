@@ -538,6 +538,13 @@ a.home-btn-primary,
   white-space: nowrap;
 }
 
+.scorecard-report-commit,
+.scorecard-report-commit code {
+  unicode-bidi: isolate;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
 .scorecard-report-fail {
   font-weight: 600;
 }

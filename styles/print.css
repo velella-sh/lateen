@@ -313,6 +313,21 @@
     min-inline-size: 0;
   }
 
+  /* Nine columns must fit the sheet: numbers and links wrap instead of holding the screen's no-wrap width. */
+  .scorecard-report-table {
+    table-layout: fixed;
+    font-size: 80%;
+  }
+
+  .scorecard-report-table th,
+  .scorecard-report-table td,
+  .scorecard-report-table td a,
+  .scorecard-report-table td code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    min-inline-size: 0;
+  }
+
   .a11y-report-table tr,
   .budget-report-table tr,
   .scorecard-report-table tr,

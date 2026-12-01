@@ -29,7 +29,7 @@ before(async () => {
     writeFileSync(join(dir, file), html);
   }
   server = await serve(dir);
-  browser = await chromium.launch();
+  browser = (await chromium.launch().catch(() => undefined)) as Browser;
 });
 
 after(async () => {
@@ -38,25 +38,31 @@ after(async () => {
   rmSync(dir, { recursive: true, force: true });
 });
 
+const skip = (): boolean => browser === undefined;
+
 const byId = (rows: readonly { id: string; ok: boolean }[]) => Object.fromEntries(rows.map((row) => [row.id, row.ok]));
 
-test("a page that works without JavaScript passes every no-JS row", async () => {
+test("a page that works without JavaScript passes every no-JS row", async (t) => {
+  if (skip()) return t.skip("Chromium is not installed (npx playwright install chromium)");
   const { rows } = await measureNoJs(browser, server.url, ["/good/"]);
   assert.deepEqual(byId(rows), { content: true, navigation: true, search: true, "skip-link": true });
 });
 
-test("a page that needs a script to show its text fails the no-JS rows, and the failure is published", async () => {
+test("a page that needs a script to show its text fails the no-JS rows, and the failure is published", async (t) => {
+  if (skip()) return t.skip("Chromium is not installed (npx playwright install chromium)");
   const { rows, raw } = await measureNoJs(browser, server.url, ["/bare/"]);
   assert.deepEqual(byId(rows), { content: false, navigation: false, search: false, "skip-link": false });
   assert.equal(raw[0]?.url, "/bare/");
 });
 
-test("a right-to-left page with the sidebar on the right passes every RTL row", async () => {
+test("a right-to-left page with the sidebar on the right passes every RTL row", async (t) => {
+  if (skip()) return t.skip("Chromium is not installed (npx playwright install chromium)");
   const { rows } = await measureRtl(browser, server.url, ["/fa-good/"]);
   assert.ok(rows.every((row) => row.ok), JSON.stringify(rows));
 });
 
-test("a left-to-right page with the sidebar on the left and sideways scrolling fails the RTL rows", async () => {
+test("a left-to-right page with the sidebar on the left and sideways scrolling fails the RTL rows", async (t) => {
+  if (skip()) return t.skip("Chromium is not installed (npx playwright install chromium)");
   const { rows } = await measureRtl(browser, server.url, ["/fa-bad/"]);
   assert.deepEqual(byId(rows), { direction: false, language: false, "sidebar-side": false, "no-overflow": false, "code-ltr": true });
 });
