@@ -65,7 +65,7 @@ test("the badges are the family's: a dark label, and every one has an accessible
   const badges = [...readme.matchAll(/<img alt="([^"]+)" src="(https:\/\/(?:img\.shields\.io|skills\.sh)[^"]+)"/g)];
   const names = badges.map((badge) => badge[1]);
   for (const name of ["CI", "npm", "npm provenance", "coverage", "Lateen scorecard", "OpenSSF Scorecard", "skills.sh"]) assert.ok(names.includes(name), name);
-  for (const [, name, src] of badges) if (src?.includes("shields.io")) assert.match(src, /labelColor=1F1F28/, `${name} uses the dark label`);
+  for (const [, name, src] of badges) if (src !== undefined && new URL(src).hostname === "img.shields.io") assert.match(src, /labelColor=1F1F28/, `${name} uses the dark label`);
 });
 
 test("public text does not name the old origin repository", () => {
