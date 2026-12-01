@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { familySites, findSiteFolder, galleryMarkdown, keyPages, reportMarkdown, shotFile, themeIssues, type SiteResult } from "../scripts/family-review.ts";
+import { familyData, familySites, findSiteFolder, presetOf, galleryMarkdown, keyPages, reportMarkdown, shotFile, themeIssues, type SiteResult } from "../scripts/family-review.ts";
 
 const lock = {
   projects: [
@@ -72,4 +72,30 @@ test("only layout findings become theme issues; policy findings stay in the repo
   assert.equal(issues.length, 1);
   assert.equal(issues[0]?.title, "[family-review] Ebb: overflow");
   assert.match(issues[0]?.body ?? "", /Part of #1269/);
+});
+
+test("presetOf reads the preset a site names and falls back to default", () => {
+  assert.equal(presetOf("theme:\n  options:\n    preset: clay\n"), "clay");
+  assert.equal(presetOf("title: x\n"), "default");
+  assert.equal(presetOf(": : ["), "default");
+});
+
+test("familyData lists each fetched site with its preset, address and home shot", () => {
+  const [mizzen] = familySites(lock);
+  const shot = { page: "/", theme: "light", width: "desktop", file: "home-light-desktop.png" } as const;
+  const data = familyData([
+    { site: mizzen as never, preset: "lateen", shots: [shot], layout: [], unstyled: [], policy: [] },
+    { site: familySites(lock)[1] as never, preset: "clay", failure: "no build", shots: [], layout: [], unstyled: [], policy: [] },
+    { site: mizzen as never, failure: "no clone", shots: [], layout: [], unstyled: [], policy: [] },
+  ]);
+  assert.equal(data.tool, "lateen/family-review");
+  assert.deepEqual(data.sites[0], {
+    id: "mizzen",
+    title: "Mizzen",
+    preset: "lateen",
+    url: "https://velella.sh/mizzen/",
+    cover: "/redesign/family/img/mizzen/home-light-desktop.webp",
+  });
+  assert.equal(data.sites.length, 2);
+  assert.equal(data.sites[1]?.cover, undefined);
 });

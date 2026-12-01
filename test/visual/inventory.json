@@ -52,6 +52,7 @@
     { "name": "embed", "selector": ".embed" },
     { "name": "embed-code", "selector": ".embed-code" },
     { "name": "endpoint", "selector": ".endpoint", "variants": ["GET", "POST", "PUT", "PATCH", "DELETE"] },
+    { "name": "family-sites", "selector": "div.family-sites" },
     { "name": "feature-grid", "selector": "p" },
     { "name": "figure", "selector": "figure.figure" },
     { "name": "file-tree", "selector": "ul.file-tree" },

@@ -227,6 +227,7 @@
   "embedded_from": "From {site}.",
   "embedded_open_full": "Open the full page",
   "endpoint_in": "In",
+  "family_sites_preset": "Preset: {preset}",
   "field_days_ago_few": "{n} days ago",
   "field_days_ago_many": "{n} days ago",
   "field_days_ago_one": "{n} day ago",

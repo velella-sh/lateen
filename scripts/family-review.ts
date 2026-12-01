@@ -19,6 +19,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Page } from "playwright";
+import { parse } from "yaml";
 import { checkSitePolicy, findUnstyled, launchChromium, newVisualContext, startServer, capture, type PolicyFinding, type Theme } from "../visual/index.ts";
 import { checkPage, formatFinding, type PageFinding } from "./visual-checks.ts";
 import { convertToWebp } from "./visual-gallery.ts";
@@ -46,6 +47,9 @@ export const THEMES: readonly Theme[] = ["light", "dark"];
 /** The path of the gallery page, and of the folder that holds its images, in the Lateen site. */
 export const GALLERY_PAGE = "redesign/family.md";
 export const GALLERY_IMAGES = "redesign/family/img";
+
+/** The data file, in the Lateen site, that the family page reads. It is generated and never committed. */
+export const FAMILY_DATA = "_data/family-review.json";
 
 /** One project of the network file. */
 export interface NetworkProject {
@@ -128,6 +132,8 @@ export interface SiteResult {
   readonly failure?: string;
   /** The engine's errors when the build exited with errors but still wrote the site; the pages were shot anyway. */
   readonly buildErrors?: string;
+  /** The preset the site names in `theme.options.preset`; `default` when it names none. Absent when the site was not fetched. */
+  readonly preset?: string;
   readonly shots: readonly Shot[];
   readonly layout: readonly PageFinding[];
   readonly unstyled: readonly { readonly page: string; readonly entry: string; readonly rule: string; readonly selector: string }[];
@@ -138,6 +144,38 @@ export interface SiteResult {
 export function shotFile(page: string, theme: Theme, width: string): string {
   const slug = page.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").toLowerCase() || "home";
   return `${slug}-${theme}-${width}.png`;
+}
+
+/** The preset a site config names in `theme.options.preset`, or `default` when it names none. */
+export function presetOf(config: string): string {
+  try {
+    const theme = (parse(config) as { theme?: { options?: { preset?: unknown } } } | null)?.theme;
+    const preset = theme?.options?.preset;
+    return typeof preset === "string" && preset.trim() !== "" ? preset.trim() : "default";
+  } catch {
+    return "default";
+  }
+}
+
+/** The data file the family page reads: each site with its preset, its link and its home page shot. */
+export function familyData(results: readonly SiteResult[]): { tool: string; version: 1; sites: Record<string, string>[] } {
+  return {
+    tool: "lateen/family-review",
+    version: 1,
+    sites: results.flatMap((r) => {
+      if (r.preset === undefined) return [];
+      const shot = r.shots.find((s) => s.page === "/" && s.theme === "light" && s.width === "desktop");
+      return [
+        {
+          id: r.site.id,
+          title: r.site.title,
+          preset: r.preset,
+          url: `https://velella.sh${r.site.base}/`,
+          ...(shot === undefined ? {} : { cover: `/${GALLERY_IMAGES}/${r.site.id}/${shot.file.replace(/\.png$/, ".webp")}` }),
+        },
+      ];
+    }),
+  };
 }
 
 /** One theme issue, for one rule of one site. */
@@ -267,6 +305,8 @@ async function reviewSite(site: FamilySite, work: string, shots: string): Promis
   } catch (error) {
     return { site, failure: (error as Error).message.split("\n")[0] as string, shots: [], layout: [], unstyled: [], policy: [] };
   }
+  const configFile = ["mizzen.yml", "mizzen.yaml"].map((name) => join(folder, name)).find((file) => existsSync(file));
+  const preset = presetOf(configFile === undefined ? "" : readFileSync(configFile, "utf8"));
   const policy = site.own ? [] : checkSitePolicy(folder).findings;
   let out: string;
   let errors: string | undefined;
@@ -274,7 +314,7 @@ async function reviewSite(site: FamilySite, work: string, shots: string): Promis
     const env = site.own ? {} : prepareSite(repo, join(work, `${site.id}-prepare`), { sha: "0".repeat(40), token: run("gh", ["auth", "token"]).trim() }).env;
     ({ out, errors } = buildSite(folder, site.id, work, env));
   } catch (error) {
-    return { site, failure: (error as Error).message.split("\n")[0] as string, shots: [], layout: [], unstyled: [], policy };
+    return { site, preset, failure: (error as Error).message.split("\n")[0] as string, shots: [], layout: [], unstyled: [], policy };
   }
   const taken: Shot[] = [];
   const layout: PageFinding[] = [];
@@ -310,7 +350,7 @@ async function reviewSite(site: FamilySite, work: string, shots: string): Promis
     }
   });
   const failure = taken.length === 0 ? `no page of ${site.base} could be shot` : undefined;
-  return { site, ...(failure === undefined ? {} : { failure }), ...(errors === undefined ? {} : { buildErrors: errors }), shots: taken, layout, unstyled, policy };
+  return { site, preset, ...(failure === undefined ? {} : { failure }), ...(errors === undefined ? {} : { buildErrors: errors }), shots: taken, layout, unstyled, policy };
 }
 
 export interface ReviewOptions {
@@ -343,6 +383,8 @@ export async function reviewFamily(options: ReviewOptions): Promise<SiteResult[]
   });
   mkdirSync(join(resolve(options.site), "redesign"), { recursive: true });
   writeFileSync(join(resolve(options.site), GALLERY_PAGE), galleryMarkdown(results, commit, date));
+  mkdirSync(join(resolve(options.site), "_data"), { recursive: true });
+  writeFileSync(join(resolve(options.site), FAMILY_DATA), `${JSON.stringify(familyData(results), null, 2)}\n`);
   mkdirSync(resolve(options.out), { recursive: true });
   writeFileSync(join(resolve(options.out), "family-review.md"), reportMarkdown(results, commit, date));
   writeFileSync(join(resolve(options.out), "family-review.json"), `${JSON.stringify(results, null, 2)}\n`);
