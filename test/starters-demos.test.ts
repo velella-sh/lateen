@@ -17,7 +17,7 @@ test("the demo config sets the base and marks every page noindex", () => {
 test("every starter builds as a noindex demo under its own base", () => {
   const out = mkdtempSync(join(tmpdir(), "lateen-demos-"));
   try {
-    const names = ["changelog", "data", "docs", "mixed", "report"];
+    const names = ["api", "blog", "changelog", "data", "docs", "mixed", "report"];
     assert.deepEqual(buildDemos(out, "/lateen"), names);
     for (const name of names) {
       const html = readFileSync(join(out, "starters", name, "index.html"), "utf8");

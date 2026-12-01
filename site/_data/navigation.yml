@@ -8,6 +8,10 @@ main:
         url: /install/
       - title: Starters
         url: /starters/
+      - title: Coming from Material
+        url: /migrate/material/
+      - title: Coming from Nextra
+        url: /migrate/nextra/
       - title: Upgrade guide
         url: /upgrade/
       - title: Stability
@@ -43,10 +47,16 @@ main:
     children:
       - title: Component reference
         url: /components/
+      - title: Abbreviation
+        url: /components/abbr/
       - title: Add to calendar
         url: /components/add-to-calendar/
       - title: Badge
         url: /components/badge/
+      - title: Bleed
+        url: /components/bleed/
+      - title: Button
+        url: /components/button/
       - title: Callout
         url: /components/callout/
       - title: Cards
@@ -89,6 +99,8 @@ main:
         url: /components/guide/
       - title: Heading anchor
         url: /components/heading-anchor/
+      - title: Icon
+        url: /components/icon/
       - title: Kbd
         url: /components/kbd/
       - title: Network chrome

@@ -25,6 +25,10 @@ guide:
 
 ::a11y-report{from=report-example/accessibility}
 
+## abbr
+
+رابط :abbr[API]{title="رابط برنامه‌نویسی کاربردی"} پایدار است.
+
 ## backdrop
 
 ::backdrop
@@ -51,6 +55,12 @@ const dir = "dist";
 ```
 :::
 
+## bleed
+
+:::bleed{side=both}
+بلوکی پهن که از ستون متن بیرون می‌زند.
+:::
+
 ## budget-report
 
 ::budget-report{from=report-example/performance targets="js=8000,css=7000"}
@@ -62,6 +72,10 @@ const dir = "dist";
 ## family-sites
 
 ::family-sites{from=family-review}
+
+## button
+
+:button[شروع]{href="/gallery/" variant=primary} :button[بیشتر بخوانید]{href="/gallery/" variant=secondary}
 
 ## callout
 
@@ -251,6 +265,10 @@ Facet filters, sort links and a count for a gallery, as plain links that work wi
 ## install-tabs
 
 ::install-tabs{package="@velella/lateen"}
+
+## icon
+
+باز کنید :icon{name=arrow-right label="بعدی"} و :icon{name=search}.
 
 ## kbd
 

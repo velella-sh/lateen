@@ -376,4 +376,15 @@ export const CASES: readonly AcceptanceCase[] = [
       assert.equal(await page.getByRole("heading", { name: "Where Lateen is behind" }).isVisible(), true);
     },
   },
+  {
+    name: "migration-landing",
+    path: "/migration-landing/",
+    javaScript: false,
+    expect: [
+      { selector: ".abbr", count: 1 },
+      { selector: "span.icon[role=img][aria-label=Search]", count: 1 },
+      { selector: "a.button.button-primary", text: "Get started" },
+      { selector: ".bleed.bleed-both", count: 1 },
+    ],
+  },
 ];

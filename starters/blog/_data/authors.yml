@@ -1,0 +1,7 @@
+# One entry per author. A post names its author by this key. Replace these invented people.
+mira:
+  name: Mira Calder
+  bio: Writes about small boats and slow tides.
+jonas:
+  name: Jonas Reed
+  bio: Keeps the tide tables and the notes.

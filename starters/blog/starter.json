@@ -1,0 +1,8 @@
+{
+  "title": "Blog",
+  "description": "A blog for one writer: a home page, three posts, an archive, author pages and a feed, with no comment system and no external script.",
+  "languages": {
+    "default": "en",
+    "optional": [{ "code": "fa", "name": "فارسی", "prefix": "/fa" }]
+  }
+}

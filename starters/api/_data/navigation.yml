@@ -1,0 +1,7 @@
+main:
+  - title: Overview
+    url: /
+  - title: Reference
+    url: /reference/
+  - title: Search
+    url: /search/

@@ -1,6 +1,7 @@
 {
   "version": 1,
   "components": [
+    { "name": "abbr", "selector": ".abbr > button[popovertarget]" },
     { "name": "a11y-report", "selector": "section.a11y-report" },
     { "name": "add-to-calendar", "selector": ".list-subscribe", "page": "/data-time/" },
     { "name": "backdrop", "selector": ".backdrop", "variants": ["glow", "grid", "none"] },
@@ -9,6 +10,8 @@
     { "name": "before-after", "selector": ".before-after" },
     { "name": "brand-studio", "selector": "[data-studio-preview]" },
     { "name": "budget-report", "selector": "section.budget-report" },
+    { "name": "bleed", "selector": ".bleed" },
+    { "name": "button", "selector": "a.button", "variants": ["primary", "secondary"] },
     { "name": "callout", "selector": ".callout" },
     { "name": "abstract", "selector": "#imported-abstract + details.callout", "page": "/inventory/" },
     { "name": "attention", "selector": "#imported-attention + details.callout", "page": "/inventory/" },
@@ -65,6 +68,7 @@
     { "name": "heading-anchor", "selector": "h3" },
     { "name": "hero", "selector": "section.hero", "variants": ["start", "center", "split"] },
     { "name": "install-tabs", "selector": ".install-tabs" },
+    { "name": "icon", "selector": "span.icon" },
     { "name": "kbd", "selector": "kbd" },
     { "name": "key-value", "selector": "dl.key-value" },
     { "name": "line-chart", "selector": "figure.line-chart" },
