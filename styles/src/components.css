@@ -430,30 +430,20 @@
   .button-invalid,
   .abbr-missing {
     outline: 2px dashed var(--color-danger);
-    outline-offset: 2px;
   }
   .button {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: var(--space-2);
     min-block-size: 2.75rem;
-    padding-block: var(--space-2);
     padding-inline: var(--space-5);
     border: 1px solid var(--color-link);
     border-radius: var(--radius-lg);
-    font-weight: var(--type-weight-bold);
-    line-height: var(--type-leading-ui);
-    text-decoration: none;
+    font-weight: 600;
   }
   a.button.button-primary {
     border-color: var(--color-accent);
     background: var(--color-accent);
     color: var(--color-on-accent);
-  }
-  a.button.button-secondary {
-    background: transparent;
-    color: var(--color-link);
   }
   a.button.button {
     text-decoration: none;
@@ -461,48 +451,40 @@
   a.button.button:hover {
     text-decoration: underline;
   }
-  a.button:focus-visible {
-    outline: 2px solid var(--color-focus);
-    outline-offset: 2px;
-  }
-  .abbr-print {
-    display: none;
-  }
   .bleed {
     margin-block: var(--space-5);
-    min-inline-size: 0;
     max-inline-size: 100%;
     overflow-x: auto;
   }
   @media screen and (width > 74rem) {
     /* Reach into the gutters beside the article, never into the sidebar or table of contents tracks. */
     .bleed {
-      --bleed-reach: calc(var(--space-gutter-toc) - var(--space-4));
+      --r: calc(var(--space-4) - var(--space-gutter-toc));
       max-inline-size: none;
     }
     .bleed-both {
-      margin-inline: calc(-1 * var(--bleed-reach));
+      margin-inline: var(--r);
     }
     .bleed-start {
-      margin-inline-start: calc(-1 * var(--bleed-reach));
+      margin-inline-start: var(--r);
     }
     .bleed-end {
-      margin-inline-end: calc(-1 * var(--bleed-reach));
+      margin-inline-end: var(--r);
+    }
+  }
+  @media screen {
+    .abbr-print {
+      display: none;
     }
   }
   @media print {
-    .abbr-print {
-      display: inline;
-    }
-    a.button.button-primary,
-    a.button.button-secondary {
+    a.button.button-primary {
       border-color: currentColor;
       background: none;
       color: inherit;
     }
     .bleed {
       margin-inline: 0;
-      overflow: visible;
     }
   }
   .key-value {
