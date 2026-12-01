@@ -30,12 +30,15 @@
   },
   "exports": {
     ".": "./src/index.ts",
+    "./stability": "./src/stability.ts",
     "./visual": "./visual/index.ts",
     "./package.json": "./package.json"
   },
   "scripts": {
     "tokens": "node scripts/tokens.ts",
     "tokens:check": "node scripts/tokens.ts --check",
+    "api:report": "node scripts/api-report.ts --write",
+    "api:check": "node scripts/api-report.ts --check",
     "ui:css": "tailwindcss -i styles/src/ui.css -o styles/generated.css --minify",
     "ui:assets": "esbuild scripts/chart-entry.ts --bundle --minify --format=esm --outfile=components/performance-chart/chart.min.js",
     "ui:build": "npm run ui:css && npm run ui:assets",
@@ -75,7 +78,8 @@
     "lucide": "1.83.0",
     "mermaid": "^12.3.0",
     "preact-render-to-string": "^6.8.3",
-    "shiki": "^4.6.0"
+    "shiki": "^4.6.0",
+    "yaml": "^2.9.1"
   },
   "peerDependencies": {
     "playwright": "^1.65.1",
@@ -97,12 +101,12 @@
     "playwright": "1.65.1",
     "preact": "^11.2.0",
     "tailwindcss": "4.3.5",
-    "typescript": "^7.0.2",
-    "yaml": "^2.9.1"
+    "typescript": "^7.0.2"
   },
   "files": [
     "src",
     "visual",
+    "api",
     "schema",
     "scripts/visual-compare.ts",
     "scripts/visual-review.ts",
@@ -111,6 +115,7 @@
     "components",
     "styles",
     "tokens",
+    "spec",
     "docs/spec",
     "fonts",
     "i18n",

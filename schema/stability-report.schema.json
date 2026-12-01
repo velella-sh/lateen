@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://velella.sh/lateen/schema/stability-report.schema.json",
+  "title": "Lateen stability report",
+  "description": "What `checkSite()` from `@velella/lateen/stability` returns for a site: every use of an experimental, deprecated or internal item of the public theme API, and of an option or override name the API report does not list. The version is `reportVersion`; a change that breaks a reader raises it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["reportVersion", "tool", "lateen", "summary", "findings", "rules"],
+  "properties": {
+    "reportVersion": { "const": 1 },
+    "tool": { "const": "@velella/lateen/stability" },
+    "lateen": { "description": "The version of the installed package whose API report was used.", "type": "string", "minLength": 1 },
+    "summary": {
+      "description": "Findings per kind: TA-011 experimental, TA-022 deprecated, TA-012 internal, TA-032 unknown.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["experimental", "deprecated", "internal", "unknown"],
+      "properties": {
+        "experimental": { "type": "integer", "minimum": 0 },
+        "deprecated": { "type": "integer", "minimum": 0 },
+        "internal": { "type": "integer", "minimum": 0 },
+        "unknown": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["rule", "item", "kind", "message", "file"],
+        "properties": {
+          "rule": { "description": "The specification rule the finding reports.", "enum": ["TA-011", "TA-012", "TA-022", "TA-032"] },
+          "item": { "description": "The item id, `<kind>:<name>`.", "type": "string", "pattern": "^[a-z-]+:.+$" },
+          "kind": { "enum": ["option", "component", "prop", "layout", "chrome", "css-property", "export"] },
+          "level": { "enum": ["stable", "experimental", "internal"] },
+          "message": { "type": "string", "minLength": 1 },
+          "file": { "description": "The checked file, relative to the site folder, with `/` separators.", "type": "string", "minLength": 1 },
+          "path": { "description": "The key path in `mizzen.yml`, for a use that has no line.", "type": "string" },
+          "line": { "type": "integer", "minimum": 1 },
+          "replacement": { "description": "The item to use instead, for a deprecated item.", "type": "string" },
+          "removedIn": { "description": "The release that removes a deprecated item.", "type": "string" }
+        }
+      }
+    },
+    "rules": {
+      "description": "Every rule of the specification, with what enforces it.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "enforcedBy"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^TA-[0-9]{3}$" },
+          "title": { "type": "string", "minLength": 1 },
+          "enforcedBy": { "enum": ["report", "ci", "build", "checker"] }
+        }
+      }
+    }
+  }
+}

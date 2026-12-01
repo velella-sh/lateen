@@ -192,6 +192,79 @@ jobs:
           path: lateen/test/accessibility/screen-reader.json
           retention-days: 7
 
+  # TA-010: compares the API report of the pull request with the base branch's. A stable item that is
+  # removed, or that loses its stable level, fails unless the base report already carried a deprecation
+  # record for it and a changelog fragment of the pull request names it. Additions never fail. The
+  # report itself is kept current by `npm test` (test/api-report.test.ts), which prints the command
+  # that refreshes it. The script reads only JSON and Markdown, so this job installs nothing.
+  api-compat:
+    name: api-compat
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the pull request
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: head
+          persist-credentials: false
+      - name: Check out the base branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.base_ref }}
+          path: base
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: head/.node-version
+      - name: Compare the API reports
+        run: node head/scripts/api-compare.ts --base base/api/lateen.api.json --head head/api/lateen.api.json --fragments head/changelog.d
+
+  # The Mizzen range package.json declares, tested at both ends: the lowest version it allows and the
+  # highest one npm resolves for it. Both ends come from the declared range, so widening the range
+  # without a run on the new end is not possible. Each end must pass the type check and the public
+  # acceptance gate, which installs the packed theme and that exact Mizzen into an empty project.
+  engine-range:
+    name: engine-range (${{ matrix.end }})
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        end: [lowest, highest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: lateen
+          persist-credentials: false
+      - uses: ./lateen/.github/actions/setup
+      - name: Install the Mizzen at this end of the range
+        env:
+          END: ${{ matrix.end }}
+        run: |
+          set -euo pipefail
+          range="$(node -p 'require("./package.json").dependencies["@velella/mizzen"]')"
+          if [ "$END" = "lowest" ]; then version="$(node -p 'require("./package.json").dependencies["@velella/mizzen"].replace(/^[^0-9]+/, "")')"; else version="$range"; fi
+          npm install --no-save --no-audit --no-fund "@velella/mizzen@$version"
+          echo "Mizzen $(node -p 'require("@velella/mizzen/package.json").version') for the $END end of $range" | tee -a "$GITHUB_STEP_SUMMARY"
+        working-directory: lateen
+      - name: Type check
+        run: npm run typecheck
+        working-directory: lateen
+      - name: Cache the Playwright browser
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('lateen/package-lock.json') }}
+      - name: Install Chromium
+        run: npx playwright install chromium
+        working-directory: lateen
+      - name: Acceptance gate
+        run: npm run test:acceptance
+        working-directory: lateen
+
   # Builds the docs site, the data/API/search/versions fixture, and the blog fixture, then visits
   # representative production routes in Chromium. Fails on console errors, uncaught page errors,
   # failed or 4xx/5xx same-origin requests, and external requests outside the script's allowlist.
