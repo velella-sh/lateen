@@ -1,0 +1,22 @@
+# Every card the theme draws, in both directions and in the three scripts the card fonts cover. Built by the
+# `test/social-cards-*.test.ts` files; the presets test builds it once for each preset. Every name and sentence is invented.
+title: Fieldnotes
+description: Fieldnotes is an invented notebook for small field teams.
+lang: en
+url: https://example.com
+base: ""
+languages:
+  - code: en
+    name: English
+    prefix: ""
+  - code: fa
+    name: فارسی
+    prefix: /fa
+  - code: ar
+    name: العربية
+    prefix: /ar
+  - code: he
+    name: עברית
+    prefix: /he
+# No template named: a page gets the theme's default card unless it names `doc`, `record` or `home`.
+social: {}

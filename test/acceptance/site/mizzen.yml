@@ -6,6 +6,7 @@ lang: en
 url: https://example.com
 base: ""
 search: false
+social: {}
 blog:
   posts: posts
 apiReference:
