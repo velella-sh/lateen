@@ -156,6 +156,8 @@ test("a response of 400 or more fails, except the document that is meant to be 4
 test("only transient responses from the deployed Pagefind folder earn a retry", () => {
   const metadata = `${BASE}pagefind/pagefind.en_hash.pf_meta`;
   for (const status of [502, 503, 504]) assert.equal(isTemporaryPagefindResponse(metadata, status, BASE), true);
+  assert.equal(isTemporaryPagefindResponse(`${BASE}assets/theme/islands/chrome/source-mode/state.js`, 503, BASE), true);
+  assert.equal(isTemporaryPagefindResponse(`${BASE}assets/theme/x.js`, 404, BASE), false);
   assert.equal(isTemporaryPagefindResponse(metadata, 404, BASE), false);
   assert.equal(isTemporaryPagefindResponse(`${BASE}search/`, 503, BASE), false);
   assert.equal(isTemporaryPagefindResponse("https://cdn.example/pagefind/index.js", 503, BASE), false);

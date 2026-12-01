@@ -171,8 +171,10 @@ export function responseFailure(
   return `HTTP ${status} ${url}`;
 }
 
+/** A 502, 503 or 504 from the Pages edge for a static folder (Pagefind index or theme assets) that a fresh visit may get past. */
 export function isTemporaryPagefindResponse(url: string, status: number, base: string): boolean {
-  return [502, 503, 504].includes(status) && url.startsWith(deployedRoute("/pagefind/", base));
+  return [502, 503, 504].includes(status)
+    && ["/pagefind/", "/assets/"].some((folder) => url.startsWith(deployedRoute(folder, base)));
 }
 
 export interface DeployedResult {
