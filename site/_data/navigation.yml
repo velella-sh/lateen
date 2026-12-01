@@ -16,6 +16,8 @@ main:
         url: /layouts/
       - title: Page outline
         url: /toc/
+      - title: Share cards
+        url: /social-cards/
       - title: Family sites
         url: /family/
       - title: Redesign gallery
@@ -158,3 +160,7 @@ main:
         url: /visual-gates/
       - title: Reports
         url: /reports/
+  - title: Print
+    children:
+      - title: Print the guide
+        url: /print/

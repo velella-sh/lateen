@@ -2,6 +2,7 @@
 title: "{name}"
 description: "{summary}"
 layout: record
+social: record
 noindex: true
 lang: fa
 dir: rtl

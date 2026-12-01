@@ -1,0 +1,5 @@
+title: Sample handbook
+description: A small site with one three-level section and a book that prints it, shared by the book tests.
+lang: en
+theme:
+  options: {}

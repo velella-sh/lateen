@@ -21,8 +21,9 @@ mkdir "$work/tar" "$work/project"
 
 cd "$work/project"
 npm init -y >/dev/null
-npm install --silent --no-audit --no-fund "$work"/tar/velella-lateen-*.tgz preact "@velella/mizzen@$mizzen"
+npm install --silent --no-audit --no-fund "$work"/tar/velella-lateen-*.tgz preact "@types/node" "@velella/mizzen@$mizzen"
 
+# The entry now exports the card hook, which reads files, so the consumer has Node's types as any Node project does.
 # An empty consumer type checks the package's exported paths by package name, with no import that
 # reaches back into the checkout. `./visual` is loaded at runtime below because its Playwright types
 # belong to an optional peer this consumer deliberately leaves out.
@@ -39,7 +40,8 @@ cat > tsconfig.json <<'JSON'
     "strict": true,
     "noEmit": true,
     "allowImportingTsExtensions": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "types": ["node"]
   },
   "include": ["consumer.ts"]
 }

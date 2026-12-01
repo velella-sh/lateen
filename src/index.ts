@@ -10,3 +10,5 @@ export const theme = {
   /** The theme contract range Lateen needs; Mizzen reports `theme.contract-unsupported` outside it. */
   contract: { major: 1, minMinor: 1 },
 } as const;
+
+export { social } from "./social.ts";

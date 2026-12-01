@@ -2,6 +2,7 @@
 title: Lateen, a documentation theme for Mizzen
 description: Build a documentation site with Lateen, the documentation theme for Mizzen.
 layout: home
+social: home
 home:
   style: showpiece
 hero:

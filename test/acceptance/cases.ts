@@ -289,6 +289,53 @@ export const CASES: readonly AcceptanceCase[] = [
     },
   },
   {
+    name: "print-book",
+    path: "/book-handbook/",
+    javaScript: false,
+    expect: [
+      { selector: ".book-cover h1", text: "Handbook" },
+      { selector: ".book-contents-chapter", count: 2 },
+      { selector: "section.book-chapter", count: 2 },
+    ],
+    async verify(page) {
+      const origin = new URL(page.url()).origin;
+      for (const [path, dir, chapters] of [["/book-handbook/", "ltr", 2], ["/book-daftar/", "rtl", 2]] as const) {
+        await page.goto(`${origin}${path}`);
+        await page.emulateMedia({ media: "print" });
+        assert.equal(await page.evaluate(() => document.documentElement.dir), dir, `${path} direction`);
+        const model = await page.evaluate(() => {
+          const ids = [...document.querySelectorAll("[id]")].map((el) => el.id);
+          const links = [...document.querySelectorAll("a[href^='#']")].map((a) => decodeURIComponent(a.getAttribute("href")!.slice(1)));
+          const leaving = [...document.querySelectorAll("section.book-chapter a[href^='/']")].map((a) => a.getAttribute("href"));
+          const edge = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
+          const main = edge(".book");
+          return {
+            unique: new Set(ids).size === ids.length,
+            dangling: links.filter((id) => !ids.includes(id)),
+            leaving,
+            chapters: document.querySelectorAll("section.book-chapter").length,
+            coverStart: document.documentElement.dir === "rtl" ? main.right - edge(".book-cover-title").right : edge(".book-cover-title").left - main.left,
+            contentsStart: document.documentElement.dir === "rtl" ? main.right - edge(".book-contents-title").right : edge(".book-contents-title").left - main.left,
+          };
+        });
+        assert.equal(model.chapters, chapters, `${path} chapters`);
+        assert.equal(model.unique, true, `${path} ids are unique`);
+        assert.deepEqual(model.dangling, [], `${path} links stay inside the book`);
+        assert.deepEqual(model.leaving, [], `${path} has no link to a page of the book`);
+        assert.ok(model.coverStart < 4 && model.contentsStart < 4, `${path} cover and contents start at the ${dir === "rtl" ? "right" : "left"} edge`);
+        const pdf = await page.pdf({ preferCSSPageSize: true });
+        assert.match(pdf.subarray(0, 5).toString(), /^%PDF-/, `${path} prints to a PDF`);
+        assert.ok((pdf.toString("latin1").match(/\/Type\s*\/Page(?![s\w])/g)?.length ?? 0) >= 4, `${path} has a cover, contents and chapters`);
+      }
+      await page.goto(`${origin}/handbook/install/`);
+      const link = page.locator("a.page-tools-print");
+      assert.equal(await link.count(), 1, "the page tools offer Print this section");
+      assert.equal(await link.getAttribute("href"), "/book-handbook/");
+      await page.goto(`${origin}/math/`);
+      assert.equal(await page.locator("a.page-tools-print").count(), 0, "a page outside any book has no entry");
+    },
+  },
+  {
     name: "theme-gallery-public",
     path: "/theme-gallery/",
     javaScript: false,
@@ -312,6 +359,30 @@ export const CASES: readonly AcceptanceCase[] = [
       await page.keyboard.press("Enter");
       await page.emulateMedia({ media: "print" });
       assert.equal(await table.isVisible(), true, "The trend table prints from a closed disclosure");
+    },
+  },
+  {
+    name: "social-card-default",
+    path: "/social-card/",
+    javaScript: false,
+    expect: [
+      { selector: "meta[property='og:image'][content$='/assets/social/social-card.png']", visible: false },
+      { selector: "meta[property='og:image:width'][content='1200']", visible: false },
+      { selector: "meta[property='og:image:height'][content='630']", visible: false },
+      { selector: "meta[name='twitter:card'][content='summary_large_image']", visible: false },
+    ],
+    async verify(page) {
+      // The card is a real 1200 by 630 PNG that the installed theme's template and fonts drew.
+      const image = await page.request.get(new URL("/assets/social/social-card.png", page.url()).href);
+      assert.equal(image.ok(), true, "the share card is served");
+      const bytes = await image.body();
+      assert.equal(bytes.subarray(1, 4).toString("latin1"), "PNG");
+      assert.equal(bytes.readUInt32BE(16), 1200, "the card is 1200 pixels wide");
+      assert.equal(bytes.readUInt32BE(20), 630, "the card is 630 pixels tall");
+      assert.ok(bytes.length > 8000, "the card has a title, a description and a footer drawn on it");
+      // A page that names no template gets the theme's default card, not no card.
+      const home = await page.request.get(new URL("/assets/social/index.png", page.url()).href);
+      assert.equal(home.ok(), true, "a page that names no template still has a card");
     },
   },
   {

@@ -1,0 +1,17 @@
+main:
+  - title: Handbook
+    children:
+      - title: Overview
+        url: /guide/
+      - title: Install
+        url: /guide/install/
+      - title: Configure
+        url: /guide/configure/
+      - title: Command line
+        url: /guide/reference/cli/
+      - title: Site
+        url: https://example.com/
+  - title: Other
+    children:
+      - title: Elsewhere
+        url: /other/
