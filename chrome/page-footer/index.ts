@@ -1,9 +1,10 @@
 import { h, type ComponentChildren } from "preact";
 import type { Chrome, Page, Site } from "@velella/mizzen/contracts";
-import { ArrowUp, Flag, SquarePen } from "lucide";
+import { ArrowUp, Flag, Printer, SquarePen } from "lucide";
 import { t } from "../../i18n/index.ts";
 import { icon } from "../../src/icon.ts";
 import { canEditPage, editPrompt } from "../../src/agent.ts";
+import { bookPageFor } from "../../src/book.ts";
 import copyMarkdown from "../copy-markdown/index.ts";
 import editPage from "../edit-page/index.ts";
 import pageAgentMenu from "../page-agent-menu/index.ts";
@@ -58,6 +59,19 @@ const pageFooter: Chrome = (props) => {
 };
 
 /**
+ * "Print this section": a plain link to the book page that prints the section the page belongs to.
+ * It needs no script, and it is left out when the site has no book page for the page's section.
+ */
+function printSectionLink(site: Site, page: Page): ComponentChildren {
+  const book = bookPageFor(site, page);
+  if (book === undefined) return null;
+  return h("a", { class: "page-tools-print", href: book.url },
+    icon({ node: Printer, class: "row-icon" }),
+    t(page.lang, "book_print_section"),
+  );
+}
+
+/**
  * The doc layout's Page tools: the page's Markdown, the agent actions, and anything the layout adds
  * (Source mode), as plain rows in one menu beside the breadcrumb, so the article end stays quiet.
  */
@@ -73,7 +87,7 @@ export function docPageTools(props: Parameters<Chrome>[0], ...extra: ComponentCh
           icon({ node: Flag, class: "row-icon" }),
           t(page.lang, page.record === undefined ? "report_issue" : "report_data"),
         );
-  return [...(menu === null ? [copyMarkdown(props) as ComponentChildren, action] : [menu]), ...extra, reportLink];
+  return [...(menu === null ? [copyMarkdown(props) as ComponentChildren, action] : [menu]), ...extra, printSectionLink(site, page), reportLink];
 }
 
 /** The doc layout's article end: one quiet row with the edit link and Back to top. */

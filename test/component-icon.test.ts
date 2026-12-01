@@ -52,5 +52,5 @@ test("a missing or malformed name never reaches the set", () => {
 
 test("the name and label are escaped", () => {
   const html = render({ name: "check", label: '"><script>x</script>' });
-  assert.doesNotMatch(html, /<script>/);
+  assert.doesNotMatch(html, /<script>/i);
 });

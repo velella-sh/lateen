@@ -264,6 +264,53 @@ export const CASES: readonly AcceptanceCase[] = [
     },
   },
   {
+    name: "print-book",
+    path: "/book-handbook/",
+    javaScript: false,
+    expect: [
+      { selector: ".book-cover h1", text: "Handbook" },
+      { selector: ".book-contents-chapter", count: 2 },
+      { selector: "section.book-chapter", count: 2 },
+    ],
+    async verify(page) {
+      const origin = new URL(page.url()).origin;
+      for (const [path, dir, chapters] of [["/book-handbook/", "ltr", 2], ["/book-daftar/", "rtl", 2]] as const) {
+        await page.goto(`${origin}${path}`);
+        await page.emulateMedia({ media: "print" });
+        assert.equal(await page.evaluate(() => document.documentElement.dir), dir, `${path} direction`);
+        const model = await page.evaluate(() => {
+          const ids = [...document.querySelectorAll("[id]")].map((el) => el.id);
+          const links = [...document.querySelectorAll("a[href^='#']")].map((a) => decodeURIComponent(a.getAttribute("href")!.slice(1)));
+          const leaving = [...document.querySelectorAll("section.book-chapter a[href^='/']")].map((a) => a.getAttribute("href"));
+          const edge = (selector: string) => document.querySelector(selector)!.getBoundingClientRect();
+          const main = edge(".book");
+          return {
+            unique: new Set(ids).size === ids.length,
+            dangling: links.filter((id) => !ids.includes(id)),
+            leaving,
+            chapters: document.querySelectorAll("section.book-chapter").length,
+            coverStart: document.documentElement.dir === "rtl" ? main.right - edge(".book-cover-title").right : edge(".book-cover-title").left - main.left,
+            contentsStart: document.documentElement.dir === "rtl" ? main.right - edge(".book-contents-title").right : edge(".book-contents-title").left - main.left,
+          };
+        });
+        assert.equal(model.chapters, chapters, `${path} chapters`);
+        assert.equal(model.unique, true, `${path} ids are unique`);
+        assert.deepEqual(model.dangling, [], `${path} links stay inside the book`);
+        assert.deepEqual(model.leaving, [], `${path} has no link to a page of the book`);
+        assert.ok(model.coverStart < 4 && model.contentsStart < 4, `${path} cover and contents start at the ${dir === "rtl" ? "right" : "left"} edge`);
+        const pdf = await page.pdf({ preferCSSPageSize: true });
+        assert.match(pdf.subarray(0, 5).toString(), /^%PDF-/, `${path} prints to a PDF`);
+        assert.ok((pdf.toString("latin1").match(/\/Type\s*\/Page(?![s\w])/g)?.length ?? 0) >= 4, `${path} has a cover, contents and chapters`);
+      }
+      await page.goto(`${origin}/handbook/install/`);
+      const link = page.locator("a.page-tools-print");
+      assert.equal(await link.count(), 1, "the page tools offer Print this section");
+      assert.equal(await link.getAttribute("href"), "/book-handbook/");
+      await page.goto(`${origin}/math/`);
+      assert.equal(await page.locator("a.page-tools-print").count(), 0, "a page outside any book has no entry");
+    },
+  },
+  {
     name: "theme-gallery-public",
     path: "/theme-gallery/",
     javaScript: false,

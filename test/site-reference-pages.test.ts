@@ -27,7 +27,7 @@ test("layout reference keeps the complete inventory in task-based groups", () =>
   ]);
   assert.deepEqual(layoutRows("Reading"), ["doc", "home", "guide", "base"]);
   assert.deepEqual(layoutRows("Collections"), ["list", "record", "post", "gallery"]);
-  assert.deepEqual(layoutRows("Reference"), ["api", "api-reference", "api-reference-index", "versions", "search-results", "not-found"]);
+  assert.deepEqual(layoutRows("Reference"), ["api", "api-reference", "api-reference-index", "versions", "search-results", "not-found", "book"]);
   for (const link of [
     "[API reference layout](/layouts/api-reference/)",
     "[Gallery layout](/components/gallery/)",

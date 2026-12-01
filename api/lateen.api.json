@@ -445,6 +445,7 @@
     {"id":"layout:api-reference","kind":"layout","name":"api-reference","level":"stable","overridable":true},
     {"id":"layout:api-reference-index","kind":"layout","name":"api-reference-index","level":"experimental","overridable":true},
     {"id":"layout:base","kind":"layout","name":"base","level":"internal","overridable":true},
+    {"id":"layout:book","kind":"layout","name":"book","level":"experimental","overridable":true},
     {"id":"layout:changelog","kind":"layout","name":"changelog","level":"stable","overridable":true},
     {"id":"layout:doc","kind":"layout","name":"doc","level":"stable","overridable":true},
     {"id":"layout:embedded","kind":"layout","name":"embedded","level":"experimental","overridable":true},

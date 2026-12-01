@@ -49,7 +49,7 @@ test("a missing explanation is a visible error, translated", () => {
 });
 
 test("the title is escaped, and Persian text passes through", () => {
-  assert.doesNotMatch(render(pageOf(), { title: '"><script>x</script>' }), /<script>/);
+  assert.doesNotMatch(render(pageOf(), { title: '"><script>x</script>' }), /<script>/i);
   assert.match(render(pageOf("fa"), { title: "رابط برنامه‌نویسی" }, "API"), /رابط برنامه‌نویسی/);
 });
 
