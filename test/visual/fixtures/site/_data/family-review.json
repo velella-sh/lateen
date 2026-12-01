@@ -1,0 +1,8 @@
+{
+  "tool": "lateen/family-review",
+  "version": 1,
+  "sites": [
+    { "id": "alpha", "title": "Alpha", "preset": "lateen", "url": "https://example.com/alpha/" },
+    { "id": "beta", "title": "Beta", "preset": "clay", "url": "https://example.com/beta/" }
+  ]
+}

@@ -227,6 +227,7 @@
   "embedded_from": "من {site}.",
   "embedded_open_full": "فتح الصفحة الكاملة",
   "endpoint_in": "في",
+  "family_sites_preset": "الإعداد المسبق: {preset}",
   "field_days_ago_few": "قبل {n} يوم",
   "field_days_ago_many": "قبل {n} يوم",
   "field_days_ago_one": "قبل {n} يوم",

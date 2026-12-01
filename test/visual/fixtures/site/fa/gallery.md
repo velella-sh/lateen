@@ -55,6 +55,10 @@ const dir = "dist";
 
 ::budget-report{from=report-example/performance targets="js=8000,css=7000"}
 
+## family-sites
+
+::family-sites{from=family-review}
+
 ## callout
 
 :::callout{type=note title="نکته"}

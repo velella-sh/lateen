@@ -49,6 +49,18 @@ criterion.
 
 - `from` — the `/`-separated path in `site.data` that holds the criteria. Default: `wcag`.
 
+## `family-sites`
+
+The family sites as cards: each shows the home page shot the family review took, the site's name, its
+preset and a link. It reads the file `scripts/family-review.ts` writes, so it shows the same visible
+note as the reports when that file is absent.
+
+::family-sites{from=family-review}
+
+**Options**
+
+- `from` — the `/`-separated path in `site.data` that holds the review data. Default: `family-review`.
+
 ## Where the data comes from
 
 `scripts/test-a11y.ts --report <file>` writes the accessibility report and

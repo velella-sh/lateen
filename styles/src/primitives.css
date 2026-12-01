@@ -283,6 +283,24 @@
     @apply size-4;
   }
 
+  /* A family site's shot fills the top of its card, in the 1280 by 900 ratio the review shoots (#1401). */
+  .family-sites .card-icon:has(> img) {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    overflow: hidden;
+    background: none;
+  }
+
+  .family-sites .card-icon > img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 1280 / 900;
+    object-fit: cover;
+    object-position: top;
+  }
+
   .step-tick:has(:focus-visible) {
     outline: 3px solid var(--state-focus-ring);
     outline-offset: 2px;

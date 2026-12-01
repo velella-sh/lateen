@@ -12,6 +12,8 @@ main:
         url: /upgrade/
       - title: Layouts
         url: /layouts/
+      - title: Family sites
+        url: /family/
       - title: Changelog
         url: /changelog/
       - title: List layout
