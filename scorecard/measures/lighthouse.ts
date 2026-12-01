@@ -1,6 +1,5 @@
 // Lighthouse numbers: simulated throttling with fixed values, several runs per page, and the range of the
 // runs is what gets published. Lighthouse drives the same Chromium Playwright launched, over its debugging port.
-import lighthouse from "lighthouse";
 import { type Range, rangeOf, round } from "../ranges.ts";
 
 export const THROTTLING = { formFactor: "mobile", rttMs: 150, throughputKbps: 1638.4, cpuSlowdownMultiplier: 4 } as const;
@@ -17,6 +16,14 @@ export interface LighthousePage {
   readonly speedIndex: Range;
 }
 
+type RunLighthouse = (url: string, flags: Record<string, unknown>, config: Record<string, unknown>) => Promise<{ lhr: unknown } | undefined>;
+
+/** Lighthouse is installed in scorecard/node_modules, not in the root package, so it is loaded by name at run time. */
+async function loadLighthouse(): Promise<RunLighthouse> {
+  const name = "lighthouse";
+  return ((await import(name)) as { default: RunLighthouse }).default;
+}
+
 interface Audit {
   numericValue?: number;
 }
@@ -28,6 +35,7 @@ interface Lhr {
 export async function measureLighthouse(port: number, origin: string, urls: readonly string[], runs: number): Promise<{ pages: LighthousePage[]; raw: unknown[] }> {
   const pages: LighthousePage[] = [];
   const raw: unknown[] = [];
+  const lighthouse = await loadLighthouse();
   for (const url of urls) {
     const samples: Lhr[] = [];
     for (let run = 0; run < runs; run += 1) {

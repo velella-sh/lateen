@@ -316,7 +316,6 @@
   /* Nine columns must fit the sheet: numbers and links wrap instead of holding the screen's no-wrap width. */
   .scorecard-report-table {
     table-layout: fixed;
-    font-size: 80%;
   }
 
   .scorecard-report-table th,
