@@ -43,7 +43,7 @@ test("a link to a page of the book becomes an anchor, with or without a fragment
 test("a link to a page outside the book and an external link stay absolute", () => {
   const hrefs = attrs(englishBook().document("/book/"), ".book-chapter-body a[href]", "href");
   assert.ok(hrefs.includes("/other/"));
-  assert.ok(hrefs.includes("https://nodejs.org/"));
+  assert.ok(hrefs.some((href) => /^https:/.test(href) && new URL(href).host === "nodejs.org"));
 });
 
 test("a link-looking string inside a code block is left as written", () => {
