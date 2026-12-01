@@ -12,7 +12,7 @@ const MIZZEN = join(root, "node_modules/@velella/mizzen/bin/mizzen.js");
 
 test("every starter installs with mizzen init and builds from the empty folder", () => {
   const names = listStarters(startersDir);
-  assert.deepEqual(names, ["changelog", "data", "docs", "mixed", "report"]);
+  assert.deepEqual(names, ["api", "blog", "changelog", "data", "docs", "mixed", "report"]);
   for (const name of names) {
     const work = mkdtempSync(join(tmpdir(), `lateen-init-${name}-`));
     const out = mkdtempSync(join(tmpdir(), `lateen-init-${name}-out-`));

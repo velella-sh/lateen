@@ -25,10 +25,14 @@ const INLINE: Readonly<Record<string, string>> = {
   "symbol-popover": ":symbol-popover[{label}]{signature=run()}",
   "version-badge": ":version-badge{version=1.2.0 variant=added}",
   "tested-chip": ":tested-chip{passed=3 total=3}",
+  icon: ':icon{name=search label="Search"}',
+  button: ":button[{label}]{href=/reference/}",
+  abbr: ':abbr[{label}]{title="Application programming interface"}',
 };
 
 /** Block components people might try inline. They end the paragraph; the README says so. */
 const BLOCK: Readonly<Record<string, string>> = {
+  bleed: ":bleed[{label}]",
   tags: ":tags",
   cite: ":cite[{label}]",
   citation: ":citation[{label}]{url=https://example.com/x}",
@@ -166,7 +170,7 @@ test("a block component written inline ends the paragraph, and the README says w
   const readme = readFileSync(join(root, "components", "README.md"), "utf8");
   const section = readme.slice(readme.indexOf("## Inline use"));
   assert.ok(section.length > 0, "components/README.md has an Inline use section");
-  for (const name of ["badge", "kbd", "status", "term", "symbol", "symbol-popover", "version-badge", "tested-chip"]) {
+  for (const name of ["badge", "kbd", "status", "term", "symbol", "symbol-popover", "version-badge", "tested-chip", "icon", "button", "abbr"]) {
     assert.ok(section.includes(`\`${name}\``), `${name} is listed as inline`);
   }
   for (const name of Object.keys(BLOCK)) {

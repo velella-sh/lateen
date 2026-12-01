@@ -1,0 +1,8 @@
+{
+  "title": "API reference",
+  "description": "An API reference built from one OpenAPI 3.1 file: an overview page and one page per operation. It has no request runner.",
+  "languages": {
+    "default": "en",
+    "optional": [{ "code": "fa", "name": "فارسی", "prefix": "/fa" }]
+  }
+}

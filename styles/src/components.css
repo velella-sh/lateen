@@ -414,6 +414,97 @@
     padding: 0.05rem 0.4rem;
     background: var(--color-canvas);
   }
+  /* Migration components: an inline icon, a link drawn as a button, an abbreviation, a block that bleeds. */
+  .icon {
+    display: inline-flex;
+    vertical-align: -0.125em;
+  }
+  .icon > svg {
+    inline-size: 1em;
+    block-size: 1em;
+  }
+  :dir(rtl) .icon-mirror > svg {
+    transform: scaleX(-1);
+  }
+  .icon-unknown,
+  .button-invalid,
+  .abbr-missing {
+    outline: 2px dashed var(--color-danger);
+    outline-offset: 2px;
+  }
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-block-size: 2.75rem;
+    padding-block: var(--space-2);
+    padding-inline: var(--space-5);
+    border: 1px solid var(--color-link);
+    border-radius: var(--radius-lg);
+    font-weight: var(--type-weight-bold);
+    line-height: var(--type-leading-ui);
+    text-decoration: none;
+  }
+  a.button.button-primary {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+  a.button.button-secondary {
+    background: transparent;
+    color: var(--color-link);
+  }
+  a.button.button {
+    text-decoration: none;
+  }
+  a.button.button:hover {
+    text-decoration: underline;
+  }
+  a.button:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  .abbr-print {
+    display: none;
+  }
+  .bleed {
+    margin-block: var(--space-5);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow-x: auto;
+  }
+  @media screen and (width > 74rem) {
+    /* Reach into the gutters beside the article, never into the sidebar or table of contents tracks. */
+    .bleed {
+      --bleed-reach: calc(var(--space-gutter-toc) - var(--space-4));
+      max-inline-size: none;
+    }
+    .bleed-both {
+      margin-inline: calc(-1 * var(--bleed-reach));
+    }
+    .bleed-start {
+      margin-inline-start: calc(-1 * var(--bleed-reach));
+    }
+    .bleed-end {
+      margin-inline-end: calc(-1 * var(--bleed-reach));
+    }
+  }
+  @media print {
+    .abbr-print {
+      display: inline;
+    }
+    a.button.button-primary,
+    a.button.button-secondary {
+      border-color: currentColor;
+      background: none;
+      color: inherit;
+    }
+    .bleed {
+      margin-inline: 0;
+      overflow: visible;
+    }
+  }
   .key-value {
     display: grid;
     grid-template-columns: minmax(6rem, 9rem) minmax(0, 1fr);
@@ -1003,15 +1094,15 @@
 }
 @supports not selector(:popover-open) {
 /* Keep the inline labels and definitions readable without the Popover API. */
-  :is(.term, .symbol-popover) > button[popovertarget] { display: none; }
+  :is(.term, .symbol-popover, .abbr) > button[popovertarget] { display: none; }
 }
 @supports selector(:popover-open) {
   .inline-popover-fallback { display: none; }
-  :is(.term, .symbol-popover) > button[popovertarget] {
+  :is(.term, .symbol-popover, .abbr) > button[popovertarget] {
     cursor: pointer;
     text-decoration: underline dotted;
   }
-  :is(.term-panel, .symbol-popover-panel) {
+  :is(.term-panel, .symbol-popover-panel, .abbr-panel) {
     max-inline-size: min(25rem, calc(100vi - 1rem));
     max-block-size: calc(100vb - 1rem);
     overflow: auto;
@@ -1023,7 +1114,7 @@
     color: var(--color-text);
   }
   @supports (position-area: block-end) {
-    :is(.term-panel, .symbol-popover-panel) {
+    :is(.term-panel, .symbol-popover-panel, .abbr-panel) {
       margin: var(--space-2);
       position-area: block-end span-inline-end;
       position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline;

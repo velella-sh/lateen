@@ -25,6 +25,10 @@ guide:
 
 ::a11y-report{from=report-example/accessibility}
 
+## abbr
+
+واجهة :abbr[API]{title="واجهة برمجة التطبيقات"} مستقرة.
+
 ## backdrop
 
 ::backdrop
@@ -51,6 +55,12 @@ const dir = "dist";
 ```
 :::
 
+## bleed
+
+:::bleed{side=both}
+كتلة عريضة تخرج من عمود النص.
+:::
+
 ## budget-report
 
 ::budget-report{from=report-example/performance targets="js=8000,css=7000"}
@@ -62,6 +72,10 @@ const dir = "dist";
 ## family-sites
 
 ::family-sites{from=family-review}
+
+## button
+
+:button[ابدأ]{href="/gallery/" variant=primary} :button[اقرأ المزيد]{href="/gallery/" variant=secondary}
 
 ## callout
 
@@ -251,6 +265,10 @@ Facet filters, sort links and a count for a gallery, as plain links that work wi
 ## install-tabs
 
 ::install-tabs{package="@velella/lateen"}
+
+## icon
+
+افتح :icon{name=arrow-right label="التالي"} و:icon{name=search}.
 
 ## kbd
 

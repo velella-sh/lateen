@@ -1,0 +1,32 @@
+# A blog for an invented writer, read by Mizzen. Replace the title, url, and repository.
+title: Saltmarsh Notes
+description: Saltmarsh Notes is an invented blog, used here to show posts, an archive, authors and a feed.
+lang: en
+url: https://example.com
+base: ""
+languages:
+  - code: en
+    name: English
+    prefix: ""
+  - code: fa
+    name: فارسی
+    prefix: /fa
+navigation: _data/navigation.yml
+search: { text: 300 }
+blog:
+  posts: posts
+  route: blog
+  archive: archive
+  authors: true
+  feed: true
+  pageSize: 10
+repository:
+  url: https://github.com/example/saltmarsh
+  branch: main
+  dir: ""
+theme:
+  name: "@velella/lateen"
+  options:
+    footer:
+      copyright: "© Example"
+      license: "CC BY 4.0"

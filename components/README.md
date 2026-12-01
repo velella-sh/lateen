@@ -22,8 +22,8 @@ in the middle of a paragraph. The engine does not tell the component it is inlin
 a block (`div`, `ul`, `p`, `pre`, …) ends the paragraph and leaves invalid HTML (a block inside `<p>`).
 
 These components return phrasing content and are meant for inline use: `badge`, `kbd`, `status`, `term`,
-`symbol`, `symbol-popover`, `version-badge`, and `tested-chip`. Every other component is a block: write it as a
-`::name` or `:::name` directive on its own lines. That includes `tags`, `cite` (a callout, like `info` and
+`symbol`, `symbol-popover`, `version-badge`, `tested-chip`, `icon`, `button`, and `abbr`. Every other component is a block: write it as a
+`::name` or `:::name` directive on its own lines. That includes `tags`, `bleed`, `cite` (a callout, like `info` and
 `hint`), `citation`, and `reading-time`. `heading-anchor` is not a directive at all: headings get their anchor
 automatically, and using it as one fails the build with a message that says so.
 

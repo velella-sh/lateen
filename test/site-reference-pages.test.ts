@@ -54,8 +54,11 @@ test("component reference leads with its complete alphabetized inventory", () =>
   }
   const rows = [...section(components, "In the library").matchAll(/^\| \[[^\]]+\]\(\.\/([^/]+)\/\) \|/gm)].map((match) => match[1]!);
   assert.deepEqual(rows, [
+    "abbr",
     "add-to-calendar",
     "badge",
+    "bleed",
+    "button",
     "callout",
     "cards",
     "changelog-entry",
@@ -79,6 +82,7 @@ test("component reference leads with its complete alphabetized inventory", () =>
     "glossary",
     "guide",
     "heading-anchor",
+    "icon",
     "kbd",
     "key-value",
     "link-card",
