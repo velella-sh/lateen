@@ -1,0 +1,13 @@
+main:
+  - title: Handbook
+    children:
+      - title: Welcome
+        url: /handbook/
+      - title: Install
+        url: /handbook/install/
+  - title: دفترچه
+    children:
+      - title: خوش آمدید
+        url: /daftar/
+      - title: نصب
+        url: /daftar/nasb/

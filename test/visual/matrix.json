@@ -30,6 +30,7 @@
     { "name": "default-record", "path": "/books/a/", "lang": "en", "dir": "ltr", "fixture": "default" },
     { "name": "default-list", "path": "/books/", "lang": "en", "dir": "ltr", "fixture": "default" },
     { "name": "default-guide", "path": "/guide/install/", "lang": "en", "dir": "ltr", "fixture": "default" },
+    { "name": "default-book", "path": "/book/", "lang": "en", "dir": "ltr", "fixture": "default" },
     { "name": "default-guide-index", "path": "/guides/", "lang": "en", "dir": "ltr", "fixture": "default" },
     { "name": "default-quickstart", "path": "/quickstart/", "lang": "en", "dir": "ltr", "fixture": "default" },
     { "name": "default-data-time", "path": "/data-time/", "lang": "en", "dir": "ltr", "fixture": "default" },

@@ -47,6 +47,7 @@ function stageLayoutPages(dir: string): void {
   // The guide index and the quickstart have no page in the accessibility fixture.
   link(join(GALLERY_SITE, "guide-index.md"), join(dir, "guide-index.md"));
   link(join(GALLERY_SITE, "quickstart.md"), join(dir, "quickstart.md"));
+  link(join(GALLERY_SITE, "book.md"), join(dir, "book.md"));
   link(join(GALLERY_SITE, "paginated-list.md"), join(dir, "paginated-list.md"));
   // The guide pages in every language, and the embed template the books' embedded view uses.
   for (const prefix of ["", "fa/", "ar/"]) link(join(A11Y_SITE, `${prefix}guide`), join(dir, `${prefix}guide`));
