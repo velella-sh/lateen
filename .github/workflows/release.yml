@@ -11,7 +11,9 @@ name: release
 #                  never a repository build.
 #   3. acceptance-published  installs the version npm now serves and runs the cases again.
 #   4. github-release         writes the GitHub Release for the tag, only after the post-publish
-#                             acceptance run passed.
+#                             acceptance run passed, attests the tested tarball (build provenance)
+#                             and attaches that same tarball to the release. Verify it with
+#                             `gh attestation verify <tarball> --repo velella-sh/lateen`.
 #
 # There is no npm token anywhere: npm trusted publishing exchanges the job's OIDC identity for a
 # short-lived publish credential. One-time setup on npmjs.com is in docs/release.md.
@@ -68,6 +70,7 @@ jobs:
         working-directory: lateen
         env:
           TAG: ${{ env.TAG }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           # Keep in sync with TAG_PATTERN in scripts/release-plan.ts; a test compares them.
@@ -78,6 +81,16 @@ jobs:
           fi
           if ! git fetch --quiet --depth 1 origin "refs/tags/$TAG"; then
             echo "::error::$TAG does not name a tag in this repository. Push the tag before releasing it."
+            exit 1
+          fi
+          # A release tag is an annotated tag whose signature GitHub verifies.
+          ref="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --jq '.object.type + " " + .object.sha')"
+          if [ "${ref%% *}" != tag ]; then
+            echo "::error::$TAG is a lightweight tag. Create a signed, annotated tag with git tag -s."
+            exit 1
+          fi
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY/git/tags/${ref##* }" --jq '.verification.verified')" != true ]; then
+            echo "::error::$TAG is not signed or its signature is not verified by GitHub. Re-create it with git tag -s and push it again."
             exit 1
           fi
           commit="$(git rev-parse FETCH_HEAD^{commit})"
@@ -294,14 +307,49 @@ jobs:
 
 
 
+  # Signs a build-provenance attestation for the tarball acceptance tested, which is the file npm
+  # published. The job builds nothing: it only downloads that tarball and attests its digest.
+  attest:
+    name: attest
+    needs: [acceptance, acceptance-published]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write # OIDC token for the Sigstore signing certificate
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          path: lateen
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: acceptance
+          path: acceptance
+      - name: Select the tested tarball
+        id: tarball
+        working-directory: lateen
+        run: |
+          set -euo pipefail
+          tarball="$(node scripts/release-tarball.ts --dir ../acceptance --report ../acceptance/report.json)"
+          echo "path=acceptance/$tarball" >> "$GITHUB_OUTPUT"
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: ${{ steps.tarball.outputs.path }}
+
   # A release is only a release once the post-publish acceptance run passed, on a first publish
   # and on a retry alike: a failed case or digest check leaves the GitHub Release uncreated
   # instead of announcing a broken version. The step then re-reads the published release and records
   # the run URL and the matched tarball digests in the workflow summary.
   github-release:
     name: github release
-    needs: [acceptance, publish, acceptance-published]
-    if: always() && needs.acceptance.result == 'success' && needs['acceptance-published'].result == 'success'
+    needs: [acceptance, publish, acceptance-published, attest]
+    if: always() && needs.acceptance.result == 'success' && needs['acceptance-published'].result == 'success' && needs.attest.result == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -316,6 +364,10 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: acceptance
+          path: acceptance
       - name: Verify the GitHub Release carries the post-publish evidence
         id: release
         working-directory: lateen
@@ -338,6 +390,10 @@ jobs:
           fi
           # Only a published release counts: a draft was not presented, so it is not verified.
           exists="$(gh release view "$TAG" --json isDraft --jq '(.isDraft | not)' 2>/dev/null || true)"
+          # Attach the tarball acceptance tested and the attest job signed (never a second build).
+          tarball="acceptance/$(node scripts/release-tarball.ts --dir ../acceptance --report ../acceptance/report.json)"
+          gh attestation verify "../$tarball" --repo "$GH_REPO"
+          gh release upload "$TAG" "../$tarball" --clobber
           note="$(node scripts/release-result.ts --tag "$TAG" --exists "${exists:-false}" --run "$RUN_URL" --accepted "$ACCEPTED" --published "$PUBLISHED")"
           echo "$note" >> "$GITHUB_STEP_SUMMARY"
           echo "$note"

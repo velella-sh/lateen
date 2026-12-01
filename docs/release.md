@@ -91,13 +91,21 @@ evidence.
 
 ## 5. Tag and let the workflow publish
 
-Push the tag for the release commit. The workflow checks that the tag names the version in
+Create a **signed, annotated** tag (`git tag -s v<version> -m "Lateen <version>"`) and push it. The
+workflow's preflight stops on a lightweight or unsigned tag, or one whose signature GitHub does not
+verify. Push the tag for the release commit. The workflow checks that the tag names the version in
 `package.json` and that the commit is on `main`, packs that commit, and runs the acceptance gate in
 a clean project with the installed CLI. Publishing needs that passing report and publishes the same
 tarball with npm provenance; a failed, missing or skipped case, a different engine version, a
 different tarball digest, or a tag that does not name the version stops the release before npm sees
 it. The workflow then installs the exact published version from npm, reruns the same cases, and
-writes the GitHub Release for the tag only when that post-publish run passes.
+writes the GitHub Release for the tag only when that post-publish run passes. The same job attests
+the tested tarball (build provenance) and attaches that one tarball to the release. Check it with:
+
+```bash
+gh release download v<version> --repo velella-sh/lateen --pattern '*.tgz'
+gh attestation verify velella-lateen-<version>.tgz --repo velella-sh/lateen
+```
 
 A prerelease version such as `0.3.0-rc.1` goes to the `next` dist-tag and its GitHub Release is
 marked as a prerelease. Running the workflow by hand with an existing tag is the retry path: npm

@@ -204,9 +204,10 @@ test("no job inherits the repository default permissions", () => {
   }
 });
 
-test("only the publish job receives an OIDC token", () => {
-  assert.deepEqual(jobsWith("id-token", "write"), ["publish"]);
+test("only the publish and attest jobs receive an OIDC token", () => {
+  assert.deepEqual(jobsWith("id-token", "write"), ["publish", "attest"]);
   assert.deepEqual(permissionsOf("publish"), { contents: "read", "id-token": "write" });
+  assert.deepEqual(permissionsOf("attest"), { contents: "read", "id-token": "write", attestations: "write" });
 });
 
 test("only the GitHub Release job may write repository contents", () => {
@@ -238,7 +239,8 @@ test("the job token reaches only the GitHub Release step", () => {
       }
     }
   }
-  assert.deepEqual(holders, ["github-release/Verify the GitHub Release carries the post-publish evidence"]);
+  // Preflight reads the tag's signature state through the API; it holds a read-only token.
+  assert.deepEqual(holders, ["preflight/Check the tag before checkout", "github-release/Verify the GitHub Release carries the post-publish evidence"]);
 });
 
 test("no step prints a credential or interpolates a secret", () => {
@@ -278,4 +280,23 @@ test("the publish job is gated on acceptance evidence and the npm environment", 
   const gate = names.indexOf("Require the acceptance report to pass");
   assert.ok(gate >= 0, "the publish job runs the acceptance report gate");
   assert.ok(gate < names.indexOf("Publish the tested tarball with provenance"));
+});
+test("preflight requires a verified signed annotated tag", () => {
+  const check = job("preflight").steps.find((step) => step.name === "Check the tag before checkout")?.run ?? "";
+  assert.match(check, /lightweight tag/);
+  assert.match(check, /\.verification\.verified/);
+});
+
+test("the attest job signs the tested tarball and the release attaches that same file", () => {
+  const attest = job("attest");
+  assert.ok(needsOf("attest").includes("acceptance-published"), "attestation waits for post-publish acceptance");
+  assert.ok(needsOf("github-release").includes("attest"));
+  assert.match(ifOf("github-release"), /needs\.attest\.result == 'success'/);
+  const step = attest.steps.find((item) => item.uses?.startsWith("actions/attest-build-provenance@"));
+  assert.equal(step?.with?.["subject-path"], "${{ steps.tarball.outputs.path }}");
+  assert.match(attest.steps.find((item) => item.id === "tarball")?.run ?? "", /scripts\/release-tarball\.ts --dir \.\.\/acceptance --report/);
+  const release = job("github-release").steps.find((item) => item.id === "release")?.run ?? "";
+  assert.match(release, /gh attestation verify "\.\.\/\$tarball" --repo "\$GH_REPO"/);
+  assert.match(release, /gh release upload "\$TAG" "\.\.\/\$tarball"/);
+  assert.doesNotMatch(JSON.stringify([attest, job("github-release")]), /npm pack|npm publish/, "no second tarball is built");
 });
