@@ -56,6 +56,8 @@ export function requiredArtifacts(repo: string = root): string[] {
     ...filesUnder(repo, "schema", [".json"]),
     ...filesUnder(repo, "starters", [".json", ".md", ".yml"]),
     ...filesUnder(repo, "docs/spec", [".md", ".ts"]),
+    "api/lateen.api.json",
+    "spec/theme-api/v1.md",
     "skills/lateen/SKILL.md",
   ];
   return [...new Set([...sources, ...GENERATED])].sort();

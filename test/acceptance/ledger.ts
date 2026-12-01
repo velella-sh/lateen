@@ -70,9 +70,9 @@ export function identityProblems(report: AcceptanceReport, expected: Identities)
 }
 
 /** The ledger's own problems: a shipped feature without a case, or a deferred one without a reason. */
-export function ledgerProblems(ledger: FeatureLedger, cases: readonly AcceptanceCase[]): string[] {
+export function ledgerProblems(ledger: FeatureLedger, cases: readonly AcceptanceCase[], additionalNames: readonly string[] = []): string[] {
   const problems: string[] = [];
-  const names = new Set(cases.map((item) => item.name));
+  const names = new Set([...cases.map((item) => item.name), ...additionalNames]);
   const used = new Set<string>();
   for (const feature of ledger.shipped) {
     if (!names.has(feature.case)) problems.push(`"${feature.feature}" names the missing acceptance case "${feature.case}"`);
