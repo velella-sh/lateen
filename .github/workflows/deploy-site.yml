@@ -81,6 +81,11 @@ jobs:
         run: node lateen/scripts/build-theme-gallery.ts --out "$RUNNER_TEMP/site" --base /lateen
       - name: Shoot the theme gallery
         run: node lateen/scripts/theme-gallery-shots.ts --out "$RUNNER_TEMP/site" --base /lateen
+      - name: Print the guide to a PDF
+        # Prints the built /book/ page with Playwright Chromium and publishes it at /print/lateen.pdf. The script fails the
+        # deploy on too few pages, no embedded font, or an internal link that does not resolve.
+        run: node scripts/print-pdf.ts --site "$RUNNER_TEMP/site" --base /lateen --out "$RUNNER_TEMP/site/print/lateen.pdf" --min-pages 10
+        working-directory: lateen
       - name: Stamp the deployed commit
         run: echo "$GITHUB_SHA" > "$RUNNER_TEMP/site/deploy-commit.txt"
       - name: Check the site

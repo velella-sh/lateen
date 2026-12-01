@@ -64,7 +64,33 @@ The interface strings are in `i18n/en.json`, `i18n/fa.json`, and `i18n/ar.json`.
 | `versions` | The versions index: a page's versions from `site.data.docsVersions` or the `versions` front matter key, each row linked to the same page when it exists and marked with Latest, Deprecated, or Dev in text. |
 | `search-results` | Search results, naming the active scope in an empty state and linking the same query in the other scope, plus the [ask your agent](/ask-agent/) section, which hands a question from search to the reader's own agent. |
 | `not-found` | The 404 page, with base-aware home and documentation-search links that work without JavaScript. |
+| `book` | A navigation section as one printable document: a cover, a contents list, and a chapter for every page. [Print the guide](/print/) shows it. See [Print a section as a book](#print-a-section-as-a-book). |
 
 The `home` layout can also build a showpiece page from a hero, a stat strip, a feature grid, a framed demo, and a closing call to action. [Showpiece home](/showpiece/) is a live example, with every front-matter key and an adoption checklist.
+
+### Print a section as a book
+
+A page with `layout: book` brings one section of the navigation into a single document, to print or to save as a PDF.
+
+```yaml
+---
+title: Lateen guide
+layout: book
+permalink: /book/
+noindex: true
+search: false
+book:
+  section: Start
+  version: "1.0"
+---
+```
+
+`book.section` is the title of a navigation group, or the titles of nested groups joined by `/` (`Guides/Install`); a list name may come first (`main/Guides`). The layout renders the cover (site title, section title, `book.version` and the build date), the contents with each chapter's `h2` headings, and one chapter for every page of the group in navigation order. A section that is missing, unknown, or empty shows an error to the author in place of the book.
+
+- Ids are prefixed with the chapter, so they are unique across the document.
+- A link to another page of the book becomes an anchor inside it, with or without a fragment. Every other link is left absolute, and links in code are not changed.
+- The book is `noindex` and carries no search body, so it adds no duplicate results. Set `noindex: true` and `search: false` in the front matter so the sitemap and the index leave it out too.
+- Printing works in Chromium and Firefox, left to right and right to left. Page numbers and the running header use named `@page` rules, so other pages print as before. Long code wraps, table headers repeat on every page, and figures stay with their captions.
+- The pages of a section that has a book get a plain "Print this section" link in their page tools. A page outside every book has none.
 
 Each layout is `layouts/<name>.ts`; the rules for adding one are in `layouts/README.md`.

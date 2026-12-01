@@ -10,6 +10,7 @@ export type FixtureLayout =
   | "api-reference"
   | "api-reference-index"
   | "blog"
+  | "book"
   | "changelog"
   | "doc"
   | "embedded"
@@ -107,6 +108,7 @@ export const LAYOUT_PAGES: readonly FixturePage[] = [
   { name: "books fa", path: "/fa/books/", file: "fa/books.md", from: "accessibility", layout: "list", lang: "fa" },
   { name: "book gallery", path: "/gallery-layout/", file: "gallery-layout.md", from: "accessibility", layout: "gallery", lang: "en" },
   { name: "guide", path: "/guide/install/", file: "guide/install.md", from: "accessibility", layout: "guide", lang: "en" },
+  { name: "book", path: "/book/", file: "book.md", from: "gallery", layout: "book", lang: "en" },
   { name: "guide index", path: "/guides/", file: "guide-index.md", from: "gallery", layout: "guide-index", lang: "en" },
   { name: "books paged", path: "/books-paged/", file: "paginated-list.md", from: "gallery", layout: "list", lang: "en" },
   { name: "inventory", path: "/inventory/", file: "inventory.md", from: "gallery", layout: "doc", lang: "en" },
