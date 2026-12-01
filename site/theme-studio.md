@@ -21,4 +21,4 @@ theme:
     preset: harbor
 ```
 
-Run `npx mizzen check` from the site folder. See [all five presets](../presets/) and the [brand options reference](../brand-options/).
+Run `npx mizzen check` from the site folder. See [all five presets](../presets/), [every preset in every layout](../themes/) and the [brand options reference](../brand-options/).

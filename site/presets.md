@@ -24,7 +24,7 @@ Warm, roomy, and rounded: an earth accent with large corners.
 
 ::preset-preview{preset=clay}
 
-[Try Clay in Theme Studio](../theme-studio/?preset=clay)
+[Try Clay in Theme Studio](../theme-studio/?preset=clay) · [See Clay in every layout](../themes/#clay)
 
 ## Graphite
 
@@ -32,7 +32,7 @@ Grey, dense, and square: a neutral accent for reference-heavy sites.
 
 ::preset-preview{preset=graphite}
 
-[Try Graphite in Theme Studio](../theme-studio/?preset=graphite)
+[Try Graphite in Theme Studio](../theme-studio/?preset=graphite) · [See Graphite in every layout](../themes/#graphite)
 
 ## Harbor
 
@@ -40,7 +40,7 @@ Cool and calm: a blue accent with the shipped corner scale.
 
 ::preset-preview{preset=harbor}
 
-[Try Harbor in Theme Studio](../theme-studio/?preset=harbor)
+[Try Harbor in Theme Studio](../theme-studio/?preset=harbor) · [See Harbor in every layout](../themes/#harbor)
 
 ## Orchard
 
@@ -48,7 +48,7 @@ Green and compact-cornered: a calm accent for guides and handbooks.
 
 ::preset-preview{preset=orchard}
 
-[Try Orchard in Theme Studio](../theme-studio/?preset=orchard)
+[Try Orchard in Theme Studio](../theme-studio/?preset=orchard) · [See Orchard in every layout](../themes/#orchard)
 
 ## Plum
 
@@ -56,7 +56,7 @@ A soft violet accent with the shipped corner scale.
 
 ::preset-preview{preset=plum}
 
-[Try Plum in Theme Studio](../theme-studio/?preset=plum)
+[Try Plum in Theme Studio](../theme-studio/?preset=plum) · [See Plum in every layout](../themes/#plum)
 
 ## Velella family
 

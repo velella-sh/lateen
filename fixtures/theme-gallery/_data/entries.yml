@@ -1,0 +1,30 @@
+- id: tide-gauge
+  name: { en: Tide gauge, fa: سنجهٔ جزر و مد }
+  summary:
+    en: A post-mounted gauge read twice a day at the same marks.
+    fa: سنجه‌ای روی ستون که هر روز دو بار در همان نشانه‌ها خوانده می‌شود.
+  area: { en: Water, fa: آب }
+  status: open
+  checked: 2026-02-10
+  readings: 62
+  tags: [daily, shoreline]
+- id: weather-log
+  name: { en: Weather log, fa: دفتر هوا }
+  summary:
+    en: A shared log of wind, cloud and rain written at each stop.
+    fa: دفتری مشترک برای باد، ابر و باران که در هر ایستگاه نوشته می‌شود.
+  area: { en: Air, fa: هوا }
+  status: open
+  checked: 2026-02-03
+  readings: 148
+  tags: [daily, shared]
+- id: soil-sample
+  name: { en: Soil sample, fa: نمونهٔ خاک }
+  summary:
+    en: Numbered jars of soil with the depth and place written on the lid.
+    fa: شیشه‌های شماره‌دار خاک که عمق و مکان روی درپوش آن‌ها نوشته شده است.
+  area: { en: Ground, fa: زمین }
+  status: review
+  checked: 2026-01-21
+  readings: 24
+  tags: [weekly]
