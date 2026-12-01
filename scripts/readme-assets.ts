@@ -216,6 +216,14 @@ export function sizeProblems(dir: string): string[] {
 
 async function open(page: Page, url: string, theme: Theme, menu: boolean): Promise<void> {
   await settle(page, url, { theme });
+  // The English sidebar of the sample site has a Persian section; an English shot shows English labels only.
+  if (!url.includes("/fa/")) {
+    await page.evaluate(() => {
+      for (const section of document.querySelectorAll(".sidebar-section, .sidebar-nav details, .sidebar-nav section")) {
+        if (/[\u0600-\u06FF]/.test(section.querySelector("h2, summary")?.textContent ?? "")) (section as HTMLElement).style.display = "none";
+      }
+    });
+  }
   if (menu) {
     await page.locator("details.doc-tools > summary").first().click();
     await page.locator("details.doc-tools[open] .page-agent-menu").first().waitFor();
