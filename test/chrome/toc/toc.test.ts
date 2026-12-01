@@ -86,7 +86,7 @@ test("preserves the h2 and h3 hierarchy in the landmark and fold", () => {
   const out = html(toc(page));
   const fold = html(tocFold(page));
 
-  assert.match(out, /<nav class="toc" aria-labelledby="toc-title"><h2 id="toc-title">On this page<\/h2>/);
+  assert.match(out, /<nav class="toc" aria-labelledby="toc-title"><div class="toc-head"><h2 id="toc-title">On this page<\/h2>/);
   assert.doesNotMatch(out, /toc-fold/);
   assert.match(fold, /<details class="toc-fold">/);
   assert.match(
@@ -97,7 +97,7 @@ test("preserves the h2 and h3 hierarchy in the landmark and fold", () => {
   assert.doesNotMatch(out + fold, /#title|#deep/);
   assert.match(
     out,
-    /<nav[\s\S]*<ul><li><a href="#pick">Pick a mode<\/a><ul><li><a href="#gem">Gem<\/a><\/li><\/ul><\/li><li><a href="#build">Build<\/a><\/li><\/ul>/,
+    /<nav[\s\S]*<ul id="toc-list"><li><a href="#pick">Pick a mode<\/a><ul><li><a href="#gem">Gem<\/a><\/li><\/ul><\/li><li><a href="#build">Build<\/a><\/li><\/ul>/,
   );
   assert.match(
     fold,

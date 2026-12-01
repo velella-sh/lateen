@@ -14,6 +14,8 @@ main:
         url: /stability/
       - title: Layouts
         url: /layouts/
+      - title: Page outline
+        url: /toc/
       - title: Family sites
         url: /family/
       - title: Redesign gallery

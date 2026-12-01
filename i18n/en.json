@@ -598,6 +598,8 @@
   "timeline_today": "Today",
   "timeline_unknown_collection": "The site has no collection named \"{name}\".",
   "timeline_unknown_field": "No field named \"{name}\".",
+  "toc_hide": "Hide outline",
+  "toc_show": "Show outline",
   "tool_island_bad_fragment": "The address holds an input that could not be read.",
   "tool_island_cancel": "Cancel",
   "tool_island_cancelled": "Cancelled. Nothing was changed.",

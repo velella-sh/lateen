@@ -1,4 +1,9 @@
-/* TOC scrollspy: marks the heading in view in "On this page". IntersectionObserver only, no scroll listeners. */
+/*
+ * TOC scrollspy: marks the heading in view in "On this page". IntersectionObserver only, no scroll listeners.
+ * The same island runs the outline's collapse button and, for an outline that lists level 4, the switch
+ * that keeps only the branch being read open; both are inert until this script runs, so without it the
+ * outline is fully open and the button stays hidden.
+ */
 
 /** A rectangle in viewport coordinates. */
 export interface TocRect {
@@ -21,9 +26,26 @@ export interface TocElement {
 /** The scrolling TOC column; revealing a link scrolls this element, never the document. */
 export interface TocScroller {
   scrollTop: number;
+  getAttribute(name: string): string | null;
+  setAttribute(name: string, value: string): void;
+  removeAttribute(name: string): void;
   getBoundingClientRect(): TocRect;
   contains(element: TocElement): boolean;
   scrollTo(options: { top: number; behavior?: string }): void;
+}
+
+/** The collapse button; it ships `hidden` and carries `aria-expanded`. */
+export interface TocToggle {
+  hidden: boolean;
+  setAttribute(name: string, value: string): void;
+  addEventListener(type: "click", listener: () => void): void;
+  removeEventListener(type: "click", listener: () => void): void;
+}
+
+/** The part of `sessionStorage` the island uses. */
+export interface TocStorage {
+  getItem(key: string): string | null;
+  setItem(key: string, value: string): void;
 }
 
 export interface TocDocument {
@@ -56,6 +78,7 @@ export interface TocEnv {
   document?: TocDocument;
   IntersectionObserver?: TocObserverCtor;
   matchMedia?: MediaQuery;
+  sessionStorage?: TocStorage;
 }
 
 /* The phone fold's summary names the section being read; its label stays empty until a heading is current. */
@@ -64,6 +87,9 @@ const LINK_SELECTOR = ".toc a[href^='#'], .toc-fold a[href^='#']";
 /* The sticky column is the only part of the TOC that scrolls; the fold is never a reveal target. */
 const SCROLLER_SELECTOR = ".toc";
 const HEADER_SELECTOR = "[data-site-header]";
+const TOGGLE_SELECTOR = "[data-toc-toggle]";
+/* The reader's choice for this browser session; "1" means collapsed. */
+const STORAGE_KEY = "lateen:toc-collapsed";
 const REDUCED = "(prefers-reduced-motion: reduce)";
 /* The band runs from below the sticky header to the top half of the viewport; a heading in it is in view. */
 const BAND_BOTTOM = "-50%";
@@ -72,10 +98,66 @@ const globals = globalThis as unknown as {
   document?: TocDocument;
   IntersectionObserver?: TocObserverCtor;
   matchMedia?: MediaQuery;
+  sessionStorage?: TocStorage;
 };
 
-/** Marks the heading in view in the table of contents; returns a stop function. */
+/** Storage is optional: a private window or a blocked store throws, and the outline then just opens. */
+function remembered(storage: TocStorage | undefined): { read(): boolean; write(collapsed: boolean): void } {
+  return {
+    read() {
+      try {
+        return storage?.getItem(STORAGE_KEY) === "1";
+      } catch {
+        return false;
+      }
+    },
+    write(collapsed) {
+      try {
+        storage?.setItem(STORAGE_KEY, collapsed ? "1" : "0");
+      } catch {
+        /* the choice then lasts for this page only */
+      }
+    },
+  };
+}
+
+/** Wires the collapse button: reveals it, restores the session's choice, and keeps `aria-expanded` true to the state. */
+function collapse(document: TocDocument, storage: TocStorage | undefined): () => void {
+  const toggle = document.querySelector(TOGGLE_SELECTOR) as unknown as TocToggle | null;
+  const panel = document.querySelector(SCROLLER_SELECTOR);
+  if (!toggle || !panel) return () => {};
+  const memory = remembered(storage);
+
+  const apply = (collapsed: boolean) => {
+    if (collapsed) panel.setAttribute("data-collapsed", "");
+    else panel.removeAttribute("data-collapsed");
+    toggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
+  };
+  let collapsed = memory.read();
+  const onClick = () => {
+    collapsed = !collapsed;
+    apply(collapsed);
+    memory.write(collapsed);
+  };
+
+  apply(collapsed);
+  toggle.hidden = false;
+  toggle.addEventListener("click", onClick);
+  return () => toggle.removeEventListener("click", onClick);
+}
+
+/** Marks the heading in view and runs the collapse button; returns a stop function. */
 export default function scrollspy(env: TocEnv = {}): () => void {
+  const document = env.document ?? globals.document;
+  const stopCollapse = document ? collapse(document, env.sessionStorage ?? globals.sessionStorage) : () => {};
+  const stopSpy = spy(env);
+  return () => {
+    stopCollapse();
+    stopSpy();
+  };
+}
+
+function spy(env: TocEnv): () => void {
   const off = () => {};
   const document = env.document ?? globals.document;
   const Observer = env.IntersectionObserver ?? globals.IntersectionObserver;
@@ -100,6 +182,8 @@ export default function scrollspy(env: TocEnv = {}): () => void {
   if (headings.length === 0) return off;
 
   const scroller = document.querySelector(SCROLLER_SELECTOR);
+  // A level-4 outline opens only the branch being read; the stylesheet follows `aria-current`.
+  if (scroller?.getAttribute("data-toc-deep") != null) scroller.setAttribute("data-toc-branch", "");
   const header = document.querySelector(HEADER_SELECTOR);
   const headerHeight = Math.max(0, Math.round(header?.getBoundingClientRect().height ?? 0));
 

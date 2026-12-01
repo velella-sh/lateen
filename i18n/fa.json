@@ -598,6 +598,8 @@
   "timeline_today": "امروز",
   "timeline_unknown_collection": "سایت مجموعه‌ای به نام «{name}» ندارد.",
   "timeline_unknown_field": "فیلدی به نام «{name}» نیست.",
+  "toc_hide": "پنهان کردن فهرست",
+  "toc_show": "نمایش فهرست",
   "tool_island_bad_fragment": "نشانی ورودی‌ای دارد که خوانده نشد.",
   "tool_island_cancel": "لغو",
   "tool_island_cancelled": "لغو شد. چیزی تغییر نکرد.",

@@ -322,6 +322,18 @@
         }
       }
     },
+    "toc": {
+      "description": "The \"On this page\" outline beside the article.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "collapsible": {
+          "description": "Offers a button that collapses the side outline and gives its width to the text. The choice lasts for the browser session. Without scripting the outline stays open.",
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
     "pageAgent": {
       "description": "The \"Use with an agent\" menu.",
       "type": "object",

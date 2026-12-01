@@ -144,3 +144,11 @@ export const NETWORK_OPTION_PATHS = [
   "theme.options.network.position",
   "theme.options.network.search",
 ] as const;
+
+/**
+ * Reads `theme.options.toc.collapsible`: whether the side outline gets a button that collapses it.
+ * Absent keeps `true`; anything but a boolean throws with the option's path in the message.
+ */
+export function tocCollapsible(options: unknown): boolean {
+  return flag(optionOf(options, "toc.collapsible"), "theme.options.toc.collapsible", true);
+}
