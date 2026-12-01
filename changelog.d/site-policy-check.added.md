@@ -1,1 +1,0 @@
-Add `checkSitePolicy` to `@velella/lateen/visual`: it reports every `theme.overrides` entry with a CSS sidecar, every stylesheet a site ships, and every inline `<style>` element or `style` attribute in its pages. It is opt-in. The unstyled-element check (`findUnstyled`) is now exported beside it.
