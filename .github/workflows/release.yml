@@ -349,7 +349,7 @@ jobs:
         run: |
           set -euo pipefail
           tarball="$(node scripts/release-tarball.ts --dir ../acceptance --report ../acceptance/report.json)"
-          echo "path=acceptance/$tarball" >> "$GITHUB_OUTPUT"
+          echo "path=${tarball#../}" >> "$GITHUB_OUTPUT"
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: ${{ steps.tarball.outputs.path }}
@@ -403,9 +403,9 @@ jobs:
           # Only a published release counts: a draft was not presented, so it is not verified.
           exists="$(gh release view "$TAG" --json isDraft --jq '(.isDraft | not)' 2>/dev/null || true)"
           # Attach the tarball acceptance tested and the attest job signed (never a second build).
-          tarball="acceptance/$(node scripts/release-tarball.ts --dir ../acceptance --report ../acceptance/report.json)"
-          gh attestation verify "../$tarball" --repo "$GH_REPO"
-          gh release upload "$TAG" "../$tarball" --clobber
+          tarball="$(node scripts/release-tarball.ts --dir ../acceptance --report ../acceptance/report.json)"
+          gh attestation verify "$tarball" --repo "$GH_REPO"
+          gh release upload "$TAG" "$tarball" --clobber
           note="$(node scripts/release-result.ts --tag "$TAG" --exists "${exists:-false}" --run "$RUN_URL" --accepted "$ACCEPTED" --published "$PUBLISHED")"
           echo "$note" >> "$GITHUB_STEP_SUMMARY"
           echo "$note"
