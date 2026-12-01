@@ -4,6 +4,12 @@ description: What changed in Lateen, release by release. Dates are UTC.
 layout: changelog
 permalink: /changelog/
 releases:
+  - version: 0.2.6
+    date: 2026-12-01
+    categories: Added,Changed
+    body: |
+      <p>Adds check reports, image and chart zoom, a tool island, progress and predicted states, a family sites page, and a site policy check. Moves to the new design tokens and layout shell; the old token names still resolve and are deprecated. This release requires <code>@velella/mizzen@^0.2.8</code>.</p>
+      <p><a href="https://github.com/velella-sh/lateen/blob/main/CHANGELOG.md">Read the complete package changelog</a>.</p>
   - version: 0.2.5
     date: 2026-11-24
     categories: Added,Changed,Fixed
