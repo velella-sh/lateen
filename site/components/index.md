@@ -27,8 +27,11 @@ redirect_from:
 
 | Component | Use it for |
 | --- | --- |
+| [Abbreviation](./abbr/) | An abbreviation with its explanation, for keyboard, touch, no JavaScript and print. |
 | [Add to calendar](./add-to-calendar/) | Download a record's `.ics` file or subscribe to its calendar. |
 | [Badge](./badge/) | A short status label, such as a version or a beta marker. |
+| [Bleed](./bleed/) | A block that uses the space beside the article column on wide screens. |
+| [Button](./button/) | A link drawn as a button, with a primary and a secondary look. |
 | [Callout](./callout/) | A note, tip, important point, warning, or caution. |
 | [Cards](./cards/) | A responsive grid of linked cards, used by the home layout. |
 | [Changelog entry](./changelog-entry/) | One release with a version, a date, and categories. |
@@ -52,6 +55,7 @@ redirect_from:
 | [Glossary](./glossary/) | Every term as a lettered list, and inline terms that open their definition in place. |
 | [Guide layout](./guide/) | A layout for step-by-step guides, with a summary bar and related guides. |
 | [Heading anchor](./heading-anchor/) | A link icon on every h2 to h4, added automatically. |
+| [Icon](./icon/) | An icon from the bundled Lucide set, inline in running text. |
 | [Kbd](./kbd/) | A keyboard key or key combination. |
 | [Key-value list](./key-value/) | Properties, options, or metadata as a two-column list of keys and values. |
 | [Link card](./link-card/) | One link that reads as a card, for next steps and related pages. |

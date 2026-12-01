@@ -1,0 +1,28 @@
+# An API reference for an invented service, read by Mizzen. Replace the title, url, and repository.
+title: Buoy API
+description: Buoy is an invented tide-reading API, used here to show a complete API reference site.
+lang: en
+url: https://example.com
+base: ""
+languages:
+  - code: en
+    name: English
+    prefix: ""
+  - code: fa
+    name: فارسی
+    prefix: /fa
+navigation: _data/navigation.yml
+search: { text: 300 }
+apiReference:
+  source: openapi.yaml
+  path: /reference/
+repository:
+  url: https://github.com/example/buoy
+  branch: main
+  dir: ""
+theme:
+  name: "@velella/lateen"
+  options:
+    footer:
+      copyright: "© Example"
+      license: "MIT license"

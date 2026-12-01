@@ -31,6 +31,10 @@ Every component of the theme in its default state and its variants. The content 
 
 ::a11y-report{from=report-example/accessibility}
 
+## abbr
+
+The :abbr[API]{title="Application programming interface"} is stable.
+
 ## backdrop
 
 ::backdrop
@@ -57,6 +61,20 @@ const dir = "dist";
 ```
 :::
 
+## bleed
+
+:::bleed{side=both}
+A wide block that leaves the text column.
+:::
+
+:::bleed{side=start}
+A block that leaves at the start.
+:::
+
+:::bleed{side=end}
+A block that leaves at the end.
+:::
+
 ## budget-report
 
 ::budget-report{from=report-example/performance targets="js=8000,css=7000"}
@@ -68,6 +86,10 @@ const dir = "dist";
 ## family-sites
 
 ::family-sites{from=family-review}
+
+## button
+
+:button[Get started]{href="/gallery/" variant=primary} :button[Read more]{href="/gallery/" variant=secondary}
 
 ## callout
 
@@ -257,6 +279,10 @@ Layout component: the gallery layout draws it from records, so see a gallery pag
 ## install-tabs
 
 ::install-tabs{package="@velella/lateen"}
+
+## icon
+
+Open :icon{name=arrow-right label="Next"} and :icon{name=search}.
 
 ## kbd
 

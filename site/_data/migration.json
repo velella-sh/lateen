@@ -1,0 +1,429 @@
+{
+  "schema": 1,
+  "sources": {
+    "material": {
+      "name": "Material for MkDocs",
+      "index": "https://squidfunk.github.io/mkdocs-material/reference/",
+      "readOn": "2026-12-01",
+      "eol": "Support ends 2027-05-05 (read 2026-11-26, mkdocs-material #8523)."
+    },
+    "nextra": {
+      "name": "Nextra",
+      "index": "https://nextra.site/docs/built-ins",
+      "readOn": "2026-12-01"
+    }
+  },
+  "importer": {
+    "material": "The Mizzen importer converts admonitions and content tabs. See the engine's import documentation.",
+    "nextra": "There is no Nextra importer in this version."
+  },
+  "rows": [
+    {
+      "id": "material-admonitions",
+      "from": "material",
+      "name": "Admonitions",
+      "url": "https://squidfunk.github.io/mkdocs-material/reference/admonitions/",
+      "readOn": "2026-12-01",
+      "decision": "map",
+      "there": "!!! warning \"Back up first\"",
+      "lateen": {
+        "component": "callout",
+        "page": "/components/callout/",
+        "syntax": ":::callout{type=warning title=\"Back up first\"}\nRun the migration on a copy first.\n:::"
+      },
+      "importer": true,
+      "example": ":::callout{type=warning title=\"Back up first\"}\nRun the migration on a copy first.\n:::"
+    },
+    {
+      "id": "material-annotations",
+      "from": "material",
+      "name": "Annotations",
+      "url": "https://squidfunk.github.io/mkdocs-material/reference/annotations/",
+      "readOn": "2026-12-01",
+      "decision": "map",
+      "there": "# (1)!",
+      "lateen": {
+        "component": "code annotations",
+        "page": "https://github.com/velella-sh/lateen/blob/main/recipes/code-annotations.md",
+        "syntax": "See the code annotations recipe."
+      },
+      "see": "/components/code/"
+    },
+    {
+      "id": "material-buttons",
+      "from": "material",
+      "name": "Buttons",
+      "url": "https://squidfunk.github.io/mkdocs-material/reference/buttons/",
+      "readOn": "2026-12-01",
+      "decision": "build",
+      "there": "[Get started](#){ .md-button .md-button--primary }",
+      "issue": 1444,
+      "lateen": {
+        "component": "button",
+        "page": "/components/button/",
+        "syntax": ":button[Get started]{href=#install variant=primary}"
+      },
+      "example": ":button[Get started]{href=#install variant=primary}"
+    },
+    {
+      "id": "material-code-blocks",
+      "from": "material",
+      "name": "Code blocks",
+      "url": "https://squidfunk.github.io/mkdocs-material/reference/code-blocks/",
+      "readOn": "2026-12-01",
+      "decision": "map",
+      "there": "```py title=\"main.py\"",
+      "lateen": {
+        "component": "code",
+        "page": "/components/code/",
+        "syntax": "```js title=\"main.js\"\nconsole.log(1);\n```"
+      },
+      "example": "```js title=\"main.js\"\nconsole.log(1);\n```"
+    },
+    {
+      "id": "material-content-tabs",
+      "from": "material",
+      "name": "Content tabs",
+      "url": "https://squidfunk.github.io/mkdocs-material/reference/content-tabs/",
+      "readOn": "2026-12-01",
+      "decision": "map",
+      "there": "=== \"macOS\"",
+      "lateen": {
+        "component": "tabs",
+        "page": "/components/tabs/",
+        "syntax": ":::tabs\n### macOS\n\nUse brew.\n\n### Linux\n\nUse curl.\n:::"
+      },
+      "importer": true,
+      "example": ":::tabs\n### macOS\n\nUse brew.\n\n### Linux\n\nUse curl.\n:::"
+    },
+    {
+      "id": "material-data-tables",
+      "from": "material",
+      "name": "Data tables",
+      "url": "https://squidfunk.github.io/mkdocs-material/reference/data-tables/",
+      "readOn": "2026-12-01",
+      "decision": "map",
+      "there": "| Method | Description |",
+      "lateen": {
+        "component": "table",
+        "page": "/components/table/",
+        "syntax": "| Method | Description |\n| --- | --- |\n| GET | Read |"
+      },
+      "example": "| Method | Description |\n| --- | --- |\n| GET | Read |"
+    },
+    {
+      "id": "material-diagrams",
+      "from": "material",
+      "name": "Diagrams",
+      "url": "https://squidfunk.github.io/mkdocs-material/reference/diagrams/",
+      "readOn": "2026-12-01",
+      "decision": "map",
+      "there": "```mermaid",
+      "lateen": {
+        "component": "mermaid",
+        "page": "/components/mermaid/",
+        "syntax": "```mermaid alt=\"A goes to B\"\nflowchart LR\n  A --> B\n```"
+      },
+      "example": "```mermaid alt=\"A goes to B\"\nflowchart LR\n  A --> B\n```"
+    },
+    {
+      "id": "material-footnotes",
+      "from": "material",
+      "name": "Footnotes",
+      "url": "https://squidfunk.github.io/mkdocs-material/reference/footnotes/",
+      "readOn": "2026-12-01",
+      "decision": "map",
+      "there": "[^1]",
+      "lateen": {
+        "component": "footnotes",
+        "page": "/components/",
+        "syntax": "A claim.[^1]\n\n[^1]: The source."
+      },
+      "example": "A claim.[^1]\n\n[^1]: The source."
+    },
+    {
+      "id": "material-formatting",
+      "from": "material",
+      "name": "Formatting",
+      "url": "https://squidfunk.github.io/mkdocs-material/reference/formatting/",
+      "readOn": "2026-12-01",
+      "decision": "map",
+      "there": "++ctrl+alt+del++",
+      "lateen": {
+        "component": "kbd",
+        "page": "/components/kbd/",
+        "syntax": "::kbd[Ctrl+K]"
+      },
+      "example": "::kbd[Ctrl+K]",
+      "note": "Keys map to kbd; Lateen has no syntax for highlight, caret or tilde marks, which read as plain HTML elements."
+    },
+    {
+      "id": "material-grids",
+      "from": "material",
+      "name": "Grids",
+      "url": "https://squidfunk.github.io/mkdocs-material/reference/grids/",
+      "readOn": "2026-12-01",
+      "decision": "map",
+      "there": "<div class=\"grid cards\" markdown>",
+      "lateen": {
+        "component": "cards",
+        "page": "/components/cards/",
+        "syntax": "Cards are front matter (`sections:`) on a home page."
+      },
+      "see": "/components/cards/"
+    },
+    {
+      "id": "material-icons-emojis",
+      "from": "material",
+      "name": "Icons, Emojis",
+      "url": "https://squidfunk.github.io/mkdocs-material/reference/icons-emojis/",
+      "readOn": "2026-12-01",
+      "decision": "build",
+      "there": ":material-account-circle:",
+      "issue": 1443,
+      "lateen": {
+        "component": "icon",
+        "page": "/components/icon/",
+        "syntax": ":icon{name=circle-user label=\"Account\"}"
+      },
+      "example": ":icon{name=circle-user label=\"Account\"}"
+    },
+    {
+      "id": "material-images",
+      "from": "material",
+      "name": "Images",
+      "url": "https://squidfunk.github.io/mkdocs-material/reference/images/",
+      "readOn": "2026-12-01",
+      "decision": "map",
+      "there": "![Alt](a.png){ align=left }",
+      "lateen": {
+        "component": "figure",
+        "page": "/components/figure/",
+        "syntax": "::figure{src=\"/brand/mark-light.svg\" alt=\"The Lateen mark.\" caption=\"The mark\"}"
+      },
+      "example": "::figure{src=\"/brand/mark-light.svg\" alt=\"The Lateen mark.\" caption=\"The mark\"}"
+    },
+    {
+      "id": "material-lists",
+      "from": "material",
+      "name": "Lists",
+      "url": "https://squidfunk.github.io/mkdocs-material/reference/lists/",
+      "readOn": "2026-12-01",
+      "decision": "map",
+      "there": "- [x] Done",
+      "lateen": {
+        "component": "check-list",
+        "page": "/components/",
+        "syntax": "- [x] Done\n- [ ] To do"
+      },
+      "example": "- [x] Done\n- [ ] To do"
+    },
+    {
+      "id": "material-math",
+      "from": "material",
+      "name": "Math",
+      "url": "https://squidfunk.github.io/mkdocs-material/reference/math/",
+      "readOn": "2026-12-01",
+      "decision": "map",
+      "there": "$$ ... $$",
+      "lateen": {
+        "component": "math",
+        "page": "https://github.com/velella-sh/lateen/blob/main/recipes/math.md",
+        "syntax": "See the math recipe."
+      },
+      "see": "https://github.com/velella-sh/lateen/blob/main/recipes/math.md"
+    },
+    {
+      "id": "material-tooltips",
+      "from": "material",
+      "name": "Tooltips",
+      "url": "https://squidfunk.github.io/mkdocs-material/reference/tooltips/",
+      "readOn": "2026-12-01",
+      "decision": "build",
+      "there": "*[HTML]: Hyper Text Markup Language",
+      "issue": 1445,
+      "lateen": {
+        "component": "abbr",
+        "page": "/components/abbr/",
+        "syntax": ":abbr[HTML]{title=\"Hyper Text Markup Language\"}"
+      },
+      "example": ":abbr[HTML]{title=\"Hyper Text Markup Language\"}"
+    },
+    {
+      "id": "nextra-banner",
+      "from": "nextra",
+      "name": "Banner",
+      "url": "https://nextra.site/docs/built-ins/banner",
+      "readOn": "2026-12-01",
+      "decision": "map",
+      "there": "<Banner>…</Banner>",
+      "lateen": {
+        "component": "announcement bar",
+        "page": "/tokens/",
+        "syntax": "Set `theme.options.announcement` in mizzen.yml."
+      },
+      "see": "/tokens/"
+    },
+    {
+      "id": "nextra-head",
+      "from": "nextra",
+      "name": "Head",
+      "url": "https://nextra.site/docs/built-ins/head",
+      "readOn": "2026-12-01",
+      "decision": "not-planned",
+      "there": "<Head>",
+      "reason": "Page metadata comes from front matter, so a component adds nothing."
+    },
+    {
+      "id": "nextra-search",
+      "from": "nextra",
+      "name": "Search",
+      "url": "https://nextra.site/docs/built-ins/search",
+      "readOn": "2026-12-01",
+      "decision": "map",
+      "there": "<Search />",
+      "lateen": {
+        "component": "search",
+        "page": "/search/",
+        "syntax": "Built in: every site has a search page."
+      },
+      "see": "/search/"
+    },
+    {
+      "id": "nextra-bleed",
+      "from": "nextra",
+      "name": "Bleed",
+      "url": "https://nextra.site/docs/built-ins/bleed",
+      "readOn": "2026-12-01",
+      "decision": "build",
+      "there": "<Bleed>…</Bleed>",
+      "issue": 1446,
+      "lateen": {
+        "component": "bleed",
+        "page": "/components/bleed/",
+        "syntax": ":::bleed\n| A | B |\n| --- | --- |\n| 1 | 2 |\n:::"
+      },
+      "example": ":::bleed\n| A | B |\n| --- | --- |\n| 1 | 2 |\n:::"
+    },
+    {
+      "id": "nextra-callout",
+      "from": "nextra",
+      "name": "Callout",
+      "url": "https://nextra.site/docs/built-ins/callout",
+      "readOn": "2026-12-01",
+      "decision": "map",
+      "there": "<Callout type=\"warning\">",
+      "lateen": {
+        "component": "callout",
+        "page": "/components/callout/",
+        "syntax": ":::callout{type=warning}\nCareful.\n:::"
+      },
+      "example": ":::callout{type=warning}\nCareful.\n:::"
+    },
+    {
+      "id": "nextra-cards",
+      "from": "nextra",
+      "name": "Cards",
+      "url": "https://nextra.site/docs/built-ins/cards",
+      "readOn": "2026-12-01",
+      "decision": "map",
+      "there": "<Cards>",
+      "lateen": {
+        "component": "cards",
+        "page": "/components/cards/",
+        "syntax": "Cards are front matter (`sections:`) on a home page."
+      },
+      "see": "/components/cards/"
+    },
+    {
+      "id": "nextra-filetree",
+      "from": "nextra",
+      "name": "FileTree",
+      "url": "https://nextra.site/docs/built-ins/filetree",
+      "readOn": "2026-12-01",
+      "decision": "map",
+      "there": "<FileTree>",
+      "lateen": {
+        "component": "file-tree",
+        "page": "/components/file-tree/",
+        "syntax": ":::file-tree\n- src/\n  - index.ts\n:::"
+      },
+      "example": ":::file-tree\n- src/\n  - index.ts\n:::"
+    },
+    {
+      "id": "nextra-steps",
+      "from": "nextra",
+      "name": "Steps",
+      "url": "https://nextra.site/docs/built-ins/steps",
+      "readOn": "2026-12-01",
+      "decision": "map",
+      "there": "<Steps>",
+      "lateen": {
+        "component": "steps",
+        "page": "/components/steps/",
+        "syntax": ":::steps\n1. Install.\n2. Build.\n:::"
+      },
+      "example": ":::steps\n1. Install.\n2. Build.\n:::"
+    },
+    {
+      "id": "nextra-table",
+      "from": "nextra",
+      "name": "Table",
+      "url": "https://nextra.site/docs/built-ins/table",
+      "readOn": "2026-12-01",
+      "decision": "map",
+      "there": "<Table>",
+      "lateen": {
+        "component": "table",
+        "page": "/components/table/",
+        "syntax": "| A | B |\n| --- | --- |\n| 1 | 2 |"
+      },
+      "example": "| A | B |\n| --- | --- |\n| 1 | 2 |"
+    },
+    {
+      "id": "nextra-tabs",
+      "from": "nextra",
+      "name": "Tabs",
+      "url": "https://nextra.site/docs/built-ins/tabs",
+      "readOn": "2026-12-01",
+      "decision": "map",
+      "there": "<Tabs items={[…]}>",
+      "lateen": {
+        "component": "tabs",
+        "page": "/components/tabs/",
+        "syntax": ":::tabs\n### npm\n\nnpm i\n\n### pnpm\n\npnpm i\n:::"
+      },
+      "example": ":::tabs\n### npm\n\nnpm i\n\n### pnpm\n\npnpm i\n:::"
+    },
+    {
+      "id": "nextra-mdxremote",
+      "from": "nextra",
+      "name": "MDXRemote",
+      "url": "https://nextra.site/docs/built-ins/mdxremote",
+      "readOn": "2026-12-01",
+      "decision": "not-planned",
+      "there": "<MDXRemote />",
+      "reason": "Lateen pages are Markdown built ahead of time; there is no MDX runtime to feed."
+    },
+    {
+      "id": "nextra-playground",
+      "from": "nextra",
+      "name": "Playground",
+      "url": "https://nextra.site/docs/built-ins/playground",
+      "readOn": "2026-12-01",
+      "decision": "not-planned",
+      "there": "<Playground />",
+      "reason": "Running code in the page needs a runtime and a network call; Lateen ships no request runner in this version."
+    },
+    {
+      "id": "nextra-tsdoc",
+      "from": "nextra",
+      "name": "TSDoc",
+      "url": "https://nextra.site/docs/built-ins/tsdoc",
+      "readOn": "2026-12-01",
+      "decision": "not-planned",
+      "there": "<TSDoc />",
+      "reason": "Lateen reads an OpenAPI document for its API reference; reading TypeScript sources is the engine's job, not a component's."
+    }
+  ]
+}
