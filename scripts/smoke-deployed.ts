@@ -11,12 +11,13 @@ import { chromium, type Browser, type Page } from "playwright";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { reportPath, root, schemaAt, writeReport } from "./report.ts";
+import { findUnstyled } from "../visual/unstyled.ts";
 
 export const REPORT_FILE = join(root, "test/smoke/out/deployed.json");
 
-export type DeployedViewport = "desktop" | "mobile";
+export type DeployedViewport = "desktop" | "tablet" | "mobile";
 export type DeployedScheme = "light" | "dark";
-export type DeployedCheck = "badges" | "copy" | "family" | "navigation" | "search" | "theme";
+export type DeployedCheck = "api" | "badges" | "copy" | "family" | "navigation" | "search" | "share" | "theme";
 
 /** The public routes the deploy gate visits. The not-found route is the one expected to be 404. */
 export interface DeployedCase {
@@ -28,9 +29,13 @@ export interface DeployedCase {
 }
 
 export const DEPLOYED_CASES: readonly DeployedCase[] = [
-  { name: "home", path: "/", status: 200, checks: ["family", "theme", "navigation"] },
+  { name: "home", path: "/", status: 200, checks: ["family", "theme", "navigation", "share"] },
+  { name: "layouts", path: "/layouts/", status: 200, checks: [] },
+  { name: "api layout", path: "/layouts/api/", status: 200, checks: ["api"] },
   { name: "presets", path: "/presets/", status: 200, checks: ["badges"] },
   { name: "components", path: "/components/", status: 200, checks: ["copy"] },
+  { name: "tokens", path: "/tokens/", status: 200, checks: [] },
+  { name: "redesign", path: "/redesign/", status: 200, checks: ["share"] },
   { name: "search", path: "/search/?q=install&scope=all", status: 200, checks: ["search"] },
   { name: "changelog", path: "/changelog/", status: 200, checks: [] },
   { name: "data", path: "/books/alpha/", status: 200, checks: [] },
@@ -39,6 +44,7 @@ export const DEPLOYED_CASES: readonly DeployedCase[] = [
 
 export const VIEWPORTS = [
   { name: "desktop", width: 1280, height: 800 },
+  { name: "tablet", width: 768, height: 900 },
   { name: "mobile", width: 390, height: 844 },
 ] as const;
 
@@ -229,6 +235,50 @@ export function buildDeployedReport(input: DeployedReportInput): Readonly<Record
   };
 }
 
+/** Elements still in browser defaults, or sticking out of the header or the viewport. */
+async function checkLayout(page: Page, fail: (message: string) => void): Promise<void> {
+  const findings = await findUnstyled(page);
+  for (const item of findings.slice(0, 3)) fail(`${item.rule}: ${item.selector}`);
+  const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  if (scrollWidth > 1) fail(`the page scrolls sideways by ${scrollWidth}px`);
+}
+
+/** At 1280 px the examples panel sits beside the text, and every method badge has a colour of its own. */
+async function checkApi(page: Page, fail: (message: string) => void): Promise<void> {
+  const width = page.viewportSize()?.width ?? 0;
+  const panel = page.locator(".api-page > .api-examples").first();
+  const body = page.locator(".api-page > article").first();
+  if (width >= 1280) {
+    const [a, b] = await Promise.all([panel.boundingBox(), body.boundingBox()]);
+    if (a === null || b === null) fail("the API page has no examples panel or body to compare");
+    else if (a.x < b.x + b.width - 1 || a.y > b.y + b.height) {
+      fail("the API examples panel is not beside the body at 1280px");
+    }
+  }
+  const colours = await page.evaluate(() => {
+    const out: string[] = [];
+    for (const node of document.querySelectorAll(".endpoint-method")) {
+      const style = getComputedStyle(node);
+      out.push(`${style.color}|${style.backgroundColor}|${style.borderTopColor}`);
+    }
+    return out;
+  });
+  if (colours.length === 0) fail("the API page shows no method badges");
+  else if (new Set(colours).size < 2) fail("the method badges are not coloured per method");
+}
+
+/** The page names a share card, and the card is a reachable image. */
+async function checkShare(page: Page, fail: (message: string) => void): Promise<void> {
+  const image = await page.locator('meta[property="og:image"]').first().getAttribute("content").catch(() => null);
+  if (image === null || image === "") {
+    fail("the page has no og:image share card");
+    return;
+  }
+  const response = await page.request.get(image);
+  const type = response.headers()["content-type"] ?? "";
+  if (!response.ok() || !type.startsWith("image/")) fail(`the share card did not load as an image: ${image}`);
+}
+
 /** The theme the page actually applied, read from the attribute the toggle writes. */
 function themeOf(page: Page): Promise<string> {
   return page.evaluate(() => document.documentElement.getAttribute("data-theme") ?? "");
@@ -411,7 +461,11 @@ async function auditCase(
       }
     }
 
+    if (item.notFound !== true) await checkLayout(page, fail);
+
     for (const check of item.checks) {
+      if (check === "api") await checkApi(page, fail);
+      if (check === "share") await checkShare(page, fail);
       if (check === "badges") await checkBadges(page, fail);
       if (check === "family") await checkFamily(page, fail);
       if (check === "theme") await checkTheme(page, fail);
