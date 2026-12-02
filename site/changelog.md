@@ -4,6 +4,12 @@ description: What changed in Lateen, release by release. Dates are UTC.
 layout: changelog
 permalink: /changelog/
 releases:
+  - version: 0.2.7
+    date: 2026-12-02
+    categories: Added,Changed,Fixed
+    body: |
+      <p>Adds release quality gates (Scorecard gate, Mizzen range check, attestation), a growth snapshot, a theme gallery, social cards, a print book, a table of contents control and a stable theme API report. The deprecated 0.2.6 token aliases are kept and now go in 0.2.8.</p>
+      <p><a href="https://github.com/velella-sh/lateen/blob/main/CHANGELOG.md">Read the complete package changelog</a>.</p>
   - version: 0.2.6
     date: 2026-12-01
     categories: Added,Changed

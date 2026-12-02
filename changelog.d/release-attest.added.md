@@ -1,1 +1,0 @@
-- Sign the release tag check and attest the tested tarball: the release workflow now requires a verified signed tag, signs a build attestation for the tarball acceptance tested, and attaches that tarball to the GitHub Release (`gh attestation verify` passes on it).
