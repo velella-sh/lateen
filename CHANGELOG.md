@@ -35,7 +35,9 @@ Requires `@velella/mizzen@^0.2.8`. Upgrade steps are in the upgrade guide at `/u
 ### Deferred
 
 - Removal of the deprecated token aliases: the 0.2.6 notes planned it for 0.2.7, but a stable item is removed only through a deprecation record, so the aliases keep resolving in this release.
-- Version switching and old-version routing, inline glossary terms, and derived dates and calendars keep the reasons recorded in `test/acceptance/features.json`.
+- Version routing across old documentation versions: the shared acceptance site has no version folders to route; the `docs-versions` fixture proves it end to end (#597, #599).
+- Glossary terms in running text: the acceptance site has no glossary case yet (#307).
+- Derived dates and calendars, record history, stale-page marks: the data-time epic is still in progress (#529).
 - The release check on the tarball and the deployment, and the release-day growth numbers, are recorded in the maintainers' decision record, not here.
 
 ## 0.2.6 — unreleased
