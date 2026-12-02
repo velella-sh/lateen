@@ -4,6 +4,18 @@ Releases of this package are tagged `v<version>`. Add a one-line fragment in `ch
 
 ## Unreleased
 
+## 0.2.8 — 2026-12-02
+
+Requires `@velella/mizzen@^0.2.8`. A patch release; it changes no theme behaviour.
+
+### Fixed
+
+- The check run after publishing reads the README from the registry's package document. The version document has no README, so the check failed every release, and the 0.2.7 release stopped before its attestation and GitHub Release. Gate: `test/readme-registry.test.ts`.
+
+### Changed
+
+- The removal of the deprecated 0.2.6 token aliases moves from 0.2.8 to 0.2.9. They still resolve and warn.
+
 ## 0.2.7 — 2026-12-02
 
 Requires `@velella/mizzen@^0.2.8`. Upgrade steps are in the upgrade guide at `/upgrade/`. Each entry names its acceptance case in `test/acceptance/cases.ts`, or says which gate covers it. No entry claims a size or speed change.

@@ -14,6 +14,14 @@ import type { CaseResult } from "./ledger.ts";
 
 export const README_CASE_NAMES = ["readme-assets"] as const;
 
+type Packument = { readme?: string; "dist-tags"?: { latest?: string }; versions?: Record<string, { readme?: string }> };
+
+/** The README npm renders for a version: the package document's for the latest, else the version's own when it has one. */
+export function registryReadme(packument: Packument, version: string): string | undefined {
+  if (packument["dist-tags"]?.latest === version && packument.readme) return packument.readme;
+  return packument.versions?.[version]?.readme || undefined;
+}
+
 export async function runReadmeAssets(root: string, project: string, env: NodeJS.ProcessEnv = process.env): Promise<CaseResult> {
   const name = "readme-assets";
   try {
@@ -27,11 +35,13 @@ export async function runReadmeAssets(root: string, project: string, env: NodeJS
     }
     if (releasing) problems.push(...(await unresolved(readmeImageUrls(readme))));
     if (env.README_REGISTRY_CHECK === "1") {
-      const response = await fetch(`https://registry.npmjs.org/${packageName}/${version}`);
-      if (!response.ok) problems.push(`the registry answered ${response.status} for ${packageName}@${version}`);
+      // The per-version document carries no README; the package document does, for the latest version.
+      const response = await fetch(`https://registry.npmjs.org/${packageName}`);
+      if (!response.ok) problems.push(`the registry answered ${response.status} for ${packageName}`);
       else {
-        const published = ((await response.json()) as { readme?: string }).readme ?? "";
-        for (const url of readmeImageUrls(readme)) if (!published.includes(url)) problems.push(`the registry's README does not carry ${url}`);
+        const published = registryReadme((await response.json()) as Packument, version);
+        if (published === undefined) problems.push(`the registry has no README for ${packageName}@${version}; it serves one only for the latest version`);
+        else for (const url of readmeImageUrls(readme)) if (!published.includes(url)) problems.push(`the registry's README does not carry ${url}`);
       }
     }
     return problems.length === 0 ? { name, ok: true } : { name, ok: false, error: problems.join("; ") };

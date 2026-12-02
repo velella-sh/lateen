@@ -41,7 +41,7 @@ test("an explicit replacement wins, and a site that sets no deprecated option ge
   assert.equal(resolveDeprecatedOptions(undefined, [OPTION], warner), undefined);
 });
 
-test("the 0.2.6 token aliases are a real deprecation, recorded in the report for removal in 0.2.8", () => {
+test("the 0.2.6 token aliases are a real deprecation, recorded in the report for removal in 0.2.9", () => {
   const theme = readFileSync(new URL("../styles/src/theme.css", import.meta.url), "utf8");
   const tokens = readFileSync(new URL("../styles/tokens.css", import.meta.url), "utf8");
   for (const { item, replacement } of DEPRECATIONS) {
@@ -52,8 +52,8 @@ test("the 0.2.6 token aliases are a real deprecation, recorded in the report for
   }
   const report = buildReport(new URL("../", import.meta.url).pathname);
   const night = report.items.find((entry) => entry.id === "css-property:--night");
-  assert.deepEqual(night?.deprecated, { since: "0.2.6", removedIn: "0.2.8", replacement: "css-property:--palette-night" });
-  assert.match(deprecationMessage(DEPRECATIONS[0]!), /deprecated since 0\.2\.6 and will be removed in 0\.2\.8; use --palette-night instead/);
+  assert.deepEqual(night?.deprecated, { since: "0.2.6", removedIn: "0.2.9", replacement: "css-property:--palette-night" });
+  assert.match(deprecationMessage(DEPRECATIONS[0]!), /deprecated since 0\.2\.6 and will be removed in 0\.2\.9; use --palette-night instead/);
 });
 
 test("every deprecation is removed at least one release after it starts", () => {
