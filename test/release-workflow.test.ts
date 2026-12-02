@@ -129,7 +129,7 @@ test("the GitHub Release step verifies the release instead of exiting early", ()
 test("the workflow consumes the plan instead of repeating its rules", () => {
   const meta = job("acceptance").steps.find((step) => step.id === "meta")?.run ?? "";
   assert.ok(
-    meta.includes('node scripts/release-plan.ts --tag "$TAG" --version "$VERSION" --served "$served" --github-output "$GITHUB_OUTPUT"'),
+    /node scripts\/release-plan\.ts --tag "\$TAG" --version "\$VERSION" --served "\$served" .*--github-output "\$GITHUB_OUTPUT"/.test(meta),
     "the helper owns the tag, dist-tag and published decisions",
   );
   assert.doesNotMatch(meta, /\$version\b|\$\{version\}/, "the step only reads the VERSION env, so a lowercase variable is unbound under set -u");
@@ -301,4 +301,16 @@ test("the attest job signs the tested tarball and the release attaches that same
   const attestRun = attest.steps.find((item) => item.id === "tarball")?.run ?? "";
   assert.match(attestRun, /path=\$\{tarball#\.\.\/\}/, "the attested path is repository-relative, with no .. segment");
   assert.doesNotMatch(JSON.stringify([attest, job("github-release")]), /npm pack|npm publish/, "no second tarball is built");
+});
+
+test("publishing waits for the Scorecard gate, which holds no credential", () => {
+  assert.ok(needsOf("publish").includes("scorecard"));
+  assert.deepEqual(job("scorecard").permissions, { contents: "read" });
+  assert.match(job("scorecard").steps.map((step) => step.run ?? "").join("\n"), /scorecard-gate\.ts/);
+});
+
+test("a version already on npm fails a CI run before publish unless it is a manual retry", () => {
+  const meta = job("acceptance").steps.find((step) => step.id === "meta");
+  assert.match(meta?.run ?? "", /release-plan\.ts[^\n]*--event "\$EVENT_NAME"/);
+  assert.match(meta?.run ?? "", /--attested/);
 });
