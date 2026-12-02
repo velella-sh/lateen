@@ -24,7 +24,7 @@ Night is text and dark grounds. Sail is light text on Night. Mist is an accent f
 
 ## Public names and deprecations
 
-The token names are a versioned public promise, listed with their types in the [token spec](https://github.com/velella-sh/lateen/blob/main/docs/spec/tokens/v1.md). A name there does not change inside spec v1. The old shadcn-style, Tailwind and sailcloth names (`--background`, `--primary`, `--night`, and the rest) are deprecated pointers that stay for one release and are removed in 0.2.7; the spec's table gives the token to use instead. `docs/spec/tokens/conformance.ts` checks an installed package against the spec.
+The token names are a versioned public promise, listed with their types in the [token spec](https://github.com/velella-sh/lateen/blob/main/docs/spec/tokens/v1.md). A name there does not change inside spec v1. The old shadcn-style, Tailwind and sailcloth names (`--background`, `--primary`, `--night`, and the rest) are deprecated pointers that stay until a later release removes them; the spec's table gives the token to use instead. `docs/spec/tokens/conformance.ts` checks an installed package against the spec.
 
 ## Contrast by preset
 

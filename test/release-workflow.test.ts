@@ -314,3 +314,12 @@ test("a version already on npm fails a CI run before publish unless it is a manu
   assert.match(meta?.run ?? "", /release-plan\.ts[^\n]*--event "\$EVENT_NAME"/);
   assert.match(meta?.run ?? "", /--attested/);
 });
+
+test("publishing waits for the acceptance suite at both ends of the Mizzen range", () => {
+  assert.ok(needsOf("publish").includes("engine-range"));
+  const range = job("engine-range") as Job & { strategy?: { matrix?: { end?: string[] } } };
+  assert.deepEqual(range.strategy?.matrix?.end, ["lowest", "highest"], "the lower end is never skipped");
+  const run = range.steps.map((step) => step.run ?? "").join("\n");
+  assert.match(run, /test:acceptance/);
+  assert.match(run, /@velella\/mizzen@\$version/);
+});

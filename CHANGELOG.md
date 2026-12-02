@@ -4,6 +4,42 @@ Releases of this package are tagged `v<version>`. Add a one-line fragment in `ch
 
 ## Unreleased
 
+## 0.2.7 — unreleased
+
+Requires `@velella/mizzen@^0.2.8`. Upgrade steps are in the upgrade guide at `/upgrade/`. Each entry names its acceptance case in `test/acceptance/cases.ts`, or says which gate covers it. No entry claims a size or speed change.
+
+### Added
+
+- Public theme gallery at `/themes/` (#1271): every preset on one fixture in four layouts, left to right and right to left, with light and dark images and a copyable `mizzen.yml` snippet. Acceptance case: `theme-gallery-public`.
+- Public scorecard at `/scorecard/` (#1272): Lateen's accessibility, weight, speed, no-JavaScript and right-to-left numbers next to other default docs themes, with a method page and a versioned raw report. Competitor rows stay unpublished until a maintainer approves them. Acceptance case: `scorecard-reproduce`.
+- README as the first screen of the package, with light and dark screenshots shot from the gallery (#1273). Acceptance case: `readme-assets`.
+- Migration landing components (#1274). Acceptance case: `migration-landing`.
+- Page outline control (#1275): a Hide outline row in the Page tools menu, `theme.options.toc.collapsible`, and the engine's `{.no-toc}` and `toc: { min, max }` flags applied to every outline. Entry point `/toc/`. Acceptance case: `toc-control`.
+- Default share card for every preset (#1276): the `default`, `doc`, `record` and `home` templates, three subset bold fonts and a `social` export. Acceptance case: `social-card-default`.
+- `layout: book` (#1278): a navigation section prints as one document with a cover, contents and chapters. Acceptance case: `print-book`.
+- Stability promise for the public theme surface (#1279): a generated API report in `api/lateen.api.json`, a deprecation policy, and the `@velella/lateen/stability` checker for an installed package. Acceptance cases: `api-report-stable`, `api-stability-external`.
+- The deployed site is checked visually after every deploy (#1412). No acceptance case; the deploy smoke test is the gate.
+
+### Changed
+
+- The release workflow runs the acceptance suite on the lowest and the highest Mizzen of the declared range before it publishes (#1489). Gate: `test/release-workflow.test.ts`.
+- The release fails when its version is already on npm before the publish job ran, except a manual retry of a package with a provenance attestation, so a manual publish cannot pass as a CI release (#1487). Gate: `test/release-plan.test.ts`.
+- The release stops below an OpenSSF Scorecard score of 7 unless the maintainer records an accepted gap for the version in `.github/scorecard-accepted-gap.json` (#1488). Gate: `test/scorecard-gate.test.ts`.
+- The release tag must be signed, and the tested tarball is attested and attached to the GitHub Release (`gh attestation verify` passes on it). Gate: `test/release-workflow.test.ts`.
+- `scripts/growth-snapshot.ts` prints one JSON record of public growth numbers for release day (#1492). Gate: `test/growth-snapshot.test.ts`.
+
+### Fixed
+
+- The deploy smoke test and the redesign gallery build with an older release that lacks a layout, the API page is expected to be a grid from 1280 px, and the header shows the theme toggle or the menu button at exactly 768 px.
+
+### Deferred
+
+- Removal of the deprecated token aliases: the 0.2.6 notes planned it for 0.2.7, but a stable item is removed only through a deprecation record, so the aliases keep resolving in this release.
+- Version routing across old documentation versions: the shared acceptance site has no version folders to route; the `docs-versions` fixture proves it end to end (#597, #599).
+- Glossary terms in running text: the acceptance site has no glossary case yet (#307).
+- Derived dates and calendars, record history, stale-page marks: the data-time epic is still in progress (#529).
+- The release check on the tarball and the deployment, and the release-day growth numbers, are recorded in the maintainers' decision record, not here.
+
 ## 0.2.6 — unreleased
 
 Requires `@velella/mizzen@^0.2.8`. Upgrade steps and the deprecated token list are in the upgrade guide at `/upgrade/`. Where an epic has no acceptance case in `test/acceptance/cases.ts`, its entry says so and names the gate that covers it. No entry claims a size or speed change.
