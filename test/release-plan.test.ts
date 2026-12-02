@@ -235,3 +235,14 @@ test("only a success can verify a stage that must run", () => {
     }
   }
 });
+
+test("a version already on npm fails unless it is a manual retry of an attested CI publish", async () => {
+  const { outsideCiProblems } = await import("../scripts/release-plan.ts");
+  const fresh = planRelease("0.2.7", "");
+  const served = planRelease("0.2.7", "0.2.7");
+  assert.deepEqual(outsideCiProblems(fresh, "push", false), []);
+  assert.equal(outsideCiProblems(served, "push", true).length, 1, "a tag push cannot find the version already published");
+  assert.equal(outsideCiProblems(served, "release", true).length, 1);
+  assert.equal(outsideCiProblems(served, "workflow_dispatch", false).length, 1, "a manual publish has no attestation");
+  assert.deepEqual(outsideCiProblems(served, "workflow_dispatch", true), []);
+});

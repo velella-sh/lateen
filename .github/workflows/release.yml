@@ -19,9 +19,10 @@ name: release
 # short-lived publish credential. One-time setup on npmjs.com is in docs/release.md.
 #
 # A release whose version has a prerelease suffix (0.3.0-rc.1) goes to the `next` dist-tag; any
-# other goes to `latest`. To retry a failed publish, run this workflow by hand with the tag; an
-# already-published version skips npm publish but is accepted and verified again, so a retry is
-# safe and never marks an unverified package as accepted.
+# other goes to `latest`. To retry a failed publish, run this workflow by hand with the tag; a
+# version already on npm skips npm publish only on that manual retry, and only when it carries a
+# provenance attestation. On a tag push or a published release, a version already on npm fails the
+# run, so a manual publish cannot pass as a CI release.
 # Tags without .node-version use Node 24 and its bundled npm for the older acceptance script.
 on:
   push:
@@ -137,6 +138,7 @@ jobs:
         env:
           VERSION: ${{ needs.preflight.outputs.version }}
           COMMIT: ${{ needs.preflight.outputs.commit }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           set -euo pipefail
           # Preflight validated this tag's syntax and package version; the checkout must still be
@@ -153,7 +155,10 @@ jobs:
             exit 1
           fi
           served="$(npm view "$name@$VERSION" version 2>/dev/null || true)"
-          node scripts/release-plan.ts --tag "$TAG" --version "$VERSION" --served "$served" --github-output "$GITHUB_OUTPUT"
+          attested="$(npm view "$name@$VERSION" dist.attestations.url 2>/dev/null || true)"
+          # A version already on npm fails the run unless this is a manual retry of a CI publish
+          # whose package carries a provenance attestation: a manual publish cannot pass as CI.
+          node scripts/release-plan.ts --tag "$TAG" --version "$VERSION" --served "$served" --event "$EVENT_NAME" --attested "$([ -n "$attested" ] && echo true || echo false)" --github-output "$GITHUB_OUTPUT"
       # The gate runs on a retry too: an already-published version still needs fresh acceptance
       # evidence from the tagged commit before the published package can be verified against it.
       - name: Install
@@ -172,9 +177,35 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+  # Reads the day's public Scorecard score and stops the release below 7, unless the maintainer
+  # recorded an accepted gap for this version in .github/scorecard-accepted-gap.json. It never
+  # changes repository settings: the findings are the owner's work.
+  scorecard:
+    name: scorecard gate
+    needs: acceptance
+    if: needs.acceptance.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          path: lateen
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+      - name: Require a Scorecard score of at least 7
+        working-directory: lateen
+        env:
+          VERSION: ${{ needs.acceptance.outputs.version }}
+        run: node scripts/scorecard-gate.ts --version "$VERSION"
+
   publish:
     name: publish
-    needs: acceptance
+    needs: [acceptance, scorecard]
     if: needs.acceptance.outputs.publish == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15

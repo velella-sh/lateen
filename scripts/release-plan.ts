@@ -1,7 +1,7 @@
 // The release workflow's decisions: a dispatch input must be one bare `v<version>` ref whose
 // version is the package.json version of the commit it names; a prerelease goes to the `next`
 // dist-tag; and a version npm already serves is verified instead of published.
-// Usage: node scripts/release-plan.ts --tag <tag> [--version <version>] [--served <npm view output>] [--check-tag] [--github-output <file>]
+// Usage: node scripts/release-plan.ts --tag <tag> [--version <version>] [--served <npm view output>] [--event <name>] [--attested <true|false>] [--check-tag] [--github-output <file>]
 import { appendFileSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -113,6 +113,22 @@ export function releaseOutcome(run: ReleaseRun): ReleaseOutcome {
   return { verified, createRelease: verified && !run.releaseExists, problems };
 }
 
+/**
+ * Why a version that npm already serves cannot be accepted by this run. Only a manual retry of a
+ * CI publish may skip `npm publish`, and only when the served version carries a provenance
+ * attestation, so a package published by hand never passes as a CI release. Pure.
+ */
+export function outsideCiProblems(plan: ReleasePlan, event: string, attested: boolean): string[] {
+  if (!plan.published) return [];
+  const problems: string[] = [];
+  if (event !== "workflow_dispatch") {
+    problems.push(`npm already serves ${plan.version} before the publish job ran, so it was not published by this CI run; a release must be published only from the publish job`);
+  } else if (!attested) {
+    problems.push(`npm serves ${plan.version} without a provenance attestation, so it was not published from CI; do not retry a manual publish`);
+  }
+  return problems;
+}
+
 /** The value after a flag, or `undefined` when the flag is absent or has no value. */
 export function flag(argv: readonly string[], name: string): string | undefined {
   const index = argv.indexOf(name);
@@ -123,7 +139,7 @@ export function flag(argv: readonly string[], name: string): string | undefined 
 export function main(argv = process.argv.slice(2)): void {
   const tag = flag(argv, "--tag");
   if (tag === undefined) {
-    throw new Error("usage: node scripts/release-plan.ts --tag <tag> [--version <version>] [--served <npm view output>] [--check-tag] [--github-output <file>]");
+    throw new Error("usage: node scripts/release-plan.ts --tag <tag> [--version <version>] [--served <npm view output>] [--event <name>] [--attested <true|false>] [--check-tag] [--github-output <file>]");
   }
   const pkg = JSON.parse(readFileSync("package.json", "utf8")) as { name?: string; version?: string };
   // Preflight passes the tag commit's version because this checkout is the default branch.
@@ -142,6 +158,15 @@ export function main(argv = process.argv.slice(2)): void {
     return;
   }
   const plan = planRelease(version, flag(argv, "--served") ?? "");
+  const event = flag(argv, "--event");
+  if (event !== undefined) {
+    const outside = outsideCiProblems(plan, event, flag(argv, "--attested") === "true");
+    if (outside.length > 0) {
+      console.error(`The release cannot continue:\n  ${outside.join("\n  ")}`);
+      process.exitCode = 1;
+      return;
+    }
+  }
   const lines = outputLines(plan);
   if (output !== undefined) appendFileSync(output, `${lines.join("\n")}\n`);
   if (process.env.GITHUB_STEP_SUMMARY) {
