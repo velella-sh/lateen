@@ -98,22 +98,42 @@ function rebaseDrift(dir: string): void {
   writeFileSync(file, JSON.stringify(Object.fromEntries(Object.entries(pages).map(([url, v]) => [`/default-look${url}`, v])), null, 2));
 }
 
-/** Builds the fixture into `out` with the theme of this checkout, or the theme folder `theme`. Throws when the build fails. */
+/** The files a failed build blames for a layout the theme does not have: the only error an older release raises on today's pages. */
+export function unknownLayoutFiles(output: string): string[] {
+  const files = new Set<string>();
+  for (const line of output.replace(/\x1b\[[0-9;]*m/g, "").split("\n")) {
+    const match = /^(\S+?):\d+:\d+\s+render\.unknown-layout\s/.exec(line);
+    if (match?.[1] !== undefined && !match[1].startsWith("_data/")) files.add(match[1]);
+  }
+  return [...files].sort();
+}
+
+/**
+ * Builds the fixture into `out` with the theme of this checkout, or the theme folder `theme`. Throws when the build fails.
+ * With `dropUnrenderable`, a page whose layout the theme does not have is left out and the build runs again, so an
+ * older release can be shot with today's fixture: the pages it has no layout for are simply not in its capture.
+ */
 export function buildFixture(
   out: string,
   staging = join(ROOT, `.mizzen/visual/fixture-src-${randomUUID()}`),
   fixture: FixtureName = "main",
   theme: string = ROOT,
+  dropUnrenderable = false,
 ): void {
   stageFixture(staging, fixture);
   try {
     const bin = join(dirname(createRequire(import.meta.url).resolve("@velella/mizzen/package.json")), "bin/mizzen.js");
-    const result = spawnSync(process.execPath, [bin, "build", staging, "--theme", theme, "--out", out], {
-      cwd: ROOT,
-      encoding: "utf8",
-    });
-    if (result.error !== undefined) throw result.error;
-    if (result.status !== 0) throw new Error(`mizzen build failed\n${result.stdout}\n${result.stderr}`);
+    for (let attempt = 0; ; attempt++) {
+      const result = spawnSync(process.execPath, [bin, "build", staging, "--theme", theme, "--out", out], {
+        cwd: ROOT,
+        encoding: "utf8",
+      });
+      if (result.error !== undefined) throw result.error;
+      if (result.status === 0) return;
+      const dropped = dropUnrenderable && attempt < 3 ? unknownLayoutFiles(`${result.stdout}\n${result.stderr}`) : [];
+      if (dropped.length === 0) throw new Error(`mizzen build failed\n${result.stdout}\n${result.stderr}`);
+      for (const file of dropped) rmSync(join(staging, file), { force: true });
+    }
   } finally {
     rmSync(staging, { recursive: true, force: true });
   }
