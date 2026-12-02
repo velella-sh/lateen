@@ -1,0 +1,1 @@
+- Fix the redesign gallery when the earlier release lacks a page's layout: the capture of that release now shoots only the pages it built, so the gallery builds and `/redesign/` is published.
