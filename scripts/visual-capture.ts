@@ -9,7 +9,7 @@
 // Usage: node scripts/visual-capture.ts --version <x.y.z | current> --out <folder> [--only <case substring>]
 // Writes <out>/<case>.png for every default-look case, and <out>/index.json describing them.
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readdirSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -104,13 +104,16 @@ export interface CaptureOptions {
 /** Builds the default-look fixture with `version` and shoots every case into `out`. Returns the index it wrote. */
 export async function captureVersion(options: CaptureOptions): Promise<CaptureIndex> {
   const out = resolve(options.out);
-  const entries = captureEntries(options.matrix ?? loadMatrix(), options.only);
-  if (entries.length === 0) throw new Error("the matrix has no default-look case to capture");
+  const wanted = captureEntries(options.matrix ?? loadMatrix(), options.only);
+  if (wanted.length === 0) throw new Error("the matrix has no default-look case to capture");
   const work = mkdtempSync(join(tmpdir(), "lateen-capture-"));
   try {
     const theme = themeFolder(options.version, work);
     const site = join(work, "site");
     buildFixture(join(site, DEFAULT_LOOK_BASE), join(work, "staging"), "default", theme, options.version !== CURRENT);
+    // A release without a page's layout was built without that page (see `buildFixture`): it has no shot of it.
+    const entries = wanted.filter((entry) => existsSync(join(site, DEFAULT_LOOK_BASE, entry.path, "index.html")));
+    if (entries.length === 0) throw new Error(`${options.version} built none of the default-look pages`);
     rmSync(out, { recursive: true, force: true });
     mkdirSync(out, { recursive: true });
 
