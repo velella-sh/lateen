@@ -177,6 +177,57 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+  # The Mizzen range package.json declares, tested at both ends on the release candidate: the lowest
+  # version it allows and the highest one npm resolves for it. Publishing needs both to pass.
+  engine-range:
+    name: engine-range (${{ matrix.end }})
+    needs: preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        end: [lowest, highest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ env.TAG }}
+          path: lateen
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: ${{ hashFiles('lateen/.node-version') != '' && 'lateen/.node-version' || '' }}
+          node-version: ${{ hashFiles('lateen/.node-version') == '' && '24' || '' }}
+          cache: npm
+          cache-dependency-path: lateen/package-lock.json
+      - name: Set up npm
+        if: hashFiles('lateen/.node-version') != ''
+        working-directory: lateen
+        run: |
+          npm ci --prefix tools/npm --ignore-scripts --no-audit --no-fund
+          echo "$PWD/tools/npm/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Install
+        run: npm ci --no-audit --no-fund
+        working-directory: lateen
+      - name: Install the Mizzen at this end of the range
+        working-directory: lateen
+        env:
+          END: ${{ matrix.end }}
+        run: |
+          set -euo pipefail
+          range="$(node -p 'require("./package.json").dependencies["@velella/mizzen"]')"
+          if [ "$END" = "lowest" ]; then version="$(node -p 'require("./package.json").dependencies["@velella/mizzen"].replace(/^[^0-9]+/, "")')"; else version="$range"; fi
+          npm install --no-save --no-audit --no-fund "@velella/mizzen@$version"
+          echo "Mizzen $(node -p 'require("@velella/mizzen/package.json").version') for the $END end of $range" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Install Chromium
+        run: npx playwright install chromium
+        working-directory: lateen
+      - name: Acceptance gate
+        run: npm run test:acceptance
+        working-directory: lateen
+
   # Reads the day's public Scorecard score and stops the release below 7, unless the maintainer
   # recorded an accepted gap for this version in .github/scorecard-accepted-gap.json. It never
   # changes repository settings: the findings are the owner's work.
@@ -205,7 +256,7 @@ jobs:
 
   publish:
     name: publish
-    needs: [acceptance, scorecard]
+    needs: [acceptance, scorecard, engine-range]
     if: needs.acceptance.outputs.publish == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15

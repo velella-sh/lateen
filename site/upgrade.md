@@ -1,9 +1,29 @@
 ---
 title: Upgrade guide
-description: What changes when a site moves to Lateen 0.2.6, with the deprecated token aliases and their replacements, the markup changes, the new components and options, and the older 0.2.2 to 0.2.3 steps.
+description: What changes when a site moves to Lateen 0.2.7 or 0.2.6, with the deprecated tokens, markup changes, new options, and the 0.2.2 to 0.2.3 steps.
 layout: doc
 permalink: /upgrade/
 ---
+
+## Upgrade to 0.2.7
+
+Lateen 0.2.7 adds features and removes nothing. A site that bumps the package keeps building, and the deprecated token aliases from 0.2.6 still resolve.
+
+```sh
+npm install @velella/lateen@^0.2.7 @velella/mizzen@^0.2.8
+```
+
+New options and pages to adopt:
+
+| What | Where |
+| --- | --- |
+| `theme.options.toc.collapsible` (default `true`) turns the Hide outline row off | [Page outline](/toc/) |
+| `layout: book` with `book.section` prints a section as one document | [Book layout](/book/) |
+| `social:` in a site now gets a readable default share card for every preset | [Social cards](/social-cards/) |
+| The public theme gallery and scorecard | [/themes/](/themes/) and [/scorecard/](/scorecard/) |
+| `@velella/lateen/stability` checks a site against the stable theme API | [Theme API stability](/stability/) |
+
+A site that sets the engine's `{.no-toc}` flag or `toc: { min, max }` now lists the same headings in the side outline and the narrow-page disclosure. Deprecated tokens are removed in a later release; move to the replacements in the [token list](#deprecated-token-aliases) when you can.
 
 ## Upgrade to 0.2.6
 
@@ -18,7 +38,7 @@ The theme needs Mizzen 0.2.8 or later and declares the theme contract it reads (
 Do these in order:
 
 1. Rebuild and refresh your visual baselines once: the type scale, header, footer, code frames and search all changed.
-2. Search your own CSS for the [deprecated tokens](#deprecated-token-aliases) and move to the replacements before 0.2.7.
+2. Search your own CSS for the [deprecated tokens](#deprecated-token-aliases) and move to the replacements before they are removed.
 3. Read [markup changes](#markup-changes) if your site overrides a unit, ships CSS that targets theme classes, or tests the HTML.
 4. Adopt the [new components and options](#new-components-and-options) you want.
 
@@ -77,7 +97,7 @@ A site with its own overrides or CSS should run `checkSitePolicy` from `@velella
 
 ### If something looks different
 
-Pages that render differently after the bump are expected: body text is 17px, headings, code frames, header and footer changed. Content, order and links are the same. If a page lost content or a deprecated token stopped working, open an issue with the page and the version you upgraded from. Do not rely on a deprecated token after 0.2.7.
+Pages that render differently after the bump are expected: body text is 17px, headings, code frames, header and footer changed. Content, order and links are the same. If a page lost content or a deprecated token stopped working, open an issue with the page and the version you upgraded from. Do not rely on a deprecated token: it will be removed in a later release.
 
 ## Upgrade from 0.2.2 to 0.2.3
 
