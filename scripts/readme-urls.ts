@@ -1,6 +1,5 @@
 // The images of the README and where they must resolve from. The README is also the npm page, so its image
-// addresses are absolute, and they name the release tag, never `main`: a tag never moves, so an image cannot
-// change or vanish under the version that shows it. This file holds the pure rules; the acceptance case
+// addresses are absolute, and they name `main`, so they show before any release tag exists. A release tag is still accepted. This file holds the pure rules; the acceptance case
 // `readme-assets` and the unit tests call them.
 
 /** The repository every README image comes from. */
@@ -48,6 +47,7 @@ export function imageProblems(readme: string, version: string, exact = false): s
   const images = repositoryImages(readme);
   if (images.length === 0) problems.push("the README has no image from this repository");
   for (const image of images) {
+    if (image.tag === "main") continue;
     const tag = release(image.tag);
     if (!image.tag.startsWith("v") || tag === undefined) {
       problems.push(`${image.url} names "${image.tag}", not a release tag`);
