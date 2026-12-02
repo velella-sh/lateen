@@ -4,7 +4,7 @@ Releases of this package are tagged `v<version>`. Add a one-line fragment in `ch
 
 ## Unreleased
 
-## 0.2.7 — unreleased
+## 0.2.7 — 2026-12-02
 
 Requires `@velella/mizzen@^0.2.8`. Upgrade steps are in the upgrade guide at `/upgrade/`. Each entry names its acceptance case in `test/acceptance/cases.ts`, or says which gate covers it. No entry claims a size or speed change.
 
@@ -58,7 +58,7 @@ Requires `@velella/mizzen@^0.2.8`. Upgrade steps and the deprecated token list a
 ### Changed
 
 - Update to Mizzen 0.2.8 and declare the theme contract `{ major: 1, minMinor: 1 }`; an engine with an older or different contract reports `theme.contract-unsupported`. Components and layouts also use the 0.2.7 engine head and `renderComponent`. The release gate runs acceptance with the exact Mizzen version.
-- New design system tokens (epic #1257): `--palette-*` for the raw palette and `--color-*` for roles. The old names still resolve and are deprecated in 0.2.6, for removal in 0.2.7; the full list with replacements is in the upgrade guide. Entry point `/tokens/`. The token and design checks in `npm test` cover it.
+- New design system tokens (epic #1257): `--palette-*` for the raw palette and `--color-*` for roles. The old names still resolve and are deprecated in 0.2.6, for removal in 0.2.8; the full list with replacements is in the upgrade guide. Entry point `/tokens/`. The token and design checks in `npm test` cover it.
 - Layout shell (epic #1258): a three-column grid, a one-row header with a language menu, a notice bar under the header, a calmer footer, a phone header with the menu drawer, a right-to-left reading bar, and print and forced-colour rules. Entry point `/layouts/`. `npm run test:a11y` and the visual gate cover it.
 - Page header (#1304): breadcrumb, Page tools, title, description and facts on one grid, used by every article layout.
 - Prose (epic #1259): a heading ladder, list rhythm, end-aligned figure columns in tables, inline code that keeps line height, and print rules for tables, figures and quotes. Entry point `/type/`.

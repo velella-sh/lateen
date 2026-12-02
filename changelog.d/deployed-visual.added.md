@@ -1,1 +1,0 @@
-- Check the deployed site visually: the post-deploy smoke now visits the home, layouts, API layout, components, tokens and redesign pages at three widths in both themes, runs the unstyled-element and overflow checks, checks the API examples panel and coloured method badges at 1280 px, and loads the share cards of the home and redesign pages (#1412).

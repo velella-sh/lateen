@@ -1,1 +1,0 @@
-- Fix the deploy's post-publish smoke test: the redesign gallery now builds with an older release by leaving out the pages that release has no layout for, the API page is only expected to be a grid from 1280 px, and the header shows the theme toggle or the menu button at exactly 768 px instead of neither.

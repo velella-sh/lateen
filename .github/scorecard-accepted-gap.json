@@ -1,0 +1,5 @@
+{
+  "version": "0.2.7",
+  "reason": "The score was 6 on release day. The remaining findings are repository settings (Branch-Protection, Code-Review), a badge registration (CII-Best-Practices), the age of the project (Maintained), Signed-Releases which this release is the first to satisfy, and known vulnerabilities in the lockfiles of the competitor benchmark sites and the pinned npm CLI. The maintainer accepted the gap for 0.2.7 and will address each finding after the release.",
+  "acceptedBy": "maintainer, in the release session on 2026-12-02"
+}

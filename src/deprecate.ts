@@ -53,9 +53,9 @@ const TOKEN_ALIASES: readonly (readonly [string, string])[] = [
   ["--chart-3", "--chart-cat-3"],
 ];
 
-/** Every announced removal. The 0.2.6 token aliases go in 0.2.7, one release later. */
+/** Every announced removal. The 0.2.6 token aliases were announced for 0.2.7 and now go in 0.2.8. */
 export const DEPRECATIONS: readonly Deprecation[] = TOKEN_ALIASES.map(
-  ([old, now]): Deprecation => ({ item: `css-property:${old}`, since: "0.2.6", removedIn: "0.2.7", replacement: `css-property:${now}` }),
+  ([old, now]): Deprecation => ({ item: `css-property:${old}`, since: "0.2.6", removedIn: "0.2.8", replacement: `css-property:${now}` }),
 );
 
 /** The name part of an item id: `option:network.footer` gives `network.footer`. */
