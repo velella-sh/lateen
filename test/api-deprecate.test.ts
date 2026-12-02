@@ -53,7 +53,7 @@ test("the 0.2.6 token aliases are a real deprecation, recorded in the report for
   const report = buildReport(new URL("../", import.meta.url).pathname);
   const night = report.items.find((entry) => entry.id === "css-property:--night");
   assert.deepEqual(night?.deprecated, { since: "0.2.6", removedIn: "0.2.8", replacement: "css-property:--palette-night" });
-  assert.match(deprecationMessage(DEPRECATIONS[0]!), /deprecated since 0\.2\.6 and will be removed in 0\.2\.7; use --palette-night instead/);
+  assert.match(deprecationMessage(DEPRECATIONS[0]!), /deprecated since 0\.2\.6 and will be removed in 0\.2\.8; use --palette-night instead/);
 });
 
 test("every deprecation is removed at least one release after it starts", () => {
