@@ -504,6 +504,24 @@ a.home-btn-primary,
   }
 }
 
+/* The heading keeps the anchor's slot free, so a last line that fills the column never pushes the link past the viewport. */
+[data-heading-anchor] {
+  padding-inline-end: 1.5rem;
+}
+
+/* Drift banner findings wrap long references and messages instead of widening the page. */
+.drift-banner-finding {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.drift-banner-finding-reference,
+.drift-banner-finding-message {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
 /* Markdown heading permalinks share the heading line without taking space from its text. */
 [data-heading-anchor] > .heading-anchor {
   display: inline-flex;

@@ -208,3 +208,10 @@ test("rehype finds headings nested inside other elements and is idempotent", () 
   assert.equal(nested?.children?.filter((child) => child.tagName === "a").length, 1);
 });
 
+
+test("the heading reserves the anchor's slot and drift findings wrap, so neither overflows a narrow viewport", () => {
+  const css = readFileSync(join(root, "styles/src/overrides.css"), "utf8");
+  assert.match(css, /\[data-heading-anchor\]\s*\{[^}]*padding-inline-end:\s*1\.5rem/);
+  assert.match(css, /\.drift-banner-finding-message\s*\{[^}]*overflow-wrap:\s*anywhere/);
+  assert.match(css, /\.drift-banner-finding-reference,\s*\.drift-banner-finding-message\s*\{[^}]*overflow-wrap:\s*anywhere/);
+});
