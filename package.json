@@ -74,7 +74,7 @@
   "dependencies": {
     "@velella/mizzen": "^0.2.8",
     "jsdom": "^31.0.1",
-    "lucide": "1.83.0",
+    "lucide": "1.84.0",
     "mermaid": "^12.3.0",
     "preact-render-to-string": "^6.8.3",
     "shiki": "^4.6.0",
