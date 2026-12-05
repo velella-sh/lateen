@@ -8,6 +8,7 @@ import { build } from "./integration-helpers.ts";
 
 const site = build("tool-island");
 const html = site.html("/counter/");
+const forecastHtml = site.html("/forecast/");
 const counter = (await import("../fixtures/tool-island/tool/counter.ts")).default;
 
 interface Harness {
@@ -19,8 +20,12 @@ interface Harness {
   $<T extends Element = HTMLElement>(selector: string): T;
 }
 
-async function open(hash = "", loaded: unknown = { default: counter }, options: { clipboard?: ToolEnv["clipboard"] } = {}): Promise<Harness> {
-  const dom = new JSDOM(html, { url: `https://example.com/counter/${hash}`, pretendToBeVisual: true });
+async function open(
+  hash = "",
+  loaded: unknown = { default: counter },
+  options: { clipboard?: ToolEnv["clipboard"]; pageHtml?: string; url?: string; fetch?: ToolEnv["fetch"] } = {},
+): Promise<Harness> {
+  const dom = new JSDOM(options.pageHtml ?? html, { url: `${options.url ?? "https://example.com/counter/"}${hash}`, pretendToBeVisual: true });
   const saved: string[] = [];
   const revoked: string[] = [];
   const env: ToolEnv = {
@@ -31,6 +36,7 @@ async function open(hash = "", loaded: unknown = { default: counter }, options: 
     },
     revokeUrl: (url) => revoked.push(url),
     clipboard: options.clipboard,
+    fetch: options.fetch,
     abortController: () => new dom.window.AbortController(),
     readData: async () => new Uint8Array(),
   };
@@ -192,4 +198,127 @@ test("address helpers", () => {
   assert.equal(fragmentOf(""), undefined);
   assert.equal(fragmentOf("a b"), "#a%20b");
   assert.equal(fragmentOf("x".repeat(3000)), undefined);
+});
+
+test("private file and paste inputs stay out of URL and share-link state while public repository selector is shareable", async () => {
+  const fetched: string[] = [];
+  let sawFetchOnRun = false;
+  const tool = {
+    ...counter,
+    async run(input: { kind: string; text?: string; value?: string }, ctx: { signal: AbortSignal; fetch?: typeof fetch }) {
+      sawFetchOnRun = ctx.fetch !== undefined;
+      if (input.kind === "url" && ctx.fetch) await ctx.fetch(`https://api.github.com/repos/${input.value}`);
+      return counter.run(input as never, ctx);
+    },
+  };
+  const h = await open("", { default: tool }, {
+    pageHtml: forecastHtml,
+    url: "https://example.com/forecast/",
+    fetch: (async (url: string | URL | Request) => {
+      fetched.push(String(url));
+      return new Response("{}");
+    }) as typeof fetch,
+  });
+
+  await paste(h, "private notes");
+  assert.equal(h.dom.window.location.hash, "");
+  assert.equal(h.$("[data-tool-copy]").hidden, true);
+  assert.equal(sawFetchOnRun, false);
+  assert.deepEqual(fetched, []);
+
+  const bytes = new TextEncoder().encode("private file");
+  const file = { name: "secret.txt", type: "text/plain", size: bytes.length, arrayBuffer: async () => bytes.buffer };
+  const drop = new h.dom.window.Event("drop", { cancelable: true });
+  Object.defineProperty(drop, "dataTransfer", { value: { files: [file] } });
+  h.$("[data-tool-file]").dispatchEvent(drop);
+  h.$<HTMLFormElement>("[data-tool-form]").dispatchEvent(new h.dom.window.Event("submit", { cancelable: true }));
+  await settle(h.dom);
+  assert.equal(h.dom.window.location.hash, "");
+  assert.equal(h.$("[data-tool-copy]").hidden, true);
+  assert.equal(sawFetchOnRun, false);
+  assert.deepEqual(fetched, []);
+
+  h.$<HTMLInputElement>("[data-tool-url-input]").value = "velella-sh/offing";
+  h.$("[data-tool-approve]").click();
+  await settle(h.dom);
+  assert.equal(sawFetchOnRun, true);
+  assert.deepEqual(fetched, ["https://api.github.com/repos/velella-sh/offing"]);
+  assert.equal(h.dom.window.location.hash, `#${encodeURIComponent("velella-sh/offing")}`);
+  assert.equal(h.$("[data-tool-copy]").hidden, false);
+  h.teardown();
+});
+
+test("network tool prefills fragment on load and replacement without running, and approved requests are cancellable", async () => {
+  const requests: Array<{ url: string; aborted: boolean }> = [];
+  let resolveFetch: (() => void) | undefined;
+  const tool = {
+    ...counter,
+    async run(input: { kind: string; value?: string }, ctx: { signal: AbortSignal; fetch?: typeof fetch }) {
+      if (input.kind === "url" && ctx.fetch) {
+        await ctx.fetch(`https://api.github.com/repos/${input.value}`, { signal: ctx.signal });
+      }
+      return counter.run(input as never, ctx);
+    },
+  };
+  const mockFetch = ((url: string | URL | Request, init?: RequestInit) =>
+    new Promise<Response>((resolve, reject) => {
+      const entry = { url: String(url), aborted: false };
+      requests.push(entry);
+      init?.signal?.addEventListener("abort", () => {
+        entry.aborted = true;
+        reject(new Error("aborted"));
+      });
+      resolveFetch = () => resolve(new Response("{}"));
+    })) as typeof fetch;
+
+  const h = await open(`#${encodeURIComponent("velella-sh/offing")}`, { default: tool }, {
+    pageHtml: forecastHtml,
+    url: "https://example.com/forecast/",
+    fetch: mockFetch,
+  });
+
+  // Load with fragment prefills selector and makes no request before approval.
+  assert.equal(h.$<HTMLInputElement>("[data-tool-url-input]").value, "velella-sh/offing");
+  assert.equal(h.$<HTMLTextAreaElement>("[data-tool-paste-input]").value, "");
+  assert.equal(requests.length, 0);
+  assert.equal(h.$("[data-tool-result]").hidden, true);
+
+  // Submitting form without approval does not run network request.
+  h.$<HTMLFormElement>("[data-tool-form]").dispatchEvent(new h.dom.window.Event("submit", { cancelable: true }));
+  await settle(h.dom);
+  assert.equal(requests.length, 0);
+  assert.equal(status(h), "Approve network access before running this input.");
+
+  // Approving starts request; cancel aborts it.
+  h.$("[data-tool-approve]").click();
+  await settle(h.dom, 5);
+  assert.equal(requests.length, 1);
+  assert.equal(requests[0]?.url, "https://api.github.com/repos/velella-sh/offing");
+  assert.equal(h.$("[data-tool-cancel]").hidden, false);
+  h.$("[data-tool-cancel]").click();
+  await settle(h.dom);
+  assert.equal(requests[0]?.aborted, true);
+  assert.equal(status(h), "Cancelled. Nothing was changed.");
+
+  // Approve again, then replace fragment while in flight: aborts in-flight and makes no request for new fragment.
+  h.$("[data-tool-approve]").click();
+  await settle(h.dom, 5);
+  assert.equal(requests.length, 2);
+  h.dom.window.location.hash = `#${encodeURIComponent("velella-sh/lateen")}`;
+  h.dom.window.dispatchEvent(new h.dom.window.Event("hashchange"));
+  await settle(h.dom);
+  assert.equal(requests[1]?.aborted, true);
+  assert.equal(h.$<HTMLInputElement>("[data-tool-url-input]").value, "velella-sh/lateen");
+  assert.equal(requests.length, 2);
+  assert.equal(h.$("[data-tool-cancel]").hidden, true);
+
+  // Approve new fragment and let it complete.
+  h.$("[data-tool-approve]").click();
+  await settle(h.dom, 5);
+  assert.equal(requests.length, 3);
+  assert.equal(requests[2]?.url, "https://api.github.com/repos/velella-sh/lateen");
+  resolveFetch?.();
+  await settle(h.dom);
+  assert.equal(h.$("[data-tool-result]").hidden, false);
+  h.teardown();
 });
