@@ -108,6 +108,24 @@
     color: var(--color-muted-foreground);
     font-size: var(--type-size-sm);
   }
+  .tool-island-url-input {
+    inline-size: 100%;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    background: var(--color-canvas);
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: var(--type-size-sm);
+  }
+  .tool-island-network-notice {
+    margin-block: 0;
+    padding: var(--space-2) var(--space-3);
+    border-inline-start: 3px solid var(--color-info);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: var(--type-size-sm);
+  }
   .tool-island-actions {
     display: flex;
     flex-wrap: wrap;
