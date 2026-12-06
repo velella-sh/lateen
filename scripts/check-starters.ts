@@ -1,5 +1,5 @@
 // Builds every starter in `starters/` with the installed engine and this theme, runs the engine's check on it,
-// and fails on any error or warning diagnostic, any broken internal link, any file over the size limit, or a build over the time
+// and fails on errors, actionable warnings, broken internal links, files over the size limit, or a build over the time
 // limit. A starter that declares optional languages is also built without them, so the installer can leave
 // them out. A failing starter is never skipped. See starters/README.md for what a starter is.
 // Usage: node scripts/check-starters.ts [starters-folder]
@@ -130,15 +130,18 @@ function checkVariant(name: string, variant: string, source: string): Problem[] 
     env,
     timeout: MAX_BUILD_MS,
   });
-  let diagnostics: Array<{ file?: string; line?: number; code?: string; message?: string; severity?: string }> = [];
+  let diagnostics: Array<{ id?: string; pos?: { file?: string; line?: number }; message?: string; severity?: string }> = [];
   try {
     diagnostics = (JSON.parse(check.stdout) as { diagnostics: typeof diagnostics }).diagnostics;
   } catch {
     problems.push(problem(`the engine's check gave no readable result: ${check.stderr || check.stdout || check.error?.message}`));
   }
-  // Info lines report sizes the build wrote; a starter with a collection index always has one.
-  for (const d of diagnostics.filter((entry) => entry.severity !== "info"))
-    problems.push(problem(`${d.file ?? "site"}:${d.line ?? 0} ${d.code ?? ""} ${d.message ?? ""}`.trim()));
+  for (const d of diagnostics) {
+    if (d.severity === "info") continue;
+    // Starters intentionally demonstrate generated pages that have no translation review hash.
+    if (d.severity === "warning" && d.id === "translation-review.unsupported") continue;
+    problems.push(problem(`${d.pos?.file ?? "site"}:${d.pos?.line ?? 0} ${d.id ?? ""} ${d.message ?? ""}`.trim()));
+  }
 
   const out = mkdtempSync(join(tmpdir(), "lateen-starter-out-"));
   try {
