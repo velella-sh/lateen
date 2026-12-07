@@ -146,6 +146,51 @@ await withCleanup(async (cleanup) => {
     assert.ok([...requestUrls].some((url) => url.endsWith(files[0].src)), family);
   }
 
+  await page.getByRole("button", { name: "Dark", exact: true }).click();
+  const share = page.getByRole("button", { name: "Copy link", exact: true });
+  await share.click();
+  await page.getByText("Link copied.", { exact: true }).waitFor();
+  const sharedUrl = await page.evaluate(() => location.href);
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), sharedUrl);
+  assert.match(sharedUrl, /#studio=v1&preset=harbor&accent=%230b6e4f&neutral=%23b2957e&radius=small&density=compact&sans=Source\+Sans\+3&mono=Source\+Code\+Pro&mode=dark$/);
+
+  const cleanContext = await browser.newContext();
+  cleanup.add(() => cleanContext.close());
+  const cleanPage = await cleanContext.newPage();
+  const cleanRequests: string[] = [];
+  cleanPage.on("request", (request) => cleanRequests.push(request.url()));
+  const cleanResponse = await cleanPage.goto(sharedUrl);
+  assert.ok(cleanResponse?.ok());
+  await cleanPage.getByRole("combobox", { name: "Preset", exact: true }).waitFor();
+  assert.equal(await cleanPage.getByLabel("Accent color", { exact: true }).inputValue(), "#0b6e4f");
+  assert.equal(await cleanPage.getByLabel("Neutral tint", { exact: true }).inputValue(), "#b2957e");
+  await cleanPage.getByText("More settings", { exact: true }).click();
+  assert.equal(await cleanPage.getByRole("combobox", { name: "Corner radius", exact: true }).inputValue(), "small");
+  assert.equal(await cleanPage.getByRole("combobox", { name: "Density", exact: true }).inputValue(), "compact");
+  assert.equal(await cleanPage.getByRole("combobox", { name: "Text font", exact: true }).inputValue(), FONTS.sans.family);
+  assert.equal(await cleanPage.getByRole("combobox", { name: "Code font", exact: true }).inputValue(), FONTS.mono.family);
+  assert.equal(await cleanPage.getByRole("button", { name: "Dark", exact: true }).getAttribute("aria-pressed"), "true");
+  const restoredOptions = parse(await cleanPage.locator("[data-studio-yaml]").innerText()).theme.options;
+  assert.ok(validate(restoredOptions), JSON.stringify(validate.errors));
+  assert.deepEqual(restoredOptions, exported);
+  await cleanPage.evaluate(() => document.fonts.ready.then(() => undefined));
+  assert.deepEqual(await appearance(cleanPage.locator("[data-studio-preview]")), await appearance(page.locator("[data-studio-preview]")));
+  assert.equal(cleanRequests.some((url) => /studio=|0b6e4f|b2957e|Source(?:\+|%)20/.test(url)), false, "fragment settings never reach a server request");
+
+  const invalidUrl = new URL(sharedUrl);
+  invalidUrl.hash += "&radius=huge&%3Cimg%20src%3Dx%3E=x";
+  const invalidPage = await cleanContext.newPage();
+  await invalidPage.goto(invalidUrl.href);
+  const notice = invalidPage.locator("[data-studio-share-notice]");
+  await notice.waitFor();
+  assert.match(await notice.innerText(), /corner radius, unknown fields/);
+  await invalidPage.getByText("More settings", { exact: true }).click();
+  assert.equal(await invalidPage.getByRole("combobox", { name: "Corner radius", exact: true }).inputValue(), "medium");
+  assert.equal(await invalidPage.getByRole("combobox", { name: "Density", exact: true }).inputValue(), "compact");
+  assert.equal(await invalidPage.locator("[data-studio-share-notice] img").count(), 0);
+  assert.equal(invalidPage.url().includes("radius=huge"), false);
+  assert.equal(invalidPage.url().includes("%3Cimg"), false);
+
   const site = join(tmp, "site");
   mkdirSync(site);
   writeFileSync(join(site, "mizzen.yml"), stringify({ title: "Consumer", theme: { options: exported } }));
@@ -192,13 +237,22 @@ await withCleanup(async (cleanup) => {
     }).map((control) => control.textContent ?? control.getAttribute("name")));
   assert.deepEqual(undersized, [], "visible controls meet the compact target size");
   assert.equal(await copy.isVisible(), true);
+  assert.equal(await share.isVisible(), true);
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.evaluate(() => document.documentElement.dir = "rtl");
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), true, "320px RTL reflow");
+  assert.equal(await preview.evaluate((element) => element.scrollWidth <= element.clientWidth), true);
+  await page.evaluate(() => document.documentElement.dir = "ltr");
   await page.evaluate(() => Object.defineProperty(navigator, "clipboard", { value: undefined }));
   await copy.click();
   await page.getByText("Select the YAML and copy it manually.", { exact: true }).waitFor();
+  await share.click();
+  await page.getByText("Copy the link from the address bar.", { exact: true }).waitFor();
 
   const fallback = await browser.newPage({ javaScriptEnabled: false });
   await fallback.goto(route);
   assert.equal(await fallback.getByRole("combobox", { name: "Preset", exact: true }).isVisible(), false);
+  assert.equal(await fallback.getByRole("button", { name: "Copy link", exact: true }).isVisible(), false);
   assert.equal(await fallback.getByRole("heading", { name: "Connection guide" }).isVisible(), true);
   assert.equal(await fallback.locator("[data-studio-yaml]").innerText(), "theme:\n  options:\n    preset: harbor");
   const markdown = await context.request.get(route + "index.md");

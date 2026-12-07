@@ -37,6 +37,7 @@ test("the required list covers sources, islands, fonts, schemas, and generated a
     "i18n/en.json",
     "tokens/presets/harbor.json",
     "schema/options.schema.json",
+    "docs/spec/theme-studio-share/fixtures.json",
     "visual/index.ts",
     "skills/lateen/SKILL.md",
     "starters/docs/starter.json",

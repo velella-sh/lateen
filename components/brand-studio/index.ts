@@ -1,6 +1,6 @@
 import { h, type ComponentChildren } from "preact";
 import { renderToString } from "preact-render-to-string";
-import { Moon, Sun } from "lucide";
+import { Link, Moon, Sun, TriangleAlert } from "lucide";
 import { icon } from "../../src/icon.ts";
 import type { ComponentProps } from "@velella/mizzen/contracts";
 import { DENSITIES, RADII, brandCss, brandTokens, resolveBrand } from "../../src/brand.ts";
@@ -56,6 +56,8 @@ export default function brandStudio(input: ComponentProps) {
   return h("section", { class: "brand-studio", "aria-label": "Theme Studio", "data-brand-studio": true,
     "data-presets": JSON.stringify(presets), "data-base": base },
     h("style", null, brandCss(initial, { selector: ".brand-studio-sample" })),
+    h("p", { class: "brand-studio-share-notice", "data-studio-share-notice": true, role: "status", hidden: true },
+      icon({ node: TriangleAlert }), h("span", { "data-studio-share-message": true })),
     h("div", { class: "brand-studio-workspace" },
       h("form", { class: "brand-studio-controls", hidden: true, autocomplete: "off" },
         h("h2", null, "Customize"),
@@ -105,7 +107,10 @@ export default function brandStudio(input: ComponentProps) {
     h("div", { class: "brand-studio-export" },
       h("header", { class: "brand-studio-preview-header" },
         h("h2", null, "mizzen.yml"),
-        h("button", { type: "button", "data-studio-copy": true, hidden: true }, "Copy YAML"),
+        h("div", { class: "brand-studio-export-actions" },
+          h("button", { type: "button", "data-studio-share": true, hidden: true }, icon({ node: Link }), "Copy link"),
+          h("button", { type: "button", "data-studio-copy": true, hidden: true }, "Copy YAML"),
+        ),
       ),
       h("p", { "data-studio-copy-status": true, role: "status" }),
       h("pre", { tabindex: 0, "aria-label": "Theme options YAML" }, h("samp", { "data-studio-yaml": true }, optionsYaml(DEFAULT_PRESET))),

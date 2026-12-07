@@ -83,6 +83,112 @@ export function optionsYaml(preset: string, { fonts, ...overrides }: Overrides =
   return yaml.join("\n");
 }
 
+export const STUDIO_SHARE_VERSION = "v1";
+const SHARE_FIELDS = ["studio", "preset", "accent", "neutral", "radius", "density", "sans", "mono", "mode"] as const;
+
+export interface StudioShareState extends StudioInput {
+  readonly preset: string;
+  readonly mode: "light" | "dark";
+}
+
+export interface ParsedStudioShare {
+  readonly state?: StudioShareState;
+  readonly invalid: readonly string[];
+  readonly fragment: string;
+}
+
+function stateOf(presets: Readonly<Record<string, StudioPreset>>, name: string, mode: "light" | "dark"): StudioShareState {
+  const preset = presets[name];
+  if (preset === undefined) throw new Error(`Missing the ${name} studio preset`);
+  return {
+    preset: name,
+    accent: preset.accent,
+    neutral: preset.neutral,
+    radius: preset.radius ?? "",
+    density: preset.density ?? "",
+    sans: "",
+    mono: "",
+    mode,
+  };
+}
+
+export function studioShareFragment(state: StudioShareState, presets: Readonly<Record<string, StudioPreset>>): string {
+  const selected = presets[state.preset];
+  if (selected === undefined) throw new Error(`Missing the ${state.preset} studio preset`);
+  const params = new URLSearchParams();
+  params.set("studio", STUDIO_SHARE_VERSION);
+  params.set("preset", state.preset);
+  const accent = hex(state.accent);
+  const neutral = hex(state.neutral);
+  if (accent !== selected.accent) params.set("accent", accent ?? state.accent);
+  if (neutral !== selected.neutral) params.set("neutral", neutral ?? state.neutral);
+  if (state.radius !== selected.radius) params.set("radius", state.radius);
+  if (state.density !== selected.density) params.set("density", state.density);
+  if (state.sans) params.set("sans", state.sans);
+  if (state.mono) params.set("mono", state.mono);
+  if (state.mode === "dark") params.set("mode", "dark");
+  return `#${params.toString()}`;
+}
+
+export function parseStudioShare(
+  hash: string,
+  presets: Readonly<Record<string, StudioPreset>>,
+  currentMode: "light" | "dark" = "light",
+): ParsedStudioShare {
+  const params = new URLSearchParams(hash.startsWith("#") ? hash.slice(1) : hash);
+  if (!params.has("studio")) return { invalid: [], fragment: hash };
+  if (params.get("studio") !== STUDIO_SHARE_VERSION || params.getAll("studio").length !== 1) {
+    return { state: stateOf(presets, DEFAULT_PRESET, currentMode), invalid: ["studio"], fragment: "" };
+  }
+
+  const invalid: string[] = [];
+  let state = stateOf(presets, DEFAULT_PRESET, currentMode);
+  for (const field of SHARE_FIELDS.slice(1)) {
+    const values = params.getAll(field);
+    if (values.length === 0) continue;
+    if (values.length !== 1) {
+      invalid.push(field);
+      continue;
+    }
+    const value = values[0] ?? "";
+    if (field === "preset") {
+      if (Object.hasOwn(presets, value)) state = stateOf(presets, value, state.mode);
+      else invalid.push(field);
+    } else if (field === "accent" || field === "neutral") {
+      const normalized = hex(value);
+      if (normalized === undefined) invalid.push(field);
+      else state = { ...state, [field]: normalized };
+    } else if (field === "radius" || field === "density") {
+      const choices = field === "radius" ? RADII : DENSITIES;
+      const normalized = known(value, choices);
+      if (normalized === undefined) invalid.push(field);
+      else state = { ...state, [field]: normalized };
+    } else if (field === "sans" || field === "mono") {
+      const normalized = known(value, ["", FONTS[field].family]);
+      if (normalized === undefined) invalid.push(field);
+      else state = { ...state, [field]: normalized };
+    } else {
+      const normalized = known(value, ["light", "dark"]);
+      if (normalized === undefined) invalid.push(field);
+      else state = { ...state, mode: normalized };
+    }
+  }
+  const unknown = [...params.keys()].some((key) => !SHARE_FIELDS.includes(key as typeof SHARE_FIELDS[number]));
+  if (unknown) invalid.push("unknown");
+  return { state, invalid, fragment: studioShareFragment(state, presets) };
+}
+
+export function studioShareUrl(
+  href: string,
+  state: StudioShareState,
+  presets: Readonly<Record<string, StudioPreset>>,
+): string {
+  const url = new URL(href);
+  url.searchParams.delete("preset");
+  url.hash = studioShareFragment(state, presets);
+  return url.href;
+}
+
 /** Checks the resulting colors at full precision, on the surfaces the preview uses. */
 export function passesContrast(brand: Brand, syntax: readonly (readonly [string, string])[]): boolean {
   const tokens = brandTokens(brand);
