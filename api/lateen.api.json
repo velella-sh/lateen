@@ -438,6 +438,7 @@
     {"id":"css-property:--type-weight-medium","kind":"css-property","name":"--type-weight-medium","level":"experimental"},
     {"id":"css-property:--type-weight-regular","kind":"css-property","name":"--type-weight-regular","level":"experimental"},
     {"id":"export:.","kind":"export","name":".","level":"stable"},
+    {"id":"export:./conformance","kind":"export","name":"./conformance","level":"stable"},
     {"id":"export:./package.json","kind":"export","name":"./package.json","level":"stable"},
     {"id":"export:./stability","kind":"export","name":"./stability","level":"experimental"},
     {"id":"export:./visual","kind":"export","name":"./visual","level":"experimental"},

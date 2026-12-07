@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A readable document</title>
+  <style>
+    html { background: #fff; color: #111; font-family: Arial, sans-serif; }
+    body { margin: 0; overflow-wrap: anywhere; }
+    main { box-sizing: border-box; max-width: 70ch; padding: 16px; }
+    p { font-size: 16px; line-height: 1.5; }
+    a:focus-visible { outline: 2px solid #005fcc; }
+    @media print { nav, .skip-link { display: none; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav aria-label="Documentation"><a href="/guide/">Guide</a></nav>
+  <main id="main">
+    <h1>A readable document</h1>
+    <h2>Details</h2>
+    <p>Reading works without JavaScript. This independent page has enough body text to measure its readable line length and leading.</p>
+  </main>
+</body>
+</html>
