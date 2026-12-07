@@ -1,0 +1,7 @@
+title: Duplicate override name
+theme:
+  name: "@velella/lateen"
+  overrides:
+    layouts:
+      doc: overrides/first.ts
+      doc: overrides/second.ts

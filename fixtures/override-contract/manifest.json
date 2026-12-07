@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "pass": "pass",
+  "fail": {
+    "OC-001": "fail/invalid-config",
+    "OC-002": "fail/duplicate-name",
+    "OC-010": "fail/unknown-unit",
+    "OC-020": "fail/outside-site",
+    "OC-021": "fail/missing-file",
+    "OC-022": "fail/invalid-export"
+  }
+}

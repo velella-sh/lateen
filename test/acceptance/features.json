@@ -9,7 +9,7 @@
     { "feature": "gallery layout", "issues": [397], "case": "gallery" },
     { "feature": "report a page issue", "issues": [387], "case": "report-issue" },
     { "feature": "documentation versions", "issues": [597], "case": "versions" },
-    { "feature": "theme overrides", "issues": [589], "case": "overrides" },
+    { "feature": "theme overrides", "issues": [589, 1578], "case": "overrides" },
     { "feature": "blog", "issues": [580], "case": "blog" },
     { "feature": "API reference", "issues": [583, 584, 585], "case": "api-reference" },
     { "feature": "code annotations", "issues": [586], "case": "code-annotations" },

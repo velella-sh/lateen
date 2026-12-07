@@ -4,8 +4,10 @@ A site can replace one component and one layout of the theme it builds with and 
 Lateen unit. The replacement is site code, named in `mizzen.yml`; the theme package is never edited,
 forked, or copied.
 
-Mizzen 0.2.4 implements this key in the config schema and the theme registry. This page is the
-contract. The sample under `test/overrides/fixtures/` is held to it by two tests:
+Mizzen 0.2.4 implements this key in the config schema and the theme registry. The formal,
+implementation-independent contract is [override-contract/v1](../spec/override-contract/v1.md), with a
+[public checker and report guide](https://velella.sh/lateen/override-contract/). This page explains the
+engine behavior. The sample under `test/overrides/fixtures/` is held to it by two tests:
 `test/overrides-contract.test.ts` checks its shape, and `test/overrides/acceptance.test.ts` builds it
 and inspects the output. The sample site replaces one navigation component (`related-guides`) and
 one layout (`doc`); everything else comes from the default theme.

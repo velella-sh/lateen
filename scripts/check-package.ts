@@ -60,6 +60,7 @@ export function requiredArtifacts(repo: string = root): string[] {
     "api/lateen.api.json",
     "spec/theme-api/v1.md",
     "spec/reader-profile/v1.md",
+    "spec/override-contract/v1.md",
     "skills/lateen/SKILL.md",
   ];
   return [...new Set([...sources, ...GENERATED])].sort();

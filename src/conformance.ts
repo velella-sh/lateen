@@ -1,7 +1,302 @@
 /// <reference lib="dom" />
+/// <reference types="node" />
 
-import type { ReadinessStatus } from "@velella/mizzen/contracts";
+import { readdir, readFile, realpath, stat } from "node:fs/promises";
+import { isAbsolute, relative, resolve, sep } from "node:path";
+import { pathToFileURL } from "node:url";
+import type { ReadinessStatus, ThemeOverridesConfig } from "@velella/mizzen/contracts";
 import type { Browser, BrowserContext, Page } from "playwright";
+import { isMap, parseDocument } from "yaml";
+import { isRecord } from "./guards.ts";
+
+export type OverrideContractStatus = ReadinessStatus;
+export type OverrideContractKind = "component" | "layout";
+export type OverrideContractDiagnostic =
+  | "overrides.invalid-config"
+  | "overrides.unknown-unit"
+  | "overrides.outside-site"
+  | "overrides.missing-file"
+  | "overrides.invalid-export";
+
+export interface OverrideContractRule {
+  readonly id: string;
+  readonly title: string;
+  readonly method: string;
+}
+
+export const OVERRIDE_CONTRACT_RULES: readonly OverrideContractRule[] = [
+  { id: "OC-001", title: "Valid override configuration", method: "Parse mizzen.yml and validate the public ThemeOverridesConfig shape." },
+  { id: "OC-002", title: "Unique configured unit names", method: "Inspect YAML mapping keys before duplicate values can be discarded." },
+  { id: "OC-010", title: "Existing theme unit", method: "Discover component and layout names at the theme registry's folder boundaries." },
+  { id: "OC-020", title: "Site-contained module path", method: "Resolve the configured path lexically and through real paths before import." },
+  { id: "OC-021", title: "Existing regular module file", method: "Inspect the contained path without importing it." },
+  { id: "OC-022", title: "Function default export", method: "Import the contained module and inspect its default export." },
+];
+
+export interface OverrideContractInput {
+  readonly siteRoot: string;
+  readonly themeRoot: string;
+}
+
+export interface OverrideContractCheck {
+  readonly rule: string;
+  readonly status: OverrideContractStatus;
+  readonly message: string;
+  readonly kind?: OverrideContractKind;
+  readonly name?: string;
+  readonly path?: string;
+  readonly diagnostic?: OverrideContractDiagnostic;
+}
+
+export interface OverrideContractReport {
+  readonly reportVersion: 1;
+  readonly profile: "override-contract/v1";
+  readonly tool: "@velella/lateen/conformance";
+  readonly theme: string;
+  readonly status: OverrideContractStatus;
+  readonly summary: { readonly pass: number; readonly fail: number; readonly unknown: number };
+  readonly rules: readonly OverrideContractRule[];
+  readonly checks: readonly OverrideContractCheck[];
+}
+
+type OverrideFolder = "components" | "layouts";
+type OverrideEntry = { readonly folder: OverrideFolder; readonly kind: OverrideContractKind; readonly name: string; readonly path: string };
+
+function yamlValue(map: unknown, key: string): unknown {
+  if (!isMap(map)) return undefined;
+  return map.items.find((pair) => String(pair.key) === key)?.value;
+}
+
+function duplicateOverrideKeys(contents: unknown): string[] {
+  const overrides = yamlValue(yamlValue(contents, "theme"), "overrides");
+  const duplicates: string[] = [];
+  for (const folder of ["components", "layouts"] as const) {
+    const mapping = yamlValue(overrides, folder);
+    if (!isMap(mapping)) continue;
+    const seen = new Set<string>();
+    for (const pair of mapping.items) {
+      const name = String(pair.key);
+      if (seen.has(name)) duplicates.push(`theme.overrides.${folder}.${name}`);
+      seen.add(name);
+    }
+  }
+  return duplicates;
+}
+
+function overrideConfig(value: unknown): { overrides?: ThemeOverridesConfig; problems: string[] } {
+  if (value === undefined) return { problems: [] };
+  if (!isRecord(value)) return { problems: ["theme.overrides must be a mapping"] };
+  const problems = Object.keys(value).filter((key) => key !== "components" && key !== "layouts")
+    .map((key) => `theme.overrides.${key} is not a supported kind`);
+  for (const folder of ["components", "layouts"] as const) {
+    const mapping = value[folder];
+    if (mapping === undefined) continue;
+    if (!isRecord(mapping)) {
+      problems.push(`theme.overrides.${folder} must be a mapping`);
+      continue;
+    }
+    for (const [name, path] of Object.entries(mapping)) {
+      if (name.length === 0 || name.includes("/")) problems.push(`theme.overrides.${folder}.${name} has an invalid unit name`);
+      if (typeof path !== "string" || path.length === 0) problems.push(`theme.overrides.${folder}.${name} must name a non-empty path string`);
+    }
+  }
+  return problems.length === 0 ? { overrides: value as ThemeOverridesConfig, problems } : { problems };
+}
+
+function overrideEntries(overrides: ThemeOverridesConfig | undefined): OverrideEntry[] {
+  return (["components", "layouts"] as const).flatMap((folder) =>
+    Object.entries(overrides?.[folder] ?? {}).map(([name, path]) => ({
+      folder,
+      kind: folder === "components" ? "component" as const : "layout" as const,
+      name,
+      path,
+    })),
+  );
+}
+
+async function allowedThemeUnits(themeRoot: string): Promise<Readonly<Record<OverrideFolder, Set<string>>>> {
+  const layouts = (await readdir(resolve(themeRoot, "layouts"), { withFileTypes: true }))
+    .filter((entry) => entry.isFile() && entry.name.endsWith(".ts") && entry.name.toLowerCase() !== "readme.ts")
+    .map((entry) => entry.name.slice(0, -3));
+  const components: string[] = [];
+  for (const entry of await readdir(resolve(themeRoot, "components"), { withFileTypes: true })) {
+    if (!entry.isDirectory() || entry.name.startsWith(".") || entry.name.startsWith("_")) continue;
+    try {
+      if ((await stat(resolve(themeRoot, "components", entry.name, "index.ts"))).isFile()) components.push(entry.name);
+    } catch {
+      continue;
+    }
+  }
+  return { components: new Set(components), layouts: new Set(layouts) };
+}
+
+function overrideResult(
+  rule: string,
+  status: OverrideContractStatus,
+  message: string,
+  entry?: OverrideEntry,
+  diagnostic?: OverrideContractDiagnostic,
+): OverrideContractCheck {
+  return {
+    rule,
+    status,
+    message,
+    ...(entry === undefined ? {} : { kind: entry.kind, name: entry.name, path: entry.path }),
+    ...(diagnostic === undefined ? {} : { diagnostic }),
+  };
+}
+
+function overrideReport(theme: string, checks: readonly OverrideContractCheck[]): OverrideContractReport {
+  return {
+    reportVersion: 1,
+    profile: "override-contract/v1",
+    tool: "@velella/lateen/conformance",
+    theme,
+    status: overall(checks),
+    summary: {
+      pass: checks.filter((check) => check.status === "pass").length,
+      fail: checks.filter((check) => check.status === "fail").length,
+      unknown: checks.filter((check) => check.status === "unknown").length,
+    },
+    rules: OVERRIDE_CONTRACT_RULES,
+    checks,
+  };
+}
+
+/** Checks override-contract/v1 without building or modifying the site. */
+export async function runOverrideContract(input: OverrideContractInput): Promise<OverrideContractReport> {
+  if (typeof input.siteRoot !== "string" || input.siteRoot.trim() === "") throw new Error("override contract needs a non-empty siteRoot");
+  if (typeof input.themeRoot !== "string" || input.themeRoot.trim() === "") throw new Error("override contract needs a non-empty themeRoot");
+  const siteRoot = resolve(input.siteRoot);
+  const themeRoot = resolve(input.themeRoot);
+  let document: ReturnType<typeof parseDocument>;
+  try {
+    document = parseDocument(await readFile(resolve(siteRoot, "mizzen.yml"), "utf8"), { uniqueKeys: false });
+  } catch {
+    return overrideReport("lateen", [
+      overrideResult("OC-001", "fail", "theme.overrides cannot be read because mizzen.yml is missing or unreadable.", undefined, "overrides.invalid-config"),
+      overrideResult("OC-002", "unknown", "theme.overrides duplicate names were not measured because the config could not be read."),
+    ]);
+  }
+  const config = isRecord(document.toJS()) ? document.toJS() as Record<string, unknown> : {};
+  const theme = isRecord(config.theme) && typeof config.theme.name === "string" && config.theme.name !== "" ? config.theme.name : "lateen";
+  const rawOverrides = isRecord(config.theme) ? config.theme.overrides : undefined;
+  const parsed = overrideConfig(rawOverrides);
+  const duplicates = duplicateOverrideKeys(document.contents);
+  const checks: OverrideContractCheck[] = [
+    overrideResult(
+      "OC-001",
+      document.errors.length === 0 && parsed.problems.length === 0 ? "pass" : "fail",
+      document.errors.length === 0 && parsed.problems.length === 0
+        ? "theme.overrides matches the public configuration contract."
+        : `theme.overrides is invalid: ${[...document.errors.map((error) => error.name), ...parsed.problems].join("; ")}.`,
+      undefined,
+      document.errors.length === 0 && parsed.problems.length === 0 ? undefined : "overrides.invalid-config",
+    ),
+    overrideResult(
+      "OC-002",
+      parsed.overrides === undefined && rawOverrides !== undefined ? "unknown" : duplicates.length === 0 ? "pass" : "fail",
+      duplicates.length === 0 ? "theme.overrides has no duplicate names in either kind." : `theme.overrides has duplicate names: ${duplicates.join(", ")}.`,
+      undefined,
+      duplicates.length === 0 ? undefined : "overrides.invalid-config",
+    ),
+  ];
+  if (parsed.overrides === undefined) return overrideReport(theme, checks);
+
+  const allowed = await allowedThemeUnits(themeRoot);
+  for (const entry of overrideEntries(parsed.overrides)) {
+    const setting = `theme.overrides.${entry.folder}.${entry.name}`;
+    const known = allowed[entry.folder].has(entry.name);
+    checks.push(overrideResult(
+      "OC-010",
+      known ? "pass" : "fail",
+      known ? `${setting} names an existing ${entry.kind}.` : `${setting} names no ${entry.kind} "${entry.name}" in theme "${theme}".`,
+      entry,
+      known ? undefined : "overrides.unknown-unit",
+    ));
+
+    const absolute = resolve(siteRoot, entry.path);
+    const rel = relative(siteRoot, absolute);
+    const lexical = entry.path.trim() !== "" && !isAbsolute(entry.path) && rel !== "" && rel !== ".." && !rel.startsWith(`..${sep}`) && !isAbsolute(rel);
+    if (!lexical) {
+      checks.push(
+        overrideResult("OC-020", "fail", `${setting} must stay inside the site root, not "${entry.path}".`, entry, "overrides.outside-site"),
+        overrideResult("OC-021", "unknown", `${setting} was not inspected because its path leaves the site.`, entry),
+        overrideResult("OC-022", "unknown", `${setting} was not imported because its path leaves the site.`, entry),
+      );
+      continue;
+    }
+
+    let file: Awaited<ReturnType<typeof stat>> | undefined;
+    try {
+      file = await stat(absolute);
+    } catch {
+      file = undefined;
+    }
+    if (file === undefined) {
+      checks.push(
+        overrideResult("OC-020", "unknown", `${setting} could not complete real-path containment because "${entry.path}" does not exist.`, entry),
+        overrideResult("OC-021", "fail", `${setting} names "${entry.path}", which does not exist.`, entry, "overrides.missing-file"),
+        overrideResult("OC-022", "unknown", `${setting} was not imported because its module does not exist.`, entry),
+      );
+      continue;
+    }
+
+    const [rootReal, fileReal] = await Promise.all([realpath(siteRoot).catch(() => undefined), realpath(absolute).catch(() => undefined)]);
+    const contained = rootReal !== undefined && fileReal !== undefined && (fileReal === rootReal || fileReal.startsWith(`${rootReal}${sep}`));
+    if (!contained) {
+      checks.push(
+        overrideResult("OC-020", "fail", `${setting} resolves outside the site root through a symbolic link: "${entry.path}".`, entry, "overrides.outside-site"),
+        overrideResult("OC-021", "unknown", `${setting} was not accepted because its real path leaves the site.`, entry),
+        overrideResult("OC-022", "unknown", `${setting} was not imported because its real path leaves the site.`, entry),
+      );
+      continue;
+    }
+
+    checks.push(
+      overrideResult("OC-020", "pass", `${setting} stays inside the site root.`, entry),
+      overrideResult("OC-021", file.isFile() ? "pass" : "fail", file.isFile() ? `${setting} names a regular file.` : `${setting} names "${entry.path}", which is not a regular file.`, entry, file.isFile() ? undefined : "overrides.missing-file"),
+    );
+    if (!file.isFile()) {
+      checks.push(overrideResult("OC-022", "unknown", `${setting} was not imported because it is not a regular file.`, entry));
+      continue;
+    }
+    try {
+      const module = await import(pathToFileURL(absolute).href) as { default?: unknown };
+      const valid = typeof module.default === "function";
+      checks.push(overrideResult(
+        "OC-022",
+        valid ? "pass" : "fail",
+        valid ? `${setting} default-exports a ${entry.kind} function.` : `${setting} must default-export a ${entry.kind} function.`,
+        entry,
+        valid ? undefined : "overrides.invalid-export",
+      ));
+    } catch (error) {
+      const name = error instanceof Error ? error.name : "Error";
+      checks.push(overrideResult("OC-022", "fail", `${setting} could not load "${entry.path}" (${name}); fix its imports, syntax and default export.`, entry, "overrides.invalid-export"));
+    }
+  }
+  return overrideReport(theme, checks);
+}
+
+/** Renders an override report as escaped plain Markdown. */
+export function overrideContractMarkdown(report: OverrideContractReport): string {
+  if (report.reportVersion !== 1 || report.profile !== "override-contract/v1" || report.tool !== "@velella/lateen/conformance") {
+    throw new Error("unsupported override contract report contract");
+  }
+  const lines = [
+    "# Override contract override-contract/v1",
+    "",
+    `Status: **${report.status}** — ${report.summary.pass} passed, ${report.summary.fail} failed, ${report.summary.unknown} unknown.`,
+    "",
+    "| Kind | Name | Rule | Status | Diagnostic | Message |",
+    "| --- | --- | --- | --- | --- | --- |",
+  ];
+  for (const check of report.checks) {
+    lines.push(`| ${check.kind ?? "site"} | ${markdownText(check.name ?? "theme.overrides")} | ${check.rule} | ${check.status} | ${check.diagnostic ?? "—"} | ${markdownText(check.message)} |`);
+  }
+  return `${lines.join("\n")}\n`;
+}
 
 export type ReaderProfileStatus = ReadinessStatus;
 

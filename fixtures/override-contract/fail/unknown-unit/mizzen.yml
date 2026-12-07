@@ -1,0 +1,6 @@
+title: Unknown override unit
+theme:
+  name: "@velella/lateen"
+  overrides:
+    components:
+      site-nav: overrides/site-nav.ts
