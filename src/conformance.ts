@@ -382,12 +382,12 @@ function unknownPage(name: string, message: string): ReaderProfilePageReport {
   return pageReport(name, Object.fromEntries(READER_PROFILE_RULES.map((rule) => [rule.id, { rule: rule.id, status: "unknown", message }])));
 }
 
-function validateInput(input: ReaderProfileInput): void {
-  if (!Array.isArray(input.pages) || input.pages.length === 0) throw new Error("reader profile needs at least one page");
+function validateInput(input: ReaderProfileInput, profile = "reader profile"): void {
+  if (!Array.isArray(input.pages) || input.pages.length === 0) throw new Error(`${profile} needs at least one page`);
   const names = new Set<string>();
   for (const page of input.pages) {
-    if (typeof page.name !== "string" || page.name.trim() === "") throw new Error("reader profile needs a non-empty page name");
-    if (names.has(page.name)) throw new Error("reader profile needs unique page names");
+    if (typeof page.name !== "string" || page.name.trim() === "") throw new Error(`${profile} needs a non-empty page name`);
+    if (names.has(page.name)) throw new Error(`${profile} needs unique page names`);
     names.add(page.name);
     const hasHtml = typeof page.html === "string";
     const hasUrl = typeof page.url === "string";
@@ -650,6 +650,245 @@ export function readerProfileMarkdown(report: ReaderProfileReport): string {
   }
   const lines = [
     "# Reader profile reader-profile/v1",
+    "",
+    `Status: **${report.status}** — ${report.summary.pass} passed, ${report.summary.fail} failed, ${report.summary.unknown} unknown.`,
+    "",
+    "| Page | Rule | Status | Message |",
+    "| --- | --- | --- | --- |",
+  ];
+  for (const page of report.pages) {
+    for (const check of page.checks) lines.push(`| ${markdownText(page.name)} | ${check.rule} | ${check.status} | ${markdownText(check.message)} |`);
+  }
+  return `${lines.join("\n")}\n`;
+}
+
+export type BidiProfileStatus = ReadinessStatus;
+
+export interface BidiProfileRule {
+  readonly id: string;
+  readonly title: string;
+  readonly method: string;
+}
+
+export const BIDI_PROFILE_RULES: readonly BidiProfileRule[] = [
+  { id: "BP-001", title: "Page language and base direction", method: "Inspect the root language and direction with JavaScript disabled." },
+  { id: "BP-010", title: "Markup isolation", method: "Inspect rendered bdi and dir elements and their computed bidi isolation." },
+  { id: "BP-011", title: "No hidden bidi controls", method: "Scan document text for bidi embedding, override and isolate controls." },
+  { id: "BP-020", title: "Code direction", method: "Inspect technical elements for left-to-right direction and isolation." },
+  { id: "BP-030", title: "Quotation punctuation", method: "Inspect opposite-direction quotations for language, direction and isolation." },
+  { id: "BP-040", title: "Numeral consistency", method: "Classify decimal digit scripts in visible text nodes." },
+  { id: "BP-041", title: "Exact calendar value", method: "Validate complete ISO dates and isolated visible time values." },
+  { id: "BP-050", title: "Mixed-direction prose", method: "Inspect direct text nodes and their isolating direction ancestors." },
+  { id: "BP-060", title: "Mixed-direction reflow", method: "Compare root scrollWidth and clientWidth at 320 CSS pixels." },
+];
+
+export interface BidiProfilePageInput {
+  readonly name: string;
+  readonly html?: string;
+  readonly url?: string;
+}
+
+export interface BidiProfileInput {
+  readonly pages: readonly BidiProfilePageInput[];
+}
+
+export interface BidiProfileOptions {
+  /** An existing Chromium browser. Null reports every check as unknown instead of launching one. */
+  readonly browser?: Browser | null | undefined;
+}
+
+export interface BidiProfileCheck {
+  readonly rule: string;
+  readonly status: BidiProfileStatus;
+  readonly message: string;
+}
+
+export interface BidiProfilePageReport {
+  readonly name: string;
+  readonly status: BidiProfileStatus;
+  readonly checks: readonly BidiProfileCheck[];
+}
+
+export interface BidiProfileReport {
+  readonly reportVersion: 1;
+  readonly profile: "bidi-profile/v1";
+  readonly tool: "@velella/lateen/conformance";
+  readonly status: BidiProfileStatus;
+  readonly summary: { readonly pass: number; readonly fail: number; readonly unknown: number };
+  readonly pages: readonly BidiProfilePageReport[];
+  readonly rules: readonly BidiProfileRule[];
+}
+
+function bidiPageReport(name: string, measured: Readonly<Record<string, BidiProfileCheck>>): BidiProfilePageReport {
+  const checks = BIDI_PROFILE_RULES.map(
+    (rule): BidiProfileCheck => measured[rule.id] ?? { rule: rule.id, status: "unknown", message: "This check did not run." },
+  );
+  return { name, status: overall(checks), checks };
+}
+
+function bidiUnknownPage(name: string, message: string): BidiProfilePageReport {
+  return bidiPageReport(name, Object.fromEntries(BIDI_PROFILE_RULES.map((rule) => [rule.id, { rule: rule.id, status: "unknown", message }])));
+}
+
+function bidiBaselineChecks(): Record<string, BidiProfileCheck> {
+  const check = (rule: string, ok: boolean, pass: string, fail: string): BidiProfileCheck => ({ rule, status: ok ? "pass" : "fail", message: ok ? pass : fail });
+  const visible = (element: Element): boolean => {
+    const style = getComputedStyle(element);
+    const box = element.getBoundingClientRect();
+    return style.display !== "none" && style.visibility !== "hidden" && box.width > 0 && box.height > 0;
+  };
+  const isolated = (element: Element): boolean => getComputedStyle(element).unicodeBidi === "isolate";
+  const root = document.documentElement;
+  const lang = root.lang.trim();
+  const primary = lang.split("-")[0]?.toLowerCase() ?? "";
+  const direction = (root.getAttribute("dir") ?? "").trim().toLowerCase();
+  const rootDirectionOk = (direction === "ltr" || direction === "rtl") && (!["fa", "ar", "he"].includes(primary) || direction === "rtl");
+
+  const directionIslands = [...document.querySelectorAll("bdi, [dir]")].filter((element) => element !== root && visible(element));
+  const technical = [...document.querySelectorAll("pre, code, kbd, samp, var")].filter(visible);
+  const quotations = [...document.querySelectorAll("q")].filter((element) => {
+    if (!visible(element)) return false;
+    const own = getComputedStyle(element).direction;
+    const parent = element.parentElement === null ? "" : getComputedStyle(element.parentElement).direction;
+    return own !== parent;
+  });
+
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const textNodes: Text[] = [];
+  for (let node = walker.nextNode(); node !== null; node = walker.nextNode()) textNodes.push(node as Text);
+  const renderedText = textNodes.filter((node) => {
+    const parent = node.parentElement;
+    return parent !== null && visible(parent) && parent.closest("script, style") === null;
+  });
+  const mixedNumerals = renderedText.some((node) => {
+    const text = node.data;
+    return [/[0-9]/, /[٠-٩]/, /[۰-۹]/].filter((pattern) => pattern.test(text)).length > 1;
+  });
+
+  const validCalendar = (time: Element): boolean => {
+    const value = time.getAttribute("datetime") ?? "";
+    const match = /^(\d{4})-(\d{2})-(\d{2})(?:T(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d{1,3})?)?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)?)?$/.exec(value);
+    if (match === null) return false;
+    const year = Number(match[1]);
+    const month = Number(match[2]);
+    const day = Number(match[3]);
+    const date = new Date(Date.UTC(year, month - 1, day));
+    if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return false;
+    if (isolated(time)) return true;
+    const child = time.firstElementChild;
+    return time.children.length === 1 && child?.tagName === "BDI" && visible(child) && isolated(child)
+      && [...time.childNodes].every((node) => node.nodeType !== Node.TEXT_NODE || (node.textContent ?? "").trim() === "");
+  };
+
+  const strongDirection = (text: string): "ltr" | "rtl" | null => {
+    for (const character of text) {
+      if (/\p{Script=Latin}/u.test(character)) return "ltr";
+      if (/\p{Script=Arabic}|\p{Script=Hebrew}/u.test(character)) return "rtl";
+    }
+    return null;
+  };
+  const ownDirection = (element: Element): "ltr" | "rtl" | null => {
+    const declared = (element.getAttribute("dir") ?? "").toLowerCase();
+    if (declared === "ltr" || declared === "rtl") return declared;
+    if (element.tagName === "BDI" || declared === "auto") {
+      const own = strongDirection(element.textContent ?? "");
+      if (own !== null) return own;
+    }
+    const computed = getComputedStyle(element).direction;
+    return computed === "rtl" ? "rtl" : "ltr";
+  };
+  const unisolatedProse = [...document.querySelectorAll("body *")].some((element) => {
+    if (!visible(element) || element.closest("pre, code, kbd, samp, var, script, style") !== null) return false;
+    const base = ownDirection(element);
+    return [...element.childNodes].some((node) => {
+      if (node.nodeType !== Node.TEXT_NODE) return false;
+      const text = node.textContent ?? "";
+      const latin = /\p{Script=Latin}/u.test(text);
+      const rtl = /\p{Script=Arabic}|\p{Script=Hebrew}/u.test(text);
+      return (latin && rtl) || (latin && base === "rtl") || (rtl && base === "ltr");
+    });
+  });
+
+  return Object.fromEntries([
+    check("BP-001", /^[a-zA-Z]{2,3}(?:-|$)/.test(lang) && rootDirectionOk, `The page language is ${lang} and its base direction is ${direction}.`, "The root language is invalid or its base direction does not match the language."),
+    check("BP-010", directionIslands.every(isolated), `All ${directionIslands.length} direction islands are isolated.`, "A bdi or explicit dir element does not have computed unicode-bidi: isolate."),
+    check("BP-011", !/[\u202A-\u202E\u2066-\u2069]/.test(document.body.textContent ?? ""), "Authored text contains no hidden bidi controls.", "Authored text contains a bidi embedding, override or isolate control character."),
+    check("BP-020", technical.every((element) => getComputedStyle(element).direction === "ltr" && isolated(element)), `All ${technical.length} technical elements are left to right and isolated.`, "A pre, code, kbd, samp or var element is not left to right and isolated."),
+    check("BP-030", quotations.every((element) => /^[a-zA-Z]{2,3}(?:-|$)/.test((element.getAttribute("lang") ?? "").trim()) && ["ltr", "rtl"].includes((element.getAttribute("dir") ?? "").toLowerCase()) && isolated(element)), `All ${quotations.length} opposite-direction quotations keep their language and punctuation isolated.`, "An opposite-direction q needs explicit lang and dir attributes and computed isolation."),
+    check("BP-040", !mixedNumerals, "Visible text nodes use one decimal digit script at a time.", "A visible text node mixes ASCII, Arabic-Indic or Extended Arabic-Indic digits."),
+    check("BP-041", [...document.querySelectorAll("time")].filter(visible).every(validCalendar), "Visible time elements have exact ISO dates and isolated display values.", "A time element has an incomplete or impossible date, or its visible value is not isolated."),
+    check("BP-050", !unisolatedProse, "Opposite-direction prose has its own isolating direction element.", "A direct text node mixes directions or faces the opposite direction without its own bdi or dir element."),
+  ].map((result) => [result.rule, result]));
+}
+
+async function measureBidiPage(browser: Browser, input: BidiProfilePageInput): Promise<BidiProfilePageReport> {
+  const measured: Record<string, BidiProfileCheck> = {};
+  const opened = await openPage(browser, input, { javaScriptEnabled: false });
+  try {
+    Object.assign(measured, await opened.page.evaluate(bidiBaselineChecks));
+    await opened.page.setViewportSize({ width: 320, height: 900 });
+    measured["BP-060"] = await opened.page.evaluate(() => {
+      const overflow = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+      return { rule: "BP-060", status: overflow <= 1 ? "pass" : "fail", message: overflow <= 1 ? "The page reflows at 320 CSS pixels." : `The page overflows horizontally by ${overflow} CSS pixels.` };
+    });
+  } finally {
+    await opened.context.close();
+  }
+  return bidiPageReport(input.name, measured);
+}
+
+/** Measures bidi-profile/v1 against independent HTML pages without modifying them or their sites. */
+export async function runBidiProfile(input: BidiProfileInput, options: BidiProfileOptions = {}): Promise<BidiProfileReport> {
+  validateInput(input, "bidi profile");
+  let browser = options.browser;
+  let owned: Browser | undefined;
+  if (browser === undefined) {
+    try {
+      owned = await (await import("playwright")).chromium.launch();
+      browser = owned;
+    } catch {
+      browser = null;
+    }
+  }
+  try {
+    const pages: BidiProfilePageReport[] = [];
+    for (const page of input.pages) {
+      if (browser === null) {
+        pages.push(bidiUnknownPage(page.name, NO_BROWSER));
+        continue;
+      }
+      try {
+        pages.push(await measureBidiPage(browser, page));
+      } catch {
+        pages.push(bidiUnknownPage(page.name, "The page could not be loaded or measured. Its checks were not run."));
+      }
+    }
+    const checks = pages.flatMap((page) => page.checks);
+    return {
+      reportVersion: 1,
+      profile: "bidi-profile/v1",
+      tool: "@velella/lateen/conformance",
+      status: overall(checks),
+      summary: {
+        pass: checks.filter((check) => check.status === "pass").length,
+        fail: checks.filter((check) => check.status === "fail").length,
+        unknown: checks.filter((check) => check.status === "unknown").length,
+      },
+      pages,
+      rules: BIDI_PROFILE_RULES,
+    };
+  } finally {
+    await owned?.close();
+  }
+}
+
+/** Renders a bidi report as escaped plain Markdown without embedding page HTML or URLs. */
+export function bidiProfileMarkdown(report: BidiProfileReport): string {
+  if (report.reportVersion !== 1 || report.profile !== "bidi-profile/v1" || report.tool !== "@velella/lateen/conformance") {
+    throw new Error("unsupported bidi profile report contract");
+  }
+  const lines = [
+    "# Bidi profile bidi-profile/v1",
     "",
     `Status: **${report.status}** — ${report.summary.pass} passed, ${report.summary.fail} failed, ${report.summary.unknown} unknown.`,
     "",

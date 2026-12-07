@@ -30,6 +30,7 @@ test("the required list covers sources, islands, fonts, schemas, and generated a
     "dist/visual.js",
     "dist/visual/visual/index.d.ts",
     "spec/reader-profile/v1.md",
+    "spec/bidi-profile/v1.md",
     "spec/override-contract/v1.md",
     "spec/visual-regression-contract/v1.md",
     "layouts/doc.ts",

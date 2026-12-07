@@ -109,4 +109,6 @@ RTL page:
 `test/multilingual-journeys.test.ts` builds a real English/Persian pair and checks the route and
 version context, the alternate links, search and navigation names, code and identifier direction,
 date names, and form labels. `test/rtl-css.test.ts`, `test/i18n-catalogs.test.ts`, and the
-accessibility gate cover the stylesheet, catalog, and rendered-page sides of the same rules.
+accessibility gate cover the stylesheet, catalog, and rendered-page sides of the same rules. The
+public [bidi-profile/v1 specification](../spec/bidi-profile/v1.md) checks the same authoring rules on
+independent Persian, Arabic and Hebrew HTML.

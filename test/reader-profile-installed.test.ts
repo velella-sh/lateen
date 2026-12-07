@@ -20,9 +20,11 @@ const skip = hasChromium ? false : "Chromium is not installed (npx playwright in
 test("a clean project runs reader-profile from the installed public export on non-Lateen HTML", { skip }, () => {
   const dir = mkdtempSync(join(tmpdir(), "lateen-reader-profile-installed-"));
   try {
-    const packed = JSON.parse(execFileSync("npm", ["pack", "--json", "--pack-destination", dir], { cwd: root, encoding: "utf8" })) as [{ filename: string }];
+    const packed = JSON.parse(execFileSync("npm", ["pack", "--json", "--pack-destination", dir], { cwd: root, encoding: "utf8" })) as Record<string, { filename: string }>;
+    const tarball = Object.values(packed)[0];
+    assert.ok(tarball, "npm pack names its tarball");
     writeFileSync(join(dir, "package.json"), '{"type":"module"}\n');
-    execFileSync("npm", ["install", "--ignore-scripts", "--no-audit", "--no-fund", playwright, typesNode, join(dir, packed[0].filename)], { cwd: dir, encoding: "utf8" });
+    execFileSync("npm", ["install", "--ignore-scripts", "--no-audit", "--no-fund", playwright, typesNode, join(dir, tarball.filename)], { cwd: dir, encoding: "utf8" });
     writeFileSync(join(dir, "check.mjs"), `
       import { readFileSync } from "node:fs";
       import { readerProfileMarkdown, runReaderProfile } from "@velella/lateen/conformance";
