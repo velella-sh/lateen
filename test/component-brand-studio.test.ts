@@ -49,5 +49,8 @@ test("initial component output includes a real guide, hidden controls and manual
   assert.match(out, /class="callout callout-tip"/);
   assert.match(out, /data-studio-syntax="#[a-f0-9]{6} #[a-f0-9]{6}"/i);
   assert.match(out, /data-studio-yaml="true">theme:\n  options:\n    preset: harbor/);
+  assert.match(out, /<button[^>]*data-studio-share="true"[^>]*hidden/);
+  assert.match(out, /Copy link/);
+  assert.match(out, /<p[^>]*data-studio-share-notice="true"[^>]*role="status"[^>]*hidden/);
   assert.match(out, /href="\/docs\/fonts\/source-sans-3\//);
 });

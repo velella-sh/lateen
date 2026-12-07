@@ -2,7 +2,7 @@
 import { writeClipboard } from "../../chrome/clipboard/result.ts";
 import { brandCss, brandTokens } from "../../src/brand-tokens.ts";
 import { SYNTAX_MODES, syntaxColor } from "../../src/syntax-contrast.ts";
-import { DEFAULT_PRESET, hex, optionsYaml, overridesOf, passesContrast, type Overrides, type StudioPreset } from "./model.ts";
+import { DEFAULT_PRESET, hex, optionsYaml, overridesOf, parseStudioShare, passesContrast, studioShareUrl, type Overrides, type StudioPreset, type StudioShareState } from "./model.ts";
 
 function activate(root: HTMLElement, index: number): void {
   const form = root.querySelector("form");
@@ -12,9 +12,12 @@ function activate(root: HTMLElement, index: number): void {
   const yaml = root.querySelector<HTMLElement>("[data-studio-yaml]");
   const feedback = root.querySelector<HTMLElement>("[data-studio-feedback]");
   const copy = root.querySelector<HTMLButtonElement>("[data-studio-copy]");
+  const share = root.querySelector<HTMLButtonElement>("[data-studio-share]");
   const copyStatus = root.querySelector<HTMLElement>("[data-studio-copy-status]");
+  const shareNotice = root.querySelector<HTMLElement>("[data-studio-share-notice]");
+  const shareMessage = root.querySelector<HTMLElement>("[data-studio-share-message]");
   const downloads = root.querySelector<HTMLElement>("[data-studio-downloads]");
-  if (!form || !sample || !schemeControl || !css || !yaml || !feedback || !copy || !copyStatus || !downloads) return;
+  if (!form || !sample || !schemeControl || !css || !yaml || !feedback || !copy || !share || !copyStatus || !shareNotice || !shareMessage || !downloads) return;
 
   // Preset data comes only from the build. URL and form values can select from that data.
   const presets = JSON.parse(root.dataset.presets ?? "{}") as Record<string, StudioPreset>;
@@ -34,17 +37,23 @@ function activate(root: HTMLElement, index: number): void {
   const fontLinks = roles.map((role) => downloads.querySelector<HTMLElement>(`[data-studio-download="${role}"]`));
   let copyVersion = 0;
 
-  function apply(): void {
-    const selected = Object.hasOwn(presets, preset.value) ? presets[preset.value] : undefined;
-    if (!selected) return;
-    const values = {
+  function currentState(): StudioShareState {
+    return {
+      preset: preset.value,
       accent: input("accent").value,
       neutral: input("neutral").value,
       radius: select("radius").value,
       density: select("density").value,
       sans: select("sans").value,
       mono: select("mono").value,
+      mode: sample!.dataset.scheme === "dark" ? "dark" : "light",
     };
+  }
+
+  function apply(): void {
+    const selected = Object.hasOwn(presets, preset.value) ? presets[preset.value] : undefined;
+    if (!selected) return;
+    const values = currentState();
     const overrides = overridesOf(selected, values);
     copyVersion += 1;
     copyStatus!.textContent = "";
@@ -59,6 +68,7 @@ function activate(root: HTMLElement, index: number): void {
     if (overrides === undefined) {
       feedback!.textContent = "Enter a three- or six-digit hex color, such as #246.";
       copy!.disabled = true;
+      share!.disabled = true;
       return;
     }
     const { fonts, ...changes } = overrides;
@@ -66,6 +76,7 @@ function activate(root: HTMLElement, index: number): void {
     if (!passesContrast(brand, originalSyntax)) {
       feedback!.textContent = "This combination does not pass contrast in both modes. Try a different color.";
       copy!.disabled = true;
+      share!.disabled = true;
       return;
     }
 
@@ -86,6 +97,7 @@ function activate(root: HTMLElement, index: number): void {
       : "";
     yaml!.textContent = optionsYaml(preset.value, overrides);
     copy!.disabled = false;
+    share!.disabled = false;
     roleVisibility(fonts);
   }
 
@@ -108,17 +120,17 @@ function activate(root: HTMLElement, index: number): void {
     apply();
   }
 
-  if (initial && Object.hasOwn(presets, initial)) preset.value = initial;
-  else preset.value = DEFAULT_PRESET;
   const modes = schemeControl.querySelectorAll<HTMLButtonElement>("[data-studio-scheme]");
   function showMode(mode: string) {
     sample!.dataset.scheme = mode;
     for (const button of modes) button.setAttribute("aria-pressed", String(button.dataset.studioScheme === mode));
   }
-  showMode(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+  const currentMode = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+  const shared = parseStudioShare(location.hash, presets, currentMode);
 
   form.addEventListener("submit", (event) => event.preventDefault());
   form.addEventListener("input", (event) => {
+    shareNotice.hidden = true;
     const field = event.target;
     if (field === preset) {
       resetPreset();
@@ -132,6 +144,15 @@ function activate(root: HTMLElement, index: number): void {
   for (const button of modes) {
     button.addEventListener("click", () => showMode(button.dataset.studioScheme ?? "light"));
   }
+  share.addEventListener("click", async () => {
+    if (share.disabled || !Object.hasOwn(presets, preset.value)) return;
+    const url = studioShareUrl(location.href, currentState(), presets);
+    history.replaceState(null, "", url);
+    shareNotice.hidden = true;
+    const version = ++copyVersion;
+    const ok = await writeClipboard(navigator.clipboard, url);
+    if (version === copyVersion) copyStatus.textContent = ok ? "Link copied." : "Copy the link from the address bar.";
+  });
   copy.addEventListener("click", async () => {
     if (copy.disabled) return;
     const version = ++copyVersion;
@@ -139,10 +160,39 @@ function activate(root: HTMLElement, index: number): void {
     if (version === copyVersion) copyStatus.textContent = ok ? "YAML copied." : "Select the YAML and copy it manually.";
   });
 
-  resetPreset();
+  if (shared.state) {
+    preset.value = shared.state.preset;
+    input("accent").value = shared.state.accent;
+    input("neutral").value = shared.state.neutral;
+    select("radius").value = shared.state.radius;
+    select("density").value = shared.state.density;
+    select("sans").value = shared.state.sans;
+    select("mono").value = shared.state.mono;
+    showMode(shared.state.mode);
+    apply();
+  } else {
+    if (initial && Object.hasOwn(presets, initial)) preset.value = initial;
+    else preset.value = DEFAULT_PRESET;
+    showMode(currentMode);
+    resetPreset();
+  }
+  if (shared.state && shared.invalid.length > 0) {
+    const repaired = new URL(location.href);
+    repaired.searchParams.delete("preset");
+    repaired.hash = shared.fragment;
+    history.replaceState(null, "", repaired.href);
+    const labels: Record<string, string> = {
+      studio: "share version", preset: "preset", accent: "accent color", neutral: "neutral tint",
+      radius: "corner radius", density: "density", sans: "text font", mono: "code font",
+      mode: "color mode", unknown: "unknown fields",
+    };
+    shareMessage.textContent = `Some shared settings were invalid and removed: ${shared.invalid.map((key) => labels[key] ?? key).join(", ")}. The remaining settings were restored.`;
+    shareNotice.hidden = false;
+  }
   form.hidden = false;
   schemeControl.hidden = false;
   copy.hidden = false;
+  share.hidden = false;
 }
 
 if (typeof document !== "undefined") document.querySelectorAll<HTMLElement>("[data-brand-studio]").forEach(activate);

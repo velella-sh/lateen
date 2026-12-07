@@ -83,6 +83,7 @@ export const CASES: readonly AuditCase[] = [
   { name: "docs details", site: "docs", path: "/lateen/components/details/", layout: "doc", lang: "en", ...DESKTOP },
   { name: "docs theme studio", site: "docs", path: "/lateen/theme-studio/", layout: "doc", lang: "en", ...DESKTOP },
   { name: "docs theme studio mobile", site: "docs", path: "/lateen/theme-studio/?preset=graphite", layout: "doc", lang: "en", ...MOBILE },
+  { name: "docs theme studio invalid share", site: "docs", path: "/lateen/theme-studio/#studio=v1&accent=red&radius=huge", layout: "doc", lang: "en", ...MOBILE },
   { name: "docs table", site: "docs", path: "/lateen/components/table/", layout: "doc", lang: "en", ...DESKTOP },
   { name: "docs compare", site: "docs", path: "/lateen/components/compare/", layout: "doc", lang: "en", ...DESKTOP },
   { name: "docs compare narrow", site: "docs", path: "/lateen/components/compare/", layout: "doc", lang: "en", ...MOBILE },

@@ -1,0 +1,132 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "name": "a complete valid link restores every setting and its YAML",
+      "fragment": "#studio=v1&preset=harbor&accent=%230b6e4f&neutral=%23b2957e&radius=small&density=compact&sans=Source+Sans+3&mono=Source+Code+Pro&mode=dark",
+      "canonical": "#studio=v1&preset=harbor&accent=%230b6e4f&neutral=%23b2957e&radius=small&density=compact&sans=Source+Sans+3&mono=Source+Code+Pro&mode=dark",
+      "invalid": [],
+      "state": {
+        "preset": "harbor",
+        "accent": "#0b6e4f",
+        "neutral": "#b2957e",
+        "radius": "small",
+        "density": "compact",
+        "sans": "Source Sans 3",
+        "mono": "Source Code Pro",
+        "mode": "dark"
+      },
+      "yaml": "theme:\n  options:\n    preset: harbor\n    brand:\n      accent: \"#0b6e4f\"\n      neutral: \"#b2957e\"\n      radius: \"small\"\n      density: \"compact\"\n      fonts:\n        sans:\n          family: \"Source Sans 3\"\n          files:\n            - src: /fonts/source-sans-3/source-sans-3-latin-wght-normal.woff2\n              weight: \"200 900\"\n        mono:\n          family: \"Source Code Pro\"\n          files:\n            - src: /fonts/source-code-pro/source-code-pro-latin-wght-normal.woff2\n              weight: \"200 900\""
+    },
+    {
+      "name": "missing fields use the default configuration",
+      "fragment": "#studio=v1",
+      "canonical": "#studio=v1&preset=harbor",
+      "invalid": [],
+      "state": {
+        "preset": "harbor",
+        "accent": "#2f6f9f",
+        "neutral": "#8ea3b5",
+        "radius": "medium",
+        "density": "comfortable",
+        "sans": "",
+        "mono": "",
+        "mode": "light"
+      },
+      "yaml": "theme:\n  options:\n    preset: harbor"
+    },
+    {
+      "name": "valid values normalize without changing their meaning",
+      "fragment": "#studio=v1&preset=clay&accent=%23A2553F&mode=dark",
+      "canonical": "#studio=v1&preset=clay&mode=dark",
+      "invalid": [],
+      "state": {
+        "preset": "clay",
+        "accent": "#a2553f",
+        "neutral": "#c2a58f",
+        "radius": "large",
+        "density": "comfortable",
+        "sans": "",
+        "mono": "",
+        "mode": "dark"
+      },
+      "yaml": "theme:\n  options:\n    preset: clay"
+    },
+    {
+      "name": "invalid and unknown values are stripped independently",
+      "fragment": "#studio=v1&preset=unknown&accent=red&neutral=%23zzzzzz&radius=huge&density=wide&sans=evil&mono=evil&mode=sepia&extra=1",
+      "canonical": "#studio=v1&preset=harbor",
+      "invalid": ["preset", "accent", "neutral", "radius", "density", "sans", "mono", "mode", "unknown"],
+      "state": {
+        "preset": "harbor",
+        "accent": "#2f6f9f",
+        "neutral": "#8ea3b5",
+        "radius": "medium",
+        "density": "comfortable",
+        "sans": "",
+        "mono": "",
+        "mode": "light"
+      },
+      "yaml": "theme:\n  options:\n    preset: harbor"
+    },
+    {
+      "name": "repeated fields are not ambiguous",
+      "fragment": "#studio=v1&preset=clay&preset=plum&radius=small&radius=large&mode=dark&mode=light",
+      "canonical": "#studio=v1&preset=harbor",
+      "invalid": ["preset", "radius", "mode"],
+      "state": {
+        "preset": "harbor",
+        "accent": "#2f6f9f",
+        "neutral": "#8ea3b5",
+        "radius": "medium",
+        "density": "comfortable",
+        "sans": "",
+        "mono": "",
+        "mode": "light"
+      },
+      "yaml": "theme:\n  options:\n    preset: harbor"
+    },
+    {
+      "name": "an unsupported version restores defaults and removes the fragment",
+      "fragment": "#studio=v2&preset=clay&mode=dark",
+      "canonical": "",
+      "invalid": ["studio"],
+      "state": {
+        "preset": "harbor",
+        "accent": "#2f6f9f",
+        "neutral": "#8ea3b5",
+        "radius": "medium",
+        "density": "comfortable",
+        "sans": "",
+        "mono": "",
+        "mode": "light"
+      },
+      "yaml": "theme:\n  options:\n    preset: harbor"
+    },
+    {
+      "name": "hostile values remain inert data",
+      "fragment": "#studio=v1&preset=__proto__&accent=%23%3Cimg%20src%3Dx%3E&%3Cimg%20src%3Dx%3E=x",
+      "canonical": "#studio=v1&preset=harbor",
+      "invalid": ["preset", "accent", "unknown"],
+      "state": {
+        "preset": "harbor",
+        "accent": "#2f6f9f",
+        "neutral": "#8ea3b5",
+        "radius": "medium",
+        "density": "comfortable",
+        "sans": "",
+        "mono": "",
+        "mode": "light"
+      },
+      "yaml": "theme:\n  options:\n    preset: harbor"
+    },
+    {
+      "name": "an ordinary page anchor is not a studio link",
+      "fragment": "#apply-settings",
+      "canonical": "#apply-settings",
+      "invalid": [],
+      "state": null,
+      "yaml": null
+    }
+  ]
+}

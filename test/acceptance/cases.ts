@@ -77,6 +77,41 @@ export const CASES: readonly AcceptanceCase[] = [
     after: [{ selector: "[data-page-tool-out]", text: "hello from the tool" }],
   },
   {
+    name: "theme-studio-share",
+    path: "/theme-studio/#studio=v1&preset=clay&accent=%230b6e4f&radius=small&density=compact&mode=dark",
+    expect: [
+      { selector: "[data-studio-preview]" },
+      { selector: "[data-studio-share]", text: "Copy link" },
+    ],
+    verify: async (page) => {
+      assert.equal(await page.getByRole("combobox", { name: "Preset", exact: true }).inputValue(), "clay");
+      assert.equal(await page.getByLabel("Accent color", { exact: true }).inputValue(), "#0b6e4f");
+      assert.equal(await page.getByRole("button", { name: "Dark", exact: true }).getAttribute("aria-pressed"), "true");
+      const yaml = await page.locator("[data-studio-yaml]").innerText();
+      assert.match(yaml, /accent: "#0b6e4f"/);
+      assert.match(yaml, /radius: "small"/);
+      assert.match(yaml, /density: "compact"/);
+
+      const invalidUrl = new URL(page.url());
+      invalidUrl.hash = "#studio=v1&preset=clay&accent=%230b6e4f&radius=huge&unknown=1";
+      const browser = page.context().browser();
+      assert.ok(browser);
+      const clean = await browser.newContext();
+      const invalid = await clean.newPage();
+      try {
+        await invalid.goto(invalidUrl.href);
+        const notice = invalid.locator("[data-studio-share-notice]");
+        await notice.waitFor();
+        assert.match(await notice.innerText(), /corner radius, unknown fields/);
+        assert.equal(await invalid.getByLabel("Accent color", { exact: true }).inputValue(), "#0b6e4f");
+        assert.equal(invalid.url().includes("radius=huge"), false);
+        assert.equal(invalid.url().includes("unknown=1"), false);
+      } finally {
+        await clean.close();
+      }
+    },
+  },
+  {
     name: "math",
     path: "/math/",
     expect: [
