@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "pass": "pass.html",
+  "fail": {
+    "RP-001": "fail/main-landmark.html",
+    "RP-002": "fail/navigation-names.html",
+    "RP-010": "fail/primary-heading.html",
+    "RP-011": "fail/heading-order.html",
+    "RP-020": "fail/keyboard-focus.html",
+    "RP-021": "fail/skip-navigation.html",
+    "RP-030": "fail/reflow.html",
+    "RP-040": "fail/print.html",
+    "RP-050": "fail/no-js-reading.html",
+    "RP-051": "fail/no-js-navigation.html",
+    "RP-060": "fail/language.html",
+    "RP-061": "fail/body-text.html",
+    "RP-062": "fail/direction.html",
+    "RP-070": "fail/forced-colors.html",
+    "RP-071": "fail/reduced-motion.html"
+  }
+}

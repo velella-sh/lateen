@@ -132,6 +132,7 @@
     "css-property:--space-sidebar",
     "css-property:--space-toc",
     "export:.",
+    "export:./conformance",
     "export:./package.json",
     "layout:api",
     "layout:api-reference",

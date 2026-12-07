@@ -15,7 +15,7 @@ const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url),
 };
 
 test("prepack builds every generated asset and then verifies the required artifacts", () => {
-  assert.equal(pkg.scripts.prepack, "npm run ui:build && npm run check:ui-build && node scripts/check-package.ts");
+  assert.equal(pkg.scripts.prepack, "npm run conformance:build && npm run ui:build && npm run check:ui-build && node scripts/check-package.ts");
   assert.ok(pkg.files.includes("styles/generated.css"), "the compiled CSS ships in the tarball");
   assert.equal(pkg.files.includes("!styles/generated.css"), false, "the compiled CSS is not excluded");
   assert.ok(pkg.files.includes("components/performance-chart/chart.min.js"), "the chart bundle ships");
@@ -25,6 +25,9 @@ test("the required list covers sources, islands, fonts, schemas, and generated a
   const required = requiredArtifacts();
   for (const path of [
     "src/index.ts",
+    "dist/conformance.js",
+    "dist/conformance.d.ts",
+    "spec/reader-profile/v1.md",
     "layouts/doc.ts",
     "chrome/toc/client.ts",
     "components/code/index.ts",
