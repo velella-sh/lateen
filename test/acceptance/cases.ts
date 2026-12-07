@@ -104,6 +104,8 @@ export const CASES: readonly AcceptanceCase[] = [
         await notice.waitFor();
         assert.match(await notice.innerText(), /corner radius, unknown fields/);
         assert.equal(await invalid.getByLabel("Accent color", { exact: true }).inputValue(), "#0b6e4f");
+        await invalid.getByText("More settings", { exact: true }).click();
+        assert.equal(await invalid.getByRole("combobox", { name: "Corner radius", exact: true }).inputValue(), "large");
         assert.equal(invalid.url().includes("radius=huge"), false);
         assert.equal(invalid.url().includes("unknown=1"), false);
       } finally {
