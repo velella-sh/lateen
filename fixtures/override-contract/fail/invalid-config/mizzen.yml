@@ -1,0 +1,6 @@
+title: Invalid override config
+theme:
+  name: "@velella/lateen"
+  overrides:
+    components:
+      callout: ""

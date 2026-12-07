@@ -1,0 +1,6 @@
+title: Outside override path
+theme:
+  name: "@velella/lateen"
+  overrides:
+    components:
+      callout: ../outside.ts

@@ -1,0 +1,6 @@
+title: Invalid override export
+theme:
+  name: "@velella/lateen"
+  overrides:
+    components:
+      callout: overrides/callout.ts

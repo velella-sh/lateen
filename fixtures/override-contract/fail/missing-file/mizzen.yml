@@ -1,0 +1,6 @@
+title: Missing override file
+theme:
+  name: "@velella/lateen"
+  overrides:
+    layouts:
+      doc: overrides/missing-doc.ts

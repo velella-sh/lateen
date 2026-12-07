@@ -1,0 +1,8 @@
+title: Passing overrides
+theme:
+  name: "@velella/lateen"
+  overrides:
+    components:
+      related-guides: overrides/related-guides.ts
+    layouts:
+      doc: overrides/doc.ts
