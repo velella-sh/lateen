@@ -9,6 +9,7 @@
  * (import, object URLs, clipboard) sits in `env` so tests inject each part. */
 
 import {
+  APPROVE_SELECTOR,
   CANCEL_SELECTOR,
   COPY_SELECTOR,
   DEFAULT_MAX_INPUT_BYTES,
@@ -18,6 +19,7 @@ import {
   FRAME_SELECTOR,
   INPUT_PARAM,
   MAX_SHARE_CHARS,
+  NETWORK_NOTICE_SELECTOR,
   NOJS_SELECTOR,
   PASTE_INPUT_SELECTOR,
   PASTE_SELECTOR,
@@ -26,6 +28,7 @@ import {
   RUN_SELECTOR,
   STATUS_SELECTOR,
   SUPPORTED_CONTRACT,
+  URL_INPUT_SELECTOR,
   URL_SELECTOR,
   type Strings,
   type ToolDocument,
@@ -123,7 +126,12 @@ function attach(root: ToolElement, doc: ToolDocument, env: ToolEnv): () => void 
     }
   })();
   const network = root.dataset.network === "true";
+  const privateInputs = root.dataset.privateInputs === "true";
   const supported = Number(root.dataset.contract ?? SUPPORTED_CONTRACT);
+  const urlField = root.querySelector(URL_INPUT_SELECTOR);
+  const networkNotice = root.querySelector(NETWORK_NOTICE_SELECTOR);
+  const approve = root.querySelector(APPROVE_SELECTOR);
+  const keepPrivate = privateInputs || (network && urlField !== null);
 
   let tool: LoadedTool | undefined;
   let current: AbortController | undefined;
@@ -133,6 +141,7 @@ function attach(root: ToolElement, doc: ToolDocument, env: ToolEnv): () => void 
 
   const setRunning = (running: boolean): void => {
     run.disabled = running;
+    if (approve !== null) approve.disabled = running;
     cancel.hidden = !running;
   };
 
@@ -157,7 +166,7 @@ function attach(root: ToolElement, doc: ToolDocument, env: ToolEnv): () => void 
 
   const limitOf = (): number => tool?.maxInputBytes ?? DEFAULT_MAX_INPUT_BYTES;
 
-  async function execute(input: Input): Promise<boolean> {
+  async function execute(input: Input, allowNetwork = false): Promise<boolean> {
     if (tool === undefined) return false;
     const bytes = input.kind === "file" ? input.bytes.byteLength : input.kind === "paste" ? new TextEncoder().encode(input.text).byteLength : 0;
     if (bytes > limitOf()) {
@@ -179,7 +188,7 @@ function attach(root: ToolElement, doc: ToolDocument, env: ToolEnv): () => void 
           if (url === undefined) throw new Error(`undeclared data file ${name}`);
           return env.readData(url);
         },
-        ...(network && env.fetch !== undefined ? { fetch: env.fetch } : {}),
+        ...(allowNetwork && network && env.fetch !== undefined ? { fetch: env.fetch } : {}),
       });
       if (mine !== token || signal.aborted) return false;
       setRunning(false);
@@ -204,20 +213,59 @@ function attach(root: ToolElement, doc: ToolDocument, env: ToolEnv): () => void 
     copy.hidden = false;
   };
 
+  const runFile = async (allowNetwork: boolean): Promise<void> => {
+    if (chosen === undefined) return;
+    if (chosen.size > limitOf()) {
+      fail(fill(strings.too_large, { max: String(limitOf()) }));
+      return;
+    }
+    const bytes = new Uint8Array(await chosen.arrayBuffer());
+    await execute({ kind: "file", name: chosen.name, type: chosen.type, bytes }, allowNetwork);
+    copy.hidden = true;
+  };
+
   const submit = async (): Promise<void> => {
     if (tool === undefined) return;
     const pasteField = root.querySelector(PASTE_INPUT_SELECTOR);
     const pasted = pasteField?.value ?? "";
+    const urlValue = (urlField?.value ?? "").trim();
     if (chosen !== undefined && tool.inputs.includes("file")) {
-      if (chosen.size > limitOf()) {
-        fail(fill(strings.too_large, { max: String(limitOf()) }));
+      await runFile(false);
+    } else if (pasted.trim() !== "" && tool.inputs.includes("paste")) {
+      if ((await execute({ kind: "paste", text: pasted }, false)) && !keepPrivate) share(pasted);
+      else copy.hidden = true;
+    } else if (urlField !== null && urlValue !== "" && tool.inputs.includes("url")) {
+      if (network) {
+        say(strings.network_required);
+        approve?.focus();
+      } else if (await execute({ kind: "url", value: urlValue }, false)) {
+        share(urlValue);
+      } else {
+        copy.hidden = true;
+      }
+    } else {
+      say(strings.no_input);
+    }
+  };
+
+  const approveRun = async (): Promise<void> => {
+    if (tool === undefined) return;
+    const pasteField = root.querySelector(PASTE_INPUT_SELECTOR);
+    const pasted = pasteField?.value ?? "";
+    const urlValue = (urlField?.value ?? "").trim();
+    if (tool.inputs.includes("url") && urlField !== null) {
+      if (urlValue === "") {
+        say(strings.no_input);
+        urlField.focus();
         return;
       }
-      const bytes = new Uint8Array(await chosen.arrayBuffer());
-      await execute({ kind: "file", name: chosen.name, type: chosen.type, bytes });
-    } else if (pasted.trim() !== "" && tool.inputs.includes("paste")) {
-      if (await execute({ kind: "paste", text: pasted })) share(pasted);
+      if (await execute({ kind: "url", value: urlValue }, true)) share(urlValue);
       else copy.hidden = true;
+    } else if (chosen !== undefined && tool.inputs.includes("file")) {
+      await runFile(true);
+    } else if (pasted.trim() !== "" && tool.inputs.includes("paste")) {
+      await execute({ kind: "paste", text: pasted }, true);
+      copy.hidden = true;
     } else {
       say(strings.no_input);
     }
@@ -237,7 +285,9 @@ function attach(root: ToolElement, doc: ToolDocument, env: ToolEnv): () => void 
     const urlNote = root.querySelector(URL_SELECTOR);
     if (fileBox !== null) fileBox.hidden = !has("file");
     if (pasteBox !== null) pasteBox.hidden = !has("paste");
-    if (urlNote !== null) urlNote.hidden = !(has("url") && !has("file") && !has("paste"));
+    if (urlNote !== null) urlNote.hidden = !(has("url") && (urlField !== null || (!has("file") && !has("paste"))));
+    if (networkNotice !== null) networkNotice.hidden = !network;
+    if (approve !== null) approve.hidden = !network;
     run.hidden = !(has("file") || has("paste"));
     if (fileField !== null && loaded.accept !== undefined) fileField.setAttribute("accept", loaded.accept.join(","));
     if (nojs !== null) nojs.hidden = true;
@@ -247,6 +297,9 @@ function attach(root: ToolElement, doc: ToolDocument, env: ToolEnv): () => void 
       event.preventDefault();
       void submit();
     }, { signal });
+    approve?.addEventListener("click", () => {
+      void approveRun();
+    }, { signal });
     cancel.addEventListener("click", () => {
       if (current === undefined) return;
       token++;
@@ -254,7 +307,7 @@ function attach(root: ToolElement, doc: ToolDocument, env: ToolEnv): () => void 
       current = undefined;
       setRunning(false);
       say(strings.cancelled);
-      run.focus();
+      (!run.hidden ? run : approve ?? run).focus();
     }, { signal });
     copy.addEventListener("click", () => {
       const clipboard = env.clipboard;
@@ -277,19 +330,40 @@ function attach(root: ToolElement, doc: ToolDocument, env: ToolEnv): () => void 
       if (file !== undefined) choose(file);
     }, { signal });
 
-    // An address that carries an input runs it at once; one that does not decode is an input error.
-    if (has("url")) {
+    const handleAddress = (autoRun: boolean): void => {
       const view = doc.defaultView;
       const shared = view === undefined || view === null ? undefined : readAddress(view.location.hash, view.location.search);
-      if (shared === null) say(strings.bad_fragment);
-      else if (shared !== undefined) {
-        const field = root.querySelector(PASTE_INPUT_SELECTOR);
-        if (field !== null && has("paste")) field.value = shared;
-        void execute({ kind: "url", value: shared }).then((ok) => {
-          copy.hidden = !ok;
-        });
+      if (shared === null) {
+        say(strings.bad_fragment);
+        copy.hidden = true;
+      } else if (shared !== undefined) {
+        const pasteField = root.querySelector(PASTE_INPUT_SELECTOR);
+        if (urlField !== null) urlField.value = shared;
+        else if (pasteField !== null && has("paste") && !keepPrivate) pasteField.value = shared;
+        if (autoRun) {
+          void execute({ kind: "url", value: shared }, false).then((ok) => {
+            copy.hidden = !ok;
+          });
+        } else {
+          copy.hidden = true;
+        }
+      } else {
+        if (urlField !== null) urlField.value = "";
+        copy.hidden = true;
       }
-    }
+    };
+
+    // An address that carries an input runs it at once unless network approval is required.
+    if (has("url")) handleAddress(!network);
+    doc.defaultView?.addEventListener?.("hashchange", () => {
+      if (current !== undefined) {
+        token++;
+        current.abort();
+        current = undefined;
+        setRunning(false);
+      }
+      if (has("url")) handleAddress(!network);
+    }, { signal });
   }
 
   say(strings.loading);

@@ -26,6 +26,9 @@ export const FILE_INPUT_SELECTOR = "[data-tool-file-input]";
 export const PASTE_SELECTOR = "[data-tool-paste]";
 export const PASTE_INPUT_SELECTOR = "[data-tool-paste-input]";
 export const URL_SELECTOR = "[data-tool-url]";
+export const URL_INPUT_SELECTOR = "[data-tool-url-input]";
+export const NETWORK_NOTICE_SELECTOR = "[data-tool-network-notice]";
+export const APPROVE_SELECTOR = "[data-tool-approve]";
 export const RUN_SELECTOR = "[data-tool-run]";
 export const CANCEL_SELECTOR = "[data-tool-cancel]";
 export const COPY_SELECTOR = "[data-tool-copy]";
@@ -50,6 +53,7 @@ export const STRING_KEYS = [
   "copied",
   "copy_failed",
   "file_chosen",
+  "network_required",
 ] as const;
 
 export type StringKey = (typeof STRING_KEYS)[number];
@@ -94,7 +98,11 @@ export interface ToolLocation {
 }
 
 export interface ToolDocument {
-  defaultView?: { location: ToolLocation; history?: { replaceState(state: unknown, title: string, url: string): void } } | null;
+  defaultView?: {
+    location: ToolLocation;
+    history?: { replaceState(state: unknown, title: string, url: string): void };
+    addEventListener?(type: string, listener: (event: ToolEvent) => void, options?: { signal?: AbortSignal }): void;
+  } | null;
   createElement(tag: string): ToolElement;
   querySelectorAll(selector: string): Iterable<ToolElement>;
 }
