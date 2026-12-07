@@ -138,6 +138,7 @@ test("the gates that must not weaken are still in the workflow", () => {
   assert.equal(stepNamed("test", "Build the packages and install them").run, "scripts/smoke-package.sh");
   assert.match(stepNamed("visual", "Require the visual-change label for baseline edits").run ?? "", /visual-change/);
   assert.equal(stepNamed("test", "Component fixture inventory").run, "node --test test/visual/inventory.test.ts");
+  assert.equal(stepNamed("smoke", "Installed visual contract").run, "node --test test/visual-regression-contract-installed.test.ts");
 });
 
 test("only a prose-only pull request skips the heavy gates, and the test job never skips", () => {

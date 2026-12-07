@@ -296,6 +296,10 @@ jobs:
       - name: Browser smoke gate
         run: npm run test:smoke
         working-directory: lateen
+      - name: Installed visual contract
+        if: ${{ !cancelled() }}
+        run: node --test test/visual-regression-contract-installed.test.ts
+        working-directory: lateen
       - name: Theme Studio export
         run: node scripts/theme-studio-export.ts
         working-directory: lateen

@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
+import { chromium } from "playwright";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const packageJson = JSON.parse(readFileSync(join(root, "package.json"), "utf8")) as {
@@ -12,8 +13,14 @@ const packageJson = JSON.parse(readFileSync(join(root, "package.json"), "utf8"))
 };
 const typesNode = `@types/node@${packageJson.devDependencies["@types/node"]}`;
 const playwright = `playwright@${packageJson.devDependencies.playwright}`;
+const hasChromium = await chromium.launch().then(async (browser) => {
+  await browser.close();
+  return true;
+}).catch(() => false);
 
-test("an installed package records and diffs an independent site's visual contract", () => {
+test("an installed package records and diffs an independent site's visual contract", {
+  skip: hasChromium ? false : "Chromium is not installed; the CI smoke job runs this acceptance with its pinned browser",
+}, () => {
   const dir = mkdtempSync(join(tmpdir(), "lateen-visual-contract-installed-"));
   try {
     const packed = JSON.parse(execFileSync("npm", ["pack", "--json", "--pack-destination", dir], { cwd: root, encoding: "utf8" })) as Record<string, { filename: string }>;
