@@ -108,25 +108,41 @@ npx playwright install chromium
 ```
 
 ```ts
+import { writeFile } from "node:fs/promises";
 import { visualCheck } from "@velella/lateen/visual";
 
 const result = await visualCheck({
   site: "dist",
   pages: [
-    { name: "home", path: "/" },
-    { name: "install", path: "/install/" },
-    { name: "install-mobile", path: "/install/", viewport: "mobile" },
+    { name: "home", path: "/", javaScript: false },
+    { name: "home-rtl-dark", path: "/", viewport: "mobile", direction: "rtl", scheme: "dark" },
+    { name: "home-reflow", path: "/", viewport: { width: 320, height: 900 }, forcedColors: true },
+    { name: "home-print", path: "/", media: "print" },
   ],
   baselines: "test/visual-baselines",
+  out: "test/visual-output",
 });
 
+await writeFile("test/visual-output/report.json", `${JSON.stringify(result.report, null, 2)}\n`);
+await writeFile("test/visual-output/report.md", result.markdown);
 for (const line of result.lines) console.log(line);
 if (!result.ok) process.exit(1);
 ```
 
-`site` is the built folder, `pages` are the paths to shoot with a stable name and an optional
-`desktop` or `mobile` viewport, and `baselines` is the folder of committed images. Set `update: true`
-to write those images instead of comparing, and `out` to choose where the shots and review images
-go. The call returns the review lines and the reports, so a release script can fail the build on the
-result. The same label rule applies: a change to a site's baselines belongs in a pull request that
-says what changed.
+`site` is the built folder and `baselines` is the folder of committed images. Set `update: true` to
+record those images instead of comparing. Pages have stable names and can select a named or custom
+viewport, LTR/RTL, light/dark, screen/print, forced colors and whether page scripts run. Defaults are
+desktop, LTR, light, screen, no forced colors and JavaScript enabled.
+
+The versioned JSON report and its equivalent Markdown include the actual Chromium and Playwright
+versions, loaded local font families, scenario settings, comparison status and portable artifact
+paths. A real difference includes before, after, diff and side-by-side PNGs. The contract and its
+pass/fail fixtures are frozen in `spec/visual-regression-contract/v1.md` and
+`schema/visual-regression-contract-report.schema.json`.
+
+Pin Playwright in the site's lockfile and use the Chromium it installs; the checker never selects a
+system browser. Keep fonts local and versioned with the site: external requests are blocked and the
+shot waits for `document.fonts.ready`. A platform font fallback is not a portable baseline.
+
+The same label rule applies: a change to a site's baselines belongs in a pull request that says what
+changed. The checker is Node-only and adds no assets to the pages it checks.

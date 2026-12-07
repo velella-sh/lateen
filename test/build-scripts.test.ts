@@ -10,7 +10,7 @@ const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url),
 
 test("npm test builds generated assets once, in pretest, and runs every gate once", () => {
   const { pretest, test: run } = pkg.scripts;
-  assert.equal(pretest, "npm run conformance:build && npm run ui:build", "the pretest hook owns the generated-asset builds");
+  assert.equal(pretest, "npm run conformance:build && npm run visual:build && npm run ui:build", "the pretest hook owns the generated-asset builds");
   assert.equal(run?.includes("ui:build"), false, "the test script does not build the UI a second time");
   for (const gate of [
     "node scripts/tokens.ts --check",
@@ -28,6 +28,7 @@ test("test:coverage runs every gate npm test runs, plus the coverage report", ()
   const run = pkg.scripts["test:coverage"] ?? "";
   for (const gate of [
     "npm run conformance:build",
+    "npm run visual:build",
     "node scripts/tokens.ts --check",
     "node scripts/check-design.ts",
     'node --test --experimental-test-coverage --test-coverage-exclude="test/**" --test-coverage-exclude="scripts/**"',
