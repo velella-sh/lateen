@@ -1,3 +1,5 @@
+/// <reference types="node" />
+
 // The visual checks, in one place (visual-gates #499, #505).
 //
 // The theme's gate reads test/visual/matrix.json, shoots every entry — the layouts and the gallery in
@@ -10,11 +12,13 @@
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { createServer, type ServerResponse } from "node:http";
+import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { extname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Browser, BrowserContext, Page } from "playwright";
 import { formatReview, reviewShots, type CaseReport } from "../scripts/visual-review.ts";
+import { visualRegressionMarkdown, type VisualRegressionArtifact, type VisualRegressionCase, type VisualRegressionReport } from "./regression.ts";
 
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 
@@ -169,12 +173,22 @@ export const MISSING_PLAYWRIGHT =
 
 /** True for a request the run may make: the local server and inline data, never the network. */
 export function isLocalRequest(url: string, origin: string): boolean {
-  return url.startsWith(origin) || url.startsWith("data:") || url.startsWith("blob:") || url === "about:blank";
+  if (url.startsWith("data:") || url.startsWith("blob:") || url === "about:blank") return true;
+  try {
+    return new URL(url).origin === new URL(origin).origin;
+  } catch {
+    return false;
+  }
 }
 
 /** A context with the fixed settings, and every request outside `origin` aborted. */
-export async function newVisualContext(browser: Browser, origin: string, viewport: MatrixSize = DEFAULT_VIEWPORT): Promise<BrowserContext> {
-  const context = await browser.newContext({ ...CONTEXT_OPTIONS, viewport: { width: viewport.width, height: viewport.height } });
+export async function newVisualContext(
+  browser: Browser,
+  origin: string,
+  viewport: MatrixSize = DEFAULT_VIEWPORT,
+  options: { readonly javaScript?: boolean } = {},
+): Promise<BrowserContext> {
+  const context = await browser.newContext({ ...CONTEXT_OPTIONS, viewport: { width: viewport.width, height: viewport.height }, javaScriptEnabled: options.javaScript ?? true });
   await context.route("**/*", async (route) => {
     const request = route.request();
     if (!isLocalRequest(request.url(), origin)) return await route.abort();
@@ -191,6 +205,8 @@ export async function newVisualContext(browser: Browser, origin: string, viewpor
 export interface CaptureOptions {
   /** The colour theme on `<html>`, light when absent. */
   readonly theme?: Theme;
+  /** Text direction on `<html>`; the page's own direction when absent. */
+  readonly direction?: "ltr" | "rtl";
   /** Print emulation for a page that must read on paper; screen when absent. */
   readonly media?: "screen" | "print";
   /** Force the operating system's colours; off when absent. */
@@ -215,11 +231,24 @@ export async function settle(page: Page, url: string, options: CaptureOptions = 
   });
   const response = await page.goto(url, { waitUntil: "load" });
   if (response === null || !response.ok()) throw new Error(`${url} did not load (HTTP ${response?.status() ?? "none"})`);
-  await page.addStyleTag({ content: STABILIZE_CSS });
+  await page.evaluate((css: string) => {
+    const document = (globalThis as unknown as {
+      document: {
+        head: { appendChild(node: unknown): void };
+        createElement(name: string): { textContent: string | null };
+      };
+    }).document;
+    const style = document.createElement("style");
+    style.textContent = css;
+    document.head.appendChild(style);
+  }, STABILIZE_CSS);
   await page.evaluate(
-    (value: string) =>
-      (globalThis as unknown as { document: { documentElement: { setAttribute(name: string, value: string): void } } }).document.documentElement.setAttribute("data-theme", value),
-    theme,
+    (value: { theme: string; direction?: string }) => {
+      const root = (globalThis as unknown as { document: { documentElement: { setAttribute(name: string, value: string): void } } }).document.documentElement;
+      root.setAttribute("data-theme", value.theme);
+      if (value.direction !== undefined) root.setAttribute("dir", value.direction);
+    },
+    { theme, ...(options.direction === undefined ? {} : { direction: options.direction }) },
   );
   await page.evaluate(() => (globalThis as unknown as { document: { fonts: { ready: Promise<unknown> } } }).document.fonts.ready);
   if (options.open !== undefined) {
@@ -257,9 +286,13 @@ export async function capture(page: Page, url: string, file: string, options: Ca
   });
 }
 
+function safeName(name: string): string {
+  return name.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").toLowerCase();
+}
+
 /** File name of a case: its name with the viewport, as a safe slug. */
-export function shotName(name: string, viewport: ViewportName): string {
-  return `${name.replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").toLowerCase()}-${viewport}.png`;
+export function shotName(name: string, viewport: string): string {
+  return `${safeName(name)}-${viewport}.png`;
 }
 
 /** How Playwright is loaded; a parameter so a test can prove the missing peer message without removing it. */
@@ -364,10 +397,18 @@ export function startServer(root: string, mount: string): Promise<StaticServer> 
 /** One page of the site: the baseline name it is compared under and where it lives in the build. */
 export interface VisualPage {
   readonly name: string;
-  /** URL path inside the built site, such as `/` or `/guide/install/`; it must start with `/`. */
+  /** URL path inside the built site, such as `/` or `/guide/install/`; it must start with exactly one `/`. */
   readonly path: string;
-  /** Viewport the page is shot at; `desktop` when absent. */
-  readonly viewport?: ViewportName;
+  /** Named or custom viewport the page is shot at; `desktop` when absent. */
+  readonly viewport?: ViewportName | MatrixSize;
+  readonly direction?: "ltr" | "rtl";
+  readonly scheme?: Theme;
+  readonly media?: "screen" | "print";
+  readonly forcedColors?: boolean;
+  /** Page scripts are enabled when absent. */
+  readonly javaScript?: boolean;
+  readonly maxHeight?: number;
+  readonly open?: string;
 }
 
 export interface VisualCheckOptions {
@@ -390,6 +431,44 @@ export interface VisualCheckResult {
   readonly lines: readonly string[];
   /** Folder of the shots; the review images of a failure are in its `review` subfolder. */
   readonly shots: string;
+  readonly report: VisualRegressionReport;
+  readonly markdown: string;
+}
+
+function visualViewport(input: ViewportName | MatrixSize | undefined): VisualRegressionCase["viewport"] {
+  if (input === undefined || typeof input === "string") {
+    const name = input ?? "desktop";
+    const size = VIEWPORTS[name];
+    if (size === undefined) throw new Error(`visual check: unknown viewport "${name}"`);
+    return { name, ...size };
+  }
+  if (!Number.isInteger(input.width) || !Number.isInteger(input.height) || input.width <= 0 || input.height <= 0) {
+    throw new Error("visual check: custom viewport dimensions must be positive integers");
+  }
+  return { name: `${input.width}x${input.height}`, width: input.width, height: input.height };
+}
+
+function loadedFontFamilies(page: Page): Promise<string[]> {
+  return page.evaluate(() => {
+    const fonts = (globalThis as unknown as { document: { fonts: Iterable<{ family: string; status: string }> } }).document.fonts;
+    return [...new Set([...fonts].filter((font) => font.status === "loaded").map((font) => font.family.replace(/^["']|["']$/g, "")))].sort();
+  });
+}
+
+function installedPlaywrightVersion(): string {
+  const packageJson = createRequire(import.meta.url)("playwright/package.json") as { version?: unknown };
+  if (typeof packageJson.version !== "string" || packageJson.version === "") throw new Error("visual check: Playwright version is unavailable");
+  return packageJson.version;
+}
+
+function caseArtifacts(file: string, report: CaseReport): VisualRegressionArtifact[] {
+  const artifacts: VisualRegressionArtifact[] = [{ kind: "current", path: `shots/${file}` }];
+  if (report.status !== "missing") artifacts.push({ kind: "baseline", path: file });
+  for (const kind of ["before", "after", "diff", "side-by-side"] as const) {
+    const path = `review/${report.name}.${kind}.png`;
+    if (report.files.some((candidate) => candidate.endsWith(`/${report.name}.${kind}.png`))) artifacts.push({ kind, path });
+  }
+  return artifacts;
 }
 
 /** Serves `site`, shoots every page and compares it with its baseline. */
@@ -398,8 +477,26 @@ export async function visualCheck(options: VisualCheckOptions): Promise<VisualCh
   if (!existsSync(site)) throw new Error(`visual check: no site folder at ${site}`);
   if (options.pages.length === 0) throw new Error("visual check: the page list is empty");
   const cases = options.pages.map((page) => {
-    if (!page.path.startsWith("/")) throw new Error(`visual check: page "${page.name}" needs a path that starts with "/", got "${page.path}"`);
-    return { ...page, file: shotName(page.name, page.viewport ?? "desktop") };
+    if (typeof page.name !== "string" || safeName(page.name) === "") throw new Error("visual check: every page needs a non-empty name");
+    if (!page.path.startsWith("/") || page.path.startsWith("//") || page.path.includes("\\")) {
+      throw new Error(`visual check: page "${page.name}" needs a path that starts with exactly one "/", got "${page.path}"`);
+    }
+    if (page.direction !== undefined && page.direction !== "ltr" && page.direction !== "rtl") throw new Error(`visual check: page "${page.name}" has an invalid direction`);
+    if (page.scheme !== undefined && page.scheme !== "light" && page.scheme !== "dark") throw new Error(`visual check: page "${page.name}" has an invalid scheme`);
+    if (page.media !== undefined && page.media !== "screen" && page.media !== "print") throw new Error(`visual check: page "${page.name}" has an invalid media`);
+    if (page.javaScript !== undefined && typeof page.javaScript !== "boolean") throw new Error(`visual check: page "${page.name}" javaScript must be a boolean`);
+    if (page.forcedColors !== undefined && typeof page.forcedColors !== "boolean") throw new Error(`visual check: page "${page.name}" forcedColors must be a boolean`);
+    const viewport = visualViewport(page.viewport);
+    return {
+      ...page,
+      viewport,
+      direction: page.direction ?? "ltr",
+      scheme: page.scheme ?? "light",
+      media: page.media ?? "screen",
+      forcedColors: page.forcedColors ?? false,
+      javaScript: page.javaScript ?? true,
+      file: shotName(page.name, viewport.name),
+    };
   });
   const twice = cases.find((one, i) => cases.findIndex((other) => other.file === one.file) !== i);
   if (twice !== undefined) throw new Error(`visual check: two pages share the case "${twice.file}"`);
@@ -410,13 +507,25 @@ export async function visualCheck(options: VisualCheckOptions): Promise<VisualCh
   rmSync(review, { recursive: true, force: true });
   mkdirSync(shots, { recursive: true });
   const server = await startServer(site, "");
+  const fonts = new Map<string, string[]>();
   let browser: Browser | undefined;
+  let browserVersion = "";
   try {
     browser = await launchChromium();
+    browserVersion = browser.version();
     for (const entry of cases) {
-      const context = await newVisualContext(browser, server.url, VIEWPORTS[entry.viewport ?? "desktop"]);
+      const context = await newVisualContext(browser, server.url, entry.viewport, { javaScript: entry.javaScript });
       try {
-        await capture(await context.newPage(), `${server.url}${entry.path}`, join(shots, entry.file));
+        const page = await context.newPage();
+        await capture(page, `${server.url}${entry.path}`, join(shots, entry.file), {
+          theme: entry.scheme,
+          direction: entry.direction,
+          media: entry.media,
+          forcedColors: entry.forcedColors,
+          ...(entry.maxHeight === undefined ? {} : { maxHeight: entry.maxHeight }),
+          ...(entry.open === undefined ? {} : { open: entry.open }),
+        });
+        fonts.set(entry.file, await loadedFontFamilies(page));
       } finally {
         await context.close();
       }
@@ -425,10 +534,56 @@ export async function visualCheck(options: VisualCheckOptions): Promise<VisualCh
     await browser?.close();
     await server.close();
   }
-  const reports = reviewShots({ shots, baselines: resolve(options.baselines), review, update: options.update ?? false });
+  const update = options.update ?? false;
+  const reports = reviewShots({ shots, baselines: resolve(options.baselines), review, update });
   const { lines, ok } = formatReview(reports);
-  return { ok, reports, lines, shots };
+  const byName = new Map(reports.map((report) => [report.name, report]));
+  const contractCases = cases.map((entry): VisualRegressionCase => {
+    const report = byName.get(entry.file.slice(0, -4)) as CaseReport;
+    return {
+      name: report.name,
+      page: entry.name,
+      path: entry.path,
+      viewport: entry.viewport,
+      direction: entry.direction,
+      scheme: entry.scheme,
+      media: entry.media,
+      forcedColors: entry.forcedColors,
+      javaScript: entry.javaScript,
+      status: report.status,
+      ...(report.share === undefined ? {} : { changedShare: report.share }),
+      ...(report.message === undefined ? {} : { message: report.message }),
+      fonts: fonts.get(entry.file) ?? [],
+      artifacts: caseArtifacts(entry.file, report),
+    };
+  });
+  const report: VisualRegressionReport = {
+    reportVersion: 1,
+    profile: "visual-regression-contract/v1",
+    tool: "@velella/lateen/visual",
+    status: ok ? "pass" : "fail",
+    update,
+    environment: { browser: "chromium", browserVersion, playwrightVersion: installedPlaywrightVersion() },
+    summary: {
+      pass: contractCases.filter((entry) => entry.status === "pass").length,
+      fail: contractCases.filter((entry) => entry.status === "fail").length,
+      missing: contractCases.filter((entry) => entry.status === "missing").length,
+      updated: contractCases.filter((entry) => entry.status === "updated").length,
+    },
+    cases: contractCases,
+  };
+  return { ok, reports, lines, shots, report, markdown: visualRegressionMarkdown(report) };
 }
+
+export { VISUAL_REGRESSION_RULES, visualRegressionMarkdown } from "./regression.ts";
+export type {
+  VisualRegressionArtifact,
+  VisualRegressionArtifactKind,
+  VisualRegressionCase,
+  VisualRegressionEnvironment,
+  VisualRegressionReport,
+  VisualRegressionViewport,
+} from "./regression.ts";
 
 // The site policy check and the unstyled-element check, beside the screenshot flow (org-sites-1, #1398).
 export { checkSitePolicy, POLICY_RULES, readOverridePaths, SKIPPED_FOLDERS } from "./site-policy.ts";

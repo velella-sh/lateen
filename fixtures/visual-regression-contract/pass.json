@@ -1,0 +1,33 @@
+{
+  "reportVersion": 1,
+  "profile": "visual-regression-contract/v1",
+  "tool": "@velella/lateen/visual",
+  "status": "pass",
+  "update": false,
+  "environment": {
+    "browser": "chromium",
+    "browserVersion": "159.0.8154.6",
+    "playwrightVersion": "1.65.1"
+  },
+  "summary": { "pass": 1, "fail": 0, "missing": 0, "updated": 0 },
+  "cases": [
+    {
+      "name": "home-desktop",
+      "page": "home",
+      "path": "/",
+      "viewport": { "name": "desktop", "width": 1280, "height": 900 },
+      "direction": "ltr",
+      "scheme": "light",
+      "media": "screen",
+      "forcedColors": false,
+      "javaScript": false,
+      "status": "pass",
+      "changedShare": 0,
+      "fonts": ["ContractFont"],
+      "artifacts": [
+        { "kind": "current", "path": "shots/home-desktop.png" },
+        { "kind": "baseline", "path": "home-desktop.png" }
+      ]
+    }
+  ]
+}

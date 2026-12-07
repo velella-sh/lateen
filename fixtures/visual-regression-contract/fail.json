@@ -1,0 +1,38 @@
+{
+  "reportVersion": 1,
+  "profile": "visual-regression-contract/v1",
+  "tool": "@velella/lateen/visual",
+  "status": "fail",
+  "update": false,
+  "environment": {
+    "browser": "chromium",
+    "browserVersion": "159.0.8154.6",
+    "playwrightVersion": "1.65.1"
+  },
+  "summary": { "pass": 0, "fail": 1, "missing": 0, "updated": 0 },
+  "cases": [
+    {
+      "name": "home-rtl-dark-mobile",
+      "page": "home-rtl-dark",
+      "path": "/",
+      "viewport": { "name": "mobile", "width": 390, "height": 844 },
+      "direction": "rtl",
+      "scheme": "dark",
+      "media": "screen",
+      "forcedColors": false,
+      "javaScript": true,
+      "status": "fail",
+      "changedShare": 0.025,
+      "message": "Pixels differ from the reviewed baseline.",
+      "fonts": ["ContractFont"],
+      "artifacts": [
+        { "kind": "current", "path": "shots/home-rtl-dark-mobile.png" },
+        { "kind": "baseline", "path": "home-rtl-dark-mobile.png" },
+        { "kind": "before", "path": "review/home-rtl-dark-mobile.before.png" },
+        { "kind": "after", "path": "review/home-rtl-dark-mobile.after.png" },
+        { "kind": "diff", "path": "review/home-rtl-dark-mobile.diff.png" },
+        { "kind": "side-by-side", "path": "review/home-rtl-dark-mobile.side-by-side.png" }
+      ]
+    }
+  ]
+}

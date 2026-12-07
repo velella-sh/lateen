@@ -15,7 +15,7 @@ import { fileURLToPath } from "node:url";
 export const root = fileURLToPath(new URL("../", import.meta.url));
 
 /** Generated assets the theme ships; required even when a fresh checkout has not built them yet. */
-const GENERATED = ["dist/conformance.js", "dist/conformance.d.ts", "styles/generated.css", "components/performance-chart/chart.min.js"];
+const GENERATED = ["dist/conformance.js", "dist/conformance.d.ts", "dist/visual.js", "dist/visual/visual/index.d.ts", "styles/generated.css", "components/performance-chart/chart.min.js"];
 
 /** Files under `repo/dir` with one of the extensions, as repo-relative paths with `/` separators. */
 function filesUnder(repo: string, dir: string, extensions: readonly string[]): string[] {
@@ -61,6 +61,7 @@ export function requiredArtifacts(repo: string = root): string[] {
     "spec/theme-api/v1.md",
     "spec/reader-profile/v1.md",
     "spec/override-contract/v1.md",
+    "spec/visual-regression-contract/v1.md",
     "skills/lateen/SKILL.md",
   ];
   return [...new Set([...sources, ...GENERATED])].sort();
