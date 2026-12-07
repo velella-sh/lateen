@@ -124,9 +124,10 @@ test("a page that cannot be loaded reports unknown checks without recording cred
 });
 
 test("Markdown escapes hostile page names and rejects a stale report contract", async () => {
-  const report = await runReaderProfile({ pages: [{ name: "x | <script>alert(1)</script>\nnext", html: "plain" }] }, { browser: null });
+  const report = await runReaderProfile({ pages: [{ name: "x \\ | <SCRIPT>alert(1)</SCRIPT>\nnext", html: "plain" }] }, { browser: null });
   const markdown = readerProfileMarkdown(report);
-  assert.doesNotMatch(markdown, /<script>/);
+  assert.doesNotMatch(markdown, /<script>/i);
+  assert.ok(markdown.includes("x \\\\ \\|"));
   assert.doesNotMatch(markdown, /x \|/);
   assert.doesNotMatch(markdown, /\nnext/);
   assert.throws(() => readerProfileMarkdown({ ...report, reportVersion: 2 } as unknown as ReaderProfileReport), /unsupported reader profile report/);
