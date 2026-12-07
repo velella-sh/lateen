@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "pass": {
+    "fa": "pass/fa.html",
+    "ar": "pass/ar.html",
+    "he": "pass/he.html"
+  },
+  "fail": {
+    "BP-001": "fail/page-direction.html",
+    "BP-010": "fail/isolation.html",
+    "BP-011": "fail/bidi-controls.html",
+    "BP-020": "fail/code-direction.html",
+    "BP-030": "fail/quotation-punctuation.html",
+    "BP-040": "fail/numerals.html",
+    "BP-041": "fail/calendar.html",
+    "BP-050": "fail/mixed-text.html",
+    "BP-060": "fail/reflow.html"
+  }
+}
