@@ -33,6 +33,7 @@ test("the required list covers sources, islands, fonts, schemas, and generated a
     "spec/bidi-profile/v1.md",
     "spec/override-contract/v1.md",
     "spec/visual-regression-contract/v1.md",
+    "spec/public-report-profile/v1.md",
     "layouts/doc.ts",
     "chrome/toc/client.ts",
     "components/code/index.ts",

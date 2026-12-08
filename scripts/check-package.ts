@@ -63,6 +63,7 @@ export function requiredArtifacts(repo: string = root): string[] {
     "spec/bidi-profile/v1.md",
     "spec/override-contract/v1.md",
     "spec/visual-regression-contract/v1.md",
+    "spec/public-report-profile/v1.md",
     "skills/lateen/SKILL.md",
   ];
   return [...new Set([...sources, ...GENERATED])].sort();

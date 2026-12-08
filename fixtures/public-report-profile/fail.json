@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "title": "External documentation checks",
+  "route": "/quality/",
+  "runs": [
+    {
+      "id": "current",
+      "tool": "Independent checker",
+      "toolVersion": "1.4.0",
+      "scope": "docs-en",
+      "revision": "0123abcd",
+      "date": "2026-12-01T12:00:00Z",
+      "coverage": "complete",
+      "checks": [
+        { "id": "links", "status": "failed", "detail": "Two links did not resolve." },
+        { "id": "headings", "status": "passed" },
+        { "id": "print", "status": "skipped" }
+      ],
+      "findings": [
+        {
+          "id": "guide-link",
+          "rule": "link-target",
+          "severity": "error",
+          "message": "The guide points to a removed page.",
+          "location": { "path": "guide/index.html", "line": 12, "column": 3 },
+          "evidence": ["https://ci.example.test/runs/43/links"]
+        }
+      ],
+      "metrics": [],
+      "evidence": ["https://ci.example.test/runs/43"]
+    }
+  ],
+  "comparisons": [{ "base": "current", "head": "current" }]
+}

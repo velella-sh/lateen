@@ -1,7 +1,7 @@
 /**
  * A small JSON Schema reader for the checked-in report schemas. It covers the keywords those schemas
  * use and nothing else: `type`, `required`, `properties`, `additionalProperties`, `items`, `enum`,
- * `minimum`, `minItems`, `maxItems`, and `pattern`. A schema keyword outside this set is a failure
+ * `const`, local `$ref`/`$defs`, string and array bounds, `minimum`, and `pattern`. A schema keyword outside this set is a failure
  * rather than a check that silently passes, so a schema cannot promise more than this reader proves.
  */
 export type JsonSchema = {
@@ -11,6 +11,11 @@ export type JsonSchema = {
   readonly additionalProperties?: boolean | JsonSchema;
   readonly items?: JsonSchema;
   readonly enum?: readonly unknown[];
+  readonly const?: unknown;
+  readonly $ref?: string;
+  readonly $defs?: Readonly<Record<string, JsonSchema>>;
+  readonly minLength?: number;
+  readonly maxLength?: number;
   readonly minimum?: number;
   readonly minItems?: number;
   readonly maxItems?: number;
@@ -29,6 +34,11 @@ const KEYWORDS = new Set([
   "additionalProperties",
   "items",
   "enum",
+  "const",
+  "$ref",
+  "$defs",
+  "minLength",
+  "maxLength",
   "minimum",
   "minItems",
   "maxItems",
@@ -58,9 +68,15 @@ function label(path: string): string {
 }
 
 /** Every reason `value` does not satisfy `schema`, as readable sentences; empty when it does. */
-export function validate(schema: JsonSchema, value: unknown, path = ""): string[] {
+export function validate(schema: JsonSchema, value: unknown, path = "", root: JsonSchema = schema): string[] {
   const errors: string[] = [];
   const where = label(path);
+  if (schema.$ref !== undefined) {
+    const match = /^#\/\$defs\/([^/]+)$/.exec(schema.$ref);
+    const target = match === null ? undefined : root.$defs?.[match[1] as string];
+    if (target === undefined) errors.push(`${where}: the schema uses the unknown reference ${schema.$ref}`);
+    else errors.push(...validate(target, value, path, root));
+  }
   for (const keyword of Object.keys(schema)) {
     if (!KEYWORDS.has(keyword)) errors.push(`${where}: the schema uses the unsupported keyword ${JSON.stringify(keyword)}`);
   }
@@ -74,10 +90,19 @@ export function validate(schema: JsonSchema, value: unknown, path = ""): string[
   if (schema.enum !== undefined && !schema.enum.some((option) => JSON.stringify(option) === JSON.stringify(value))) {
     errors.push(`${where}: ${JSON.stringify(value)} is not one of ${JSON.stringify(schema.enum)}`);
   }
+  if (schema.const !== undefined && JSON.stringify(schema.const) !== JSON.stringify(value)) {
+    errors.push(`${where}: ${JSON.stringify(value)} is not ${JSON.stringify(schema.const)}`);
+  }
   if (typeof value === "number" && schema.minimum !== undefined && value < schema.minimum) {
     errors.push(`${where}: ${value} is below the minimum ${schema.minimum}`);
   }
-  if (typeof value === "string" && schema.pattern !== undefined && !new RegExp(`^(?:${schema.pattern})$`).test(value)) {
+  if (typeof value === "string" && schema.minLength !== undefined && value.length < schema.minLength) {
+    errors.push(`${where}: length ${value.length} is below the minimum length ${schema.minLength}`);
+  }
+  if (typeof value === "string" && schema.maxLength !== undefined && value.length > schema.maxLength) {
+    errors.push(`${where}: length ${value.length} is above the maximum length ${schema.maxLength}`);
+  }
+  if (typeof value === "string" && schema.pattern !== undefined && !new RegExp(schema.pattern).test(value)) {
     errors.push(`${where}: ${JSON.stringify(value)} does not match ${schema.pattern}`);
   }
 
@@ -89,7 +114,7 @@ export function validate(schema: JsonSchema, value: unknown, path = ""): string[
       errors.push(`${where}: ${value.length} items, wants at most ${schema.maxItems}`);
     }
     if (schema.items !== undefined) {
-      value.forEach((item, index) => errors.push(...validate(schema.items as JsonSchema, item, `${path}[${index}]`)));
+      value.forEach((item, index) => errors.push(...validate(schema.items as JsonSchema, item, `${path}[${index}]`, root)));
     }
   }
 
@@ -100,7 +125,7 @@ export function validate(schema: JsonSchema, value: unknown, path = ""): string[
     }
     for (const [key, child] of Object.entries(schema.properties)) {
       if (Object.prototype.hasOwnProperty.call(record, key)) {
-        errors.push(...validate(child, record[key], path === "" ? key : `${path}.${key}`));
+        errors.push(...validate(child, record[key], path === "" ? key : `${path}.${key}`, root));
       }
     }
     const allowed = new Set(Object.keys(schema.properties));
@@ -109,7 +134,7 @@ export function validate(schema: JsonSchema, value: unknown, path = ""): string[
       if (schema.additionalProperties === false) {
         errors.push(`${where}: ${key} is not a documented field`);
       } else if (typeof schema.additionalProperties === "object") {
-        errors.push(...validate(schema.additionalProperties, record[key], path === "" ? key : `${path}.${key}`));
+        errors.push(...validate(schema.additionalProperties, record[key], path === "" ? key : `${path}.${key}`, root));
       }
     }
   }
