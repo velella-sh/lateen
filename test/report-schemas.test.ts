@@ -142,6 +142,16 @@ test("the reader rejects a missing field, a wrong enum, and an undocumented fiel
   assert.match(validate(a11ySchema, extra).join("\n"), /generatedAt is not a documented field/);
 });
 
+test("report patterns keep whole-string identities under standard JSON Schema pattern semantics", () => {
+  const report = performanceSample();
+  report.commit = "not-a-commit-deadbeef";
+  assert.match(validate(performanceSchema, report).join("\n"), /commit: .*does not match/);
+  report.commit = "deadbeef-invalid";
+  assert.match(validate(performanceSchema, report).join("\n"), /commit: .*does not match/);
+  report.commit = "de29199";
+  assert.deepEqual(validate(performanceSchema, report), []);
+});
+
 test("the reader reports an unsupported schema keyword instead of passing it", () => {
   assert.match(validate({ oneOf: [] } as unknown as JsonSchema, "x").join("\n"), /unsupported keyword "oneOf"/);
 });

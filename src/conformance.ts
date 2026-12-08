@@ -641,7 +641,7 @@ export async function runReaderProfile(input: ReaderProfileInput, options: Reade
 }
 
 function markdownText(value: string): string {
-  return value.replace(/\\/g, "\\\\").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\|/g, "\\|").replace(/\r?\n/g, " ");
+  return value.replace(/[\\!"#$%&'()*+,\-./:;<=>?@\[\\\]^_`{|}~]/g, "\\$&").replace(/\r\n?|\n/g, " ");
 }
 
 /** Renders the report as plain Markdown without embedding page HTML or URLs. */

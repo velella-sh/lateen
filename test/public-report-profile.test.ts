@@ -41,7 +41,9 @@ const passInput = JSON.parse(fixture(manifest.pass)) as ReportSet;
 const failInput = JSON.parse(fixture(manifest.fail)) as ReportSet;
 const outputSchema = JSON.parse(readFileSync(new URL("../schema/public-report-profile-report.schema.json", import.meta.url), "utf8")) as object;
 const officialSchema = JSON.parse(readFileSync(new URL("../node_modules/@velella/mizzen/schema/report-set.schema.json", import.meta.url), "utf8"));
-const validateOutput = new Ajv2020({ strict: false }).compile(outputSchema);
+const ajv = new Ajv2020({ strict: false });
+const validateOutput = ajv.compile(outputSchema);
+const validateOfficial = ajv.compile(officialSchema);
 const options = (report: unknown, override: Partial<Input> = {}): Input => ({
   report,
   scope: "docs-en",
@@ -80,6 +82,7 @@ test("independent pass and fail fixtures satisfy the official input and public o
     [passInput, "pass", { pass: 2, fail: 0, unknown: 0, "not-run": 0, stale: 0, "not-applicable": 1 }],
     [failInput, "fail", { pass: 1, fail: 1, unknown: 0, "not-run": 0, stale: 0, "not-applicable": 1 }],
   ] as const) {
+    assert.equal(validateOfficial(input), true, JSON.stringify(validateOfficial.errors));
     assert.deepEqual(validate(officialSchema, input), []);
     const first = await runPublicReportProfile(options(input));
     const second = await runPublicReportProfile(options(input));
@@ -233,14 +236,20 @@ test("aggregation uses fail, stale, unknown, not-run, pass and not-applicable pr
 
 test("Markdown escapes hostile text and rejects an unsupported output contract", async () => {
   const input = clone();
-  const hostile = "<script>alert(1)</script> | next\nline";
+  const hostile = "<script>alert(1)</script> | [click](javascript:alert(1)) ![tracker](https://attacker.test/pixel) `code` https://evil.test\nnext\r![row](https://row.test)";
   input.title = hostile;
   input.runs[0]!.checks[0]!.id = hostile;
   input.runs[0]!.checks[0]!.detail = hostile;
   const report = await runPublicReportProfile(options(input, { checks: [hostile, "headings", "print"] }));
   const markdown = publicReportProfileMarkdown(report);
   assert.doesNotMatch(markdown, /<script>/i);
-  assert.ok(markdown.includes("\\| next line"));
+  assert.ok(markdown.includes("\\|"));
+  assert.doesNotMatch(markdown, /\[click\]\(/);
+  assert.doesNotMatch(markdown, /!\[tracker\]\(/);
+  assert.doesNotMatch(markdown, /`code`/);
+  assert.doesNotMatch(markdown, /javascript:alert/);
+  assert.doesNotMatch(markdown, /https:\/\/(?:attacker|evil|row)/);
+  assert.doesNotMatch(markdown, /\r/);
   assert.doesNotMatch(markdown, /ci\.example\.test/);
   assert.throws(() => publicReportProfileMarkdown({ ...report, reportVersion: 2 } as unknown as Report), /unsupported public report profile/);
   assert.throws(() => publicReportProfileMarkdown({ ...report, profile: "other/v1" } as unknown as Report), /unsupported public report profile/);

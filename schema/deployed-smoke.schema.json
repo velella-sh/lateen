@@ -11,12 +11,12 @@
     "version": { "type": "integer", "enum": [1] },
     "base": {
       "type": "string",
-      "pattern": "https://.+",
+      "pattern": "^https://.+$",
       "description": "The public URL the deploy published, with its base path and a trailing slash."
     },
     "commit": {
       "type": "string",
-      "pattern": "[0-9a-f]{7,40}",
+      "pattern": "^[0-9a-f]{7,40}$",
       "description": "The commit that was deployed. It identifies the run instead of a timestamp."
     },
     "ok": {
