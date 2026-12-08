@@ -128,7 +128,6 @@
     { "name": "project-switcher", "reason": "needs a `projects` block, which the fixture does not name" },
     { "name": "report-issue", "reason": "needs a repository link on a page; its own test covers the link" },
     { "name": "skip-links", "reason": "renders as `.skip-link`, which the audit's pattern does not match" },
-    { "name": "trust-panel-keys", "reason": "needs signing keys in site data, which the fixture does not carry" },
-    { "name": "whats-changed-story", "reason": "renders on the inventory page; the report test covers RTL reflow and browser-local state" }
+    { "name": "trust-panel-keys", "reason": "needs signing keys in site data, which the fixture does not carry" }
   ]
 }
