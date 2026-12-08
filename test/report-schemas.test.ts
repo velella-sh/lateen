@@ -208,6 +208,19 @@ test("a schema-valued additionalProperties validates undocumented fields", () =>
   assert.match(validate(nested, { nested: { note: 3 } }).join("\n"), /nested.note: expected string, got integer/);
 });
 
+test("property names, object counts and additional values work without a properties map", () => {
+  const schema: JsonSchema = {
+    type: "object",
+    minProperties: 1,
+    propertyNames: { pattern: "^[a-z]+$" },
+    additionalProperties: { type: "string", minLength: 1 },
+  };
+  assert.deepEqual(validate(schema, { key: "value" }), []);
+  assert.match(validate(schema, {}).join("\n"), /0 properties, wants at least 1/);
+  assert.match(validate(schema, { INVALID: "value" }).join("\n"), /INVALID.*does not match/);
+  assert.match(validate(schema, { key: "" }).join("\n"), /key: length 0 is below the minimum length 1/);
+});
+
 test("boolean, null, and unrecognized values keep their own kind", () => {
   assert.deepEqual(validate({ type: "boolean" }, false), []);
   assert.deepEqual(validate({ type: "null" }, null), []);

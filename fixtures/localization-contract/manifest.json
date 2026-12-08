@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "pass": "pass/catalogs.json",
+  "fail": {
+    "LC-001": "fail/invalid-locale.json",
+    "LC-010": "fail/missing-key.json",
+    "LC-020": "fail/plural.json",
+    "LC-021": "fail/numeral.json",
+    "LC-030": "fail/direction.json",
+    "LC-040": "fail/translation.json",
+    "LC-041": "fail/author-fallback.json",
+    "LC-050": "fail/plain-text.json"
+  }
+}

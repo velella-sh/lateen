@@ -1,0 +1,10 @@
+{
+  "catalogs": [
+    { "locale": "en", "messages": { "reviewed": "Reviewed by {name}" } },
+    { "locale": "fa", "messages": { "reviewed": "بازبینی توسط {name}" } },
+    { "locale": "ar", "messages": { "reviewed": "روجعت بواسطة {name}" } }
+  ],
+  "cases": [
+    { "name": "unisolated-author", "locale": "fa", "key": "reviewed", "values": { "name": "Sara" }, "expected": { "text": "بازبینی توسط Sara", "direction": "rtl" } }
+  ]
+}

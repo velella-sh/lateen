@@ -1,0 +1,10 @@
+{
+  "catalogs": [
+    { "locale": "not a tag", "messages": { "items_other": "{n} items" } },
+    { "locale": "fa", "messages": { "items_other": "{n} مورد" } },
+    { "locale": "ar", "messages": { "items_other": "{n} عنصر" } }
+  ],
+  "cases": [
+    { "name": "invalid", "locale": "en", "key": "items", "count": 2, "expected": { "text": "2 items", "plural": "other", "direction": "ltr" } }
+  ]
+}

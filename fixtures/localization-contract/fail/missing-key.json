@@ -1,0 +1,10 @@
+{
+  "catalogs": [
+    { "locale": "en", "messages": { "items_other": "{n} items", "reviewed": "Reviewed by {name}" } },
+    { "locale": "fa", "messages": { "reviewed": "بازبینی توسط {name}" } },
+    { "locale": "ar", "messages": { "items_other": "{n} عنصر", "reviewed": "روجعت بواسطة {name}" } }
+  ],
+  "cases": [
+    { "name": "missing-persian-key", "locale": "fa", "key": "items", "count": 2, "expected": { "text": "۲ مورد", "plural": "other", "direction": "rtl" } }
+  ]
+}
