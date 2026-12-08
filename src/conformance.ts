@@ -1151,3 +1151,18 @@ export type {
   LocalizationDirection,
   LocalizationPlural,
 } from "./localization-contract.ts";
+
+export { RTL_DATES_RULES, rtlDatesMarkdown, runRtlDates } from "./rtl-dates.ts";
+export type {
+  RtlDateCalendar,
+  RtlDateCase,
+  RtlDateDirection,
+  RtlDateOrder,
+  RtlDateOrderDirection,
+  RtlDatesCheck,
+  RtlDatesInput,
+  RtlDatesReport,
+  RtlDatesRule,
+  RtlDatesStatus,
+  RtlDateViewModel,
+} from "./rtl-dates.ts";

@@ -113,4 +113,6 @@ accessibility gate cover the stylesheet, catalog, and rendered-page sides of the
 public [bidi-profile/v1 specification](../spec/bidi-profile/v1.md) checks the same authoring rules on
 independent Persian, Arabic and Hebrew HTML. The public
 [localization-contract/v1 specification](../spec/localization-contract/v1.md) checks English, Persian and
-Arabic catalogs, plurals, numerals, exact translated output and explicit author-content fallback.
+Arabic catalogs, plurals, numerals, exact translated output and explicit author-content fallback. The public
+[rtl-dates/v1 specification](../spec/rtl-dates/v1.md) checks Solar Hijri, Hijri and Gregorian view models,
+authored precision, UTC determinism and chronological ordering in both reading directions.

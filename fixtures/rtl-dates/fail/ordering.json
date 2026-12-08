@@ -1,0 +1,29 @@
+{
+  "cases": [
+    {
+      "name": "older",
+      "locale": "fa-IR",
+      "date": "2026-01-01",
+      "rendered": { "datetime": "2026-01-01", "text": "۱۱ دی ۱۴۰۴" }
+    },
+    {
+      "name": "middle",
+      "locale": "fa-IR",
+      "date": "2026-03-21",
+      "rendered": { "datetime": "2026-03-21", "text": "۱ فروردین ۱۴۰۵" }
+    },
+    {
+      "name": "newer",
+      "locale": "fa-IR",
+      "date": "2026-11-09",
+      "rendered": { "datetime": "2026-11-09", "text": "۱۸ آبان ۱۴۰۵" }
+    }
+  ],
+  "orders": [{
+    "name": "rtl-display-order",
+    "direction": "rtl",
+    "order": "ascending",
+    "items": ["newer", "older", "middle"],
+    "actual": ["newer", "middle", "older"]
+  }]
+}
