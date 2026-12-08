@@ -50,3 +50,5 @@ The JSON result follows [`bidi-profile-report.schema.json`](https://velella.sh/l
 Checks run with JavaScript disabled. Raw HTML runs from an isolated test origin. URL pages can request only their own origin; cross-origin requests are blocked. The checker writes nothing to the site and adds no script, stylesheet, font, or other asset to pages that do not use it.
 
 The passing Persian, Arabic and Hebrew corpus and one failing page per rule live under [`fixtures/bidi-profile`](https://github.com/velella-sh/lateen/tree/main/fixtures/bidi-profile). The installed-package acceptance test runs the complete corpus and a known broken page from a clean project outside the repository.
+
+Explore the [bidirectional text gallery](../bidi-gallery/) for live examples and downloadable light and dark screenshots.
