@@ -11,12 +11,12 @@
     "version": { "type": "integer", "enum": [1] },
     "base": {
       "type": "string",
-      "pattern": "[0-9a-f]{7,40}",
+      "pattern": "^[0-9a-f]{7,40}$",
       "description": "The commit the base manifest was built from."
     },
     "head": {
       "type": "string",
-      "pattern": "[0-9a-f]{7,40}",
+      "pattern": "^[0-9a-f]{7,40}$",
       "description": "The commit the head manifest was built from."
     },
     "tolerance": {

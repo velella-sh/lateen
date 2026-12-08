@@ -2,12 +2,13 @@
 /// <reference types="node" />
 
 import { readdir, readFile, realpath, stat } from "node:fs/promises";
-import { isAbsolute, relative, resolve, sep } from "node:path";
-import { pathToFileURL } from "node:url";
-import type { ReadinessStatus, ThemeOverridesConfig } from "@velella/mizzen/contracts";
+import { dirname, isAbsolute, relative, resolve, sep } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import type { ReadinessStatus, ReportRun, ReportSet, ThemeOverridesConfig } from "@velella/mizzen/contracts";
 import type { Browser, BrowserContext, Page } from "playwright";
 import { isMap, parseDocument } from "yaml";
 import { isRecord } from "./guards.ts";
+import { validate as validateJsonSchema, type JsonSchema } from "./report-schema.ts";
 
 export type OverrideContractStatus = ReadinessStatus;
 export type OverrideContractKind = "component" | "layout";
@@ -640,7 +641,7 @@ export async function runReaderProfile(input: ReaderProfileInput, options: Reade
 }
 
 function markdownText(value: string): string {
-  return value.replace(/\\/g, "\\\\").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\|/g, "\\|").replace(/\r?\n/g, " ");
+  return value.replace(/[\\!"#$%&'()*+,\-./:;<=>?@\[\\\]^_`{|}~]/g, "\\$&").replace(/\r\n?|\n/g, " ");
 }
 
 /** Renders the report as plain Markdown without embedding page HTML or URLs. */
@@ -897,6 +898,223 @@ export function bidiProfileMarkdown(report: BidiProfileReport): string {
   ];
   for (const page of report.pages) {
     for (const check of page.checks) lines.push(`| ${markdownText(page.name)} | ${check.rule} | ${check.status} | ${markdownText(check.message)} |`);
+  }
+  return `${lines.join("\n")}\n`;
+}
+
+
+export type PublicReportProfileStatus = ReadinessStatus | "not-run" | "stale" | "not-applicable";
+
+export interface PublicReportProfileRule {
+  readonly id: string;
+  readonly title: string;
+  readonly method: string;
+}
+
+export const PUBLIC_REPORT_PROFILE_RULES: readonly PublicReportProfileRule[] = [
+  { id: "PRP-001", title: "Official ReportSet input", method: "Validate untrusted JSON with the installed Mizzen report-set schema." },
+  { id: "PRP-002", title: "Stable identities and safe evidence", method: "Check unique run and check IDs, comparison references and credential-free HTTPS evidence." },
+  { id: "PRP-010", title: "Executed outcomes", method: "Map only explicit passed and failed outcomes to pass and fail." },
+  { id: "PRP-011", title: "Execution and applicability", method: "Map absent and skipped checks to not-run unless explicitly not applicable." },
+  { id: "PRP-020", title: "Evidence and coverage", method: "Require run evidence and complete coverage for every claimed pass." },
+  { id: "PRP-021", title: "Scope and freshness", method: "Compare exact scope and revision and measure whole UTC calendar days." },
+  { id: "PRP-030", title: "Aggregation and six counts", method: "Apply fail, stale, unknown, not-run, pass and not-applicable precedence." },
+  { id: "PRP-031", title: "Safe equivalent reports", method: "Render the same view model as escaped plain Markdown without evidence URLs." },
+  { id: "PRP-040", title: "Zero page assets", method: "Keep the reader in the Node-only conformance export." },
+];
+
+export interface PublicReportProfileInput {
+  /** Untrusted JSON in Mizzen's official ReportSet version 1 format. */
+  readonly report: unknown;
+  /** The exact scope a current pass must name. */
+  readonly scope: string;
+  /** The exact revision a current pass must name, when revision freshness is requested. */
+  readonly revision?: string;
+  /** Expected check IDs. An absent expected check is not-run. */
+  readonly checks: readonly string[];
+  /** Expected check IDs that need no execution or evidence. */
+  readonly notApplicable?: readonly string[];
+  /** Fixed ISO calendar day for freshness; required together with maxAgeDays. */
+  readonly asOf?: string;
+  /** Maximum whole-day age; required together with asOf. */
+  readonly maxAgeDays?: number;
+}
+
+export interface PublicReportProfileCheck {
+  readonly id: string;
+  readonly status: PublicReportProfileStatus;
+  readonly message: string;
+}
+
+export interface PublicReportProfileRun {
+  readonly id: string;
+  readonly tool: string;
+  readonly scope: string;
+  readonly revision?: string;
+  readonly date?: string;
+  readonly coverage: ReportRun["coverage"];
+  readonly status: PublicReportProfileStatus;
+  readonly evidence: readonly string[];
+  readonly checks: readonly PublicReportProfileCheck[];
+}
+
+export interface PublicReportProfileReport {
+  readonly reportVersion: 1;
+  readonly profile: "public-report-profile/v1";
+  readonly tool: "@velella/lateen/conformance";
+  readonly title: string;
+  readonly status: PublicReportProfileStatus;
+  readonly summary: Readonly<Record<PublicReportProfileStatus, number>>;
+  readonly rules: readonly PublicReportProfileRule[];
+  readonly runs: readonly PublicReportProfileRun[];
+}
+
+const PUBLIC_REPORT_STATUSES = ["pass", "fail", "unknown", "not-run", "stale", "not-applicable"] as const;
+
+function publicReportDay(value: string, timestamp = false): number | undefined {
+  const pattern = timestamp
+    ? /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z)?$/
+    : /^\d{4}-\d{2}-\d{2}$/;
+  if (!pattern.test(value) || !Number.isFinite(Date.parse(value))) return undefined;
+  const [year, month, day] = value.slice(0, 10).split("-").map(Number) as [number, number, number];
+  const time = Date.UTC(year, month - 1, day);
+  const date = new Date(time);
+  if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return undefined;
+  return Math.floor(time / 86_400_000);
+}
+
+function validatePublicReportOptions(input: PublicReportProfileInput): void {
+  if (typeof input.scope !== "string" || input.scope.trim() === "") throw new Error("public report profile needs a non-empty scope");
+  if (!Array.isArray(input.checks) || input.checks.length === 0) throw new Error("public report profile needs at least one expected check");
+  if (input.checks.some((id) => typeof id !== "string" || id.trim() === "")) throw new Error("public report profile needs non-empty expected check IDs");
+  if (new Set(input.checks).size !== input.checks.length) throw new Error("public report profile needs unique expected check IDs");
+  const notApplicable = input.notApplicable ?? [];
+  if (new Set(notApplicable).size !== notApplicable.length || notApplicable.some((id) => !input.checks.includes(id))) {
+    throw new Error("public report profile notApplicable must be a unique subset of checks");
+  }
+  if (input.revision !== undefined && input.revision.trim() === "") throw new Error("public report profile revision must be non-empty");
+  if ((input.asOf === undefined) !== (input.maxAgeDays === undefined)) throw new Error("public report profile asOf and maxAgeDays must be supplied together");
+  if (input.asOf !== undefined && publicReportDay(input.asOf) === undefined) throw new Error("public report profile asOf must be a valid ISO date");
+  if (input.maxAgeDays !== undefined && (!Number.isInteger(input.maxAgeDays) || input.maxAgeDays < 0)) {
+    throw new Error("public report profile maxAgeDays must be a non-negative integer");
+  }
+}
+
+function validatePublicReportSemantics(report: ReportSet): void {
+  const runIds = new Set<string>();
+  for (const run of report.runs) {
+    if (runIds.has(run.id)) throw new Error("public report profile needs unique run IDs");
+    runIds.add(run.id);
+    const checkIds = new Set<string>();
+    for (const check of run.checks) {
+      if (checkIds.has(check.id)) throw new Error(`public report profile needs unique check IDs in run ${run.id}`);
+      checkIds.add(check.id);
+    }
+    if (run.date !== undefined && publicReportDay(run.date, true) === undefined) throw new Error(`run ${run.id} has an invalid recording date`);
+    for (const evidence of [...run.evidence ?? [], ...run.findings.flatMap((finding) => finding.evidence ?? [])]) {
+      const url = new URL(evidence);
+      if (url.username !== "" || url.password !== "") throw new Error(`run ${run.id} evidence URLs must be HTTPS without credentials`);
+    }
+  }
+  for (const comparison of report.comparisons) {
+    if (!runIds.has(comparison.base) || !runIds.has(comparison.head)) throw new Error("public report profile comparison names an unknown run");
+  }
+}
+
+function publicReportOverall(checks: readonly { readonly status: PublicReportProfileStatus }[]): PublicReportProfileStatus {
+  for (const status of ["fail", "stale", "unknown", "not-run"] as const) {
+    if (checks.some((check) => check.status === status)) return status;
+  }
+  return checks.some((check) => check.status === "pass") ? "pass" : checks.length === 0 ? "unknown" : "not-applicable";
+}
+
+function publicReportCheck(
+  run: ReportRun,
+  check: ReportRun["checks"][number] | undefined,
+  input: PublicReportProfileInput,
+): PublicReportProfileCheck {
+  const id = check?.id ?? "";
+  const notApplicable = input.notApplicable?.includes(id) ?? false;
+  const stale = run.scope !== input.scope
+    ? `Run scope ${run.scope} does not match the requested scope.`
+    : input.revision !== undefined && run.revision !== input.revision
+      ? "Run revision does not match the requested revision."
+      : undefined;
+  const runDay = run.date === undefined ? undefined : publicReportDay(run.date, true);
+  const asOfDay = input.asOf === undefined ? undefined : publicReportDay(input.asOf);
+  const age = runDay === undefined || asOfDay === undefined ? undefined : asOfDay - runDay;
+  const old = age !== undefined && input.maxAgeDays !== undefined && age > input.maxAgeDays;
+  if (notApplicable && (stale !== undefined || old)) return { id, status: "not-applicable", message: "The caller explicitly declared this check not applicable." };
+  if (stale !== undefined || old) return { id, status: "stale", message: stale ?? "The run is older than the requested freshness limit." };
+  if (check?.status === "failed") return { id, status: "fail", message: check.detail ?? "The producer reported a failed check." };
+  if (notApplicable) return { id, status: "not-applicable", message: "The caller explicitly declared this check not applicable." };
+  if (check === undefined) return { id, status: "not-run", message: "The expected check was not reported; it was not run." };
+  if (check.status === "skipped") return { id, status: "not-run", message: check.detail ?? "The producer skipped this check; it was not run." };
+  if (check.status === "unknown") return { id, status: "unknown", message: check.detail ?? "The producer reported no trustworthy result." };
+  if ((run.evidence?.length ?? 0) === 0) return { id, status: "unknown", message: "The claimed pass has no run-level evidence." };
+  if (run.coverage !== "complete") return { id, status: "unknown", message: `The claimed pass has ${run.coverage} coverage.` };
+  if (input.asOf !== undefined && (runDay === undefined || age === undefined || age < 0)) {
+    return { id, status: "unknown", message: runDay === undefined ? "Freshness was requested but the run has no recording date." : "The run recording date is in the future." };
+  }
+  return { id, status: "pass", message: check.detail ?? "The check passed with current, complete evidence." };
+}
+
+function publicReportRun(run: ReportRun, input: PublicReportProfileInput): PublicReportProfileRun {
+  const reported = run.checks.map((check) => publicReportCheck(run, check, input));
+  const reportedIds = new Set(run.checks.map((check) => check.id));
+  const missing = input.checks.filter((id) => !reportedIds.has(id)).map((id) => ({ id, status: "skipped" as const }));
+  const checks = [...reported, ...missing.map((check) => publicReportCheck(run, check, input))];
+  return {
+    id: run.id,
+    tool: run.tool,
+    scope: run.scope,
+    ...(run.revision === undefined ? {} : { revision: run.revision }),
+    ...(run.date === undefined ? {} : { date: run.date }),
+    coverage: run.coverage,
+    status: publicReportOverall(checks),
+    evidence: [...run.evidence ?? []],
+    checks,
+  };
+}
+
+/** Reads an independent Mizzen ReportSet without turning unrun, stale or unsupported checks into passes. */
+export async function runPublicReportProfile(input: PublicReportProfileInput): Promise<PublicReportProfileReport> {
+  validatePublicReportOptions(input);
+  const packageJson = fileURLToPath(import.meta.resolve("@velella/mizzen/package.json"));
+  const schema = JSON.parse(await readFile(resolve(dirname(packageJson), "schema/report-set.schema.json"), "utf8")) as JsonSchema;
+  const problems = validateJsonSchema(schema, input.report);
+  if (problems.length > 0) throw new Error(`public report profile input must satisfy the official ReportSet schema: ${problems.join("; ")}`);
+  const source = input.report as ReportSet;
+  validatePublicReportSemantics(source);
+  const runs = source.runs.map((run) => publicReportRun(run, input));
+  const checks = runs.flatMap((run) => run.checks);
+  return {
+    reportVersion: 1,
+    profile: "public-report-profile/v1",
+    tool: "@velella/lateen/conformance",
+    title: source.title,
+    status: publicReportOverall(runs),
+    summary: Object.fromEntries(PUBLIC_REPORT_STATUSES.map((status) => [status, checks.filter((check) => check.status === status).length])) as Record<PublicReportProfileStatus, number>,
+    rules: PUBLIC_REPORT_PROFILE_RULES,
+    runs,
+  };
+}
+
+/** Renders a public report profile result as escaped plain Markdown without reproducing evidence URLs. */
+export function publicReportProfileMarkdown(report: PublicReportProfileReport): string {
+  if (report.reportVersion !== 1 || report.profile !== "public-report-profile/v1" || report.tool !== "@velella/lateen/conformance") {
+    throw new Error("unsupported public report profile report contract");
+  }
+  const lines = [
+    `# ${markdownText(report.title)} — public-report-profile/v1`,
+    "",
+    `Status: **${report.status}** — ${PUBLIC_REPORT_STATUSES.map((status) => `${report.summary[status]} ${status}`).join(", ")}.`,
+    "",
+    "| Run | Check | Status | Message |",
+    "| --- | --- | --- | --- |",
+  ];
+  for (const run of report.runs) {
+    for (const check of run.checks) lines.push(`| ${markdownText(run.id)} | ${markdownText(check.id)} | ${check.status} | ${markdownText(check.message)} |`);
   }
   return `${lines.join("\n")}\n`;
 }

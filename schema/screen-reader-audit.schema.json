@@ -11,7 +11,7 @@
     "version": { "type": "integer", "enum": [1] },
     "commit": {
       "type": "string",
-      "pattern": "[0-9a-f]{7,40}",
+      "pattern": "^[0-9a-f]{7,40}$",
       "description": "The commit whose accessibility tree was recorded. It identifies the run instead of a timestamp."
     },
     "cases": {

@@ -142,6 +142,16 @@ test("the reader rejects a missing field, a wrong enum, and an undocumented fiel
   assert.match(validate(a11ySchema, extra).join("\n"), /generatedAt is not a documented field/);
 });
 
+test("report patterns keep whole-string identities under standard JSON Schema pattern semantics", () => {
+  const report = performanceSample();
+  report.commit = "not-a-commit-deadbeef";
+  assert.match(validate(performanceSchema, report).join("\n"), /commit: .*does not match/);
+  report.commit = "deadbeef-invalid";
+  assert.match(validate(performanceSchema, report).join("\n"), /commit: .*does not match/);
+  report.commit = "de29199";
+  assert.deepEqual(validate(performanceSchema, report), []);
+});
+
 test("the reader reports an unsupported schema keyword instead of passing it", () => {
   assert.match(validate({ oneOf: [] } as unknown as JsonSchema, "x").join("\n"), /unsupported keyword "oneOf"/);
 });
@@ -160,9 +170,27 @@ test("the reader checks every scalar and array bound", () => {
   assert.deepEqual(validate({ type: "number", minimum: 5 }, 5), []);
   assert.match(validate({ type: "string", pattern: "^a+$" }, "bbb").join("\n"), /does not match/);
   assert.deepEqual(validate({ type: "string", pattern: "^a+$" }, "aaa"), []);
+  assert.deepEqual(validate({ type: "string", pattern: "\\S" }, "two words"), []);
   assert.deepEqual(validate({ type: "object" }, {}), []);
   assert.match(validate({ type: "array", minItems: 2 }, [1]).join("\n"), /1 items, wants at least 2/);
   assert.match(validate({ type: "array", maxItems: 1 }, [1, 2]).join("\n"), /2 items, wants at most 1/);
+});
+
+test("local definitions, constants and string bounds support Mizzen's public report schema", () => {
+  const schema: JsonSchema = {
+    type: "object",
+    required: ["version", "name"],
+    properties: {
+      version: { const: 1 },
+      name: { $ref: "#/$defs/text" },
+    },
+    $defs: { text: { type: "string", minLength: 2, maxLength: 4 } },
+  };
+  assert.deepEqual(validate(schema, { version: 1, name: "docs" }), []);
+  assert.match(validate(schema, { version: 2, name: "x" }).join("\n"), /version: 2 is not 1/);
+  assert.match(validate(schema, { version: 1, name: "x" }).join("\n"), /below the minimum length 2/);
+  assert.match(validate(schema, { version: 1, name: "toolong" }).join("\n"), /above the maximum length 4/);
+  assert.match(validate({ $ref: "#/$defs/missing", $defs: {} }, "x").join("\n"), /unknown reference/);
 });
 
 test("a schema-valued additionalProperties validates undocumented fields", () => {

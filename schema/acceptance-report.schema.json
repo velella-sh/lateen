@@ -9,12 +9,12 @@
   "properties": {
     "node": {
       "type": "string",
-      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
       "description": "The exact Node version that ran the acceptance gate."
     },
     "npm": {
       "type": "string",
-      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
       "description": "The exact npm version that packed and installed the candidate."
     },
     "engines": {
@@ -31,22 +31,22 @@
       "additionalProperties": false,
       "properties": {
         "name": { "type": "string" },
-        "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+" }
+        "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" }
       }
     },
     "commit": {
       "type": "string",
-      "pattern": "[0-9a-f]{7,40}",
+      "pattern": "^[0-9a-f]{7,40}$",
       "description": "The commit the candidate was packed from."
     },
     "digest": {
       "type": "string",
-      "pattern": "[0-9a-f]{64}",
+      "pattern": "^[0-9a-f]{64}$",
       "description": "The sha256 of the tarball the gate installed, as hex."
     },
     "mizzen": {
       "type": "string",
-      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
       "description": "The exact engine version installed beside the candidate, not the range."
     },
     "tarball": {

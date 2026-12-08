@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "title": "External documentation checks",
+  "route": "/quality/",
+  "runs": [
+    {
+      "id": "current",
+      "tool": "Independent checker",
+      "toolVersion": "1.4.0",
+      "scope": "docs-en",
+      "revision": "0123abcd",
+      "date": "2026-12-01",
+      "coverage": "complete",
+      "checks": [
+        { "id": "links", "status": "passed", "detail": "Every link resolved." },
+        { "id": "headings", "status": "passed" },
+        { "id": "print", "status": "skipped", "detail": "This site has no print surface." }
+      ],
+      "findings": [],
+      "metrics": [
+        { "id": "HTML size", "unit": "KiB", "value": 32, "limit": 40 }
+      ],
+      "evidence": ["https://ci.example.test/runs/42"]
+    }
+  ],
+  "comparisons": []
+}
