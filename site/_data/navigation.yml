@@ -28,6 +28,8 @@ main:
         url: https://velella.sh/lateen/redesign/
       - title: Changelog
         url: /changelog/
+      - title: What's changed
+        url: /whats-changed/
       - title: List layout
         url: /layouts/list/
       - title: Grouped list

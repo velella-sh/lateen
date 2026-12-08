@@ -1,4 +1,12 @@
 {
+  "whats_changed_builds": "مقارنة البناء {base} بالبناء {head}.",
+  "whats_changed_count": "{kind}: {count}",
+  "whats_changed_empty": "لم تتغير أي صفحة بين هذين البناءين.",
+  "whats_changed_from": "من",
+  "whats_changed_modified": "معدّلة",
+  "whats_changed_since_visit": "التغييرات منذ زيارتك الأخيرة لهذا التقرير",
+  "whats_changed_to": "إلى",
+  "whats_changed_unavailable": "مقارنة هذين البناءين غير متاحة.",
   "a11y_report_case": "الحالة",
   "a11y_report_commit": "الالتزام",
   "a11y_report_every_case": "كل الصفحات",

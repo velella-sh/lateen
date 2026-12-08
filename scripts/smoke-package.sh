@@ -70,6 +70,8 @@ done
 npx mizzen build site --out out
 test -s out/index.html
 grep -q 'class="mermaid-diagram"' out/components/mermaid/index.html
+grep -q 'id="whats-changed-story-moved"' out/whats-changed/index.html
+grep -qF 'islands/components/whats-changed-story/' out/whats-changed/index.html
 # The compiled sailcloth CSS ships in the tarball: the consumer's base bundle carries the UI rules,
 # not only the token and media sheets.
 grep -qF ".chart-canvas" out/assets/theme/base-*.css

@@ -517,6 +517,15 @@
   }
 
   /* ---- Inline code, keys and links (#1312) ---------------------------------------------- */
+  .whats-changed-story li {
+    overflow-wrap: anywhere;
+  }
+  @media print {
+    .whats-changed-story [data-visit-note] {
+      display: none;
+    }
+  }
+
   /* Inline code never changes the line box: its unitless line height applies to a smaller size, so a line with code is as tall as one without. */
   .doc-body :is(p, li, th, td, figcaption, dd) code:not(pre code),
   .doc-body :is(h2, h3, h4) code:not(pre code) {
