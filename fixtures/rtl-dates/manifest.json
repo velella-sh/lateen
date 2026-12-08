@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "pass": "pass/dates.json",
+  "fail": {
+    "RD-001": "fail/invalid-locale.json",
+    "RD-010": "fail/calendar.json",
+    "RD-020": "fail/precision.json",
+    "RD-030": "fail/ordering.json",
+    "RD-040": "fail/timezone.json",
+    "RD-050": "fail/unmapped.json",
+    "RD-060": "fail/plain-text.json"
+  }
+}

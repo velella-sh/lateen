@@ -1,0 +1,8 @@
+{
+  "cases": [{
+    "name": "offset-shifted-day",
+    "locale": "fa-IR",
+    "date": "2026-03-20T23:30:00-05:00",
+    "rendered": { "datetime": "2026-03-20", "text": "۳۰ اسفند ۱۴۰۴" }
+  }]
+}

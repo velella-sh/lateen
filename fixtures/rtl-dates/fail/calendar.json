@@ -1,0 +1,8 @@
+{
+  "cases": [{
+    "name": "wrong-calendar",
+    "locale": "fa-IR",
+    "date": "2026-03-21",
+    "rendered": { "datetime": "2026-03-21", "text": "۲۱ مارس ۲۰۲۶" }
+  }]
+}

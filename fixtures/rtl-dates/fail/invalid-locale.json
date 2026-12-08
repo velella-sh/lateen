@@ -1,0 +1,8 @@
+{
+  "cases": [{
+    "name": "invalid-locale",
+    "locale": "not a tag",
+    "date": "2026-03-21",
+    "rendered": { "datetime": "2026-03-21", "text": "March 21, 2026" }
+  }]
+}

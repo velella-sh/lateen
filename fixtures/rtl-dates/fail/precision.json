@@ -1,0 +1,8 @@
+{
+  "cases": [{
+    "name": "fabricated-day",
+    "locale": "en-US",
+    "date": "2026-11",
+    "rendered": { "datetime": "2026-11-01", "text": "November 1, 2026" }
+  }]
+}

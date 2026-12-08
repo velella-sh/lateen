@@ -1,0 +1,94 @@
+{
+  "cases": [
+    {
+      "name": "english-day",
+      "locale": "en-US",
+      "date": "2026-03-21",
+      "rendered": { "datetime": "2026-03-21", "text": "March 21, 2026" }
+    },
+    {
+      "name": "persian-day",
+      "locale": "fa-IR",
+      "date": "2026-03-21",
+      "rendered": { "datetime": "2026-03-21", "text": "۱ فروردین ۱۴۰۵" }
+    },
+    {
+      "name": "arabic-day",
+      "locale": "ar-SA",
+      "date": "2026-11-09",
+      "rendered": { "datetime": "2026-11-09", "text": "٣٠ جمادى الأولى ١٤٤٨ هـ" }
+    },
+    {
+      "name": "english-month",
+      "locale": "en-US",
+      "date": "2026-11",
+      "rendered": { "datetime": "2026-11", "text": "November 2026" }
+    },
+    {
+      "name": "persian-month",
+      "locale": "fa-IR",
+      "date": "2026-11",
+      "rendered": { "datetime": "2026-11", "text": "۱۴۰۵ آبان" }
+    },
+    {
+      "name": "arabic-month",
+      "locale": "ar-SA",
+      "date": "2026-11",
+      "rendered": { "datetime": "2026-11", "text": "جمادى الأولى ١٤٤٨ هـ" }
+    },
+    {
+      "name": "english-year",
+      "locale": "en-US",
+      "date": "2026",
+      "rendered": { "datetime": "2026", "text": "2026" }
+    },
+    {
+      "name": "persian-year",
+      "locale": "fa-IR",
+      "date": "2026",
+      "rendered": { "datetime": "2026", "text": "۱۴۰۴" }
+    },
+    {
+      "name": "arabic-year",
+      "locale": "ar-SA",
+      "date": "2026",
+      "rendered": { "datetime": "2026", "text": "١٤٤٧ هـ" }
+    },
+    {
+      "name": "utc-instant",
+      "locale": "fa-IR",
+      "date": "2026-03-20T23:30:00-05:00",
+      "rendered": { "datetime": "2026-03-21", "text": "۱ فروردین ۱۴۰۵" }
+    },
+    {
+      "name": "gregorian-override",
+      "locale": "fa-IR",
+      "date": "2026-11-09",
+      "calendar": "gregory",
+      "numberingSystem": "arabext",
+      "rendered": { "datetime": "2026-11-09", "text": "۹ نوامبر ۲۰۲۶" }
+    },
+    {
+      "name": "regional-arabic",
+      "locale": "ar-EG",
+      "date": "2026-11-09",
+      "rendered": { "datetime": "2026-11-09", "text": "٣٠ جمادى الأولى ١٤٤٨ هـ" }
+    }
+  ],
+  "orders": [
+    {
+      "name": "rtl-descending",
+      "direction": "rtl",
+      "order": "descending",
+      "items": ["persian-year", "persian-month", "persian-day"],
+      "actual": ["persian-month", "persian-day", "persian-year"]
+    },
+    {
+      "name": "ltr-ascending",
+      "direction": "ltr",
+      "order": "ascending",
+      "items": ["english-month", "english-year", "english-day"],
+      "actual": ["english-year", "english-day", "english-month"]
+    }
+  ]
+}
