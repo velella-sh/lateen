@@ -152,6 +152,8 @@ main:
         url: /presets/
       - title: Theme gallery
         url: /themes/
+      - title: Bidirectional text gallery
+        url: /bidi-gallery/
       - title: Theme Studio
         url: /theme-studio/
       - title: Add a component
