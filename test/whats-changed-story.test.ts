@@ -107,7 +107,8 @@ test("reflows without JS and only highlights visits with a matching local baseli
     await summary.press("Enter");
     assert.match(noJs.url(), /#whats-changed-story-added$/);
 
-    const reader = await browser.newPage();
+    const context = await browser.newContext();
+    const reader = await context.newPage();
     await reader.goto(`${server.url}/fa/unsafe/`);
     assert.deepEqual((await new AxeBuilder({ page: reader }).include(".whats-changed-story").analyze()).violations, []);
     const key = "lateen:whats-changed:";
