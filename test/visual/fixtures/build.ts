@@ -81,6 +81,7 @@ export function stageFixture(dir: string, fixture: FixtureName = "main"): string
   // The inventory page holds states that would change the screenshot matrix, and the stale notice.
   link(join(GALLERY_SITE, "collection-api.md"), join(dir, "collection-api.md"));
   link(join(GALLERY_SITE, "inventory.md"), join(dir, "inventory.md"));
+  link(join(ROOT, "site/_data/site-diff.json"), join(dir, "_data/site-diff.json"));
   link(join(A11Y_SITE, "stale.md"), join(dir, "stale.md"));
   if (fixture === "default") stageLayoutPages(dir);
   for (const entry of readdirSync(GALLERY_SITE, { withFileTypes: true })) {

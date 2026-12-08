@@ -1,12 +1,4 @@
 {
-  "whats_changed_builds": "مقایسهٔ ساخت {base} با {head}.",
-  "whats_changed_count": "{kind}: {count}",
-  "whats_changed_empty": "هیچ صفحه‌ای بین این دو ساخت تغییر نکرده است.",
-  "whats_changed_from": "از",
-  "whats_changed_modified": "تغییریافته",
-  "whats_changed_since_visit": "تغییرات از آخرین بازدیدت از این گزارش",
-  "whats_changed_to": "به",
-  "whats_changed_unavailable": "مقایسهٔ این دو ساخت در دسترس نیست.",
   "a11y_report_case": "مورد",
   "a11y_report_commit": "کامیت",
   "a11y_report_every_case": "همهٔ صفحه‌ها",
@@ -771,5 +763,13 @@
   "wcag_principle_understandable": "قابل فهم",
   "wcag_summary": "{total} معیار: {automated} خودکار، {manual} دستی و {na} نامرتبط.",
   "wcag_title": "فهرست WCAG 2.2 سطح A و AA",
+  "whats_changed_builds": "مقایسهٔ ساخت {base} با {head}.",
+  "whats_changed_count": "{kind}: {count}",
+  "whats_changed_empty": "هیچ صفحه‌ای بین این دو ساخت تغییر نکرده است.",
+  "whats_changed_from": "از",
+  "whats_changed_modified": "تغییریافته",
+  "whats_changed_since_visit": "تغییرات از آخرین بازدیدت از این گزارش",
+  "whats_changed_to": "به",
+  "whats_changed_unavailable": "مقایسهٔ این دو ساخت در دسترس نیست.",
   "yes": "بله"
 }

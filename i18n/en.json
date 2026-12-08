@@ -1,12 +1,4 @@
 {
-  "whats_changed_builds": "Comparing build {base} with {head}.",
-  "whats_changed_count": "{kind}: {count}",
-  "whats_changed_empty": "No pages changed between these builds.",
-  "whats_changed_from": "From",
-  "whats_changed_modified": "Modified",
-  "whats_changed_since_visit": "Changes since your last visit to this report",
-  "whats_changed_to": "to",
-  "whats_changed_unavailable": "This build comparison is unavailable.",
   "a11y_report_case": "Case",
   "a11y_report_commit": "Commit",
   "a11y_report_every_case": "Every page",
@@ -771,5 +763,13 @@
   "wcag_principle_understandable": "Understandable",
   "wcag_summary": "{total} criteria: {automated} automated, {manual} manual, and {na} not applicable.",
   "wcag_title": "WCAG 2.2 A and AA checklist",
+  "whats_changed_builds": "Comparing build {base} with {head}.",
+  "whats_changed_count": "{count} {kind}",
+  "whats_changed_empty": "No pages changed between these builds.",
+  "whats_changed_from": "From",
+  "whats_changed_modified": "Modified",
+  "whats_changed_since_visit": "Changes since your last visit to this report",
+  "whats_changed_to": "to",
+  "whats_changed_unavailable": "This build comparison is unavailable.",
   "yes": "Yes"
 }
