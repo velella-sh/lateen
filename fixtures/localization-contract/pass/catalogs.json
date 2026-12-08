@@ -1,0 +1,79 @@
+{
+  "catalogs": [
+    {
+      "locale": "en",
+      "messages": {
+        "items_zero": "{n} items",
+        "items_one": "{n} item",
+        "items_two": "{n} items",
+        "items_few": "{n} items",
+        "items_many": "{n} items",
+        "items_other": "{n} items",
+        "reviewed": "Reviewed by {name}",
+        "safe": "Plain text"
+      }
+    },
+    {
+      "locale": "fa",
+      "messages": {
+        "items_zero": "{n} مورد",
+        "items_one": "{n} مورد",
+        "items_two": "{n} مورد",
+        "items_few": "{n} مورد",
+        "items_many": "{n} مورد",
+        "items_other": "{n} مورد",
+        "reviewed": "بازبینی توسط {name}",
+        "safe": "متن ساده"
+      }
+    },
+    {
+      "locale": "ar",
+      "messages": {
+        "items_zero": "{n} عنصر",
+        "items_one": "{n} عنصر",
+        "items_two": "{n} عنصران",
+        "items_few": "{n} عناصر",
+        "items_many": "{n} عنصرًا",
+        "items_other": "{n} عنصر",
+        "reviewed": "روجعت بواسطة {name}",
+        "safe": "نص عادي"
+      }
+    }
+  ],
+  "cases": [
+    { "name": "en-zero", "locale": "en", "key": "items", "count": 0, "expected": { "text": "0 items", "plural": "other", "direction": "ltr" } },
+    { "name": "en-one", "locale": "en", "key": "items", "count": 1, "expected": { "text": "1 item", "plural": "one", "direction": "ltr" } },
+    { "name": "en-many", "locale": "en", "key": "items", "count": 2, "expected": { "text": "2 items", "plural": "other", "direction": "ltr" } },
+    { "name": "fa-zero", "locale": "fa", "key": "items", "count": 0, "expected": { "text": "۰ مورد", "plural": "one", "direction": "rtl" } },
+    { "name": "fa-one", "locale": "fa", "key": "items", "count": 1, "expected": { "text": "۱ مورد", "plural": "one", "direction": "rtl" } },
+    { "name": "fa-many", "locale": "fa-IR", "key": "items", "count": 2, "expected": { "text": "۲ مورد", "plural": "other", "direction": "rtl" } },
+    { "name": "ar-zero", "locale": "ar", "key": "items", "count": 0, "expected": { "text": "٠ عنصر", "plural": "zero", "direction": "rtl" } },
+    { "name": "ar-one", "locale": "ar", "key": "items", "count": 1, "expected": { "text": "١ عنصر", "plural": "one", "direction": "rtl" } },
+    { "name": "ar-two", "locale": "ar", "key": "items", "count": 2, "expected": { "text": "٢ عنصران", "plural": "two", "direction": "rtl" } },
+    { "name": "ar-few", "locale": "ar", "key": "items", "count": 3, "expected": { "text": "٣ عناصر", "plural": "few", "direction": "rtl" } },
+    { "name": "ar-many", "locale": "ar", "key": "items", "count": 11, "expected": { "text": "١١ عنصرًا", "plural": "many", "direction": "rtl" } },
+    { "name": "ar-other", "locale": "ar", "key": "items", "count": 100, "expected": { "text": "١٠٠ عنصر", "plural": "other", "direction": "rtl" } },
+    { "name": "author-isolation", "locale": "fa", "key": "reviewed", "values": { "name": "Sara" }, "expected": { "text": "بازبینی توسط ⁨Sara⁩", "direction": "rtl" } },
+    { "name": "plain-message", "locale": "en", "key": "safe", "expected": { "text": "Plain text", "direction": "ltr" } }
+  ],
+  "authorStrings": [
+    {
+      "name": "translated-guide",
+      "requestedLocale": "fa",
+      "contentLocale": "fa",
+      "sourceText": "Installation",
+      "text": "نصب",
+      "direction": "rtl",
+      "fallback": false
+    },
+    {
+      "name": "untranslated-guide",
+      "requestedLocale": "fa",
+      "contentLocale": "en",
+      "sourceText": "Installation",
+      "text": "Installation",
+      "direction": "ltr",
+      "fallback": true
+    }
+  ]
+}

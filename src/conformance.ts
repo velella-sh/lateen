@@ -1133,3 +1133,21 @@ export type {
   ConformanceStatus,
   ConformanceSuiteReport,
 } from "./conformance-export.ts";
+
+export {
+  LOCALIZATION_CONTRACT_RULES,
+  localizationContractMarkdown,
+  runLocalizationContract,
+} from "./localization-contract.ts";
+export type {
+  LocalizationAuthorString,
+  LocalizationCase,
+  LocalizationCatalog,
+  LocalizationContractCheck,
+  LocalizationContractInput,
+  LocalizationContractReport,
+  LocalizationContractRule,
+  LocalizationContractStatus,
+  LocalizationDirection,
+  LocalizationPlural,
+} from "./localization-contract.ts";

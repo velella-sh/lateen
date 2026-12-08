@@ -1,0 +1,21 @@
+{
+  "catalogs": [
+    { "locale": "en", "messages": { "items_other": "{n} items" } },
+    { "locale": "fa", "messages": { "items_other": "{n} مورد" } },
+    { "locale": "ar", "messages": { "items_other": "{n} عنصر" } }
+  ],
+  "cases": [
+    { "name": "english-many", "locale": "en", "key": "items", "count": 2, "expected": { "text": "2 items", "plural": "other", "direction": "ltr" } }
+  ],
+  "authorStrings": [
+    {
+      "name": "unmarked-fallback",
+      "requestedLocale": "fa",
+      "contentLocale": "en",
+      "sourceText": "Installation",
+      "text": "Installation",
+      "direction": "ltr",
+      "fallback": false
+    }
+  ]
+}

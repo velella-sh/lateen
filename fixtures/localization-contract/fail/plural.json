@@ -1,0 +1,10 @@
+{
+  "catalogs": [
+    { "locale": "en", "messages": { "items_many": "{n} items", "items_other": "{n} items" } },
+    { "locale": "fa", "messages": { "items_many": "{n} مورد", "items_other": "{n} مورد" } },
+    { "locale": "ar", "messages": { "items_many": "{n} عنصرًا", "items_other": "{n} عنصر" } }
+  ],
+  "cases": [
+    { "name": "wrong-arabic-plural", "locale": "ar", "key": "items", "count": 11, "expected": { "text": "١١ عنصرًا", "plural": "few", "direction": "rtl" } }
+  ]
+}

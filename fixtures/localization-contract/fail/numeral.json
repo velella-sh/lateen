@@ -1,0 +1,10 @@
+{
+  "catalogs": [
+    { "locale": "en", "messages": { "items_other": "{n} items" } },
+    { "locale": "fa", "messages": { "items_other": "{n} مورد" } },
+    { "locale": "ar", "messages": { "items_other": "{n} عنصر" } }
+  ],
+  "cases": [
+    { "name": "latin-persian-count", "locale": "fa", "key": "items", "count": 2, "expected": { "text": "2 مورد", "plural": "other", "direction": "rtl" } }
+  ]
+}

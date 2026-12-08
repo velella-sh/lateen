@@ -1,0 +1,10 @@
+{
+  "catalogs": [
+    { "locale": "en", "messages": { "safe": "<script>alert(1)</script>" } },
+    { "locale": "fa", "messages": { "safe": "<script>alert(1)</script>" } },
+    { "locale": "ar", "messages": { "safe": "<script>alert(1)</script>" } }
+  ],
+  "cases": [
+    { "name": "html-message", "locale": "en", "key": "safe", "expected": { "text": "<script>alert(1)</script>", "direction": "ltr" } }
+  ]
+}
