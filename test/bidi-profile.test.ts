@@ -48,7 +48,7 @@ test("the public conformance export exposes the bidi checker", async () => {
   const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as { exports: Record<string, string | { types: string; default: string }> };
   const levels = JSON.parse(readFileSync(new URL("../api/levels.json", import.meta.url), "utf8")) as { stable: string[] };
   const docs = readFileSync(new URL("../site/bidi-profile.md", import.meta.url), "utf8");
-  assert.deepEqual(pkg.exports["./conformance"], { types: "./dist/conformance.d.ts", default: "./dist/conformance.js" });
+  assert.deepEqual(pkg.exports["./conformance"], { types: "./dist/src/conformance.d.ts", default: "./dist/conformance.js" });
   assert.ok(levels.stable.includes("export:./conformance"));
   assert.match(docs, /@velella\/lateen\/conformance/);
   assert.match(docs, /runBidiProfile/);

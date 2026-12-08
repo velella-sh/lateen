@@ -1,0 +1,69 @@
+{
+  "reportVersion": 1,
+  "profile": "conformance-export/v1",
+  "tool": "@velella/lateen/conformance",
+  "status": "fail",
+  "summary": { "pass": 2, "fail": 1, "unknown": 0, "not-run": 0 },
+  "rules": [
+    { "id": "CE-001", "title": "Existing public inputs", "method": "Reuse the three public suite option contracts." },
+    { "id": "CE-010", "title": "Complete execution", "method": "Run all suites or record all as not-run when no browser is available." },
+    { "id": "CE-020", "title": "Aggregate status and counts", "method": "Apply fail, unknown, not-run and pass precedence to suite counts." },
+    { "id": "CE-030", "title": "Safe equivalent reports", "method": "Render the aggregate and embedded reports as escaped plain Markdown." },
+    { "id": "CE-040", "title": "Zero page assets", "method": "Keep the runner in the Node-only public export." }
+  ],
+  "suites": [
+    {
+      "profile": "reader-profile/v1",
+      "status": "fail",
+      "report": {
+        "reportVersion": 1,
+        "profile": "reader-profile/v1",
+        "tool": "@velella/lateen/conformance",
+        "status": "fail",
+        "summary": { "pass": 0, "fail": 1, "unknown": 0 },
+        "pages": [{ "name": "independent", "status": "fail", "checks": [{ "rule": "RP-001", "status": "fail", "message": "Found 0 visible main landmarks; expected exactly one." }] }],
+        "rules": [{ "id": "RP-001", "title": "One visible main landmark", "method": "Count visible main elements with JavaScript disabled." }]
+      }
+    },
+    {
+      "profile": "bidi-profile/v1",
+      "status": "pass",
+      "report": {
+        "reportVersion": 1,
+        "profile": "bidi-profile/v1",
+        "tool": "@velella/lateen/conformance",
+        "status": "pass",
+        "summary": { "pass": 1, "fail": 0, "unknown": 0 },
+        "pages": [{ "name": "independent", "status": "pass", "checks": [{ "rule": "BP-001", "status": "pass", "message": "The page language and base direction agree." }] }],
+        "rules": [{ "id": "BP-001", "title": "Page language and base direction", "method": "Inspect the root language and direction with JavaScript disabled." }]
+      }
+    },
+    {
+      "profile": "visual-regression-contract/v1",
+      "status": "pass",
+      "report": {
+        "reportVersion": 1,
+        "profile": "visual-regression-contract/v1",
+        "tool": "@velella/lateen/visual",
+        "status": "pass",
+        "update": true,
+        "environment": { "browser": "chromium", "browserVersion": "159.0.8154.6", "playwrightVersion": "1.65.1" },
+        "summary": { "pass": 0, "fail": 0, "missing": 0, "updated": 1 },
+        "cases": [{
+          "name": "home-desktop",
+          "page": "home",
+          "path": "/",
+          "viewport": { "name": "desktop", "width": 1280, "height": 900 },
+          "direction": "ltr",
+          "scheme": "light",
+          "media": "screen",
+          "forcedColors": false,
+          "javaScript": false,
+          "status": "updated",
+          "fonts": ["ContractFont"],
+          "artifacts": [{ "kind": "current", "path": "shots/home-desktop.png" }, { "kind": "baseline", "path": "home-desktop.png" }]
+        }]
+      }
+    }
+  ]
+}
