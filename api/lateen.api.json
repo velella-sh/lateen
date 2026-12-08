@@ -147,6 +147,7 @@
     {"id":"component:version-notice","kind":"component","name":"version-notice","level":"experimental","overridable":true},
     {"id":"component:video","kind":"component","name":"video","level":"stable","overridable":true},
     {"id":"component:wcag-checklist","kind":"component","name":"wcag-checklist","level":"experimental","overridable":true},
+    {"id":"component:whats-changed-story","kind":"component","name":"whats-changed-story","level":"experimental","overridable":true},
     {"id":"css-property:--accent","kind":"css-property","name":"--accent","level":"stable","deprecated":{"since":"0.2.6","removedIn":"0.2.9","replacement":"css-property:--color-brand-subtle"}},
     {"id":"css-property:--accent-foreground","kind":"css-property","name":"--accent-foreground","level":"stable","deprecated":{"since":"0.2.6","removedIn":"0.2.9","replacement":"css-property:--color-text"}},
     {"id":"css-property:--background","kind":"css-property","name":"--background","level":"stable","deprecated":{"since":"0.2.6","removedIn":"0.2.9","replacement":"css-property:--color-canvas"}},
