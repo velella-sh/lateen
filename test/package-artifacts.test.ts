@@ -26,7 +26,7 @@ test("the required list covers sources, islands, fonts, schemas, and generated a
   for (const path of [
     "src/index.ts",
     "dist/conformance.js",
-    "dist/conformance.d.ts",
+    "dist/src/conformance.d.ts",
     "dist/visual.js",
     "dist/visual/visual/index.d.ts",
     "spec/reader-profile/v1.md",
@@ -34,6 +34,7 @@ test("the required list covers sources, islands, fonts, schemas, and generated a
     "spec/override-contract/v1.md",
     "spec/visual-regression-contract/v1.md",
     "spec/public-report-profile/v1.md",
+    "spec/conformance-export/v1.md",
     "layouts/doc.ts",
     "chrome/toc/client.ts",
     "components/code/index.ts",

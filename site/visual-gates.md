@@ -132,7 +132,9 @@ if (!result.ok) process.exit(1);
 `site` is the built folder and `baselines` is the folder of committed images. Set `update: true` to
 record those images instead of comparing. Pages have stable names and can select a named or custom
 viewport, LTR/RTL, light/dark, screen/print, forced colors and whether page scripts run. Defaults are
-desktop, LTR, light, screen, no forced colors and JavaScript enabled.
+desktop, LTR, light, screen, no forced colors and JavaScript enabled. An optional second argument,
+`{ browser }`, reuses an existing Chromium instance and leaves it open; `runConformance` uses this to
+share one browser across all three suites.
 
 The versioned JSON report and its equivalent Markdown include the actual Chromium and Playwright
 versions, loaded local font families, scenario settings, comparison status and portable artifact

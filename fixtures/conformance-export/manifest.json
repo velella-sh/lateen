@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "page": "page.html",
+  "pass": "pass.json",
+  "fail": "fail.json",
+  "notRun": "not-run.json"
+}

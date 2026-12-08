@@ -1,0 +1,19 @@
+{
+  "reportVersion": 1,
+  "profile": "conformance-export/v1",
+  "tool": "@velella/lateen/conformance",
+  "status": "not-run",
+  "summary": { "pass": 0, "fail": 0, "unknown": 0, "not-run": 3 },
+  "rules": [
+    { "id": "CE-001", "title": "Existing public inputs", "method": "Reuse the three public suite option contracts." },
+    { "id": "CE-010", "title": "Complete execution", "method": "Run all suites or record all as not-run when no browser is available." },
+    { "id": "CE-020", "title": "Aggregate status and counts", "method": "Apply fail, unknown, not-run and pass precedence to suite counts." },
+    { "id": "CE-030", "title": "Safe equivalent reports", "method": "Render the aggregate and embedded reports as escaped plain Markdown." },
+    { "id": "CE-040", "title": "Zero page assets", "method": "Keep the runner in the Node-only public export." }
+  ],
+  "suites": [
+    { "profile": "reader-profile/v1", "status": "not-run" },
+    { "profile": "bidi-profile/v1", "status": "not-run" },
+    { "profile": "visual-regression-contract/v1", "status": "not-run" }
+  ]
+}

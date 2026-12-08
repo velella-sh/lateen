@@ -1118,3 +1118,18 @@ export function publicReportProfileMarkdown(report: PublicReportProfileReport): 
   }
   return `${lines.join("\n")}\n`;
 }
+
+export {
+  CONFORMANCE_EXPORT_RULES,
+  conformanceMarkdown,
+  runConformance,
+} from "./conformance-export.ts";
+export type {
+  ConformanceInput,
+  ConformanceOptions,
+  ConformanceReport,
+  ConformanceResult,
+  ConformanceRule,
+  ConformanceStatus,
+  ConformanceSuiteReport,
+} from "./conformance-export.ts";

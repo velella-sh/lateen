@@ -30,7 +30,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./conformance": {
-      "types": "./dist/conformance.d.ts",
+      "types": "./dist/src/conformance.d.ts",
       "default": "./dist/conformance.js"
     },
     "./stability": "./src/stability.ts",
@@ -49,7 +49,7 @@
     "ui:assets": "esbuild scripts/chart-entry.ts --bundle --minify --format=esm --outfile=components/performance-chart/chart.min.js",
     "ui:build": "npm run ui:css && npm run ui:assets",
     "check:ui-build": "node scripts/check-ui-build.ts",
-    "conformance:build": "esbuild src/conformance.ts --bundle --minify --format=esm --platform=node --external:playwright --external:yaml --outfile=dist/conformance.js && tsc --ignoreConfig --declaration --emitDeclarationOnly --allowImportingTsExtensions --module nodenext --moduleResolution nodenext --target esnext --skipLibCheck --outDir dist src/conformance.ts",
+    "conformance:build": "esbuild src/conformance.ts --bundle --minify --format=esm --platform=node --external:playwright --external:yaml --outfile=dist/conformance.js && tsc --ignoreConfig --declaration --emitDeclarationOnly --allowImportingTsExtensions --module nodenext --moduleResolution nodenext --target esnext --skipLibCheck --rootDir . --outDir dist src/conformance.ts",
     "visual:build": "esbuild visual/index.ts --bundle --minify --format=esm --platform=node --external:playwright --outfile=dist/visual.js && tsc --ignoreConfig --declaration --emitDeclarationOnly --allowImportingTsExtensions --module nodenext --moduleResolution nodenext --target esnext --skipLibCheck --rootDir . --outDir dist/visual visual/index.ts",
     "prepack": "npm run conformance:build && npm run visual:build && npm run ui:build && npm run check:ui-build && node scripts/check-package.ts",
     "pretest": "npm run conformance:build && npm run visual:build && npm run ui:build",
@@ -115,7 +115,7 @@
   "files": [
     "src",
     "dist/conformance.js",
-    "dist/conformance.d.ts",
+    "dist/src",
     "dist/visual.js",
     "dist/visual",
     "visual",

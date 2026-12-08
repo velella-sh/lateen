@@ -471,8 +471,13 @@ function caseArtifacts(file: string, report: CaseReport): VisualRegressionArtifa
   return artifacts;
 }
 
+export interface VisualCheckRunOptions {
+  /** An existing browser to reuse; the caller retains ownership. */
+  readonly browser?: Browser;
+}
+
 /** Serves `site`, shoots every page and compares it with its baseline. */
-export async function visualCheck(options: VisualCheckOptions): Promise<VisualCheckResult> {
+export async function visualCheck(options: VisualCheckOptions, runOptions: VisualCheckRunOptions = {}): Promise<VisualCheckResult> {
   const site = resolve(options.site);
   if (!existsSync(site)) throw new Error(`visual check: no site folder at ${site}`);
   if (options.pages.length === 0) throw new Error("visual check: the page list is empty");
@@ -508,10 +513,14 @@ export async function visualCheck(options: VisualCheckOptions): Promise<VisualCh
   mkdirSync(shots, { recursive: true });
   const server = await startServer(site, "");
   const fonts = new Map<string, string[]>();
-  let browser: Browser | undefined;
+  let browser = runOptions.browser;
+  let owned: Browser | undefined;
   let browserVersion = "";
   try {
-    browser = await launchChromium();
+    if (browser === undefined) {
+      owned = await launchChromium();
+      browser = owned;
+    }
     browserVersion = browser.version();
     for (const entry of cases) {
       const context = await newVisualContext(browser, server.url, entry.viewport, { javaScript: entry.javaScript });
@@ -531,7 +540,7 @@ export async function visualCheck(options: VisualCheckOptions): Promise<VisualCh
       }
     }
   } finally {
-    await browser?.close();
+    await owned?.close();
     await server.close();
   }
   const update = options.update ?? false;
