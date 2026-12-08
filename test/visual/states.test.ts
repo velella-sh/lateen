@@ -29,7 +29,7 @@ test("the state list has one entry for every component with a client script", ()
   for (const entry of states.components) {
     assert.match(entry.name, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
     assert.ok(entry.selector.length > 0, entry.name);
-    assert.ok(entry.states.length > 0, entry.name);
+    assert.ok(entry.states.length > 0 || entry.passive?.trim(), entry.name);
     for (const state of entry.states) assert.ok(STATES.includes(state), `${entry.name}: ${state}`);
   }
 });

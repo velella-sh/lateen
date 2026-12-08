@@ -115,7 +115,8 @@
     { "name": "version-diff", "selector": "section.version-diff", "variants": ["changes", "incomplete", "unchanged", "unavailable"] },
     { "name": "version-notice", "selector": "p" },
     { "name": "video", "selector": ".video" },
-    { "name": "wcag-checklist", "selector": "section.wcag-checklist" }
+    { "name": "wcag-checklist", "selector": "section.wcag-checklist" },
+    { "name": "whats-changed-story", "selector": ".whats-changed-story", "page": "/inventory/" }
   ],
   "exempt": [
     { "name": "clipboard", "reason": "a script-only helper; it adds no markup of its own to a captured page" },

@@ -291,3 +291,7 @@ Imported content.
 :::todo{title="Imported todo" collapsible}
 Imported content.
 :::
+
+## What's changed story
+
+::whats-changed-story{local=true}

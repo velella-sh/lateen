@@ -59,6 +59,8 @@ export interface StateEntry {
   readonly selector: string;
   /** The states this control really has; a summary or a link cannot be disabled. */
   readonly states: readonly InteractionState[];
+  /** Why a passive island has no interaction states to capture. */
+  readonly passive?: string;
   /** The page of the fixture that shows this component, when the gallery page cannot. */
   readonly page?: string;
   /** The keyboard target when it is not the control the shot is framed on, such as a hidden radio. */

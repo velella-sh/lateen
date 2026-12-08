@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "version": 1,
+  "base": { "hash": "a1b2c3d000000000000000000000000000000000000000000000000000000000" },
+  "head": { "hash": "e4f5a6b000000000000000000000000000000000000000000000000000000000" },
+  "identical": false,
+  "summary": {
+    "pages": { "added": 2, "removed": 1, "moved": 1, "changed": 3 },
+    "files": { "added": 0, "removed": 0, "changed": 0 },
+    "records": { "added": 0, "removed": 0, "changed": 0 },
+    "brokenUrls": 1,
+    "renderOnly": 0
+  },
+  "pages": {
+    "added": [
+      { "url": "/lateen/components/version-diff/", "source": "components/version-diff.md", "title": "Version diff" },
+      { "url": "/lateen/localization-contract/", "source": "localization-contract.md", "title": "Localization contract" }
+    ],
+    "removed": [{ "url": "/lateen/legacy-install/", "source": "legacy-install.md", "title": "Legacy installation guide" }],
+    "changed": [
+      { "url": "/lateen/accessibility/", "source": "accessibility.md", "title": "Accessibility", "changes": ["text", "html"], "renderOnly": false, "blocks": [] },
+      { "url": "/lateen/performance/", "source": "performance.md", "title": "Performance", "changes": ["text", "html"], "renderOnly": false, "blocks": [] },
+      { "url": "/lateen/tokens/", "source": "tokens.md", "title": "Tokens and options", "changes": ["text", "html"], "renderOnly": false, "blocks": [] }
+    ],
+    "moved": [{ "from": "/lateen/setup/", "to": "/lateen/install/", "source": "install.md", "by": "source", "redirect": true, "changed": false }]
+  },
+  "brokenUrls": ["/lateen/legacy-install/"],
+  "files": { "added": [], "removed": [], "changed": [] },
+  "records": []
+}

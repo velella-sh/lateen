@@ -324,6 +324,13 @@
       ]
     },
     {
+      "name": "whats-changed-story",
+      "selector": "[data-visit-note]",
+      "page": "/inventory/",
+      "states": [],
+      "passive": "The note is revealed from local storage on load; the island has no controls."
+    },
+    {
       "name": "video",
       "selector": "[data-video-play]",
       "states": [
