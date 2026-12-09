@@ -309,6 +309,11 @@ test("quality report cards and badges reflow without JavaScript and keep their w
     assert.equal(await card.locator("script, img").count(), 0);
     await card.locator("[data-metric=a11y] a").first().focus();
     assert.ok(await card.locator("[data-metric=a11y] a").first().evaluate((element) => element === document.activeElement));
+    for (const link of await card.locator(".quality-report-metric-links a, .quality-report-artifact-links a").all()) {
+      const box = await link.boundingBox();
+      assert.ok((box?.height ?? 0) >= 24, `${await link.textContent()} is at least 24px tall`);
+      assert.ok((box?.width ?? 0) >= 24, `${await link.textContent()} is at least 24px wide`);
+    }
 
     await page.emulateMedia({ media: "print" });
     assert.ok(await card.isVisible());
