@@ -87,6 +87,8 @@ export const CASES: readonly AcceptanceCase[] = [
       const size = page.getByRole("combobox", { name: "Text size" });
       const sample = page.locator(".reading-view-sample");
       const settings = page.locator(".reading-view-settings");
+      const chevron = settings.locator("summary svg");
+      assert.equal(await chevron.evaluate((element) => getComputedStyle(element).transitionProperty), "rotate");
       await settings.locator("summary").focus();
       await page.keyboard.press("Enter");
       assert.equal(await size.isVisible(), false);
@@ -103,6 +105,7 @@ export const CASES: readonly AcceptanceCase[] = [
       await page.goto(shared.href);
       assert.equal(await size.inputValue(), "extra-large");
       assert.equal(await sample.evaluate((element) => getComputedStyle(element).transitionProperty), "none");
+      assert.equal(await chevron.evaluate((element) => getComputedStyle(element).transitionDuration), "0s");
       assert.ok(await sample.evaluate((element) => parseFloat(getComputedStyle(element).fontSize) > 20));
       await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
       await page.getByRole("button", { name: "Copy preview link" }).click();

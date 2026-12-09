@@ -22,7 +22,7 @@ export default function personalReadingView({ html, page, site, inline }: Compon
     h("summary", null, message("settings"), icon({ node: ChevronDown })),
     h("div", { class: "reading-view-options" }, readingFields.map((key) =>
       h("label", { key }, message(key), h("select", { name: key }, readingOptions[key].map((value) =>
-        h("option", { value, selected: value === defaultReadingSettings[key] }, message(value)),
+        h("option", { value, selected: value === defaultReadingSettings[key] }, message(value.replaceAll("-", "_"))),
       ))),
     )),
     h("div", { class: "reading-view-actions" },

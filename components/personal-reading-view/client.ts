@@ -33,6 +33,7 @@ function activate(): void {
   function render(notice?: "readingInvalid" | "readingReset"): void {
     copyVersion++;
     for (const { root, sample, status, fields, label } of views) {
+      root.dataset.motion = settings.motion;
       for (const key of readingFields) sample.dataset[key] = settings[key];
       for (const field of fields) {
         const key = readingFields.find((key) => key === field.name);

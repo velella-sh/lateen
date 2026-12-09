@@ -104,16 +104,16 @@
 .reading-view-sample[data-density="relaxed"] { --reading-leading: 1.9; --reading-gap: 1.65em; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .reading-view-sample:not([data-motion="reduced"]) {
-    transition: max-inline-size var(--motion-fast) var(--motion-ease-out);
+  [data-reading-view]:not([data-motion="reduced"]) .reading-view-settings summary svg {
+    transition: rotate var(--motion-fast) var(--motion-ease-out);
   }
 }
 .reading-view-sample[data-motion="reduced"],
 .reading-view-sample[data-motion="reduced"] *,
 .reading-view-sample[data-motion="reduced"] *::before,
 .reading-view-sample[data-motion="reduced"] *::after {
-  animation: none !important;
-  transition: none !important;
+  animation-name: none !important;
+  transition-property: none !important;
   scroll-behavior: auto !important;
 }
 
