@@ -38,8 +38,7 @@ export async function runStarterPreviews(browser: Browser, root: string, project
         languages?: { optional: { code: string; prefix: string }[] };
       };
       const languages = manifest.languages?.optional ?? [];
-      const flags = languages.length === 0 ? [] : ["--lang", languages.map(({ code }) => code).join(",")];
-      build("init", source, "--theme", theme, "--starter", name, ...flags);
+      build("init", `my-${name}`, "--theme", "node_modules/@velella/lateen", "--starter", name);
       const out = join(dist, name);
       mkdirSync(out, { recursive: true });
       build("build", source, "--out", out);
