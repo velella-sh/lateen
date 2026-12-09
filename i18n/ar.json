@@ -531,6 +531,7 @@
   "snapshot_tool": "الأداة",
   "snapshot_tool_version": "إصدار الأداة",
   "source_agent_instruction": "اقترح تعليقًا فوق أمر الصدفة المحدد يوضح أنه يتطلب Node.js 24 أو أحدث. اعرض التعديل المقترح فقط ولا تطبّقه.",
+  "source_agent_line": "السطر المحدد: {first}.",
   "source_agent_lines": "الأسطر المحددة: من {first} إلى {last}.",
   "source_agent_markdown": "ماركداون المنشور",
   "source_agent_preview": "٣. التعديل المقترح",

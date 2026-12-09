@@ -94,6 +94,9 @@ test("RTL demo wraps at 400% equivalent and retains print and keyboard navigatio
     const context = await browser.newContext();
     const audited = await context.newPage();
     await audited.goto(`${server.url}/fa/selection/`);
+    const enhanced = audited.locator(".source-to-agent-demo");
+    await enhanced.locator(".code-copy").first().waitFor();
+    assert.equal(await enhanced.locator(".code-frame .code-frame").count(), 0);
     const result = await new AxeBuilder({ page: audited }).include(".source-to-agent-demo").analyze();
     assert.deepEqual(result.violations.map(({ id }) => id), []);
   } finally {

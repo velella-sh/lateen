@@ -36,16 +36,19 @@ const demo: Component = ({ inline, page, props, site }) => {
     createHash("sha256").update(selected).digest("hex") !== props.sha256) return unavailable();
 
   const id = instanceId(page, directive, sections);
-  const block = (content: string, addition?: string) => h("div", { class: "code-frame" },
+  const block = (content: string, addition?: string) =>
     h("pre", { class: "code source-agent-code", dir: "auto" }, h("code", null,
-      addition === undefined ? null : h("span", { class: "diff-block-added" }, addition), content)));
+      addition === undefined ? null : h("span", { class: "source-agent-addition" }, addition), content));
   const prompt = `${text("instruction")}\n\n${selected}`;
   const preview = selected.split("\n").map((line) => `  ${line}`).join("\n");
+  const selectionLabel = first === last
+    ? t(lang, "source_agent_line", { first })
+    : t(lang, "source_agent_lines", { first, last });
 
   return h("div", { class: directive, id },
     h("section", { "aria-labelledby": `${id}-source` },
       h("h2", { id: `${id}-source` }, text("source")),
-      h("p", null, h("a", { href: twin }, text("markdown")), " · ", t(lang, "source_agent_lines", { first, last })),
+      h("p", null, h("a", { href: twin }, text("markdown")), " · ", selectionLabel),
       block(selected)),
     h("section", { "aria-labelledby": `${id}-prompt` },
       h("h2", { id: `${id}-prompt` }, text("prompt")),

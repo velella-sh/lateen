@@ -531,6 +531,7 @@
   "snapshot_tool": "Tool",
   "snapshot_tool_version": "Tool version",
   "source_agent_instruction": "Propose a comment above the selected shell command stating that it requires Node.js 24 or later. Show the proposed edit only; do not apply it.",
+  "source_agent_line": "Selected line: {first}.",
   "source_agent_lines": "Selected lines: {first}–{last}.",
   "source_agent_markdown": "Published Markdown",
   "source_agent_preview": "3. Proposed edit",

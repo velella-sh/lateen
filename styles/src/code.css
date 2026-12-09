@@ -95,6 +95,7 @@
 
   :is(.code-frame, .terminal, .install-tabs, .code-title, .api-example-code, .api-reference-example),
   .quickstart-step > .code,
+  .source-to-agent-demo section > .source-agent-code,
   .code-title + .code {
     border: 1px solid var(--code-border);
     border-radius: var(--radius-card);
@@ -554,7 +555,8 @@
     font-weight: 700;
   }
 
-  .diff-block-added {
+  .diff-block-added,
+  .source-agent-addition {
     background: color-mix(in srgb, var(--color-success) 14%, transparent);
   }
 

@@ -531,6 +531,7 @@
   "snapshot_tool": "ابزار",
   "snapshot_tool_version": "نسخهٔ ابزار",
   "source_agent_instruction": "پیشنهاد بده بالای فرمان شل انتخاب‌شده توضیحی اضافه شود که نیاز به نسخهٔ ۲۴ یا بالاتر Node.js را مشخص کند. فقط ویرایش پیشنهادی را نشان بده و آن را اعمال نکن.",
+  "source_agent_line": "خط انتخاب‌شده: {first}.",
   "source_agent_lines": "خطوط انتخاب‌شده: {first} تا {last}.",
   "source_agent_markdown": "مارک‌داون منتشرشده",
   "source_agent_preview": "۳. ویرایش پیشنهادی",
