@@ -2,7 +2,7 @@
 
 A component is a piece of content or interface used inside pages (a callout, a code tab). One folder per component: `components/<name>/`, lowercase kebab-case.
 
-A folder holds `index.ts` (the Preact component, written with `h()`; its default export is the component), an optional `client.ts` (its island), and its tests. Visuals live in `styles/src/ui.css`.
+A folder holds `index.ts` (the Preact component, written with `h()`; its default export is the component), an optional `client.ts` (its island), and its tests. Visuals live in `styles/src/ui.css`; when global bytes are a concern, a component may instead ship `style.css`, which Mizzen loads only on pages that use it.
 
 Example, `components/callout/index.ts`:
 

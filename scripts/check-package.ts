@@ -47,7 +47,7 @@ export function requiredArtifacts(repo: string = root): string[] {
     ...filesUnder(repo, "src", [".ts"]),
     ...filesUnder(repo, "layouts", [".ts"]),
     ...filesUnder(repo, "chrome", [".ts"]),
-    ...filesUnder(repo, "components", [".ts"]),
+    ...filesUnder(repo, "components", [".ts", ".css"]),
     ...filesUnder(repo, "visual", [".ts"]),
     ...filesIn(repo, "styles", [".css"]),
     ...filesUnder(repo, "tokens", [".json"]),

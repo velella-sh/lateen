@@ -66,7 +66,7 @@ Generation is deterministic and does not read the wall clock, fetch the network 
 
 ## Render the HTML
 
-Write the JSON into a data file such as `_data/quality-report.json`, then use the directive. It renders the complete card on the server and adds no script, island, font or stylesheet request.
+Write the JSON into a data file such as `_data/quality-report.json`, then use the directive. It renders the complete card on the server and adds no script, island or font. Its style sidecar loads only on pages that use the directive.
 
 ```markdown
 ::quality-report-embeds{from=quality-report}

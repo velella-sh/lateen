@@ -37,7 +37,7 @@ Before a pull request: `npm run typecheck && npm test`.
 
 Mizzen + Node + TypeScript + Preact + **Tailwind CSS** + vanilla islands + **Lucide** + **Chart.js**.
 
-- Visuals: `styles/src/ui.css` → `styles/generated.css`
+- Visuals: `styles/src/ui.css` → `styles/generated.css`; a page-gated component may ship `style.css`
 - Icons: Lucide via `src/icon.ts` (not hand SVG sheets for new work)
 - Charts: Chart.js islands under `components/charts` and `components/performance-chart`
 

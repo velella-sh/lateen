@@ -16,6 +16,8 @@ test("the public export, specification and deterministic static artifacts agree"
   assert.deepEqual(pkg.exports["./quality-report-embeds"], { types: "./dist/src/quality-report-embeds.d.ts", default: "./dist/quality-report-embeds.js" });
   assert.equal(pkg.scripts["quality:embeds"], "node scripts/quality-report-embeds.ts --write");
   const spec = read("spec/quality-report-embeds/v1.md");
+  assert.ok(existsSync(join(root, "components/quality-report-embeds/style.css")), "the component styles ship as its page-gated sidecar");
+  assert.doesNotMatch(read("styles/src/ui.css"), /quality-report-embeds/, "the global stylesheet does not carry the component");
   for (const rule of ["QRE-001", "QRE-010", "QRE-020", "QRE-030", "QRE-040"]) assert.match(spec, new RegExp(rule));
   for (const path of [
     "site/quality-report-embeds/card.json",
@@ -56,6 +58,11 @@ test("the real docs route renders the card, badges and downloadable artifacts wi
     assert.match(doc.body.textContent ?? "", /4 \/ 4 passing/);
     assert.doesNotMatch(doc.body.textContent ?? "", /quality_report_/);
     assert.doesNotMatch(doc.body.innerHTML, /This is a design preview/);
+    const ordinary = new JSDOM(readFileSync(join(out, "components/index.html"), "utf8")).window.document;
+    const stylesheets = (document: Document) => [...document.querySelectorAll("link[rel=stylesheet]")].map((link) => link.getAttribute("href"));
+    const ordinaryStyles = new Set(stylesheets(ordinary));
+    assert.ok(stylesheets(doc).some((href) => !ordinaryStyles.has(href)), "the quality page loads its component sidecar");
+    assert.doesNotMatch(ordinary.body.innerHTML, /quality-report-card/, "an ordinary page renders no quality component");
     for (const path of ["card.json", "card.svg", "badge.svg", "report-set.json", "fail.json", "stale.json"]) {
       assert.ok(existsSync(join(out, "quality-report-embeds", path)), path);
     }

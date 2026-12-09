@@ -42,6 +42,7 @@ test("the required list covers sources, islands, fonts, schemas, and generated a
     "chrome/toc/client.ts",
     "components/code/index.ts",
     "components/performance-chart/chart.min.js",
+    "components/quality-report-embeds/style.css",
     "styles/generated.css",
     "styles/tokens.css",
     "styles/fonts.css",
