@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "cases": [
+    { "name": "no fragment", "fragment": "", "result": "absent" },
+    { "name": "document anchor", "fragment": "#reading-sample", "result": "absent" },
+    { "name": "defaults", "fragment": "#reading=1&size=default&width=default&density=default&motion=system", "result": { "size": "default", "width": "default", "density": "default", "motion": "system" } },
+    { "name": "custom settings", "fragment": "#reading=1&size=extra-large&width=narrow&density=relaxed&motion=reduced", "result": { "size": "extra-large", "width": "narrow", "density": "relaxed", "motion": "reduced" } },
+    { "name": "incomplete", "fragment": "#reading=1&size=large", "result": "invalid" },
+    { "name": "unsupported version", "fragment": "#reading=2&size=large&width=wide&density=compact&motion=system", "result": "invalid" },
+    { "name": "duplicate field", "fragment": "#reading=1&size=large&width=wide&density=compact&motion=system&size=default", "result": "invalid" },
+    { "name": "unknown field", "fragment": "#reading=1&size=large&width=wide&density=compact&motion=system&redirect=javascript%3Aalert(1)", "result": "invalid" },
+    { "name": "markup as a value", "fragment": "#reading=1&size=%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E&width=wide&density=compact&motion=system", "result": "invalid" },
+    { "name": "unknown value", "fragment": "#reading=1&size=largest&width=wide&density=compact&motion=system", "result": "invalid" }
+  ]
+}
