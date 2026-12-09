@@ -12,7 +12,7 @@ Run the commands from a project with [Mizzen and Lateen installed](/install/).
 
 An API reference built from one OpenAPI 3.1 file: an overview page and one page per operation. It has no request runner.
 
-![Homepage of the api starter](/starter-previews/api.webp)
+![Homepage of the api starter](/lateen/starter-previews/api.webp)
 
 [Open the api live demo](https://velella.sh/lateen/starters/api/) · [Browse api source](https://github.com/velella-sh/lateen/tree/main/starters/api)
 
@@ -62,7 +62,7 @@ theme:
 
 A blog for one writer: a home page, three posts, an archive, author pages and a feed, with no comment system and no external script.
 
-![Homepage of the blog starter](/starter-previews/blog.webp)
+![Homepage of the blog starter](/lateen/starter-previews/blog.webp)
 
 [Open the blog live demo](https://velella.sh/lateen/starters/blog/) · [Browse blog source](https://github.com/velella-sh/lateen/tree/main/starters/blog)
 
@@ -116,7 +116,7 @@ theme:
 
 A release notes site for one product: a home page that points at the latest release, a changelog, a versions page, a feed page and a guide to adding a release.
 
-![Homepage of the changelog starter](/starter-previews/changelog.webp)
+![Homepage of the changelog starter](/lateen/starter-previews/changelog.webp)
 
 [Open the changelog live demo](https://velella.sh/lateen/starters/changelog/) · [Browse changelog source](https://github.com/velella-sh/lateen/tree/main/starters/changelog)
 
@@ -155,7 +155,7 @@ theme:
 
 A data site for one invented catalogue: record pages, a list page, a timeline, a data explorer and a guide to changing the data.
 
-![Homepage of the data starter](/starter-previews/data.webp)
+![Homepage of the data starter](/lateen/starter-previews/data.webp)
 
 [Open the data live demo](https://velella.sh/lateen/starters/data/) · [Browse data source](https://github.com/velella-sh/lateen/tree/main/starters/data)
 
@@ -249,7 +249,7 @@ theme:
 
 A documentation site for one tool: home page, getting started, two reference pages, a changelog and a not-found page.
 
-![Homepage of the docs starter](/starter-previews/docs.webp)
+![Homepage of the docs starter](/lateen/starter-previews/docs.webp)
 
 [Open the docs live demo](https://velella.sh/lateen/starters/docs/) · [Browse docs source](https://github.com/velella-sh/lateen/tree/main/starters/docs)
 
@@ -298,7 +298,7 @@ theme:
 
 Markdown documentation next to a catalogue generated from data.
 
-![Homepage of the mixed starter](/starter-previews/mixed.webp)
+![Homepage of the mixed starter](/lateen/starter-previews/mixed.webp)
 
 [Open the mixed live demo](https://velella.sh/lateen/starters/mixed/) · [Browse mixed source](https://github.com/velella-sh/lateen/tree/main/starters/mixed)
 
@@ -336,7 +336,7 @@ theme:
 
 A gallery for the latest reporting run, dated snapshots, and an archive.
 
-![Homepage of the report starter](/starter-previews/report.webp)
+![Homepage of the report starter](/lateen/starter-previews/report.webp)
 
 [Open the report live demo](https://velella.sh/lateen/starters/report/) · [Browse report source](https://github.com/velella-sh/lateen/tree/main/starters/report)
 

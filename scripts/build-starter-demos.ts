@@ -34,12 +34,12 @@ function buildDemo(name: string, out: string, base: string): void {
     writeFileSync(config, demoConfig(readFileSync(config, "utf8"), `${base}/starters/${name}`));
 
     const check = spawnSync(process.execPath, [MIZZEN, "check", work, "--theme", root], { encoding: "utf8", timeout: 60_000 });
-    if (check.status !== 0) throw new Error(`${name} failed its check:\n${check.stderr || check.stdout}`);
+    if (check.status !== 0) throw new Error(`${name} failed its check:\n${check.error || check.stderr || check.stdout}`);
     const build = spawnSync(process.execPath, [MIZZEN, "build", work, "--theme", root, "--out", join(out, "starters", name)], {
       encoding: "utf8",
       timeout: 60_000,
     });
-    if (build.status !== 0) throw new Error(`${name} failed its build:\n${build.stderr || build.stdout}`);
+    if (build.status !== 0) throw new Error(`${name} failed its build:\n${build.error || build.stderr || build.stdout}`);
   } finally {
     rmSync(work, { recursive: true, force: true });
   }

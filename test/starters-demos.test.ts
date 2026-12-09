@@ -10,7 +10,7 @@ import { buildDemos, demoConfig } from "../scripts/build-starter-demos.ts";
 
 test("the demo config sets the base and marks every page noindex", () => {
   const config = demoConfig('title: Demo\nbase: ""\ntheme:\n  name: "@velella/lateen"\n', "/lateen/starters/data");
-  assert.match(config, /^base: \/lateen\/starters\/data$/m);
+  assert.equal(parse(config).base, "/lateen/starters/data");
   assert.deepEqual(parse(config).defaults, [{ path: "", values: { noindex: true } }]);
   assert.equal(parse(config).url, "https://velella.sh");
   assert.match(config, /title: Demo/);

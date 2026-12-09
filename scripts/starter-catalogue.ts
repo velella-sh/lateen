@@ -28,7 +28,7 @@ export function starterCatalogue(directory: string): string {
 
 ${prose(description)}
 
-![Homepage of the ${name} starter](/starter-previews/${name}.webp)
+![Homepage of the ${name} starter](/lateen/starter-previews/${name}.webp)
 
 [Open the ${name} live demo](https://velella.sh/lateen/starters/${name}/) · [Browse ${name} source](https://github.com/velella-sh/lateen/tree/main/starters/${name})
 
