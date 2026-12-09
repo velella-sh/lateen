@@ -106,6 +106,7 @@
     {"id":"component:page-status","kind":"component","name":"page-status","level":"experimental","overridable":true},
     {"id":"component:page-tool","kind":"component","name":"page-tool","level":"experimental","overridable":true},
     {"id":"component:performance-chart","kind":"component","name":"performance-chart","level":"experimental","overridable":true},
+    {"id":"component:personal-reading-view","kind":"component","name":"personal-reading-view","level":"experimental","overridable":true},
     {"id":"component:preset-preview","kind":"component","name":"preset-preview","level":"experimental","overridable":true},
     {"id":"component:progress","kind":"component","name":"progress","level":"experimental","overridable":true},
     {"id":"component:question","kind":"component","name":"question","level":"experimental","overridable":true},

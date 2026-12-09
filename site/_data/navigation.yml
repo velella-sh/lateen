@@ -158,6 +158,8 @@ main:
         url: /bidi-gallery/
       - title: Theme Studio
         url: /theme-studio/
+      - title: Personal reading view
+        url: /personal-reading-view/
       - title: Add a component
         url: /add-component/
       - title: Ask your agent

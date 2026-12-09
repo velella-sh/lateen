@@ -127,8 +127,9 @@ async function journey(browser: Browser, url: string, path: Journey): Promise<st
 async function run(browser: Browser, base: string): Promise<AcceptanceReport["cases"]> {
   const results: AcceptanceReport["cases"] = [];
   for (const testCase of CASES) {
-    const page = await browser.newPage({ javaScriptEnabled: testCase.javaScript !== false });
+    const context = await browser.newContext({ javaScriptEnabled: testCase.javaScript !== false });
     try {
+      const page = await context.newPage();
       await page.goto(`${base}${testCase.path}`, { waitUntil: "load" });
       let problem: string | undefined;
       for (const expectation of testCase.expect) {
@@ -153,7 +154,7 @@ async function run(browser: Browser, base: string): Promise<AcceptanceReport["ca
     } catch (error) {
       results.push({ name: testCase.name, ok: false, error: error instanceof Error ? error.message : String(error) });
     } finally {
-      await page.close();
+      await context.close();
     }
   }
   return results;

@@ -78,6 +78,7 @@ export function stageFixture(dir: string, fixture: FixtureName = "main"): string
   link(join(A11Y_SITE, "gallery-layout.md"), join(dir, "gallery-layout.md"));
   // The subscribe panel's copy button lives on a list page with a calendar.
   link(join(A11Y_SITE, "data-time.md"), join(dir, "data-time.md"));
+  link(join(ROOT, "test/acceptance/site/personal-reading-view.md"), join(dir, "personal-reading-view.md"));
   // The inventory page holds states that would change the screenshot matrix, and the stale notice.
   link(join(GALLERY_SITE, "collection-api.md"), join(dir, "collection-api.md"));
   link(join(GALLERY_SITE, "inventory.md"), join(dir, "inventory.md"));
