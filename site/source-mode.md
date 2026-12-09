@@ -43,6 +43,21 @@ The server hides the switch, adds no labels, and leaves the page exactly as it i
 query turns the mode on and focuses the block at that position when the island runs; without it, the
 page simply opens at the top.
 
+## Share a source-to-agent demo
+
+The [source-to-agent demo](/source-to-agent-demo/) is a shareable static HTML
+example. The directive renders the selected text, the exact prompt, and a read-only preview of adding
+a Node.js requirement comment above that text. It never contacts an agent or applies an edit.
+
+With Lateen installed, use `:::source-to-agent-demo{lines="6" sha256=…}` around a published shell
+example on a public documentation page. `lines` counts from 1 in the page's Mizzen Markdown twin
+(including blank lines, excluding front matter); use `start-end` for a range. Pin `sha256` to the
+selected UTF-8 text with LF between lines and no added trailing newline. Check the published twin
+to confirm the coordinates. If the range or digest no longer matches, the demo withholds both the
+prompt and preview. Keep at most 20 lines and 4,000 characters in the selection. Use a page without
+private or audience-restricted blocks: Mizzen filters those blocks from rendered HTML, and the demo
+does not read selections from a Markdown twin that may still carry their source.
+
 ## Accessibility
 
 The switch is a button with `aria-pressed`, the label actions are buttons and links with their own

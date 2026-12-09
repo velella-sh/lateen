@@ -118,6 +118,7 @@
     {"id":"component:schema-table","kind":"component","name":"schema-table","level":"experimental","overridable":true},
     {"id":"component:scorecard-report","kind":"component","name":"scorecard-report","level":"experimental","overridable":true},
     {"id":"component:search-result","kind":"component","name":"search-result","level":"experimental","overridable":true},
+    {"id":"component:source-to-agent-demo","kind":"component","name":"source-to-agent-demo","level":"experimental","overridable":true},
     {"id":"component:stacked-bar","kind":"component","name":"stacked-bar","level":"experimental","overridable":true},
     {"id":"component:stale-notice","kind":"component","name":"stale-notice","level":"experimental","overridable":true},
     {"id":"component:stat-strip","kind":"component","name":"stat-strip","level":"experimental","overridable":true},
