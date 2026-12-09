@@ -18,6 +18,7 @@ import { chromium, type Browser, type Page } from "playwright";
 import { API_CASE_NAMES, runApiReportStable, runApiStabilityExternal } from "../test/acceptance/api-stability.ts";
 import { FAMILY_CASE_NAMES, runFamilyIdentity } from "../test/acceptance/family-identity.ts";
 import { README_CASE_NAMES, runReadmeAssets } from "../test/acceptance/readme-assets.ts";
+import { STARTER_CASE, runStarterPreviews } from "../test/acceptance/starter-previews.ts";
 import { CASES, type Expectation, type Journey } from "../test/acceptance/cases.ts";
 import { gateProblems, ledgerProblems, changelogProblems, type AcceptanceReport, type FeatureLedger } from "../test/acceptance/ledger.ts";
 import { waitFor } from "../test/helpers/wait.ts";
@@ -28,6 +29,7 @@ import { withCleanup } from "./runner-cleanup.ts";
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const SITE = join(ROOT, "test/acceptance/site");
 const LEDGER = JSON.parse(readFileSync(join(ROOT, "test/acceptance/features.json"), "utf8")) as FeatureLedger;
+const EXTERNAL_CASES = [...FAMILY_CASE_NAMES, ...API_CASE_NAMES, ...README_CASE_NAMES, STARTER_CASE];
 
 function argument(name: string): string | undefined {
   const index = process.argv.indexOf(name);
@@ -166,7 +168,7 @@ if (gate !== undefined) {
   }
   const expected = { ...identities(), commit: argument("--commit") ?? commit(), digest: sha256(tarball), mizzen: mizzenVersion() };
   const report = JSON.parse(readFileSync(resolve(gate), "utf8")) as AcceptanceReport;
-  const problems = gateProblems(report, expected, LEDGER, [...FAMILY_CASE_NAMES, ...API_CASE_NAMES, ...README_CASE_NAMES]);
+  const problems = gateProblems(report, expected, LEDGER, EXTERNAL_CASES);
   if (problems.length > 0) {
     console.error(`The acceptance report cannot gate publishing:\n  ${problems.join("\n  ")}`);
     process.exit(1);
@@ -176,7 +178,7 @@ if (gate !== undefined) {
 }
 
 const problems = [
-  ...ledgerProblems(LEDGER, CASES, [...FAMILY_CASE_NAMES, ...API_CASE_NAMES, ...README_CASE_NAMES]),
+  ...ledgerProblems(LEDGER, CASES, EXTERNAL_CASES),
   ...changelogProblems(LEDGER, readFileSync(join(ROOT, "CHANGELOG.md"), "utf8")),
 ];
 if (problems.length > 0) {
@@ -217,6 +219,7 @@ await withCleanup(async (cleanup) => {
     runApiReportStable(ROOT, project, work),
     runApiStabilityExternal(ROOT, project),
     await runReadmeAssets(ROOT, project),
+    await runStarterPreviews(browser, ROOT, project),
   ];
   const report: AcceptanceReport = {
     ...identities(),

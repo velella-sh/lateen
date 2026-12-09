@@ -5,12 +5,14 @@ import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
+import { parse } from "yaml";
 import { buildDemos, demoConfig } from "../scripts/build-starter-demos.ts";
 
 test("the demo config sets the base and marks every page noindex", () => {
   const config = demoConfig('title: Demo\nbase: ""\ntheme:\n  name: "@velella/lateen"\n', "/lateen/starters/data");
   assert.match(config, /^base: \/lateen\/starters\/data$/m);
-  assert.match(config, /defaults:\n {2}- path: ""\n {4}values:\n {6}noindex: true/);
+  assert.deepEqual(parse(config).defaults, [{ path: "", values: { noindex: true } }]);
+  assert.equal(parse(config).url, "https://velella.sh");
   assert.match(config, /title: Demo/);
 });
 
@@ -23,6 +25,7 @@ test("every starter builds as a noindex demo under its own base", () => {
       const html = readFileSync(join(out, "starters", name, "index.html"), "utf8");
       assert.match(html, /<meta name="robots" content="noindex"\s*\/?>/, `${name} is indexed`);
       assert.ok(html.includes(`/lateen/starters/${name}/assets/`), `${name} assets leave the demo base`);
+      assert.ok(html.includes(`href="https://velella.sh/lateen/starters/${name}/"`), `${name} has no public canonical URL`);
     }
     const record = readFileSync(join(out, "starters", "data", "kits", "head-torch", "index.html"), "utf8");
     assert.match(record, /href="\/lateen\/starters\/data\/catalogue\/"/, "the record links out of the demo");

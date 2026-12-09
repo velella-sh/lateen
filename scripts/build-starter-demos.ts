@@ -7,14 +7,22 @@ import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:f
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseDocument, YAMLSeq } from "yaml";
 import { listStarters, root, startersDir } from "./check-starters.ts";
 
 const MIZZEN = join(root, "node_modules/@velella/mizzen/bin/mizzen.js");
 
 /** The starter config with the demo's base, and every page marked `noindex`. */
 export function demoConfig(config: string, base: string): string {
-  const withoutBase = config.replace(/^base:.*$/m, `base: ${base}`);
-  return `${withoutBase.trimEnd()}\n\ndefaults:\n  - path: ""\n    values:\n      noindex: true\n`;
+  const document = parseDocument(config);
+  if (document.errors.length > 0) throw document.errors[0];
+  document.set("base", base);
+  document.set("url", "https://velella.sh");
+  if (!document.has("defaults")) document.set("defaults", document.createNode([]));
+  const defaults = document.get("defaults");
+  if (!(defaults instanceof YAMLSeq)) throw new Error("Starter defaults must be a list");
+  defaults.add(document.createNode({ path: "", values: { noindex: true } }));
+  return document.toString();
 }
 
 /** Checks and builds one starter into `out/starters/<name>`. */
