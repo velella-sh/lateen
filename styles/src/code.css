@@ -555,7 +555,10 @@
     font-weight: 700;
   }
 
-  .diff-block-added,
+  .diff-block-added {
+    background: color-mix(in srgb, var(--color-success) 14%, transparent);
+  }
+
   .source-agent-addition {
     background: color-mix(in srgb, var(--color-success) 14%, transparent);
   }
