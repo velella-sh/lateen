@@ -95,7 +95,6 @@
 
   :is(.code-frame, .terminal, .install-tabs, .code-title, .api-example-code, .api-reference-example),
   .quickstart-step > .code,
-  .source-to-agent-demo section > .source-agent-code,
   .code-title + .code {
     border: 1px solid var(--code-border);
     border-radius: var(--radius-card);
@@ -124,13 +123,6 @@
   :is(.code-frame > .code, .install-tabs-panel > .code, .terminal-body, .api-reference-example-code) {
     margin: 0;
     outline-offset: -3px;
-  }
-
-  .code.source-agent-code {
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    text-align: start;
-    unicode-bidi: plaintext;
   }
 
   .code-title:has(+ :is(.code-frame, .code)) {
@@ -556,10 +548,6 @@
   }
 
   .diff-block-added {
-    background: color-mix(in srgb, var(--color-success) 14%, transparent);
-  }
-
-  .source-agent-addition {
     background: color-mix(in srgb, var(--color-success) 14%, transparent);
   }
 

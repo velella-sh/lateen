@@ -48,6 +48,10 @@ test("the shipped demo uses the byte-pinned span from Mizzen's public Markdown t
   assert.ok(doc.querySelector('a[href="#source-to-agent-demo"]'));
   assert.ok(doc.querySelector('main a[href="/source-to-agent-demo/index.md"]'));
   assert.doesNotMatch(site.html(path) + site.html("/"), /islands\/components\/source-to-agent-demo/);
+  const styles = (route: string) => [...site.document(route).querySelectorAll('link[rel="stylesheet"]')]
+    .map((link) => site.file(link.getAttribute("href")!.slice(1))).join("\n");
+  assert.match(styles(path), /\.source-agent-code/);
+  assert.doesNotMatch(styles("/"), /\.source-agent-code/);
 });
 
 test("unknown, missing, stale, and out-of-range selections fail closed", () => {

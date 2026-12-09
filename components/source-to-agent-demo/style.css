@@ -1,0 +1,17 @@
+/* The code-copy island supplies its own frame when JavaScript is available. */
+.source-to-agent-demo section > .source-agent-code {
+  border: 1px solid var(--code-border);
+  border-radius: var(--radius-card);
+  background: var(--doc-code-bg);
+}
+
+.source-agent-code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-align: start;
+  unicode-bidi: plaintext;
+}
+
+.source-agent-addition {
+  background: color-mix(in srgb, var(--color-success) 14%, transparent);
+}
