@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="344" viewBox="0 0 800 344" role="img" aria-labelledby="quality-report-title quality-report-description">
+<title id="quality-report-title">Documentation quality</title>
+<desc id="quality-report-description">1 failed. Each metric links to its raw report and measurement method.</desc>
+<style>.surface{fill:#fbfbfd;stroke:#d5d3e3}
+.text{fill:#23212c}
+.heading{fill:#23212c}
+.muted{fill:#4a4658}
+.rule{stroke:#d5d3e3}
+.link{fill:#3f5f88}
+.positive{fill:#dcfce7;stroke:#16803c} .positive-text{fill:#14532d}
+.negative{fill:#fee2e2;stroke:#dc2626} .negative-text{fill:#7f1d1d}
+.neutral{fill:#f3f4f6;stroke:#6b7280} .neutral-text{fill:#374151}
+@media (prefers-color-scheme: dark){.surface{fill:#2b2935;stroke:#4a4760}
+.text{fill:#dcd7eb}
+.heading{fill:#dcd7eb}
+.muted{fill:#b7b2c9}
+.rule{stroke:#4a4760}
+.link{fill:#b7d0ea}
+.positive{fill:#14532d;stroke:#22c55e} .positive-text{fill:#bbf7d0}
+.negative{fill:#450a0a;stroke:#ef4444} .negative-text{fill:#fecaca}
+.neutral{fill:#1f2937;stroke:#9ca3af} .neutral-text{fill:#e5e7eb}}</style>
+<rect class="surface" x="1" y="1" width="798" height="342" rx="10" stroke-width="2"/><text class="heading" x="32" y="45" font-family="Manrope, Vazirmatn, system-ui, sans-serif" font-size="22" font-weight="700" dir="auto">Documentation quality</text><text class="muted" x="32" y="73" font-family="Manrope, Vazirmatn, system-ui, sans-serif" font-size="14">1 failed</text><g><line class="rule" x1="24" y1="100" x2="776" y2="100" stroke-width="1"/><text class="heading" x="32" y="135" font-family="Manrope, Vazirmatn, system-ui, sans-serif" font-size="15" font-weight="600" dir="auto">Accessibility<title>Accessibility</title></text><rect class="positive" x="250" y="115" width="130" height="30" rx="15" stroke-width="1"/><text class="positive-text" x="315" y="135" text-anchor="middle" font-family="Manrope, Vazirmatn, system-ui, sans-serif" font-size="12">Pass</text><a href="https://velella.sh/lateen/quality-report-embeds/report-set-fail.json"><text class="link" x="408" y="135" font-family="Manrope, Vazirmatn, system-ui, sans-serif" font-size="13">Raw report</text></a><a href="https://velella.sh/lateen/components/reports/#a11y-report"><text class="link" x="520" y="135" font-family="Manrope, Vazirmatn, system-ui, sans-serif" font-size="13">Measurement method</text></a></g>
+<g><line class="rule" x1="24" y1="158" x2="776" y2="158" stroke-width="1"/><text class="heading" x="32" y="193" font-family="Manrope, Vazirmatn, system-ui, sans-serif" font-size="15" font-weight="600" dir="auto">Performance<title>Performance</title></text><rect class="positive" x="250" y="173" width="130" height="30" rx="15" stroke-width="1"/><text class="positive-text" x="315" y="193" text-anchor="middle" font-family="Manrope, Vazirmatn, system-ui, sans-serif" font-size="12">Pass</text><a href="https://velella.sh/lateen/quality-report-embeds/report-set-fail.json"><text class="link" x="408" y="193" font-family="Manrope, Vazirmatn, system-ui, sans-serif" font-size="13">Raw report</text></a><a href="https://velella.sh/lateen/components/reports/#budget-report"><text class="link" x="520" y="193" font-family="Manrope, Vazirmatn, system-ui, sans-serif" font-size="13">Measurement method</text></a></g>
+<g><line class="rule" x1="24" y1="216" x2="776" y2="216" stroke-width="1"/><text class="heading" x="32" y="251" font-family="Manrope, Vazirmatn, system-ui, sans-serif" font-size="15" font-weight="600" dir="auto">Reader profile<title>Reader profile</title></text><rect class="positive" x="250" y="231" width="130" height="30" rx="15" stroke-width="1"/><text class="positive-text" x="315" y="251" text-anchor="middle" font-family="Manrope, Vazirmatn, system-ui, sans-serif" font-size="12">Pass</text><a href="https://velella.sh/lateen/quality-report-embeds/report-set-fail.json"><text class="link" x="408" y="251" font-family="Manrope, Vazirmatn, system-ui, sans-serif" font-size="13">Raw report</text></a><a href="https://velella.sh/lateen/reader-profile/"><text class="link" x="520" y="251" font-family="Manrope, Vazirmatn, system-ui, sans-serif" font-size="13">Measurement method</text></a></g>
+<g><line class="rule" x1="24" y1="274" x2="776" y2="274" stroke-width="1"/><text class="heading" x="32" y="309" font-family="Manrope, Vazirmatn, system-ui, sans-serif" font-size="15" font-weight="600" dir="auto">Bidirectional text<title>Bidirectional text</title></text><rect class="negative" x="250" y="289" width="130" height="30" rx="15" stroke-width="1"/><text class="negative-text" x="315" y="309" text-anchor="middle" font-family="Manrope, Vazirmatn, system-ui, sans-serif" font-size="12">Fail</text><a href="https://velella.sh/lateen/quality-report-embeds/report-set-fail.json"><text class="link" x="408" y="309" font-family="Manrope, Vazirmatn, system-ui, sans-serif" font-size="13">Raw report</text></a><a href="https://velella.sh/lateen/bidi-profile/"><text class="link" x="520" y="309" font-family="Manrope, Vazirmatn, system-ui, sans-serif" font-size="13">Measurement method</text></a></g>
+</svg>

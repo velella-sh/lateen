@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "title": "Documentation quality",
+  "route": "/quality/",
+  "runs": [
+    {
+      "id": "current",
+      "tool": "Lateen quality gates",
+      "toolVersion": "1.0.0",
+      "scope": "docs-en",
+      "revision": "0123abcd",
+      "date": "2026-12-01",
+      "coverage": "complete",
+      "checks": [
+        {
+          "id": "a11y",
+          "status": "passed",
+          "detail": "The accessibility gate passed."
+        },
+        {
+          "id": "performance",
+          "status": "passed",
+          "detail": "The performance budgets passed."
+        },
+        {
+          "id": "reader",
+          "status": "passed",
+          "detail": "The reader profile passed."
+        },
+        {
+          "id": "bidi",
+          "status": "passed",
+          "detail": "The bidi profile passed."
+        }
+      ],
+      "findings": [],
+      "metrics": [],
+      "evidence": [
+        "https://ci.example.test/runs/42"
+      ]
+    }
+  ],
+  "comparisons": []
+}

@@ -1,0 +1,64 @@
+{
+  "artifactVersion": 1,
+  "profile": "quality-report-embeds/v1",
+  "title": "Documentation quality",
+  "status": "fail",
+  "summary": {
+    "pass": 3,
+    "fail": 1,
+    "unknown": 0,
+    "total": 4
+  },
+  "source": {
+    "run": "current",
+    "scope": "docs-en",
+    "revision": "0123abcd",
+    "date": "2026-12-01"
+  },
+  "links": {
+    "json": "https://velella.sh/lateen/quality-report-embeds/fail.json",
+    "svg": "https://velella.sh/lateen/quality-report-embeds/fail.svg"
+  },
+  "metrics": [
+    {
+      "id": "a11y",
+      "check": "a11y",
+      "label": "Accessibility",
+      "status": "pass",
+      "sourceStatus": "pass",
+      "message": "The accessibility gate passed.",
+      "report": "https://velella.sh/lateen/quality-report-embeds/report-set-fail.json",
+      "method": "https://velella.sh/lateen/components/reports/#a11y-report"
+    },
+    {
+      "id": "performance",
+      "check": "performance",
+      "label": "Performance",
+      "status": "pass",
+      "sourceStatus": "pass",
+      "message": "The performance budgets passed.",
+      "report": "https://velella.sh/lateen/quality-report-embeds/report-set-fail.json",
+      "method": "https://velella.sh/lateen/components/reports/#budget-report"
+    },
+    {
+      "id": "reader",
+      "check": "reader",
+      "label": "Reader profile",
+      "status": "pass",
+      "sourceStatus": "pass",
+      "message": "The reader profile passed.",
+      "report": "https://velella.sh/lateen/quality-report-embeds/report-set-fail.json",
+      "method": "https://velella.sh/lateen/reader-profile/"
+    },
+    {
+      "id": "bidi",
+      "check": "bidi",
+      "label": "Bidirectional text",
+      "status": "fail",
+      "sourceStatus": "fail",
+      "message": "The bidi profile passed.",
+      "report": "https://velella.sh/lateen/quality-report-embeds/report-set-fail.json",
+      "method": "https://velella.sh/lateen/bidi-profile/"
+    }
+  ]
+}

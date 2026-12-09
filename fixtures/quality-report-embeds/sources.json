@@ -1,0 +1,30 @@
+[
+  {
+    "id": "a11y",
+    "check": "a11y",
+    "label": "Accessibility",
+    "report": "https://velella.sh/lateen/quality-report-embeds/report-set.json",
+    "method": "https://velella.sh/lateen/components/reports/#a11y-report"
+  },
+  {
+    "id": "performance",
+    "check": "performance",
+    "label": "Performance",
+    "report": "https://velella.sh/lateen/quality-report-embeds/report-set.json",
+    "method": "https://velella.sh/lateen/components/reports/#budget-report"
+  },
+  {
+    "id": "reader",
+    "check": "reader",
+    "label": "Reader profile",
+    "report": "https://velella.sh/lateen/quality-report-embeds/report-set.json",
+    "method": "https://velella.sh/lateen/reader-profile/"
+  },
+  {
+    "id": "bidi",
+    "check": "bidi",
+    "label": "Bidirectional text",
+    "report": "https://velella.sh/lateen/quality-report-embeds/report-set.json",
+    "method": "https://velella.sh/lateen/bidi-profile/"
+  }
+]

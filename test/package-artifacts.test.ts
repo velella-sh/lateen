@@ -15,7 +15,7 @@ const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url),
 };
 
 test("prepack builds every generated asset and then verifies the required artifacts", () => {
-  assert.equal(pkg.scripts.prepack, "npm run conformance:build && npm run visual:build && npm run ui:build && npm run check:ui-build && node scripts/check-package.ts");
+  assert.equal(pkg.scripts.prepack, "npm run conformance:build && npm run quality-report-embeds:build && npm run visual:build && npm run ui:build && npm run check:ui-build && node scripts/check-package.ts");
   assert.ok(pkg.files.includes("styles/generated.css"), "the compiled CSS ships in the tarball");
   assert.equal(pkg.files.includes("!styles/generated.css"), false, "the compiled CSS is not excluded");
   assert.ok(pkg.files.includes("components/performance-chart/chart.min.js"), "the chart bundle ships");
@@ -26,7 +26,9 @@ test("the required list covers sources, islands, fonts, schemas, and generated a
   for (const path of [
     "src/index.ts",
     "dist/conformance.js",
+    "dist/quality-report-embeds.js",
     "dist/src/conformance.d.ts",
+    "dist/src/quality-report-embeds.d.ts",
     "dist/visual.js",
     "dist/visual/visual/index.d.ts",
     "spec/reader-profile/v1.md",
@@ -34,11 +36,13 @@ test("the required list covers sources, islands, fonts, schemas, and generated a
     "spec/override-contract/v1.md",
     "spec/visual-regression-contract/v1.md",
     "spec/public-report-profile/v1.md",
+    "spec/quality-report-embeds/v1.md",
     "spec/conformance-export/v1.md",
     "layouts/doc.ts",
     "chrome/toc/client.ts",
     "components/code/index.ts",
     "components/performance-chart/chart.min.js",
+    "components/quality-report-embeds/style.css",
     "styles/generated.css",
     "styles/tokens.css",
     "styles/fonts.css",

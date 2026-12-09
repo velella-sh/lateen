@@ -52,6 +52,14 @@ fixture and checked by `test/visual/inventory.test.ts`; it is not part of the sc
 
 ::figure{src="/assets/gallery.svg" alt="A blue circle and a rectangle"}
 
+## quality-report-embeds
+
+::quality-report-embeds{from=quality-report}
+
+::quality-report-embeds{from=quality-report format=badge}
+
+::quality-report-embeds{from=quality-report-fail format=badge}
+
 ## quote
 
 ::quote{name="A reviewer" text="The text wraps inside the column instead of being clipped on a narrow screen." source="https://example.com/guide/"}
@@ -298,7 +306,7 @@ Imported content.
 
 ## Source to agent
 
-:::source-to-agent-demo{lines="297" sha256=af0389c824e760ccd360e1018bea29bb3971a4f17e3878c39f01597e6419ab1f}
+:::source-to-agent-demo{lines="305" sha256=af0389c824e760ccd360e1018bea29bb3971a4f17e3878c39f01597e6419ab1f}
 ```sh
 npm install @velella/lateen
 ```

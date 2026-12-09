@@ -82,6 +82,7 @@
     { "name": "performance-chart", "selector": "figure.performance-chart" },
     { "name": "personal-reading-view", "selector": "[data-reading-view]", "page": "/personal-reading-view/" },
     { "name": "preset-preview", "selector": ".preset-preview" },
+    { "name": "quality-report-embeds", "selector": ".quality-report-card", "page": "/inventory/" },
     { "name": "quote", "selector": "figure.quote" },
     { "name": "progress", "selector": ".progress-meter", "variants": ["progress-segmented"] },
     { "name": "reading-time", "selector": ".reading-time" },
