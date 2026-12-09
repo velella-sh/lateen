@@ -125,6 +125,13 @@
     outline-offset: -3px;
   }
 
+  .code.source-agent-code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    text-align: start;
+    unicode-bidi: plaintext;
+  }
+
   .code-title:has(+ :is(.code-frame, .code)) {
     border-radius: var(--radius-card) var(--radius-card) 0 0;
     border-block-end: 0;
