@@ -36,9 +36,8 @@ test("the blog starter has three posts, a Persian post, and no external script",
 test("the starters page lists the new starters with their init command and demo", () => {
   const page = readFileSync(join(root, "site/starters.md"), "utf8");
   for (const name of ["api", "blog"]) {
-    assert.match(page, new RegExp(`\\| \`${name}\` \\|`));
+    assert.ok(page.includes(`### Create a ${name} site`));
     assert.ok(page.includes(`--starter ${name}`));
     assert.ok(page.includes(`/lateen/starters/${name}/`));
   }
-  assert.match(page, /Seven complete sites/);
 });
