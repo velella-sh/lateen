@@ -50,7 +50,7 @@ export async function runStarterPreviews(browser: Browser, root: string, project
         const href = await page.locator("main a[href]").evaluateAll((links) =>
           links.map((link) => (link as HTMLAnchorElement).href).find((url) => {
             const target = new URL(url);
-            return target.origin === location.origin && target.pathname !== location.pathname;
+            return target.origin === location.origin && target.pathname.endsWith("/") && target.pathname !== location.pathname;
           }),
         );
         assert.ok(href, `${name}: internal link`);
