@@ -82,13 +82,14 @@ export async function runStarterPreviews(browser: Browser, root: string, project
     const server = await startServer(docs, "/lateen");
     const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 800 }, forcedColors: "active", reducedMotion: "reduce" });
     try {
-      const accessible = await browser.newPage();
+      const context = await browser.newContext();
       try {
+        const accessible = await context.newPage();
         await accessible.goto(`${server.url}/lateen/starters/`);
         const results = await new AxeBuilder({ page: accessible }).include("main").withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
         assert.deepEqual(results.violations.map(({ id }) => id), [], "catalogue accessibility violations");
       } finally {
-        await accessible.close();
+        await context.close();
       }
       assert.ok((await page.goto(`${server.url}/lateen/starters/`))?.ok());
       for (const name of names) {
