@@ -38,3 +38,17 @@ An optional language lives in the folder named by its `prefix`, and in the `lang
 ## Check
 
 `npm run check:starters` builds every starter with the installed engine and this theme, runs the engine's `check`, and fails on errors, warnings, broken internal links, source files over 256 KiB, or builds over 60 seconds. The check allows `translation-review.unsupported` warnings because starters demonstrate generated pages that have no translation review hash. A starter with optional languages is checked twice: with all of them and with the default language alone. CI runs it on every pull request, and no starter is skipped.
+
+## Public previews
+
+The [starter catalogue](https://velella.sh/lateen/starters/) is static HTML. Each starter has a live
+HTML demo at `/lateen/starters/<name>/` and a shareable WebP image at
+`/lateen/starter-previews/<name>.webp`. The demo builder sets the public origin and mount path and
+keeps demos out of crawler indexes. The catalogue shows the original `mizzen.yml`, before those
+deployment adjustments. It uses the same `starter.json` and `mizzen.yml` inputs as `mizzen init`.
+
+After changing a starter's title, description, or configuration, regenerate `site/starters.md` with
+`node scripts/starter-catalogue.ts`. When its homepage changes visually, refresh the matching image
+in `site/starter-previews/` from the built demo at a 960 × 600 CSS-pixel viewport. `npm test` catches
+an out-of-date catalogue or a missing or orphaned image; `npm run test:acceptance` exercises the
+installed starters and the built catalogue in Chromium.

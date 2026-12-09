@@ -9,22 +9,22 @@ hero:
   lead: "Three endpoints that show how an API reference reads. Everything here is sample text, so replace it with your own."
 actions:
   - label: Open the reference
-    url: /reference/
+    url: reference/
     primary: true
 sections:
   - title: Reference
-    url: /reference/
+    url: reference/
     description: One page for each operation.
     icon: "M5 4h10l4 4v12H5zM14 4v5h5M9 13h6M9 17h6"
     links:
       - title: List stations
-        url: /reference/listStations/
+        url: reference/listStations/
         meta: GET
       - title: Get a station
-        url: /reference/getStation/
+        url: reference/getStation/
         meta: GET
       - title: List readings
-        url: /reference/listReadings/
+        url: reference/listReadings/
         meta: GET
 ---
 
