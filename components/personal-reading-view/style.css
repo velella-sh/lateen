@@ -117,6 +117,17 @@
   scroll-behavior: auto !important;
 }
 
+@media (forced-colors: active) {
+  .reading-view-settings { border-color: CanvasText; }
+  [data-reading-view] { background: Canvas; color: CanvasText; }
+  .reading-view-settings :is(summary, label, svg, [role="status"]),
+  .reading-view-sample :where(h2, h3, p, span) { color: CanvasText; }
+  .reading-view-options select,
+  .reading-view-link input { border-color: ButtonBorder; background: Field; color: FieldText; }
+  .reading-view-actions button,
+  .reading-view-actions button + button { color: ButtonText; }
+}
+
 @media print {
   .reading-view-settings { display: none; }
   .reading-view-sample { max-inline-size: none; }

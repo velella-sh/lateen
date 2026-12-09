@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "playwright";
 
 /**
@@ -167,6 +168,8 @@ export const CASES: readonly AcceptanceCase[] = [
       assert.equal(await rtlSize.evaluate((element) => getComputedStyle(element).direction), "rtl");
       await rtlSize.selectOption("extra-large");
       await assertReflow(page);
+      const { violations } = await new AxeBuilder({ page }).include("[data-reading-view]").analyze();
+      assert.deepEqual(violations.map(({ id }) => id), []);
     },
   },
   {
