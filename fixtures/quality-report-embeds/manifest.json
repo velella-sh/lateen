@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "report": "report-set.json",
+  "sources": "sources.json",
+  "scope": "docs-en",
+  "revision": "0123abcd",
+  "checks": ["a11y", "performance", "reader", "bidi"],
+  "asOf": "2026-12-08",
+  "maxAgeDays": 14,
+  "run": "current",
+  "links": {
+    "json": "https://velella.sh/lateen/quality-report-embeds/card.json",
+    "svg": "https://velella.sh/lateen/quality-report-embeds/card.svg"
+  }
+}

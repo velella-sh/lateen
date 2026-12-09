@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="64" viewBox="0 0 320 64" role="img" aria-labelledby="quality-report-title quality-report-description">
+<title id="quality-report-title">Documentation quality</title>
+<desc id="quality-report-description">Unknown. Each metric links to its raw report and measurement method.</desc>
+<style>.surface{fill:#fbfbfd;stroke:#d5d3e3}
+.text{fill:#23212c}
+.heading{fill:#23212c}
+.muted{fill:#4a4658}
+.rule{stroke:#d5d3e3}
+.link{fill:#3f5f88}
+.positive{fill:#dcfce7;stroke:#16803c} .positive-text{fill:#14532d}
+.negative{fill:#fee2e2;stroke:#dc2626} .negative-text{fill:#7f1d1d}
+.neutral{fill:#f3f4f6;stroke:#6b7280} .neutral-text{fill:#374151}
+@media (prefers-color-scheme: dark){.surface{fill:#2b2935;stroke:#4a4760}
+.text{fill:#dcd7eb}
+.heading{fill:#dcd7eb}
+.muted{fill:#b7b2c9}
+.rule{stroke:#4a4760}
+.link{fill:#b7d0ea}
+.positive{fill:#14532d;stroke:#22c55e} .positive-text{fill:#bbf7d0}
+.negative{fill:#450a0a;stroke:#ef4444} .negative-text{fill:#fecaca}
+.neutral{fill:#1f2937;stroke:#9ca3af} .neutral-text{fill:#e5e7eb}}</style>
+<a href="https://velella.sh/lateen/quality-report-embeds/stale.json"><rect class="neutral" x="1" y="1" width="318" height="62" rx="31" stroke-width="2"/><text class="neutral-text" x="24" y="39" font-family="Manrope, Vazirmatn, system-ui, sans-serif" font-size="15"><tspan font-weight="600">Quality</tspan><tspan dx="12">Unknown</tspan></text></a>
+</svg>

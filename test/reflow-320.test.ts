@@ -287,3 +287,36 @@ test("the reference index wraps a long path and separates operations on mobile",
     await page.close();
   }
 });
+
+
+test("quality report cards and badges reflow without JavaScript and keep their words in print and forced colors", { skip }, async () => {
+  const pageSource = readFileSync(new URL("../site/quality-report-embeds.md", import.meta.url), "utf8");
+  const files = Object.fromEntries(["quality-report", "quality-report-fail", "quality-report-stale"].map((name) => [
+    `_data/${name}.json`,
+    readFileSync(new URL(`../site/_data/${name}.json`, import.meta.url), "utf8"),
+  ]));
+  const site = build("integration", process.env, { "quality-report-embeds.md": pageSource, ...files });
+  const server = await serve(site.out);
+  const context = await (browser as Browser).newContext({ viewport: { width: 320, height: 900 }, javaScriptEnabled: false, reducedMotion: "reduce" });
+  try {
+    const page = await context.newPage();
+    await page.goto(`${server.url}/quality-report-embeds/`);
+    const card = page.getByRole("region", { name: "Documentation quality" }).first();
+    await card.waitFor();
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+    assert.equal(await card.locator(".quality-report-metrics > li").count(), 4);
+    assert.equal(await page.locator("a.quality-report-badge").count(), 3);
+    assert.equal(await card.locator("script, img").count(), 0);
+    await card.locator("[data-metric=a11y] a").first().focus();
+    assert.ok(await card.locator("[data-metric=a11y] a").first().evaluate((element) => element === document.activeElement));
+
+    await page.emulateMedia({ media: "print" });
+    assert.ok(await card.isVisible());
+    assert.match((await card.textContent()) ?? "", /Pass/);
+    await page.emulateMedia({ media: "screen", forcedColors: "active" });
+    assert.match((await page.locator("[data-metric=bidi]").last().textContent()) ?? "", /Unknown · stale/);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+  } finally {
+    await context.close();
+  }
+});

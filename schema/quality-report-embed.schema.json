@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://velella.sh/lateen/schema/quality-report-embed.schema.json",
+  "title": "Lateen quality report embed",
+  "description": "The shared view model behind quality-report HTML, SVG and JSON artifacts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["artifactVersion", "profile", "title", "status", "summary", "source", "links", "metrics"],
+  "properties": {
+    "artifactVersion": { "const": 1 },
+    "profile": { "const": "quality-report-embeds/v1" },
+    "title": { "type": "string", "minLength": 1 },
+    "status": { "$ref": "#/$defs/status" },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pass", "fail", "unknown", "total"],
+      "properties": {
+        "pass": { "type": "integer", "minimum": 0 },
+        "fail": { "type": "integer", "minimum": 0 },
+        "unknown": { "type": "integer", "minimum": 0 },
+        "total": { "const": 4 }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["run"],
+      "properties": {
+        "run": { "type": "string", "minLength": 1 },
+        "scope": { "type": "string", "minLength": 1 },
+        "revision": { "type": "string", "minLength": 1 },
+        "date": { "type": "string", "minLength": 1 }
+      }
+    },
+    "links": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["json", "svg"],
+      "properties": {
+        "json": { "$ref": "#/$defs/url" },
+        "svg": { "$ref": "#/$defs/url" }
+      }
+    },
+    "metrics": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "check", "label", "status", "sourceStatus", "message", "report", "method"],
+        "properties": {
+          "id": { "enum": ["a11y", "performance", "reader", "bidi"] },
+          "check": { "type": "string", "minLength": 1 },
+          "label": { "type": "string", "minLength": 1 },
+          "status": { "$ref": "#/$defs/status" },
+          "sourceStatus": { "enum": ["pass", "fail", "unknown", "not-run", "stale", "not-applicable", "missing"] },
+          "message": { "type": "string", "minLength": 1 },
+          "report": { "$ref": "#/$defs/url" },
+          "method": { "$ref": "#/$defs/url" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "status": { "enum": ["pass", "fail", "unknown"] },
+    "url": { "type": "string", "pattern": "^https://[^\\s]+$" }
+  }
+}
