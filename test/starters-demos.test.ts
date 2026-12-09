@@ -29,6 +29,12 @@ test("every starter builds as a noindex demo under its own base", () => {
     }
     const record = readFileSync(join(out, "starters", "data", "kits", "head-torch", "index.html"), "utf8");
     assert.match(record, /href="\/lateen\/starters\/data\/catalogue\/"/, "the record links out of the demo");
+    for (const [name, path] of [["api", "reference/"], ["blog", "blog/archive/"]] as const) {
+      const html = readFileSync(join(out, "starters", name, "index.html"), "utf8");
+      const rtl = readFileSync(join(out, "starters", name, "fa/index.html"), "utf8");
+      assert.ok(html.includes(`href="${path}"`), `${name} home action leaves the demo base`);
+      assert.ok(rtl.includes(`href="../${path}"`), `${name} Persian home action leaves the demo base`);
+    }
   } finally {
     rmSync(out, { recursive: true, force: true });
   }

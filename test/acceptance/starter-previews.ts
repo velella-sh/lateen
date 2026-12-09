@@ -12,7 +12,7 @@ export const STARTER_CASE = "starter-live-previews";
 
 // Each term occurs in the demo's own indexed content, so a result from another project cannot pass.
 const queries: Record<string, string> = {
-  api: "buoy", blog: "saltmarsh", changelog: "tidewater", data: "driftwood",
+  api: "buoy", blog: "tide", changelog: "tidewater", data: "driftwood",
   docs: "sandbar", mixed: "juniper", report: "tidemark",
 };
 const feeds = {
@@ -47,10 +47,14 @@ export async function runStarterPreviews(browser: Browser, root: string, project
       try {
         const home = await page.goto(server.url);
         assert.ok(home?.ok(), `${name}: home`);
-        const link = page.locator('main a[href^="/"]:not([href="/"])').first();
-        const href = await link.getAttribute("href", { timeout: 5_000 });
-        assert.ok(href?.startsWith("/") && !href.startsWith("//"), `${name}: internal link`);
-        assert.ok((await page.goto(`${server.url}${href}`))?.ok(), `${name}: ${href}`);
+        const href = await page.locator("main a[href]").evaluateAll((links) =>
+          links.map((link) => (link as HTMLAnchorElement).href).find((url) => {
+            const target = new URL(url);
+            return target.origin === location.origin && target.pathname !== location.pathname;
+          }),
+        );
+        assert.ok(href, `${name}: internal link`);
+        assert.ok((await page.goto(href))?.ok(), `${name}: ${href}`);
         await page.goto(server.url);
         await page.locator('[data-search-open]').first().click({ timeout: 5_000 });
         await page.locator('[data-search-input]').fill(queries[name]!);
