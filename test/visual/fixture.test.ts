@@ -45,12 +45,12 @@ function galleryComponentNames(): string[] {
   const inventory = JSON.parse(readFileSync(join(ROOT, "test/visual/inventory.json"), "utf8")) as {
     components: { name: string; page?: string }[];
   };
-  const inventoryOnly = new Set(inventory.components.filter(({ page }) => page === "/inventory/").map(({ name }) => name));
+  const separateSpecimens = new Set(inventory.components.filter(({ page }) => page && page !== "/gallery/").map(({ name }) => name));
   // A separate inventory specimen does not remove an existing gallery specimen.
   const gallery = readFileSync(join(GALLERY_SITE, "gallery.md"), "utf8");
   return componentNames().filter((name) =>
     !readFileSync(join(ROOT, "components", name, "index.ts"), "utf8").includes('export default importedCallout(')
-    && (!inventoryOnly.has(name) || gallery.includes(`\n## ${name}\n`)));
+    && (!separateSpecimens.has(name) || gallery.includes(`\n## ${name}\n`)));
 }
 
 test("the gallery shows each distinct component in every language", () => {

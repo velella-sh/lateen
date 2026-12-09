@@ -148,14 +148,19 @@ export const CASES: readonly AcceptanceCase[] = [
       assert.equal(await size.inputValue(), "default");
       assert.equal(await sample.evaluate((element) => getComputedStyle(element).transitionDuration), "0s");
 
-      const assets = await page.locator("script[src], link[rel=stylesheet]").evaluateAll((elements) =>
-        elements.map((element) => element.getAttribute("src") ?? element.getAttribute("href")));
-      const previewAssets = assets.filter((asset) => asset?.includes("personal-reading-view"));
-      assert.equal(previewAssets.length, 2);
+      const previewScript = page.locator('script[src*="/personal-reading-view/"]');
+      const loadsPreviewStyles = () => page.locator('link[rel="stylesheet"]').evaluateAll(async (links) => {
+        const stylesheets = await Promise.all(links.map(async (link) => {
+          const response = await fetch((link as HTMLLinkElement).href);
+          return response.text();
+        }));
+        return stylesheets.some((css) => css.includes(".reading-view-settings"));
+      });
+      assert.equal(await previewScript.count(), 1);
+      assert.equal(await loadsPreviewStyles(), true);
       await page.goto(new URL("../page-tools/", url).href);
-      for (const asset of previewAssets) {
-        assert.equal(await page.locator(`[src="${asset}"], [href="${asset}"]`).count(), 0);
-      }
+      assert.equal(await previewScript.count(), 0);
+      assert.equal(await loadsPreviewStyles(), false);
 
       await page.goto(new URL("../personal-reading-view-rtl/", url).href);
       const rtlSize = page.getByRole("combobox", { name: "اندازهٔ متن" });
