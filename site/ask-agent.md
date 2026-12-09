@@ -10,7 +10,7 @@ browser from the question and the pages the site published, then lets you copy i
 configured agent. The site itself sends nothing anywhere.
 
 To see a prompt built from just one published selection, try the
-[source-to-agent demo](/source-to-agent-demo/#source-to-agent-demo).
+[source-to-agent demo](/source-to-agent-demo/).
 
 ## Try it
 

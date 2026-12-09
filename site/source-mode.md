@@ -45,7 +45,7 @@ page simply opens at the top.
 
 ## Share a source-to-agent demo
 
-The [source-to-agent demo](/source-to-agent-demo/#source-to-agent-demo) is a shareable static HTML
+The [source-to-agent demo](/source-to-agent-demo/) is a shareable static HTML
 example. The directive renders the selected text, the exact prompt, and a read-only preview of adding
 a Node.js requirement comment above that text. It never contacts an agent or applies an edit.
 
