@@ -1,5 +1,6 @@
 {
   "shipped": [
+    { "feature": "starter live previews", "issues": [1570, 1661, 1662, 1663], "case": "starter-live-previews" },
     { "feature": "check report and JSON", "issues": [], "pullRequest": 1225, "case": "check-report-run" },
     { "feature": "check report comparison", "issues": [], "pullRequest": 1225, "case": "check-report-comparison" },
     { "feature": "check report trend", "issues": [], "pullRequest": 1225, "case": "check-report-trend" },
