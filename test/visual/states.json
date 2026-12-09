@@ -215,6 +215,12 @@
       ]
     },
     {
+      "name": "personal-reading-view",
+      "page": "/personal-reading-view/",
+      "selector": "[data-reading-copy]",
+      "states": ["hover", "focus"]
+    },
+    {
       "name": "preset-preview",
       "selector": "[data-preset-preview]",
       "states": [

@@ -303,3 +303,11 @@ Imported content.
 ## What's changed story
 
 ::whats-changed-story{local=true}
+
+## Source to agent
+
+:::source-to-agent-demo{lines="297" sha256=af0389c824e760ccd360e1018bea29bb3971a4f17e3878c39f01597e6419ab1f}
+```sh
+npm install @velella/lateen
+```
+:::

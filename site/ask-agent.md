@@ -9,6 +9,9 @@ Lateen can hand a question from search to an agent you already use. The theme bu
 browser from the question and the pages the site published, then lets you copy it or open it in a
 configured agent. The site itself sends nothing anywhere.
 
+To see a prompt built from just one published selection, try the
+[source-to-agent demo](/source-to-agent-demo/).
+
 ## Try it
 
 Open search with <kbd>Ctrl</kbd>+<kbd>K</kbd> (<kbd>⌘</kbd>+<kbd>K</kbd> on a Mac) or press

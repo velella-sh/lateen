@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "playwright";
 
 /**
@@ -69,6 +70,111 @@ export interface AcceptanceCase {
 }
 
 export const CASES: readonly AcceptanceCase[] = [
+  {
+    name: "personal-reading-view",
+    path: "/personal-reading-view/",
+    expect: [{ selector: ".reading-view-settings" }, { selector: ".reading-view-sample h2", text: "Reading sample" }],
+    journeys: [{
+      name: "the static sample is complete",
+      javaScript: false,
+      steps: [{ expect: [
+        { selector: ".reading-view-sample p", text: "without JavaScript" },
+        { selector: ".reading-view-settings", count: 0 },
+      ] }],
+    }],
+    verify: async (page) => {
+      const url = new URL(page.url());
+      const size = page.getByRole("combobox", { name: "Text size" });
+      const sample = page.locator(".reading-view-sample");
+      const settings = page.locator(".reading-view-settings");
+      const chevron = settings.locator("summary svg");
+      assert.equal(await chevron.evaluate((element) => getComputedStyle(element).transitionProperty), "rotate");
+      await settings.locator("summary").focus();
+      await page.keyboard.press("Enter");
+      assert.equal(await size.isVisible(), false);
+      await page.keyboard.press("Enter");
+      await page.keyboard.press("Tab");
+      assert.equal(await size.evaluate((select) => select === document.activeElement), true);
+
+      await size.selectOption("large");
+      await page.reload();
+      assert.equal(await size.inputValue(), "large");
+
+      const shared = new URL(url);
+      shared.hash = "reading=1&size=extra-large&width=wide&density=relaxed&motion=reduced";
+      await page.goto(shared.href);
+      assert.equal(await size.inputValue(), "extra-large");
+      assert.equal(await sample.evaluate((element) => getComputedStyle(element).transitionProperty), "none");
+      assert.equal(await chevron.evaluate((element) => getComputedStyle(element).transitionDuration), "0s");
+      assert.ok(await sample.evaluate((element) => parseFloat(getComputedStyle(element).fontSize) > 20));
+      await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+      await page.getByRole("button", { name: "Copy preview link" }).click();
+      await page.getByText("Preview link copied.", { exact: true }).waitFor();
+      assert.equal(await page.evaluate(() => navigator.clipboard.readText()), shared.href);
+
+      const browser = page.context().browser();
+      assert.ok(browser);
+      const recipient = await browser.newContext();
+      try {
+        const preview = await recipient.newPage();
+        await preview.goto(shared.href);
+        const recipientSize = preview.getByRole("combobox", { name: "Text size" });
+        assert.equal(await recipientSize.inputValue(), "extra-large");
+        await preview.goto(url.href);
+        assert.equal(await recipientSize.inputValue(), "default");
+      } finally {
+        await recipient.close();
+      }
+
+      // WCAG reflow: a 1280 CSS px starting viewport at 400% has 320 CSS px of available width.
+      await page.setViewportSize({ width: 320, height: 640 });
+      await page.emulateMedia({ forcedColors: "active", reducedMotion: "reduce" });
+      const assertReflow = async (view: Page) => {
+        assert.equal(await view.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+        assert.equal(await view.locator("[data-reading-view]").evaluate((element) =>
+          element.scrollWidth <= element.clientWidth), true);
+      };
+      await assertReflow(page);
+      await page.emulateMedia({ media: "print" });
+      assert.equal(await settings.isVisible(), false);
+      assert.equal(await sample.isVisible(), true);
+      await page.emulateMedia({ media: "screen" });
+
+      const invalid = new URL(url);
+      invalid.hash = "reading=2&size=%3Cimg%20src=x%3E&width=javascript:alert(1)&density=compact&motion=system";
+      await page.goto(invalid.href);
+      await settings.getByText(/preview link is invalid/).waitFor();
+      assert.equal(await size.inputValue(), "large");
+      assert.equal(await settings.locator("img").count(), 0);
+      await page.getByRole("button", { name: "Reset", exact: true }).click();
+      await page.reload();
+      assert.equal(new URL(page.url()).hash, "");
+      assert.equal(await size.inputValue(), "default");
+      assert.equal(await sample.evaluate((element) => getComputedStyle(element).transitionDuration), "0s");
+
+      const previewScript = page.locator('script[src*="/personal-reading-view/"]');
+      const loadsPreviewStyles = () => page.locator('link[rel="stylesheet"]').evaluateAll(async (links) => {
+        const stylesheets = await Promise.all(links.map(async (link) => {
+          const response = await fetch((link as HTMLLinkElement).href);
+          return response.text();
+        }));
+        return stylesheets.some((css) => css.includes(".reading-view-settings"));
+      });
+      assert.equal(await previewScript.count(), 1);
+      assert.equal(await loadsPreviewStyles(), true);
+      await page.goto(new URL("../page-tools/", url).href);
+      assert.equal(await previewScript.count(), 0);
+      assert.equal(await loadsPreviewStyles(), false);
+
+      await page.goto(new URL("../personal-reading-view-rtl/", url).href);
+      const rtlSize = page.getByRole("combobox", { name: "اندازهٔ متن" });
+      assert.equal(await rtlSize.evaluate((element) => getComputedStyle(element).direction), "rtl");
+      await rtlSize.selectOption("extra-large");
+      await assertReflow(page);
+      const { violations } = await new AxeBuilder({ page }).include("[data-reading-view]").analyze();
+      assert.deepEqual(violations.map(({ id }) => id), []);
+    },
+  },
   {
     name: "page-tools",
     path: "/page-tools/",
