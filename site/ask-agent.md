@@ -12,6 +12,8 @@ configured agent. The site itself sends nothing anywhere.
 To see a prompt built from just one published selection, try the
 [source-to-agent demo](/source-to-agent-demo/).
 
+Follow the [complete reader journey](../reader-journey-demo/) to find an answer, read it, copy its source, and prepare a prompt.
+
 To connect a local agent directly to a Mizzen project, follow the [MCP connection guide](/components/mcp-connect/).
 
 ## Try it

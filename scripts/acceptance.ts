@@ -19,6 +19,7 @@ import { API_CASE_NAMES, runApiReportStable, runApiStabilityExternal } from "../
 import { FAMILY_CASE_NAMES, runFamilyIdentity } from "../test/acceptance/family-identity.ts";
 import { README_CASE_NAMES, runReadmeAssets } from "../test/acceptance/readme-assets.ts";
 import { STARTER_CASE, runStarterPreviews } from "../test/acceptance/starter-previews.ts";
+import { READER_JOURNEY_CASE, runReaderJourney } from "../test/acceptance/reader-journey.ts";
 import { CASES, type Expectation, type Journey } from "../test/acceptance/cases.ts";
 import { gateProblems, ledgerProblems, changelogProblems, type AcceptanceReport, type FeatureLedger } from "../test/acceptance/ledger.ts";
 import { waitFor } from "../test/helpers/wait.ts";
@@ -29,7 +30,7 @@ import { withCleanup } from "./runner-cleanup.ts";
 const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const SITE = join(ROOT, "test/acceptance/site");
 const LEDGER = JSON.parse(readFileSync(join(ROOT, "test/acceptance/features.json"), "utf8")) as FeatureLedger;
-const EXTERNAL_CASES = [...FAMILY_CASE_NAMES, ...API_CASE_NAMES, ...README_CASE_NAMES, STARTER_CASE];
+const EXTERNAL_CASES = [...FAMILY_CASE_NAMES, ...API_CASE_NAMES, ...README_CASE_NAMES, STARTER_CASE, READER_JOURNEY_CASE];
 
 function argument(name: string): string | undefined {
   const index = process.argv.indexOf(name);
@@ -216,6 +217,7 @@ await withCleanup(async (cleanup) => {
   cleanup.add(() => server.close());
   const browser = await chromium.launch();
   cleanup.add(() => browser.close());
+  const file = resolve(argument("--report") ?? join(ROOT, "test/acceptance/out/report.json"));
   const cases = [
     ...await run(browser, server.url),
     ...await runFamilyIdentity(browser, ROOT, project),
@@ -223,6 +225,7 @@ await withCleanup(async (cleanup) => {
     runApiStabilityExternal(ROOT, project),
     await runReadmeAssets(ROOT, project),
     await runStarterPreviews(browser, ROOT, project),
+    await runReaderJourney(browser, ROOT, project, join(dirname(file), "reader-journey")),
   ];
   const report: AcceptanceReport = {
     ...identities(),
@@ -233,7 +236,6 @@ await withCleanup(async (cleanup) => {
     ok: cases.every((result) => result.ok),
     cases,
   };
-  const file = resolve(argument("--report") ?? join(ROOT, "test/acceptance/out/report.json"));
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, `${JSON.stringify(report, null, 2)}\n`);
   // The release workflow publishes this file and nothing else, so it travels beside the report.

@@ -101,6 +101,8 @@ export const CASES: readonly AuditCase[] = [
   { name: "docs callout", site: "docs", path: "/lateen/components/callout/", layout: "doc", lang: "en", ...DESKTOP },
   { name: "docs ask agent", site: "docs", path: "/lateen/ask-agent/", layout: "doc", lang: "en", ...DESKTOP },
   { name: "docs source-to-agent demo", site: "docs", path: "/lateen/source-to-agent-demo/", layout: "doc", lang: "en", ...MOBILE },
+  { name: "docs reader journey", site: "docs", path: "/lateen/reader-journey-demo/", layout: "guide", lang: "en", ...DESKTOP },
+  { name: "docs reader journey mobile", site: "docs", path: "/lateen/reader-journey-demo/", layout: "guide", lang: "en", ...MOBILE },
   { name: "docs not found", site: "docs", path: "/lateen/404.html", layout: "not-found", lang: "en", ...DESKTOP },
   { name: "fixture home", site: "fixtures", path: "/", layout: "home", lang: "en", ...DESKTOP },
   { name: "fixture showpiece", site: "fixtures", path: "/showpiece/", layout: "home", lang: "en", ...DESKTOP },

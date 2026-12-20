@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "route": "/reader-journey-demo/",
+  "query": "install Lateen",
+  "answer": "/install/",
+  "source": "/source-to-agent-demo/index.md",
+  "agent": "/source-to-agent-demo/",
+  "selection": "npm install @velella/lateen",
+  "steps": ["Find an answer", "Read the guide", "Copy the source", "Take it to your agent"],
+  "unavailable": ["missing", "stale", "unknown"],
+  "literalSelection": "<img src=x onerror=\"alert(1)\">"
+}

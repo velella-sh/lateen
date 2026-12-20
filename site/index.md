@@ -11,6 +11,8 @@ actions:
   - label: Install and quickstart
     url: /install/
     primary: true
+  - label: Try the reader journey
+    url: /reader-journey-demo/
 features:
   - title: Layouts
     description: Choose page layouts for guides, API references, and changelogs.
