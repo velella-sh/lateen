@@ -326,6 +326,8 @@
   "list_subscribe_copy": "Copy calendar address",
   "main_nav": "Main",
   "math_equation": "Equation",
+  "mcp_connect_config": "Merge the printed configuration into your client's local MCP settings, then reconnect. No hosted endpoint or credentials are needed.",
+  "mcp_connect_local": "Run the command from your local Mizzen project in Bash, zsh or PowerShell. It prints read-only configuration with the absolute project path.",
   "menu": "Menu",
   "mermaid_failed": "This diagram could not be rendered. The source below is complete.",
   "mermaid_source": "Diagram source",

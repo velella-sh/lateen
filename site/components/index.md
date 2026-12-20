@@ -59,6 +59,7 @@ redirect_from:
 | [Kbd](./kbd/) | A keyboard key or key combination. |
 | [Key-value list](./key-value/) | Properties, options, or metadata as a two-column list of keys and values. |
 | [Link card](./link-card/) | One link that reads as a card, for next steps and related pages. |
+| [MCP connection](./mcp-connect/) | Copyable local, read-only Mizzen MCP setup commands. |
 | [Mermaid](./mermaid/) | A Mermaid diagram rendered to inline SVG at build time, with its source kept. |
 | [Network chrome](./network/) | A project switcher, a network footer, and a scope choice for a site in a network. |
 | [OS tabs](./os-tabs/) | Install instructions grouped by operating system, defaulting to the reader's system. |

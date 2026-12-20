@@ -1,0 +1,54 @@
+<Tab title="Claude Code">
+  Include this command in your guide to connect Claude Code:
+
+  ```bash
+  claude mcp add --transport http <name> <url>
+  ```
+
+  See the [Claude Code documentation](https://docs.anthropic.com/en/docs/claude-code/mcp#installing-mcp-servers) for more details.
+</Tab>
+<Tab title="Codex">
+  Include this in your guide to connect Codex CLI. Add it to `~/.codex/config.toml`:
+
+  ```toml
+  [mcp_servers.<your-mcp-server-name>]
+  url = "<your-mcp-server-url>"
+  ```
+
+  See the [Codex MCP documentation](https://developers.openai.com/codex/mcp) for more details.
+</Tab>
+<Tab title="Claude Code">
+
+To use the Mintlify docs MCP server with Claude Code, run the following command:
+
+```bash
+claude mcp add --transport http Mintlify https://mintlify.com/docs/mcp
+```
+
+Test the connection by running:
+
+```bash
+claude mcp list
+```
+
+See the [Claude Code documentation](https://docs.anthropic.com/en/docs/claude-code/mcp#installing-mcp-servers) for more details.
+</Tab>
+<Tab title="Codex">
+
+To connect the Mintlify docs MCP server to Codex CLI, add it to your config file at `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.mintlify]
+url = "https://mintlify.com/docs/mcp"
+```
+
+Test the connection by starting a Codex session and asking:
+
+```text
+What tools do you have available?
+```
+
+Codex should list the Mintlify docs MCP server as an available tool.
+
+See the [Codex MCP documentation](https://developers.openai.com/codex/mcp) for more details.
+</Tab>
