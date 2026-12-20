@@ -86,6 +86,7 @@ test("component reference leads with its complete alphabetized inventory", () =>
     "kbd",
     "key-value",
     "link-card",
+    "mcp-connect",
     "mermaid",
     "network",
     "os-tabs",

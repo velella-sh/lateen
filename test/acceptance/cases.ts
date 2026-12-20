@@ -71,6 +71,24 @@ export interface AcceptanceCase {
 
 export const CASES: readonly AcceptanceCase[] = [
   {
+    name: "mcp-connect",
+    path: "/mcp-connect/",
+    expect: [{ selector: ".mcp-connect [role=tab]", count: 4 }],
+    journeys: [{
+      name: "all local configuration commands remain visible without script",
+      javaScript: false,
+      steps: [{ expect: [{ selector: ".mcp-connect .code-tabs-panel pre", count: 4 }] }],
+    }],
+    verify: async (page) => {
+      await page.getByRole("tab", { name: "VS Code" }).click();
+      const command = 'npx --no-install mizzen mcp "$(pwd)" --print-config vscode';
+      assert.equal((await page.locator(".mcp-connect .code-tabs-panel:visible pre").innerText()).trim(), command);
+      await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+      await page.locator(".mcp-connect .code-tabs-panel:visible .code-copy").click();
+      assert.equal(await page.evaluate(() => navigator.clipboard.readText()), command);
+    },
+  },
+  {
     name: "personal-reading-view",
     path: "/personal-reading-view/",
     expect: [{ selector: ".reading-view-settings" }, { selector: ".reading-view-sample h2", text: "Reading sample" }],
