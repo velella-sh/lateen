@@ -40,9 +40,11 @@ jobs:
         run: npx playwright install --with-deps chromium
         working-directory: lateen
       - name: Write the accessibility report
+        id: health-a11y
         run: npm run ui:build && node scripts/test-a11y.ts --report site/_data/accessibility-report.json
         working-directory: lateen
       - name: Write the performance report
+        id: health-performance
         # The budget is a regression gate that CI enforces on pull requests; here the step only records the report,
         # so a budget overrun must not block publishing. "Require both reports" below still fails if no report was written.
         continue-on-error: true
@@ -72,8 +74,29 @@ jobs:
         continue-on-error: true
         run: node scripts/family-review.ts --site site --out "$RUNNER_TEMP/family-review"
         working-directory: lateen
+      - name: Collect available CI evidence for this exact commit
+        working-directory: lateen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run_id=$(gh run list --workflow ci.yml --commit "$GITHUB_SHA" --event push --limit 1 --json databaseId --jq '.[0].databaseId' || true)
+          if [ -n "$run_id" ] && [ "$run_id" != null ]; then
+            gh run view "$run_id" --json headSha,event,url,jobs > "$RUNNER_TEMP/health-ci.json" || rm -f "$RUNNER_TEMP/health-ci.json"
+            gh run download "$run_id" --name coverage --dir "$RUNNER_TEMP/health-coverage" || true
+          fi
+      - name: Publish the docs health snapshot
+        working-directory: lateen
+        env:
+          HEALTH_A11Y_OUTCOME: ${{ steps.health-a11y.outcome }}
+          HEALTH_PERFORMANCE_OUTCOME: ${{ steps.health-performance.outcome }}
+          HEALTH_CI_JSON: ${{ runner.temp }}/health-ci.json
+          HEALTH_COVERAGE_JSON: ${{ runner.temp }}/health-coverage/coverage.json
+        run: node scripts/docs-health-dashboard.ts --deploy
       - name: Build the site
         run: lateen/node_modules/.bin/mizzen build lateen/site --theme lateen --out "$RUNNER_TEMP/site"
+      - name: Check the docs health snapshot in the Pages artifact
+        working-directory: lateen
+        run: node scripts/docs-health-dashboard.ts --check-out "$RUNNER_TEMP/site"
       - name: Build the starter demos
         run: node lateen/scripts/build-starter-demos.ts --out "$RUNNER_TEMP/site" --base /lateen
       - name: Build the theme gallery

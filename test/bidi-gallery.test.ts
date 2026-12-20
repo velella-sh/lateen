@@ -24,9 +24,11 @@ test("the gallery works from a clean Mizzen project using the packed theme", asy
     cleanup.add(() => browser.close());
 
     const project = cleanup.tempDir("lateen-bidi-gallery-installed-");
-    const [{ filename }] = JSON.parse(execFileSync("npm", ["pack", "--json", "--pack-destination", project], { cwd: root, encoding: "utf8" })) as [{ filename: string }];
+    const packed = JSON.parse(execFileSync("npm", ["pack", "--json", "--pack-destination", project], { cwd: root, encoding: "utf8" })) as Record<string, { filename: string }>;
+    const tarball = Object.values(packed)[0];
+    assert.ok(tarball, "npm pack names its tarball");
     writeFileSync(join(project, "package.json"), '{"private":true,"type":"module"}\n');
-    execFileSync("npm", ["install", "--ignore-scripts", "--no-audit", "--no-fund", join(project, filename)], { cwd: project });
+    execFileSync("npm", ["install", "--ignore-scripts", "--no-audit", "--no-fund", join(project, tarball.filename)], { cwd: project });
     const site = join(project, "site");
     mkdirSync(site);
     for (const name of ["bidi-gallery", "bidi-gallery.md", "bidi-profile.md"]) {

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "title": "Documentation health (illustrative fixture)",
+  "route": "/docs-health/",
+  "runs": [
+    {
+      "id": "tests",
+      "tool": "Illustrative fixture",
+      "scope": "docs-en",
+      "revision": "0123abcd",
+      "date": "2026-12-01",
+      "coverage": "complete",
+      "checks": [
+        {
+          "id": "unit",
+          "status": "passed",
+          "detail": "Unit tests completed."
+        },
+        {
+          "id": "smoke",
+          "status": "passed",
+          "detail": "Browser smoke tests completed."
+        },
+        {
+          "id": "installed-package",
+          "status": "skipped",
+          "detail": "Installed package was not tested."
+        },
+        {
+          "id": "line-coverage",
+          "status": "passed",
+          "detail": "Line coverage was measured."
+        }
+      ],
+      "findings": [],
+      "metrics": [
+        {
+          "id": "Line coverage",
+          "unit": "%",
+          "value": 87
+        }
+      ],
+      "evidence": [
+        "https://velella.sh/lateen/docs-health/0123abcd/tests.json"
+      ]
+    }
+  ],
+  "comparisons": []
+}

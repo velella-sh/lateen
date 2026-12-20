@@ -200,6 +200,8 @@ await withCleanup(async (cleanup) => {
   writeFileSync(join(project, "package.json"), `${JSON.stringify({ name: "lateen-acceptance", private: true, type: "module" }, null, 2)}\n`);
   sh("npm", ["install", "--no-audit", "--no-fund", "--no-save", tarball, `@velella/mizzen@${mizzen}`], project);
   cpSync(SITE, join(project, "site"), { recursive: true });
+  cpSync(join(ROOT, "fixtures/docs-health-dashboard/dashboard.md"), join(project, "site/docs-health.md"));
+  cpSync(join(ROOT, "site/_data/docs-health-dashboard.json"), join(project, "site/_data/docs-health-dashboard.json"));
   // Package the same generic report a user installs with the starter, then add one actual
   // producer run using the installed engine's adapter.
   cpSync(

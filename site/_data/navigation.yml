@@ -170,6 +170,8 @@ main:
         url: /accessibility/
       - title: Performance
         url: /performance/
+      - title: Docs health
+        url: /docs-health/
       - title: Scorecard
         url: /scorecard/
       - title: Scorecard method

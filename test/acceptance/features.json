@@ -1,5 +1,6 @@
 {
   "shipped": [
+    { "feature": "docs health dashboard", "issues": [1573, 1670, 1671, 1672], "case": "docs-health-dashboard" },
     { "feature": "starter live previews", "issues": [1570, 1661, 1662, 1663], "case": "starter-live-previews" },
     { "feature": "check report and JSON", "issues": [], "pullRequest": 1225, "case": "check-report-run" },
     { "feature": "check report comparison", "issues": [], "pullRequest": 1225, "case": "check-report-comparison" },

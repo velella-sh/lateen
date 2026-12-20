@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "title": "Documentation health (illustrative fixture)",
+  "route": "/docs-health/",
+  "runs": [
+    {
+      "id": "budgets",
+      "tool": "Illustrative fixture",
+      "scope": "docs-en",
+      "revision": "0123abcd",
+      "date": "2026-12-01",
+      "coverage": "complete",
+      "checks": [
+        {
+          "id": "javascript",
+          "status": "failed",
+          "detail": "One route exceeds its JavaScript budget."
+        },
+        {
+          "id": "css",
+          "status": "passed",
+          "detail": "CSS is within budget."
+        }
+      ],
+      "findings": [],
+      "metrics": [
+        {
+          "id": "JavaScript transfer",
+          "unit": "KiB",
+          "value": 74,
+          "limit": 60
+        },
+        {
+          "id": "CSS transfer",
+          "unit": "KiB",
+          "value": 38,
+          "limit": 50
+        }
+      ],
+      "evidence": [
+        "https://velella.sh/lateen/docs-health/0123abcd/budgets.json"
+      ]
+    }
+  ],
+  "comparisons": []
+}

@@ -1,0 +1,174 @@
+{
+  "artifactVersion": 1,
+  "profile": "docs-health-dashboard/v1",
+  "scope": "docs-en",
+  "revision": "0123abcd",
+  "asOf": "2026-12-08",
+  "status": "fail",
+  "summary": {
+    "pass": 10,
+    "fail": 2,
+    "unknown": 0,
+    "not-run": 3,
+    "stale": 0,
+    "not-applicable": 0
+  },
+  "source": "https://velella.sh/lateen/docs-health/0123abcd/report-set.json",
+  "json": "https://velella.sh/lateen/docs-health/0123abcd/dashboard.json",
+  "cards": [
+    {
+      "id": "quality",
+      "status": "fail",
+      "revision": "0123abcd",
+      "checks": [
+        {
+          "id": "a11y",
+          "status": "pass",
+          "message": "Accessibility gate passed."
+        },
+        {
+          "id": "performance",
+          "status": "fail",
+          "message": "One fixture budget exceeded its limit."
+        },
+        {
+          "id": "reader",
+          "status": "pass",
+          "message": "Reader profile passed."
+        },
+        {
+          "id": "bidi",
+          "status": "pass",
+          "message": "BiDi profile passed."
+        }
+      ],
+      "metrics": [],
+      "evidence": [
+        "https://velella.sh/lateen/docs-health/0123abcd/report-set.json",
+        "https://velella.sh/lateen/docs-health/0123abcd/quality.json"
+      ]
+    },
+    {
+      "id": "tests",
+      "status": "not-run",
+      "revision": "0123abcd",
+      "checks": [
+        {
+          "id": "unit",
+          "status": "pass",
+          "message": "Unit tests completed."
+        },
+        {
+          "id": "smoke",
+          "status": "pass",
+          "message": "Browser smoke tests completed."
+        },
+        {
+          "id": "installed-package",
+          "status": "not-run",
+          "message": "Installed package was not tested."
+        },
+        {
+          "id": "line-coverage",
+          "status": "pass",
+          "message": "Line coverage was measured."
+        }
+      ],
+      "metrics": [
+        {
+          "id": "Line coverage",
+          "unit": "%",
+          "value": 87
+        }
+      ],
+      "evidence": [
+        "https://velella.sh/lateen/docs-health/0123abcd/report-set.json",
+        "https://velella.sh/lateen/docs-health/0123abcd/tests.json"
+      ]
+    },
+    {
+      "id": "budgets",
+      "status": "fail",
+      "revision": "0123abcd",
+      "checks": [
+        {
+          "id": "javascript",
+          "status": "fail",
+          "message": "One route exceeds its JavaScript budget."
+        },
+        {
+          "id": "css",
+          "status": "pass",
+          "message": "CSS is within budget."
+        }
+      ],
+      "metrics": [
+        {
+          "id": "JavaScript transfer",
+          "unit": "KiB",
+          "value": 74,
+          "limit": 60
+        },
+        {
+          "id": "CSS transfer",
+          "unit": "KiB",
+          "value": 38,
+          "limit": 50
+        }
+      ],
+      "evidence": [
+        "https://velella.sh/lateen/docs-health/0123abcd/report-set.json",
+        "https://velella.sh/lateen/docs-health/0123abcd/budgets.json"
+      ]
+    },
+    {
+      "id": "conformance",
+      "status": "not-run",
+      "revision": "0123abcd",
+      "checks": [
+        {
+          "id": "reader",
+          "status": "pass",
+          "message": "Reader profile passed."
+        },
+        {
+          "id": "bidi",
+          "status": "pass",
+          "message": "BiDi profile passed."
+        },
+        {
+          "id": "visual",
+          "status": "not-run",
+          "message": "Visual regression was not run."
+        }
+      ],
+      "metrics": [],
+      "evidence": [
+        "https://velella.sh/lateen/docs-health/0123abcd/report-set.json",
+        "https://velella.sh/lateen/docs-health/0123abcd/conformance.json"
+      ]
+    },
+    {
+      "id": "deferred",
+      "status": "not-run",
+      "revision": "0123abcd",
+      "checks": [
+        {
+          "id": "deferred-review",
+          "status": "pass",
+          "message": "Deferred items were reviewed."
+        },
+        {
+          "id": "Print profile",
+          "status": "not-run",
+          "message": "Explicitly deferred for this revision."
+        }
+      ],
+      "metrics": [],
+      "evidence": [
+        "https://velella.sh/lateen/docs-health/0123abcd/report-set.json",
+        "https://velella.sh/lateen/docs-health/0123abcd/deferred.json"
+      ]
+    }
+  ]
+}
