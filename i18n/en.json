@@ -42,6 +42,7 @@
   "api_other_operations": "Other operations",
   "api_request_body": "Request body",
   "api_request_samples": "Request samples",
+  "api_request_samples_manual": "Check the operation details and supply any missing server, parameters, body, or credentials before sending the request.",
   "api_response_examples": "Response examples",
   "api_responses": "Responses",
   "api_server": "Server",

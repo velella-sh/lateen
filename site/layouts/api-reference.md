@@ -37,6 +37,24 @@ page: the method, path, title, and its responses. The layout never leaves an emp
 A page without the engine's `apiReference` model falls back to its title and body, so a hand-written
 page stays readable.
 
+## Request samples
+
+Operation pages show copyable curl, JavaScript (Node.js), and Python (`requests`) snippets in the
+same code tabs used by the documentation. With JavaScript off, all three snippets remain visible
+under their language names. No request is sent by the documentation.
+
+Samples use the normalized operation directly; there is no separate theme option or schema. They
+fill supported scalar path, query, header, and cookie parameters and select one body representation
+from JSON (including `+json`) or plain text. Values are synthetic rather than copied from examples,
+defaults, enumerations, or authentication settings. The configured server must be a public HTTP(S)
+address without user info, query, fragment, or unresolved variables. Keep secrets out of literal
+server URLs and operation paths in the source spec.
+
+Follow the manual note when a snippet leaves details out. Supply authentication locally, replace the
+example host when the server is unavailable, and consult the spec for complex parameter serialization,
+schema constraints the importer does not preserve, and additional or unsupported body types. An
+unresolved path placeholder prevents the snippets from being shown.
+
 ## Operation front matter
 
 A generated operation page names `layout: api-reference` and carries one `apiReference` object.

@@ -15,7 +15,10 @@ function viewOf(operation: unknown, lang = "en"): OperationView {
 }
 
 test("the minimal operation selects a view with no optional fields and no empty sections", () => {
-  assert.deepEqual(viewOf(minimalOperation), {
+  const { samples, ...details } = viewOf(minimalOperation);
+  assert.equal(samples.manual, true);
+  assert.deepEqual(samples.tabs.map(({ label }) => label), ["curl", "JavaScript", "Python"]);
+  assert.deepEqual(details, {
     methodLabel: "GET",
     methodClass: "api-reference-method api-reference-method-get",
     path: "/ping",

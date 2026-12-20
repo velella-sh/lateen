@@ -1,4 +1,4 @@
-import { h } from "preact";
+import { h, type ComponentChildren } from "preact";
 import { parseJson } from "../../src/guards.ts";
 import type { ComponentProps } from "@velella/mizzen/contracts";
 
@@ -90,12 +90,18 @@ export default function codeTabs({ props, html }: ComponentProps<CodeTabsProps>)
   const base = idBase(props.id ?? group);
   // `data-tab-group` is the sync key `sync.ts` reads; an ungrouped root has no attribute at all.
   const root = { class: CODE_TABS_CLASS, "data-code-tabs": "", ...(group ? { "data-tab-group": group } : {}) };
-  const bodies = blocks(html);
-  if (bodies.length === 0) {
+  const htmlBlocks = blocks(html);
+  if (htmlBlocks.length === 0) {
     return h("div", root, h("div", { class: BODY_CLASS, dangerouslySetInnerHTML: { __html: html } }));
   }
 
-  const labels = parseLabels(props.labels);
+  const bodies = htmlBlocks.map((block) => h("div", { class: BODY_CLASS, dangerouslySetInnerHTML: { __html: block } }));
+  return codeTabFrame(bodies, parseLabels(props.labels), base, group);
+}
+
+/** Shared frame for Markdown fences and server-rendered request samples. */
+export function codeTabFrame(bodies: readonly ComponentChildren[], labels: readonly string[], base: string, group?: string) {
+  const root = { class: CODE_TABS_CLASS, "data-code-tabs": "", ...(group ? { "data-tab-group": group } : {}) };
   const names = bodies.map((_, i) => labels[i]?.trim() || String(i + 1));
   const fragments = tabFragments(base, names);
 
@@ -121,7 +127,7 @@ export default function codeTabs({ props, html }: ComponentProps<CodeTabsProps>)
       "div",
       { class: PANEL_CLASS, id: `${base}-panel-${i + 1}` },
       h("h3", { class: TITLE_CLASS, id: `${base}-title-${i + 1}` }, label),
-      h("div", { class: BODY_CLASS, dangerouslySetInnerHTML: { __html: bodies[i] ?? "" } }),
+      bodies[i],
     ),
   );
 
