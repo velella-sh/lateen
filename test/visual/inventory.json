@@ -74,6 +74,7 @@
     { "name": "line-chart", "selector": "figure.line-chart" },
     { "name": "link-card", "selector": "a.link-card" },
     { "name": "mermaid", "selector": "figure.mermaid" },
+    { "name": "mcp-connect", "selector": ".mcp-connect", "page": "/inventory/" },
     { "name": "motif", "selector": "svg.motif", "variants": ["contours", "dots", "grid"] },
     { "name": "os-tabs", "selector": ".os-tabs" },
     { "name": "output-block", "selector": "div.output-block[aria-label=Build]" },

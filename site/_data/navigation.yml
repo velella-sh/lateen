@@ -77,6 +77,8 @@ main:
         url: /components/code/
       - title: Code tabs
         url: /components/code-tabs/
+      - title: MCP connection
+        url: /components/mcp-connect/
       - title: Compare
         url: /components/compare/
       - title: Data explorer

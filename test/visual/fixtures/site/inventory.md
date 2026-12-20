@@ -311,3 +311,7 @@ Imported content.
 npm install @velella/lateen
 ```
 :::
+
+## MCP connection
+
+::mcp-connect

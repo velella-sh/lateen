@@ -1,0 +1,44 @@
+@layer components {
+  .mcp-connect {
+    container: mcp-connect / inline-size;
+  }
+
+  /* The four client names need room before the copy control. On narrow documents
+     keep all tabs visible and let the existing code frame reserve its copy feedback. */
+  @media screen {
+    @container mcp-connect (max-inline-size: 44rem) {
+      .mcp-connect .code-tabs[data-enhanced] > [role="tablist"] {
+        flex-wrap: wrap;
+        padding-inline: var(--space-2);
+      }
+
+      .mcp-connect .code-tabs[data-enhanced] .code-copy-bar {
+        position: static;
+        border-block-end: 1px solid var(--code-border);
+      }
+    }
+
+    @container mcp-connect (inline-size > 44rem) {
+      .mcp-connect .code-tabs[data-enhanced] .code-copy-bar {
+        pointer-events: none;
+      }
+
+      .mcp-connect .code-tabs[data-enhanced] .code-copy {
+        pointer-events: auto;
+      }
+
+      .mcp-connect .code-tabs[data-enhanced] .copy-status-size {
+        display: none;
+      }
+    }
+  }
+}
+
+/* Tailwind's base [hidden] rule is important; print all client panels in that same layer. */
+@layer base {
+  @media print {
+    .mcp-connect .code-tabs-panel[hidden] {
+      display: block !important;
+    }
+  }
+}

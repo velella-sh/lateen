@@ -12,6 +12,8 @@ configured agent. The site itself sends nothing anywhere.
 To see a prompt built from just one published selection, try the
 [source-to-agent demo](/source-to-agent-demo/).
 
+To connect a local agent directly to a Mizzen project, follow the [MCP connection guide](/components/mcp-connect/).
+
 ## Try it
 
 Open search with <kbd>Ctrl</kbd>+<kbd>K</kbd> (<kbd>⌘</kbd>+<kbd>K</kbd> on a Mac) or press
