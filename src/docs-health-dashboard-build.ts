@@ -23,7 +23,7 @@ export async function createDocsHealthDashboard(input: DocsHealthDashboardInput)
     ...(input.maxAgeDays === undefined ? {} : { maxAgeDays: input.maxAgeDays }),
   };
   // Validate the entire report, including duplicate runs and comparison references, before selecting cards.
-  await runPublicReportProfile({ ...options, report: input.report, checks: ["a11y"] });
+  const validated = await runPublicReportProfile({ ...options, report: input.report, checks: ["a11y"] });
   const report = input.report as ReportSet;
   const groups = Object.keys(DOCS_HEALTH_GROUPS) as DocsHealthGroup[];
   if (report.runs.some((run) => !groups.includes(run.id as DocsHealthGroup))) throw new Error("unknown docs health report run ID");
@@ -38,7 +38,9 @@ export async function createDocsHealthDashboard(input: DocsHealthDashboardInput)
       ...(notApplicable === undefined ? {} : { notApplicable }),
     });
     const result = normalized.runs[0]!;
-    const current = run.scope === input.scope && run.revision === input.revision && !result.checks.some((check) => check.status === "stale");
+    // Applicability can override a stale check in the public profile, but it cannot make old evidence current.
+    const freshness = validated.runs.find((candidate) => candidate.id === id)!;
+    const current = run.scope === input.scope && run.revision === input.revision && freshness.status !== "stale";
     // The pinned ReportSet records missing/stale data, without linking an older run as current evidence.
     const evidence = current ? [input.source, ...result.evidence] : [input.source];
     return {

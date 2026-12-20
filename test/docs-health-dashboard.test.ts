@@ -65,6 +65,9 @@ test("absent, partial, stale, inapplicable and unknown results never become heal
   const old = await createDocsHealthDashboard({ ...options, report: fixture(), asOf: "2027-01-01" });
   assert.equal(old.status, "stale");
   assert.ok(old.cards.every((card) => card.evidence.length === 1 && card.metrics.length === 0));
+  const inapplicable = await createDocsHealthDashboard({ ...options, report: fixture(), asOf: "2027-01-01", notApplicable: { quality: ["a11y", "performance", "reader", "bidi"] } });
+  assert.equal(inapplicable.cards[0]?.status, "not-applicable");
+  assert.deepEqual(inapplicable.cards[0]?.evidence, [source]);
   const allPass = fixture();
   for (const run of allPass.runs) for (const check of run.checks) check.status = "passed";
   assert.equal((await createDocsHealthDashboard({ ...options, report: allPass })).status, "pass");
