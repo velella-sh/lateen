@@ -6,6 +6,7 @@ import { test } from "node:test";
 import { API_CASE_NAMES } from "./api-stability.ts";
 import { README_CASE_NAMES } from "./readme-assets.ts";
 import { STARTER_CASE } from "./starter-previews.ts";
+import { READER_JOURNEY_CASE } from "./reader-journey.ts";
 import { CASES } from "./cases.ts";
 import { gateProblems, type AcceptanceReport, type FeatureLedger } from "./ledger.ts";
 import { root } from "../integration-helpers.ts";
@@ -22,7 +23,7 @@ const report = (over: Partial<AcceptanceReport> = {}): AcceptanceReport => ({
   mizzen: expected.mizzen,
   tarball: "velella-lateen-0.3.0.tgz",
   ok: true,
-  cases: [...CASES.map((item) => item.name), ...API_CASE_NAMES, ...README_CASE_NAMES, STARTER_CASE].map((name) => ({ name, ok: true })),
+  cases: [...CASES.map((item) => item.name), ...API_CASE_NAMES, ...README_CASE_NAMES, STARTER_CASE, READER_JOURNEY_CASE].map((name) => ({ name, ok: true })),
   ...over,
 });
 

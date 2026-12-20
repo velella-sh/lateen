@@ -8,6 +8,7 @@ before(() => {
   site = build("integration", process.env, {
     "index.md": readFileSync(new URL("../site/index.md", import.meta.url), "utf8"),
     "install.md": readFileSync(new URL("../site/install.md", import.meta.url), "utf8"),
+    "reader-journey-demo.md": readFileSync(new URL("../site/reader-journey-demo.md", import.meta.url), "utf8"),
     "add-component.md": readFileSync(new URL("../site/add-component.md", import.meta.url), "utf8"),
     "mizzen.yml": readFileSync(new URL("../fixtures/integration/mizzen.yml", import.meta.url), "utf8")
       .replace('base: ""', "base: /lateen"),
@@ -20,6 +21,7 @@ test("the docs home identifies Lateen and links to onboarding", () => {
   assert.match(home.querySelector(".hero-lead")!.textContent!, /^Mizzen builds.*Lateen gives/);
   assert.deepEqual(all(home, ".hero-actions a").map((link) => link.getAttribute("href")), [
     "/lateen/install/",
+    "/lateen/reader-journey-demo/",
   ]);
   const [primary, ...extraPrimary] = all(home, ".hero-btn-primary");
   assert.equal(extraPrimary.length, 0);

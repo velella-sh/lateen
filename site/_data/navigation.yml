@@ -6,6 +6,8 @@ main:
         url: /
       - title: Install and quickstart
         url: /install/
+      - title: Reader journey
+        url: /reader-journey-demo/
       - title: Starters
         url: /starters/
       - title: Coming from Material

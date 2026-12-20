@@ -5,12 +5,13 @@ import { test } from "node:test";
 import { API_CASE_NAMES, previousVersion } from "./api-stability.ts";
 import { README_CASE_NAMES } from "./readme-assets.ts";
 import { STARTER_CASE } from "./starter-previews.ts";
+import { READER_JOURNEY_CASE } from "./reader-journey.ts";
 import { CASES } from "./cases.ts";
 import { ledgerProblems, changelogProblems, type FeatureLedger } from "./ledger.ts";
 import { root } from "../integration-helpers.ts";
 
 const ledger = JSON.parse(readFileSync(join(root, "test/acceptance/features.json"), "utf8")) as FeatureLedger;
-const externalCases = [...API_CASE_NAMES, ...README_CASE_NAMES, STARTER_CASE];
+const externalCases = [...API_CASE_NAMES, ...README_CASE_NAMES, STARTER_CASE, READER_JOURNEY_CASE];
 
 test("every shipped feature has an executable case and every deferred feature a reason", () => {
   assert.deepEqual(ledgerProblems(ledger, CASES, externalCases), []);
