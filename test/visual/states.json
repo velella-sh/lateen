@@ -2,6 +2,12 @@
   "version": 1,
   "components": [
     {
+      "name": "migration-report-page",
+      "selector": ".migration-report-filters select",
+      "page": "/migration-coverage/",
+      "states": ["focus"]
+    },
+    {
       "name": "add-to-calendar",
       "selector": "[data-calendar-copy]",
       "page": "/data-time/",

@@ -13,6 +13,8 @@ Support ends 2027-05-05 (read 2026-11-26, mkdocs-material #8523).
 
 The Mizzen importer converts admonitions and content tabs. See the engine's import documentation.
 
+See the [migration coverage report](/migrate/coverage/) for before and after examples and importer accuracy for each entry.
+
 ## At a glance
 
 | Material for MkDocs | Syntax there | Lateen | Syntax in Lateen | Status |

@@ -15,7 +15,7 @@
   },
   "importer": {
     "material": "The Mizzen importer converts admonitions and content tabs. See the engine's import documentation.",
-    "nextra": "There is no Nextra importer in this version."
+    "nextra": "The Mizzen Nextra importer reads Pages Router projects and converts standalone callouts. Other MDX components may need a manual rewrite."
   },
   "rows": [
     {
@@ -312,6 +312,7 @@
       "url": "https://nextra.site/docs/built-ins/callout",
       "readOn": "2026-12-01",
       "decision": "map",
+      "importer": true,
       "there": "<Callout type=\"warning\">",
       "lateen": {
         "component": "callout",

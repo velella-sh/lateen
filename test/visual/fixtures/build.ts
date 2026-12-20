@@ -84,6 +84,12 @@ export function stageFixture(dir: string, fixture: FixtureName = "main"): string
   link(join(GALLERY_SITE, "inventory.md"), join(dir, "inventory.md"));
   link(join(ROOT, "fixtures/docs-health-dashboard/dashboard.md"), join(dir, "docs-health.md"));
   link(join(ROOT, "site/_data/docs-health-dashboard.json"), join(dir, "_data/docs-health-dashboard.json"));
+  link(join(ROOT, "fixtures/migration-report-page/report.md"), join(dir, "migration-coverage.md"));
+  link(join(ROOT, "site/_data/migration.json"), join(dir, "_data/migration.json"));
+  for (const source of ["material", "nextra"]) {
+    const file = `_data/migration-audit/2026-12-20/${source}.json`;
+    link(join(ROOT, "site", file), join(dir, file));
+  }
   link(join(ROOT, "site/_data/site-diff.json"), join(dir, "_data/site-diff.json"));
   link(join(A11Y_SITE, "stale.md"), join(dir, "stale.md"));
   if (fixture === "default") stageLayoutPages(dir);

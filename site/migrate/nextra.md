@@ -9,7 +9,9 @@ permalink: /migrate/nextra/
 
 This page lists what Nextra documents (read from [its component list](https://nextra.site/docs/built-ins) on 2026-12-01) and where each piece lives in Lateen.
 
-There is no Nextra importer in this version.
+The Mizzen Nextra importer reads Pages Router projects and converts standalone callouts. Other MDX components may need a manual rewrite.
+
+See the [migration coverage report](/migrate/coverage/) for before and after examples and importer accuracy for each entry.
 
 ## At a glance
 
@@ -19,7 +21,7 @@ There is no Nextra importer in this version.
 | [Head](https://nextra.site/docs/built-ins/head) | `<Head>` | — | Page metadata comes from front matter, so a component adds nothing. | Not planned |
 | [Search](https://nextra.site/docs/built-ins/search) | `<Search />` | [search](/search/) | `Built in: every site has a search page.` | Same job, other name |
 | [Bleed](https://nextra.site/docs/built-ins/bleed) | `<Bleed>…</Bleed>` | [bleed](/components/bleed/) | `:::bleed` | Built for this |
-| [Callout](https://nextra.site/docs/built-ins/callout) | `<Callout type="warning">` | [callout](/components/callout/) | `:::callout{type=warning}` | Same job, other name |
+| [Callout](https://nextra.site/docs/built-ins/callout) | `<Callout type="warning">` | [callout](/components/callout/) | `:::callout{type=warning}` | Same job, other name, imported by Mizzen |
 | [Cards](https://nextra.site/docs/built-ins/cards) | `<Cards>` | [cards](/components/cards/) | `Cards are front matter ('sections:') on a home page.` | Same job, other name |
 | [FileTree](https://nextra.site/docs/built-ins/filetree) | `<FileTree>` | [file-tree](/components/file-tree/) | `:::file-tree` | Same job, other name |
 | [Steps](https://nextra.site/docs/built-ins/steps) | `<Steps>` | [steps](/components/steps/) | `:::steps` | Same job, other name |
