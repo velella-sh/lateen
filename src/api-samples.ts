@@ -84,9 +84,9 @@ function javascriptSample({ method, url, headers, body }: SampleInput): string {
     `const url = ${JSON.stringify(url)};`,
     "const req = request(url, {",
     `  method: ${JSON.stringify(method)},`,
-    "  headers: [",
-    ...fields.map(([name, value]) => `    ${JSON.stringify(name)}, ${JSON.stringify(value)},`),
-    "  ],",
+    "  headers: {",
+    ...fields.map(([name, value]) => `    [${JSON.stringify(name)}]: ${JSON.stringify(value)},`),
+    "  },",
     "}, (response) => response.pipe(process.stdout));",
     `req.end(${body === undefined ? "" : JSON.stringify(body)});`,
   ].join("\n");

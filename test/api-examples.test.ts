@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
+import { execFile } from "node:child_process";
+import { createServer } from "node:http";
 import { test } from "node:test";
+import { promisify } from "node:util";
 import { requestSamplesOf } from "../src/api-samples.ts";
 import type { ApiOperation, ApiSchema } from "../layouts/api-reference.ts";
 
@@ -55,4 +58,27 @@ test("unsafe servers, stale parameters and unsupported content fail safely", () 
   });
   assert.equal(multipart.manual, true);
   assert.doesNotMatch(JSON.stringify(multipart.tabs), /multipart|Content-Type/);
+});
+
+test("the JavaScript snippet sends the method, target, headers and exact JSON bytes", async () => {
+  const received: unknown[] = [];
+  const server = createServer(async (request, response) => {
+    const parts: Buffer[] = [];
+    for await (const part of request) parts.push(part);
+    received.push(request.method, request.url, request.headers["content-type"], Buffer.concat(parts).toString());
+    response.end("ok");
+  });
+  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+  try {
+    const address = server.address();
+    assert.ok(address && typeof address === "object");
+    const { tabs } = requestSamplesOf({ ...operation, server: `http://127.0.0.1:${address.port}/v1` });
+    const script = tabs.find(({ label }) => label === "JavaScript");
+    assert.ok(script);
+    const { stdout } = await promisify(execFile)(process.execPath, ["--input-type=module", "-e", script.text], { timeout: 5000 });
+    assert.equal(stdout, "ok");
+    assert.deepEqual(received, ["PATCH", "/v1/widgets/example?q+%26+filter=example", "application/vnd.example+json", '{\n  "widget\'s name": "example"\n}']);
+  } finally {
+    server.close();
+  }
 });
