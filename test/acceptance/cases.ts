@@ -315,6 +315,34 @@ export const CASES: readonly AcceptanceCase[] = [
       { selector: ".api-reference-path", text: "/ping" },
       { selector: ".api-reference-status", text: "200" },
     ],
+    journeys: [
+      {
+        name: "request sample keyboard navigation", javaScript: true,
+        steps: [
+          { focus: ".api-reference-samples [role=tab]" },
+          { press: "End" },
+          { focused: ".api-reference-samples [role=tab][aria-selected='true']" },
+          { expect: [{ selector: ".api-reference-samples pre", text: "import requests", count: 1 }] },
+        ],
+      },
+      {
+        name: "all request samples without scripting", javaScript: false,
+        steps: [{ expect: [
+          { selector: ".api-reference-samples [role=tablist]", count: 0 },
+          { selector: ".api-reference-samples pre", count: 3 },
+        ] }],
+      },
+    ],
+    verify: async (page) => {
+      await page.setViewportSize({ width: 320, height: 800 });
+      const samples = page.locator(".api-reference-samples");
+      assert.ok(await samples.evaluate((element) => element.scrollWidth <= element.clientWidth + 1));
+      const copy = samples.getByRole("button", { name: "Copy", exact: true });
+      await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+      const expected = await samples.locator("pre:visible code").textContent();
+      await copy.click();
+      assert.equal(await page.evaluate(() => navigator.clipboard.readText()), expected);
+    },
   },
   {
     name: "code-annotations",

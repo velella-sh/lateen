@@ -9,7 +9,8 @@ import { articleHtml, imageZoom } from "../src/article-html.ts";
 import { articleHeader, articleShell } from "./shared/index.ts";
 import { articleTools } from "./shared/page-tools.ts";
 import { methodClassOf } from "./shared/api-method.ts";
-import { curlSample, fetchSample } from "../src/api-samples.ts";
+import { requestSamplesOf, type RequestSamples } from "../src/api-samples.ts";
+import { BODY_CLASS, codeTabFrame } from "../components/code-tabs/index.ts";
 import { baseOf } from "../src/url.ts";
 
 /**
@@ -28,12 +29,17 @@ import { baseOf } from "../src/url.ts";
  */
 
 /** The part of the OpenAPI schema the engine publishes. */
-interface ApiSchema {
+export interface ApiSchema {
   readonly type?: string | readonly string[];
   readonly format?: string;
   readonly description?: string;
   readonly enum?: readonly unknown[];
   readonly default?: unknown;
+  readonly minimum?: number;
+  readonly maximum?: number;
+  readonly minLength?: number;
+  readonly maxLength?: number;
+  readonly pattern?: string;
   readonly required: readonly string[];
   readonly properties: readonly ApiProperty[];
   readonly items?: ApiSchema;
@@ -86,7 +92,7 @@ interface ApiResponse {
 }
 
 /** One operation, as the engine normalized it. */
-interface ApiOperation {
+export interface ApiOperation {
   readonly id: string;
   readonly method: string;
   readonly path: string;
@@ -96,6 +102,7 @@ interface ApiOperation {
   readonly tags: readonly string[];
   readonly deprecated: boolean;
   readonly server?: string;
+  readonly security?: readonly { readonly in?: string; readonly field?: string }[];
   readonly parameters: readonly ApiParameter[];
   readonly requestBody?: ApiRequestBody;
   readonly responses: readonly ApiResponse[];
@@ -164,6 +171,7 @@ interface ResponseView {
 
 /** The whole operation page, selected and translated before any markup is built. */
 export interface OperationView {
+  readonly samples: RequestSamples;
   readonly methodLabel: string;
   readonly methodClass: string;
   readonly path: string;
@@ -191,6 +199,8 @@ function operationOf(frontMatter: LayoutProps["page"]["frontMatter"]): ApiOperat
     typeof operation.path !== "string" ||
     typeof operation.url !== "string" ||
     typeof operation.title !== "string" ||
+    !Array.isArray(operation.tags) ||
+    !Array.isArray(operation.parameters) ||
     !Array.isArray(operation.responses)
   ) {
     return undefined;
@@ -308,6 +318,7 @@ export function operationViewOf(frontMatter: LayoutProps["page"]["frontMatter"],
   const operation = operationOf(frontMatter);
   if (operation === undefined) return undefined;
   return {
+    samples: requestSamplesOf(operation),
     methodLabel: operation.method.toUpperCase(),
     methodClass: methodClassOf(operation.method),
     path: operation.path,
@@ -443,23 +454,19 @@ function responseExamplesFrame(responses: readonly ResponseView[], lang: string)
   );
 }
 
-/** The request samples: curl and JavaScript for the operation, using its first body example. */
-function samplesSection(view: OperationView, lang: string): ComponentChildren {
-  const media = view.requestBody?.content.find((entry) => entry.examples.length > 0);
-  const input = {
-    method: view.methodLabel,
-    url: `${view.server ?? ""}${view.path}`,
-    ...(media === undefined ? {} : { body: media.examples[0]!.text, contentType: media.type }),
-  };
-  const sample = (text: string): ComponentChildren => h("pre", { class: "api-reference-example-code", dir: "ltr" }, h("code", null, text));
+/** Request samples use the same frame and copy control as fenced examples in documentation. */
+function samplesSection({ tabs, manual }: RequestSamples, lang: string): ComponentChildren {
   return h(
     "section",
     { class: "api-reference-section api-reference-samples" },
     h("h2", null, t(lang, "api_request_samples")),
-    tabFrame(SAMPLES_GROUP, "api-reference-tabs", [
-      { label: "curl", body: sample(curlSample(input)) },
-      { label: "JavaScript", body: sample(fetchSample(input)) },
-    ]),
+    tabs.length === 0 ? null : codeTabFrame(
+      tabs.map(({ text }) => h("div", { class: BODY_CLASS }, h("pre", { class: "code", dir: "ltr", tabIndex: 0 }, h("code", null, text)))),
+      tabs.map(({ label }) => label),
+      SAMPLES_GROUP,
+      "api-request-samples",
+    ),
+    manual ? description(t(lang, "api_request_samples_manual")) : null,
   );
 }
 
@@ -700,9 +707,8 @@ function operationHeader(view: OperationView, lang: string): ComponentChildren {
  * The operation article, marked for Pagefind. A page without the engine's operation front matter
  * falls back to the ordinary doc article, so a hand-written page stays readable instead of blank.
  */
-function article(props: LayoutProps): ComponentChildren {
+function article(props: LayoutProps, view: OperationView | undefined): ComponentChildren {
   const { page } = props;
-  const view = operationViewOf(page.frontMatter, page.lang);
   if (view === undefined) {
     return h(
       "article",
@@ -719,7 +725,7 @@ function article(props: LayoutProps): ComponentChildren {
     { class: "doc api-reference", "data-pagefind-body": true },
     articleHeader(props, { tools: articleTools(props), title: null, description: null, notices: operationHeader(view, lang) }),
     staleSlot(props),
-    samplesSection(view, lang),
+    samplesSection(view.samples, lang),
     parametersSection(view.parameters, lang),
     requestBodySection(view.requestBody, lang),
     responsesSection(view.responses, lang),
@@ -729,14 +735,19 @@ function article(props: LayoutProps): ComponentChildren {
 
 /** The API reference operation page: the docs shell around the generated operation article. */
 const apiReference: Layout = (props) => {
-  // The engine ships an island only when the Markdown names its directive; this layout draws the tabs itself.
-  const tabsIsland: Island = { name: "tabs", src: `${baseOf(props.site)}/${TABS_ISLAND}` };
-  // shortcut: mutating `islands`, as the record layout does; upgrade when a layout can declare a client.
+  const view = operationViewOf(props.page.frontMatter, props.page.lang);
+  const base = baseOf(props.site);
+  // Generated operation markup does not go through the Markdown directive scanner.
   const islands = props.islands as Island[];
-  if (operationViewOf(props.page.frontMatter, props.page.lang) !== undefined && !islands.some((island) => island.src === tabsIsland.src)) {
-    islands.push(tabsIsland);
+  const add = (name: string, path: string) => {
+    const src = `${base}/${path}`;
+    if (!islands.some((island) => island.src === src)) islands.push({ name, src });
+  };
+  if (view?.samples.tabs.length) add("code-tabs", "assets/theme/islands/components/code-tabs/client.js");
+  if (view?.responses.some((response) => response.content.some((media) => media.examples.length))) {
+    add("tabs", TABS_ISLAND);
   }
-  return articleShell(props, { base: { showSourceMode: false }, main: article(props) });
+  return articleShell(props, { base: { showSourceMode: false }, main: article(props, view) });
 };
 
 export default apiReference;

@@ -1,30 +1,84 @@
 import assert from "node:assert/strict";
+import { execFile } from "node:child_process";
+import { createServer } from "node:http";
 import { test } from "node:test";
-import { curlSample, fetchSample } from "../src/api-samples.ts";
+import { promisify } from "node:util";
+import { requestSamplesOf } from "../src/api-samples.ts";
+import type { ApiOperation, ApiSchema } from "../layouts/api-reference.ts";
 
-test("a GET with no body is the bare curl address and a plain fetch", () => {
-  const input = { method: "get", url: "https://api.example.com/ping" };
-  assert.equal(curlSample(input), "curl 'https://api.example.com/ping'");
-  assert.equal(fetchSample(input), 'const response = await fetch("https://api.example.com/ping", {\n  method: "GET",\n});');
+const string: ApiSchema = { type: "string", required: [], properties: [], default: "SECRET_DEFAULT" };
+const operation: ApiOperation = {
+  id: "updateWidget", title: "Update a widget", method: "patch", path: "/widgets/{id}",
+  url: "/reference/updateWidget/", server: "https://api.example.com/v1", tags: [], deprecated: false, responses: [],
+  parameters: [
+    { name: "id", in: "path", required: true, deprecated: false, schema: string, examples: [] },
+    { name: "q & filter", in: "query", required: false, deprecated: false, schema: string, examples: [] },
+    { name: "X-Mode", in: "header", required: true, deprecated: false, schema: string, examples: [] },
+    { name: "session", in: "cookie", required: false, deprecated: false, schema: string, examples: [] },
+    { name: "token", in: "query", required: true, deprecated: false, schema: string, examples: [{ name: "real", value: "SECRET_TOKEN" }] },
+  ],
+  security: [{ in: "query", field: "token" }],
+  requestBody: {
+    required: true,
+    content: [{
+      type: "application/vnd.example+json",
+      schema: { type: "object", required: ["widget's name"], properties: [{ name: "widget's name", schema: string }] },
+      examples: [{ name: "real", value: { "widget's name": "SECRET_BODY" } }],
+    }],
+  },
+};
+
+test("the same request target, scalar parameters and synthetic body appear in all three languages", () => {
+  const { tabs, manual } = requestSamplesOf(operation);
+  assert.deepEqual(tabs.map(({ label }) => label), ["curl", "JavaScript", "Python"]);
+  assert.equal(manual, true);
+  for (const { text } of tabs) {
+    assert.ok(text.includes("https://api.example.com/v1/widgets/example?q+%26+filter=example"));
+    assert.match(text, /X-Mode/);
+    assert.match(text, /Cookie/);
+    assert.match(text, /application\/vnd.example\+json/);
+    assert.doesNotMatch(text, /SECRET|token=/);
+  }
+  assert.ok(tabs[0]?.text.includes(`widget'\\''s name`));
+  assert.match(tabs[0]!.text, /--data-binary/);
+  assert.match(tabs[1]!.text, /req\.end\(/);
+  assert.match(tabs[2]!.text, /\.encode\("utf-8"\)/);
 });
 
-test("a request with a body sends its content type and the example text", () => {
-  const input = { method: "post", url: "https://api.example.com/widgets", body: '{\n  "name": "Gizmo"\n}', contentType: "application/json" };
-  assert.equal(
-    curlSample(input),
-    `curl -X POST 'https://api.example.com/widgets' \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  "name": "Gizmo"\n}'`,
-  );
-  const script = fetchSample(input);
-  assert.match(script, /method: "POST"/);
-  assert.match(script, /headers: \{ "Content-Type": "application\/json" \}/);
-  assert.match(script, /body: JSON\.stringify\(\{/);
+test("unsafe servers, stale parameters and unsupported content fail safely", () => {
+  const { tabs, manual } = requestSamplesOf({ ...operation, server: "https://user:SECRET@example.org?token=SECRET" });
+  assert.ok(tabs[0]?.text.includes("https://api.example.com/widgets/"));
+  assert.doesNotMatch(JSON.stringify(tabs), /SECRET/);
+  assert.equal(manual, true);
+  assert.deepEqual(requestSamplesOf({ ...operation, parameters: [] }), { tabs: [], manual: true });
+  assert.deepEqual(requestSamplesOf({ ...operation, path: "//evil.example/widgets" }), { tabs: [], manual: true });
+  const multipart = requestSamplesOf({
+    ...operation, security: [], parameters: [], path: "/widgets",
+    requestBody: { required: true, content: [{ type: "multipart/form-data", examples: [] }] },
+  });
+  assert.equal(multipart.manual, true);
+  assert.doesNotMatch(JSON.stringify(multipart.tabs), /multipart|Content-Type/);
 });
 
-test("a single quote in the body is escaped for the shell", () => {
-  const out = curlSample({ method: "post", url: "https://x.test/a", body: "it's", contentType: "text/plain" });
-  assert.ok(out.endsWith(`-d 'it'\\''s'`));
-});
-
-test("a body that is not JSON is sent as a string", () => {
-  assert.match(fetchSample({ method: "put", url: "https://x.test/a", body: "hello", contentType: "text/plain" }), /body: "hello"/);
+test("the JavaScript snippet sends the method, target, headers and exact JSON bytes", async () => {
+  const received: unknown[] = [];
+  const server = createServer(async (request, response) => {
+    const parts: Buffer[] = [];
+    for await (const part of request) parts.push(part);
+    received.push(request.method, request.url, request.headers["content-type"], Buffer.concat(parts).toString());
+    response.end("ok");
+  });
+  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+  try {
+    const address = server.address();
+    assert.ok(address && typeof address === "object");
+    const { tabs } = requestSamplesOf({ ...operation, server: `http://127.0.0.1:${address.port}/v1` });
+    const script = tabs.find(({ label }) => label === "JavaScript");
+    assert.ok(script);
+    const { stdout } = await promisify(execFile)(process.execPath, ["--input-type=module", "-e", script.text], { timeout: 5000 });
+    assert.equal(stdout, "ok");
+    assert.deepEqual(received, ["PATCH", "/v1/widgets/example?q+%26+filter=example", "application/vnd.example+json", '{\n  "widget\'s name": "example"\n}']);
+  } finally {
+    server.close();
+  }
 });
