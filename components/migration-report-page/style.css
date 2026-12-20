@@ -1,0 +1,107 @@
+@layer components {
+  .migration-report-page {
+    margin-block: var(--space-6);
+    overflow-wrap: anywhere;
+  }
+
+  .migration-report-page .migration-report-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-8);
+    padding-block: var(--space-4);
+    border-block: 1px solid var(--color-border);
+  }
+
+  .migration-report-counts dd {
+    margin: 0;
+    font-size: var(--type-size-xl);
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-heading);
+  }
+
+  .migration-report-review,
+  .migration-report-count,
+  .migration-report-row small,
+  .migration-report-links span {
+    color: var(--color-muted);
+  }
+
+  .migration-report-filters,
+  .migration-report-row,
+  .migration-report-links {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+  }
+
+  .migration-report-filters[hidden],
+  .migration-report-list li[hidden] {
+    display: none;
+  }
+
+  .migration-report-filters label {
+    display: grid;
+    gap: var(--space-1);
+    max-inline-size: 100%;
+  }
+
+  .migration-report-filters select {
+    appearance: auto;
+    max-inline-size: 100%;
+    padding: var(--space-2);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-ctl);
+    color: var(--color-text);
+    background: var(--color-surface);
+  }
+
+  .migration-report-filters select:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: var(--space-1);
+  }
+
+  .migration-report-page .migration-report-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .migration-report-list > li {
+    padding-block: var(--space-4);
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .migration-report-row {
+    justify-content: space-between;
+  }
+
+  .migration-report-page .migration-report-row h3 {
+    margin-block: var(--space-1);
+    font-size: var(--type-size-lg);
+  }
+
+  .migration-report-status {
+    padding: var(--space-1) var(--space-2);
+    border: 1px solid currentColor;
+    border-radius: var(--radius-ctl);
+    font-size: var(--type-size-sm);
+    font-weight: 650;
+  }
+
+  [data-status="automatic"] > .migration-report-row .migration-report-status { color: var(--status-positive-fg); }
+  [data-status="manual"] > .migration-report-row .migration-report-status { color: var(--status-caution-fg); }
+  [data-status="gap"] > .migration-report-row .migration-report-status { color: var(--status-negative-fg); }
+
+  @media print {
+    .migration-report-filters,
+    .migration-report-count { display: none; }
+    .migration-report-list > li { break-inside: avoid; }
+    .migration-report-list > li[hidden] { display: list-item; }
+  }
+
+  @media (forced-colors: active) {
+    .migration-report-status { color: CanvasText !important; }
+  }
+}

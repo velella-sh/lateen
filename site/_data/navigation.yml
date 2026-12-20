@@ -12,6 +12,8 @@ main:
         url: /migrate/material/
       - title: Coming from Nextra
         url: /migrate/nextra/
+      - title: Migration coverage
+        url: /migrate/coverage/
       - title: Upgrade guide
         url: /upgrade/
       - title: Stability

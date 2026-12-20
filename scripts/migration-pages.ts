@@ -77,6 +77,8 @@ export function renderPage(data: Migration, from: "material" | "nextra"): string
     "",
     data.importer[from],
     "",
+    "See the [migration coverage report](/migrate/coverage/) for before and after examples and importer accuracy for each entry.",
+    "",
     "## At a glance",
     "",
     `| ${source.name} | Syntax there | Lateen | Syntax in Lateen | Status |`,

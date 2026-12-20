@@ -67,6 +67,7 @@ export function requiredArtifacts(repo: string = root): string[] {
     "spec/quality-report-embeds/v1.md",
     "spec/conformance-export/v1.md",
     "spec/docs-health-dashboard/v1.md",
+    "spec/migration-report-page/v1.md",
     "skills/lateen/SKILL.md",
   ];
   return [...new Set([...sources, ...GENERATED])].sort();
