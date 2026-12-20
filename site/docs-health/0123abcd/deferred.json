@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "title": "Documentation health (illustrative fixture)",
+  "route": "/docs-health/",
+  "runs": [
+    {
+      "id": "deferred",
+      "tool": "Illustrative fixture",
+      "scope": "docs-en",
+      "revision": "0123abcd",
+      "date": "2026-12-01",
+      "coverage": "complete",
+      "checks": [
+        {
+          "id": "deferred-review",
+          "status": "passed",
+          "detail": "Deferred items were reviewed."
+        },
+        {
+          "id": "Print profile",
+          "status": "skipped",
+          "detail": "Explicitly deferred for this revision."
+        }
+      ],
+      "findings": [],
+      "metrics": [],
+      "evidence": [
+        "https://velella.sh/lateen/docs-health/0123abcd/deferred.json"
+      ]
+    }
+  ],
+  "comparisons": []
+}

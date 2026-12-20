@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "title": "Documentation health (illustrative fixture)",
+  "route": "/docs-health/",
+  "runs": [
+    {
+      "id": "quality",
+      "tool": "Illustrative fixture",
+      "scope": "docs-en",
+      "revision": "0123abcd",
+      "date": "2026-12-01",
+      "coverage": "complete",
+      "checks": [
+        {
+          "id": "a11y",
+          "status": "passed",
+          "detail": "Accessibility gate passed."
+        },
+        {
+          "id": "performance",
+          "status": "failed",
+          "detail": "One fixture budget exceeded its limit."
+        },
+        {
+          "id": "reader",
+          "status": "passed",
+          "detail": "Reader profile passed."
+        },
+        {
+          "id": "bidi",
+          "status": "passed",
+          "detail": "BiDi profile passed."
+        }
+      ],
+      "findings": [],
+      "metrics": [],
+      "evidence": [
+        "https://velella.sh/lateen/docs-health/0123abcd/quality.json"
+      ]
+    }
+  ],
+  "comparisons": []
+}

@@ -80,6 +80,8 @@ export const CASES: readonly AuditCase[] = [
   { name: "docs component directory", site: "docs", path: "/lateen/components/", layout: "doc", lang: "en", ...MOBILE },
   { name: "docs quality report embeds", site: "docs", path: "/lateen/quality-report-embeds/", layout: "doc", lang: "en", ...DESKTOP },
   { name: "docs quality report embeds mobile", site: "docs", path: "/lateen/quality-report-embeds/", layout: "doc", lang: "en", ...MOBILE },
+  { name: "docs health dashboard", site: "docs", path: "/lateen/docs-health/", layout: "doc", lang: "en", ...DESKTOP },
+  { name: "docs health dashboard mobile", site: "docs", path: "/lateen/docs-health/", layout: "doc", lang: "en", ...MOBILE },
   { name: "docs code tabs", site: "docs", path: "/lateen/components/code-tabs/", layout: "doc", lang: "en", ...DESKTOP },
   { name: "docs MCP connection", site: "docs", path: "/lateen/components/mcp-connect/", layout: "doc", lang: "en", ...MOBILE },
   { name: "docs variables form", site: "docs", path: "/lateen/components/variables-form/", layout: "doc", lang: "en", ...DESKTOP },

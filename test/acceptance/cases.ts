@@ -71,6 +71,25 @@ export interface AcceptanceCase {
 
 export const CASES: readonly AcceptanceCase[] = [
   {
+    name: "docs-health-dashboard",
+    path: "/docs-health/",
+    javaScript: false,
+    expect: [
+      { selector: ".docs-health-dashboard[data-revision='0123abcd'][data-status=fail]" },
+      { selector: "[data-health-card]", count: 5 },
+      { selector: "[data-check=visual][data-status=not-run]", count: 1 },
+      { selector: "[data-health-card] footer a:first-child", count: 5, hrefIncludes: "/0123abcd/report-set.json" },
+      { selector: ".docs-health-meta a", hrefIncludes: "/0123abcd/dashboard.json" },
+    ],
+    verify: async (page) => {
+      const dashboard = page.locator(".docs-health-dashboard");
+      await page.setViewportSize({ width: 320, height: 800 });
+      assert.ok(await dashboard.evaluate((element) => element.scrollWidth <= element.clientWidth + 1));
+      await dashboard.getByRole("link").first().focus();
+      assert.ok(await dashboard.getByRole("link").first().evaluate((element) => element === document.activeElement));
+    },
+  },
+  {
     name: "mcp-connect",
     path: "/mcp-connect/",
     expect: [{ selector: ".mcp-connect [role=tab]", count: 4 }],

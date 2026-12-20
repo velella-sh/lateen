@@ -1166,3 +1166,6 @@ export type {
   RtlDatesStatus,
   RtlDateViewModel,
 } from "./rtl-dates.ts";
+
+export { createDocsHealthDashboard, type DocsHealthDashboardInput } from "./docs-health-dashboard-build.ts";
+export { docsHealthDashboardJson, parseDocsHealthDashboard, type DocsHealthDashboard, type DocsHealthCard } from "./docs-health-dashboard.ts";
