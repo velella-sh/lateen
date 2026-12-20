@@ -36,9 +36,12 @@
     gap: var(--space-2) var(--space-4);
   }
 
-  .migration-report-filters[hidden],
-  .migration-report-list li[hidden] {
+  .migration-report-filters[hidden] {
     display: none;
+  }
+
+  @media screen {
+    .migration-report-list > li[data-filtered] { display: none; }
   }
 
   .migration-report-filters label {
@@ -98,7 +101,6 @@
     .migration-report-filters,
     .migration-report-count { display: none; }
     .migration-report-list > li { break-inside: avoid; }
-    .migration-report-list > li[hidden] { display: list-item; }
   }
 
   @media (forced-colors: active) {

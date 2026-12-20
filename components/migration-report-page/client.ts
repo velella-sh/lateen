@@ -11,9 +11,10 @@ function enhance(report: Element): void {
   const update = (): void => {
     let shown = 0;
     for (const entry of entries) {
-      entry.hidden = (source.value !== "" && source.value !== entry.dataset.source) ||
+      const filtered = (source.value !== "" && source.value !== entry.dataset.source) ||
         (status.value !== "" && status.value !== entry.dataset.status);
-      if (!entry.hidden) shown++;
+      entry.toggleAttribute("data-filtered", filtered);
+      if (!filtered) shown++;
     }
     count.textContent = shown === 0 ? count.dataset.empty ?? "" : template.replace("{count}", numbers.format(shown));
   };
