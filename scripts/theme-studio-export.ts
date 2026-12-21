@@ -91,7 +91,7 @@ await withCleanup(async (cleanup) => {
   for (const [preset, href] of presetLinks) {
     const opened = await page.goto(href);
     assert.ok(opened?.ok(), href);
-    await presetControl.waitFor({ timeout: 8000 });
+    await presetControl.waitFor();
     assert.equal(await presetControl.inputValue(), preset);
     assert.deepEqual(await parseOptions(), { preset });
   }
