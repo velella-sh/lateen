@@ -179,3 +179,7 @@ test("the back-to-top link keeps the 24px target size", () => {
   const rules = blocks(ui).filter((block) => block.selector.split(",").map((part) => part.trim()).includes(".back-to-top"));
   assert.ok(rules.some((rule) => /min-block-size:\s*1\.5rem/.test(rule.body) && /min-inline-size:\s*1\.5rem/.test(rule.body)), "the shared target-size rule names .back-to-top");
 });
+
+test("images in a paragraph stay inline so badge rows do not stack", () => {
+  assert.match(ui, /\bp img\s*\{\s*display:\s*inline;/);
+});

@@ -563,6 +563,10 @@
     border: 0;
     border-block-start: 1px solid var(--color-border);
   }
+  /* Badge rows stay on one line. Element selectors only, so any class rule still wins. */
+  p img {
+    display: inline;
+  }
   .doc-body :is(p, figure:not([class])) > :is(img, a > img),
   .figure-img {
     border-radius: var(--radius-card);
