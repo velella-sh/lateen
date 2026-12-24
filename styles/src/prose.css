@@ -563,6 +563,12 @@
     border: 0;
     border-block-start: 1px solid var(--color-border);
   }
+  /* Images written in a paragraph, such as a row of badges, stay on one line as they do on a
+     forge. `:where` keeps the specificity low so component rules still win. */
+  :where(.doc-body p) img,
+  :where(.doc-body p) picture {
+    display: inline-block;
+  }
   .doc-body :is(p, figure:not([class])) > :is(img, a > img),
   .figure-img {
     border-radius: var(--radius-card);
