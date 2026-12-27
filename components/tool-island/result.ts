@@ -4,6 +4,7 @@
  * text, never as HTML, and a link is made only from an http(s) or root-relative address. */
 
 import type { ToolDocument, ToolElement, Strings } from "./contract.ts";
+import { statesOf, TIMELINE_KEY, timelineControl, type State, type StateCell, type TimelineView } from "./timeline.ts";
 
 /** The shape of a result as the island reads it; the module's own result, checked before drawing. */
 export interface DrawnResult {
@@ -50,15 +51,15 @@ function el(doc: ToolDocument, tag: string, className: string, text?: string): T
   return node;
 }
 
-/** One table of `records`, with a caption when `caption` is set. */
-export function recordTable(doc: ToolDocument, records: readonly Readonly<Record<string, unknown>>[], caption: string | undefined, strings: Strings): ToolElement {
+/** One table of `records`, with a caption when `caption` is set. With `cells`, the `timeline` column is a state column the slider fills. */
+export function recordTable(doc: ToolDocument, records: readonly Readonly<Record<string, unknown>>[], caption: string | undefined, strings: Strings, cells?: StateCell[]): ToolElement {
   const columns = columnsOf(records);
   const scroll = el(doc, "div", "table-scroll");
   const table = el(doc, "table", "table");
   if (caption !== undefined) table.append(el(doc, "caption", "", caption));
   const head = el(doc, "tr", "");
   for (const column of columns) {
-    const th = el(doc, "th", "", column);
+    const th = el(doc, "th", "", cells !== undefined && column === TIMELINE_KEY ? strings.state : column);
     th.setAttribute("scope", "col");
     head.append(th);
   }
@@ -71,7 +72,11 @@ export function recordTable(doc: ToolDocument, records: readonly Readonly<Record
     for (const column of columns) {
       const text = cellText(record[column]);
       const cell = el(doc, "td", "");
-      if (LINK_KEY.test(column) && SAFE_URL.test(text)) {
+      const states = cells !== undefined && column === TIMELINE_KEY ? statesOf(record[column]) : undefined;
+      if (states !== undefined) {
+        cell.className = "tool-island-state";
+        cells?.push({ cell, states });
+      } else if (LINK_KEY.test(column) && SAFE_URL.test(text)) {
         const a = el(doc, "a", "", text);
         a.setAttribute("href", text);
         a.setAttribute("rel", "noopener noreferrer");
@@ -111,7 +116,7 @@ const MESSAGE_CLASS = {
  * `no-data` result shows its message and no table; `downloads` that the browser could not turn into
  * a URL are left out.
  */
-export function drawResult(doc: ToolDocument, target: ToolElement, result: DrawnResult, strings: Strings, urlOf: (d: NonNullable<DrawnResult["downloads"]>[number]) => string | undefined): ToolElement {
+export function drawResult(doc: ToolDocument, target: ToolElement, result: DrawnResult, strings: Strings, urlOf: (d: NonNullable<DrawnResult["downloads"]>[number]) => string | undefined, view: TimelineView): ToolElement {
   const heading = el(doc, "h3", "tool-island-result-heading", strings.result_heading);
   heading.setAttribute("tabindex", "-1");
   const message = el(doc, "p", MESSAGE_CLASS[result.status as keyof typeof MESSAGE_CLASS] ?? MESSAGE_CLASS.error, result.message);
@@ -119,12 +124,20 @@ export function drawResult(doc: ToolDocument, target: ToolElement, result: Drawn
   if (result.status === "ok") {
     if (result.summary !== undefined && result.summary.length > 0) parts.push(summaryList(doc, result.summary, strings.summary));
     const groups = (result.groups ?? []).filter((g) => g.records.length > 0);
+    const dated = result.records.map((r) => statesOf(r?.[TIMELINE_KEY])).filter((s): s is State[] => s !== undefined);
+    const cells: StateCell[] | undefined = dated.length > 0 ? [] : undefined;
+    const tables: ToolElement[] = [];
     if (groups.length > 0) {
       for (const group of groups) {
         const rows = group.records.map((i) => result.records[i]).filter((r): r is Readonly<Record<string, unknown>> => r !== undefined);
-        if (rows.length > 0) parts.push(recordTable(doc, rows, group.label, strings));
+        if (rows.length > 0) tables.push(recordTable(doc, rows, group.label, strings, cells));
       }
-    } else if (result.records.length > 0) parts.push(recordTable(doc, result.records, undefined, strings));
+    } else if (result.records.length > 0) tables.push(recordTable(doc, result.records, undefined, strings, cells));
+    if (cells !== undefined) {
+      const control = timelineControl(doc, dated, cells, strings, view);
+      if (control !== undefined) parts.push(control);
+    }
+    parts.push(...tables);
     const files = (result.downloads ?? []).map((d) => ({ d, url: urlOf(d) })).filter((f): f is { d: NonNullable<DrawnResult["downloads"]>[number]; url: string } => f.url !== undefined);
     if (files.length > 0) {
       const list = el(doc, "ul", "tool-island-downloads");

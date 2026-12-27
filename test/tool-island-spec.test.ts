@@ -19,7 +19,7 @@ const strings = { result_heading: "Result", summary: "Summary", link: "Open sour
 function draw(result: DrawnResult): { target: Element; heading: Element } {
   const doc = new JSDOM("<!doctype html><div id=t hidden></div>").window.document;
   const target = doc.getElementById("t") as unknown as Element;
-  const heading = drawResult(doc as unknown as ToolDocument, target as never, result, strings, (d) => `blob:x/${d.name}`) as unknown as Element;
+  const heading = drawResult(doc as unknown as ToolDocument, target as never, result, strings, (d) => `blob:x/${d.name}`, { lang: "en", now: new Date(0), announce: () => {} }) as unknown as Element;
   return { target, heading };
 }
 
