@@ -43,7 +43,7 @@ const css = ""; // lateen-legacy style sheet removed
 const TITLE = "Big Buck Bunny";
 const WATCH = "https://www.youtube.com/watch?v=aqz-KE-bpKQ";
 const EMBED = "https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ";
-const EMBED_PATTERN = EMBED.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const EMBED_MARKUP = /data-embed="https:\/\/www\.youtube-nocookie\.com\/embed\/aqz-KE-bpKQ"/;
 
 function render(props: VideoProps, lang = "en", html = "", base = ""): string {
   const input = {
@@ -122,7 +122,7 @@ test("a default YouTube video requests nothing remote: no thumbnail, image, trac
   const html = render({ src: WATCH, title: TITLE });
 
   assert.match(html, new RegExp(`^<div class="${VIDEO_CLASS}"`));
-  assert.match(html, new RegExp(`data-embed="${EMBED_PATTERN}"`));
+  assert.match(html, EMBED_MARKUP);
   assert.match(html, /data-title="Big Buck Bunny"/);
   assert.match(html, new RegExp(`<div class="${BOX_CLASS}"`));
   assert.match(html, new RegExp(`<div class="${POSTER_CLASS}"`));
@@ -216,7 +216,7 @@ test("a non-youtube source without a poster has no image, only the surface", () 
 test("youtube links normalise to the privacy host and keep the watch address for the link", () => {
   for (const src of [WATCH, "https://youtu.be/aqz-KE-bpKQ", "https://www.youtube.com/shorts/aqz-KE-bpKQ"]) {
     const html = render({ src, title: TITLE });
-    assert.match(html, new RegExp(`data-embed="${EMBED_PATTERN}"`));
+    assert.match(html, EMBED_MARKUP);
     assert.ok(httpsHref(src) === src, src);
     assert.doesNotMatch(html, /<img/);
   }

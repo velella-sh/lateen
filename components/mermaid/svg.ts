@@ -23,9 +23,12 @@ export function recordJson(record: MermaidRecord): string {
 export function accessibleSvg(svg: string, alt: string): string {
   let out = svg;
   for (;;) {
-    const next = out
-      .replace(/<script\b[^>]*>[\s\S]*?<\/script\b[^>]*>/gi, "")
-      .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "");
+    const next = out.replace(/<script\b[^>]*>[\s\S]*?<\/script\b[^>]*>/gi, "");
+    if (next === out) break;
+    out = next;
+  }
+  for (;;) {
+    const next = out.replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "");
     if (next === out) break;
     out = next;
   }
