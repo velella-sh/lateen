@@ -154,7 +154,7 @@ function attach(root: ToolElement, doc: ToolDocument, env: ToolEnv): () => void 
   const show = (drawn: DrawnResult): void => {
     for (const url of urls) env.revokeUrl(url);
     urls = [];
-    const heading = drawResult(doc, result, drawn, strings, urlOf);
+    const heading = drawResult(doc, result, drawn, strings, urlOf, { lang: doc.documentElement?.lang || "en", now: env.now?.() ?? new Date(), announce: say });
     say(drawn.message);
     heading.focus();
   };

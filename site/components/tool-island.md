@@ -40,6 +40,9 @@ The body of the directive is the description. A page without a `tool` module sho
 - **A working state** with **Cancel**, announced in one live region. A cancelled run leaves no result.
 - **A result** with a summary, tables grouped as the module groups them, source links, a message for
   no data or an error, and files to save. Focus moves to the result heading.
+- **A time slider** when records carry a `timeline`: a list of states, each with an optional start
+  month, a label and a tone. The reader picks a month, and each row's state and the count per state
+  follow. The data shape is in the result display spec.
 - **Copy link** after a successful pasted run, when the module accepts the address as input.
 - Without JavaScript, the description and the other way stay visible.
 

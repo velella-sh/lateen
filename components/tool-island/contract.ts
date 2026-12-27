@@ -54,6 +54,9 @@ export const STRING_KEYS = [
   "copy_failed",
   "file_chosen",
   "network_required",
+  "month",
+  "month_counts",
+  "state",
 ] as const;
 
 export type StringKey = (typeof STRING_KEYS)[number];
@@ -103,6 +106,7 @@ export interface ToolDocument {
     history?: { replaceState(state: unknown, title: string, url: string): void };
     addEventListener?(type: string, listener: (event: ToolEvent) => void, options?: { signal?: AbortSignal }): void;
   } | null;
+  documentElement?: { lang: string } | null;
   createElement(tag: string): ToolElement;
   querySelectorAll(selector: string): Iterable<ToolElement>;
 }
@@ -121,4 +125,6 @@ export interface ToolEnv {
   abortController(): AbortController;
   /** Reads a declared data file, by name, from the URL the engine hashed. */
   readData(url: string): Promise<Uint8Array>;
+  /** The current date, which the time slider starts at; the system clock when absent. */
+  now?(): Date;
 }
