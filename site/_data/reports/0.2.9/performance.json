@@ -1,0 +1,2290 @@
+{
+  "tool": "lateen/performance-report",
+  "version": 1,
+  "commit": "fdf843246cbfbb0237ec4d2a2674b66ea99d8d6f",
+  "tolerance": 256,
+  "routes": [
+    {
+      "route": "/alpha/",
+      "classes": [
+        {
+          "name": "css/base",
+          "raw": 228793,
+          "gzip": 40197,
+          "count": 1,
+          "budget": {
+            "gzip": 39945,
+            "count": 1
+          }
+        },
+        {
+          "name": "css/page",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "js/chrome",
+          "raw": 94160,
+          "gzip": 35227,
+          "count": 39,
+          "budget": {
+            "gzip": 35022,
+            "count": 39
+          }
+        },
+        {
+          "name": "js/components",
+          "raw": 15013,
+          "gzip": 5983,
+          "count": 10,
+          "budget": {
+            "gzip": 5896,
+            "count": 10
+          }
+        },
+        {
+          "name": "js/inline",
+          "raw": 203,
+          "gzip": 162,
+          "count": 1,
+          "budget": {
+            "gzip": 162,
+            "count": 1
+          }
+        },
+        {
+          "name": "font/self-hosted",
+          "raw": 150048,
+          "gzip": 150240,
+          "count": 8,
+          "budget": {
+            "gzip": 150239,
+            "count": 8
+          }
+        }
+      ]
+    },
+    {
+      "route": "/alpha/books/",
+      "classes": [
+        {
+          "name": "css/base",
+          "raw": 228793,
+          "gzip": 40197,
+          "count": 1,
+          "budget": {
+            "gzip": 39945,
+            "count": 1
+          }
+        },
+        {
+          "name": "css/page",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "js/chrome",
+          "raw": 94160,
+          "gzip": 35227,
+          "count": 39,
+          "budget": {
+            "gzip": 35022,
+            "count": 39
+          }
+        },
+        {
+          "name": "js/components",
+          "raw": 24744,
+          "gzip": 9407,
+          "count": 13,
+          "budget": {
+            "gzip": 9309,
+            "count": 13
+          }
+        },
+        {
+          "name": "js/inline",
+          "raw": 203,
+          "gzip": 162,
+          "count": 1,
+          "budget": {
+            "gzip": 162,
+            "count": 1
+          }
+        },
+        {
+          "name": "font/self-hosted",
+          "raw": 150048,
+          "gzip": 150240,
+          "count": 8,
+          "budget": {
+            "gzip": 150239,
+            "count": 8
+          }
+        }
+      ]
+    },
+    {
+      "route": "/alpha/books/alpha/",
+      "classes": [
+        {
+          "name": "css/base",
+          "raw": 228793,
+          "gzip": 40197,
+          "count": 1,
+          "budget": {
+            "gzip": 39945,
+            "count": 1
+          }
+        },
+        {
+          "name": "css/page",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "js/chrome",
+          "raw": 94160,
+          "gzip": 35227,
+          "count": 39,
+          "budget": {
+            "gzip": 35022,
+            "count": 39
+          }
+        },
+        {
+          "name": "js/components",
+          "raw": 15013,
+          "gzip": 5983,
+          "count": 10,
+          "budget": {
+            "gzip": 5896,
+            "count": 10
+          }
+        },
+        {
+          "name": "js/inline",
+          "raw": 203,
+          "gzip": 162,
+          "count": 1,
+          "budget": {
+            "gzip": 162,
+            "count": 1
+          }
+        },
+        {
+          "name": "font/self-hosted",
+          "raw": 150048,
+          "gzip": 150240,
+          "count": 8,
+          "budget": {
+            "gzip": 150239,
+            "count": 8
+          }
+        }
+      ]
+    },
+    {
+      "route": "/alpha/books/alpha/embed/",
+      "classes": [
+        {
+          "name": "css/base",
+          "raw": 228793,
+          "gzip": 40197,
+          "count": 1,
+          "budget": {
+            "gzip": 39945,
+            "count": 1
+          }
+        },
+        {
+          "name": "css/page",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "js/chrome",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "js/components",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "js/inline",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "font/self-hosted",
+          "raw": 150048,
+          "gzip": 150240,
+          "count": 8,
+          "budget": {
+            "gzip": 150239,
+            "count": 8
+          }
+        }
+      ]
+    },
+    {
+      "route": "/alpha/books/beta/",
+      "classes": [
+        {
+          "name": "css/base",
+          "raw": 228793,
+          "gzip": 40197,
+          "count": 1,
+          "budget": {
+            "gzip": 39945,
+            "count": 1
+          }
+        },
+        {
+          "name": "css/page",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "js/chrome",
+          "raw": 94160,
+          "gzip": 35227,
+          "count": 39,
+          "budget": {
+            "gzip": 35022,
+            "count": 39
+          }
+        },
+        {
+          "name": "js/components",
+          "raw": 17934,
+          "gzip": 7280,
+          "count": 13,
+          "budget": {
+            "gzip": 7195,
+            "count": 13
+          }
+        },
+        {
+          "name": "js/inline",
+          "raw": 203,
+          "gzip": 162,
+          "count": 1,
+          "budget": {
+            "gzip": 162,
+            "count": 1
+          }
+        },
+        {
+          "name": "font/self-hosted",
+          "raw": 150048,
+          "gzip": 150240,
+          "count": 8,
+          "budget": {
+            "gzip": 150239,
+            "count": 8
+          }
+        }
+      ]
+    },
+    {
+      "route": "/alpha/books/beta/embed/",
+      "classes": [
+        {
+          "name": "css/base",
+          "raw": 228793,
+          "gzip": 40197,
+          "count": 1,
+          "budget": {
+            "gzip": 39945,
+            "count": 1
+          }
+        },
+        {
+          "name": "css/page",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "js/chrome",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "js/components",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "js/inline",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "font/self-hosted",
+          "raw": 150048,
+          "gzip": 150240,
+          "count": 8,
+          "budget": {
+            "gzip": 150239,
+            "count": 8
+          }
+        }
+      ]
+    },
+    {
+      "route": "/alpha/books/delta/",
+      "classes": [
+        {
+          "name": "css/base",
+          "raw": 228793,
+          "gzip": 40197,
+          "count": 1,
+          "budget": {
+            "gzip": 39945,
+            "count": 1
+          }
+        },
+        {
+          "name": "css/page",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "js/chrome",
+          "raw": 94160,
+          "gzip": 35227,
+          "count": 39,
+          "budget": {
+            "gzip": 35022,
+            "count": 39
+          }
+        },
+        {
+          "name": "js/components",
+          "raw": 15013,
+          "gzip": 5983,
+          "count": 10,
+          "budget": {
+            "gzip": 5896,
+            "count": 10
+          }
+        },
+        {
+          "name": "js/inline",
+          "raw": 203,
+          "gzip": 162,
+          "count": 1,
+          "budget": {
+            "gzip": 162,
+            "count": 1
+          }
+        },
+        {
+          "name": "font/self-hosted",
+          "raw": 150048,
+          "gzip": 150240,
+          "count": 8,
+          "budget": {
+            "gzip": 150239,
+            "count": 8
+          }
+        }
+      ]
+    },
+    {
+      "route": "/alpha/books/delta/embed/",
+      "classes": [
+        {
+          "name": "css/base",
+          "raw": 228793,
+          "gzip": 40197,
+          "count": 1,
+          "budget": {
+            "gzip": 39945,
+            "count": 1
+          }
+        },
+        {
+          "name": "css/page",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "js/chrome",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "js/components",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "js/inline",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "font/self-hosted",
+          "raw": 150048,
+          "gzip": 150240,
+          "count": 8,
+          "budget": {
+            "gzip": 150239,
+            "count": 8
+          }
+        }
+      ]
+    },
+    {
+      "route": "/alpha/books/gamma/",
+      "classes": [
+        {
+          "name": "css/base",
+          "raw": 228793,
+          "gzip": 40197,
+          "count": 1,
+          "budget": {
+            "gzip": 39945,
+            "count": 1
+          }
+        },
+        {
+          "name": "css/page",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "js/chrome",
+          "raw": 94160,
+          "gzip": 35227,
+          "count": 39,
+          "budget": {
+            "gzip": 35022,
+            "count": 39
+          }
+        },
+        {
+          "name": "js/components",
+          "raw": 15013,
+          "gzip": 5983,
+          "count": 10,
+          "budget": {
+            "gzip": 5896,
+            "count": 10
+          }
+        },
+        {
+          "name": "js/inline",
+          "raw": 203,
+          "gzip": 162,
+          "count": 1,
+          "budget": {
+            "gzip": 162,
+            "count": 1
+          }
+        },
+        {
+          "name": "font/self-hosted",
+          "raw": 150048,
+          "gzip": 150240,
+          "count": 8,
+          "budget": {
+            "gzip": 150239,
+            "count": 8
+          }
+        }
+      ]
+    },
+    {
+      "route": "/alpha/books/gamma/embed/",
+      "classes": [
+        {
+          "name": "css/base",
+          "raw": 228793,
+          "gzip": 40197,
+          "count": 1,
+          "budget": {
+            "gzip": 39945,
+            "count": 1
+          }
+        },
+        {
+          "name": "css/page",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "js/chrome",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "js/components",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "js/inline",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "font/self-hosted",
+          "raw": 150048,
+          "gzip": 150240,
+          "count": 8,
+          "budget": {
+            "gzip": 150239,
+            "count": 8
+          }
+        }
+      ]
+    },
+    {
+      "route": "/alpha/changes/books/",
+      "classes": [
+        {
+          "name": "css/base",
+          "raw": 228793,
+          "gzip": 40197,
+          "count": 1,
+          "budget": {
+            "gzip": 39945,
+            "count": 1
+          }
+        },
+        {
+          "name": "css/page",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "js/chrome",
+          "raw": 94160,
+          "gzip": 35227,
+          "count": 39,
+          "budget": {
+            "gzip": 35022,
+            "count": 39
+          }
+        },
+        {
+          "name": "js/components",
+          "raw": 23527,
+          "gzip": 8871,
+          "count": 12,
+          "budget": {
+            "gzip": 8775,
+            "count": 12
+          }
+        },
+        {
+          "name": "js/inline",
+          "raw": 203,
+          "gzip": 162,
+          "count": 1,
+          "budget": {
+            "gzip": 162,
+            "count": 1
+          }
+        },
+        {
+          "name": "font/self-hosted",
+          "raw": 150048,
+          "gzip": 150240,
+          "count": 8,
+          "budget": {
+            "gzip": 150239,
+            "count": 8
+          }
+        }
+      ]
+    },
+    {
+      "route": "/alpha/changes/books/2026-05-01/",
+      "classes": [
+        {
+          "name": "css/base",
+          "raw": 228793,
+          "gzip": 40197,
+          "count": 1,
+          "budget": {
+            "gzip": 39945,
+            "count": 1
+          }
+        },
+        {
+          "name": "css/page",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "js/chrome",
+          "raw": 94160,
+          "gzip": 35227,
+          "count": 39,
+          "budget": {
+            "gzip": 35022,
+            "count": 39
+          }
+        },
+        {
+          "name": "js/components",
+          "raw": 23527,
+          "gzip": 8871,
+          "count": 12,
+          "budget": {
+            "gzip": 8775,
+            "count": 12
+          }
+        },
+        {
+          "name": "js/inline",
+          "raw": 203,
+          "gzip": 162,
+          "count": 1,
+          "budget": {
+            "gzip": 162,
+            "count": 1
+          }
+        },
+        {
+          "name": "font/self-hosted",
+          "raw": 150048,
+          "gzip": 150240,
+          "count": 8,
+          "budget": {
+            "gzip": 150239,
+            "count": 8
+          }
+        }
+      ]
+    },
+    {
+      "route": "/alpha/changes/books/2026-05-15/",
+      "classes": [
+        {
+          "name": "css/base",
+          "raw": 228793,
+          "gzip": 40197,
+          "count": 1,
+          "budget": {
+            "gzip": 39945,
+            "count": 1
+          }
+        },
+        {
+          "name": "css/page",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "js/chrome",
+          "raw": 94160,
+          "gzip": 35227,
+          "count": 39,
+          "budget": {
+            "gzip": 35022,
+            "count": 39
+          }
+        },
+        {
+          "name": "js/components",
+          "raw": 23527,
+          "gzip": 8871,
+          "count": 12,
+          "budget": {
+            "gzip": 8775,
+            "count": 12
+          }
+        },
+        {
+          "name": "js/inline",
+          "raw": 203,
+          "gzip": 162,
+          "count": 1,
+          "budget": {
+            "gzip": 162,
+            "count": 1
+          }
+        },
+        {
+          "name": "font/self-hosted",
+          "raw": 150048,
+          "gzip": 150240,
+          "count": 8,
+          "budget": {
+            "gzip": 150239,
+            "count": 8
+          }
+        }
+      ]
+    },
+    {
+      "route": "/alpha/charts/",
+      "classes": [
+        {
+          "name": "css/base",
+          "raw": 228793,
+          "gzip": 40197,
+          "count": 1,
+          "budget": {
+            "gzip": 39945,
+            "count": 1
+          }
+        },
+        {
+          "name": "css/page",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "js/chrome",
+          "raw": 94160,
+          "gzip": 35227,
+          "count": 39,
+          "budget": {
+            "gzip": 35022,
+            "count": 39
+          }
+        },
+        {
+          "name": "js/components",
+          "raw": 15013,
+          "gzip": 5983,
+          "count": 10,
+          "budget": {
+            "gzip": 5896,
+            "count": 10
+          }
+        },
+        {
+          "name": "js/inline",
+          "raw": 203,
+          "gzip": 162,
+          "count": 1,
+          "budget": {
+            "gzip": 162,
+            "count": 1
+          }
+        },
+        {
+          "name": "font/self-hosted",
+          "raw": 150048,
+          "gzip": 150240,
+          "count": 8,
+          "budget": {
+            "gzip": 150239,
+            "count": 8
+          }
+        }
+      ]
+    },
+    {
+      "route": "/alpha/cli-demo/",
+      "classes": [
+        {
+          "name": "css/base",
+          "raw": 228793,
+          "gzip": 40197,
+          "count": 1,
+          "budget": {
+            "gzip": 39945,
+            "count": 1
+          }
+        },
+        {
+          "name": "css/page",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "js/chrome",
+          "raw": 94160,
+          "gzip": 35227,
+          "count": 39,
+          "budget": {
+            "gzip": 35022,
+            "count": 39
+          }
+        },
+        {
+          "name": "js/components",
+          "raw": 19944,
+          "gzip": 7963,
+          "count": 13,
+          "budget": {
+            "gzip": 7869,
+            "count": 13
+          }
+        },
+        {
+          "name": "js/inline",
+          "raw": 203,
+          "gzip": 162,
+          "count": 1,
+          "budget": {
+            "gzip": 162,
+            "count": 1
+          }
+        },
+        {
+          "name": "font/self-hosted",
+          "raw": 150048,
+          "gzip": 150240,
+          "count": 8,
+          "budget": {
+            "gzip": 150239,
+            "count": 8
+          }
+        }
+      ]
+    },
+    {
+      "route": "/alpha/compare/",
+      "classes": [
+        {
+          "name": "css/base",
+          "raw": 228793,
+          "gzip": 40197,
+          "count": 1,
+          "budget": {
+            "gzip": 39945,
+            "count": 1
+          }
+        },
+        {
+          "name": "css/page",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "js/chrome",
+          "raw": 94160,
+          "gzip": 35227,
+          "count": 39,
+          "budget": {
+            "gzip": 35022,
+            "count": 39
+          }
+        },
+        {
+          "name": "js/components",
+          "raw": 46811,
+          "gzip": 17089,
+          "count": 16,
+          "budget": {
+            "gzip": 16888,
+            "count": 16
+          }
+        },
+        {
+          "name": "js/inline",
+          "raw": 203,
+          "gzip": 162,
+          "count": 1,
+          "budget": {
+            "gzip": 162,
+            "count": 1
+          }
+        },
+        {
+          "name": "font/self-hosted",
+          "raw": 150048,
+          "gzip": 150240,
+          "count": 8,
+          "budget": {
+            "gzip": 150239,
+            "count": 8
+          }
+        }
+      ]
+    },
+    {
+      "route": "/alpha/data-time/",
+      "classes": [
+        {
+          "name": "css/base",
+          "raw": 228793,
+          "gzip": 40197,
+          "count": 1,
+          "budget": {
+            "gzip": 39945,
+            "count": 1
+          }
+        },
+        {
+          "name": "css/page",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "js/chrome",
+          "raw": 94160,
+          "gzip": 35227,
+          "count": 39,
+          "budget": {
+            "gzip": 35022,
+            "count": 39
+          }
+        },
+        {
+          "name": "js/components",
+          "raw": 24744,
+          "gzip": 9407,
+          "count": 13,
+          "budget": {
+            "gzip": 9309,
+            "count": 13
+          }
+        },
+        {
+          "name": "js/inline",
+          "raw": 203,
+          "gzip": 162,
+          "count": 1,
+          "budget": {
+            "gzip": 162,
+            "count": 1
+          }
+        },
+        {
+          "name": "font/self-hosted",
+          "raw": 150048,
+          "gzip": 150240,
+          "count": 8,
+          "budget": {
+            "gzip": 150239,
+            "count": 8
+          }
+        }
+      ]
+    },
+    {
+      "route": "/alpha/dated-list/",
+      "classes": [
+        {
+          "name": "css/base",
+          "raw": 228793,
+          "gzip": 40197,
+          "count": 1,
+          "budget": {
+            "gzip": 39945,
+            "count": 1
+          }
+        },
+        {
+          "name": "css/page",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "js/chrome",
+          "raw": 94160,
+          "gzip": 35227,
+          "count": 39,
+          "budget": {
+            "gzip": 35022,
+            "count": 39
+          }
+        },
+        {
+          "name": "js/components",
+          "raw": 17059,
+          "gzip": 6901,
+          "count": 11,
+          "budget": {
+            "gzip": 6810,
+            "count": 11
+          }
+        },
+        {
+          "name": "js/inline",
+          "raw": 203,
+          "gzip": 162,
+          "count": 1,
+          "budget": {
+            "gzip": 162,
+            "count": 1
+          }
+        },
+        {
+          "name": "font/self-hosted",
+          "raw": 150048,
+          "gzip": 150240,
+          "count": 8,
+          "budget": {
+            "gzip": 150239,
+            "count": 8
+          }
+        }
+      ]
+    },
+    {
+      "route": "/alpha/explorer/",
+      "classes": [
+        {
+          "name": "css/base",
+          "raw": 228793,
+          "gzip": 40197,
+          "count": 1,
+          "budget": {
+            "gzip": 39945,
+            "count": 1
+          }
+        },
+        {
+          "name": "css/page",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "js/chrome",
+          "raw": 94160,
+          "gzip": 35227,
+          "count": 39,
+          "budget": {
+            "gzip": 35022,
+            "count": 39
+          }
+        },
+        {
+          "name": "js/components",
+          "raw": 42178,
+          "gzip": 15353,
+          "count": 18,
+          "budget": {
+            "gzip": 15171,
+            "count": 18
+          }
+        },
+        {
+          "name": "js/inline",
+          "raw": 203,
+          "gzip": 162,
+          "count": 1,
+          "budget": {
+            "gzip": 162,
+            "count": 1
+          }
+        },
+        {
+          "name": "font/self-hosted",
+          "raw": 150048,
+          "gzip": 150240,
+          "count": 8,
+          "budget": {
+            "gzip": 150239,
+            "count": 8
+          }
+        }
+      ]
+    },
+    {
+      "route": "/alpha/gallery-layout/",
+      "classes": [
+        {
+          "name": "css/base",
+          "raw": 228793,
+          "gzip": 40197,
+          "count": 1,
+          "budget": {
+            "gzip": 39945,
+            "count": 1
+          }
+        },
+        {
+          "name": "css/page",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "js/chrome",
+          "raw": 94160,
+          "gzip": 35227,
+          "count": 39,
+          "budget": {
+            "gzip": 35022,
+            "count": 39
+          }
+        },
+        {
+          "name": "js/components",
+          "raw": 24393,
+          "gzip": 9015,
+          "count": 13,
+          "budget": {
+            "gzip": 8919,
+            "count": 13
+          }
+        },
+        {
+          "name": "js/inline",
+          "raw": 203,
+          "gzip": 162,
+          "count": 1,
+          "budget": {
+            "gzip": 162,
+            "count": 1
+          }
+        },
+        {
+          "name": "font/self-hosted",
+          "raw": 150048,
+          "gzip": 150240,
+          "count": 8,
+          "budget": {
+            "gzip": 150239,
+            "count": 8
+          }
+        }
+      ]
+    },
+    {
+      "route": "/alpha/guide/",
+      "classes": [
+        {
+          "name": "css/base",
+          "raw": 228793,
+          "gzip": 40197,
+          "count": 1,
+          "budget": {
+            "gzip": 39945,
+            "count": 1
+          }
+        },
+        {
+          "name": "css/page",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "js/chrome",
+          "raw": 94160,
+          "gzip": 35227,
+          "count": 39,
+          "budget": {
+            "gzip": 35022,
+            "count": 39
+          }
+        },
+        {
+          "name": "js/components",
+          "raw": 19976,
+          "gzip": 8426,
+          "count": 16,
+          "budget": {
+            "gzip": 8331,
+            "count": 16
+          }
+        },
+        {
+          "name": "js/inline",
+          "raw": 203,
+          "gzip": 162,
+          "count": 1,
+          "budget": {
+            "gzip": 162,
+            "count": 1
+          }
+        },
+        {
+          "name": "font/self-hosted",
+          "raw": 150048,
+          "gzip": 150240,
+          "count": 8,
+          "budget": {
+            "gzip": 150239,
+            "count": 8
+          }
+        }
+      ]
+    },
+    {
+      "route": "/alpha/guide/upgrade/",
+      "classes": [
+        {
+          "name": "css/base",
+          "raw": 228793,
+          "gzip": 40197,
+          "count": 1,
+          "budget": {
+            "gzip": 39945,
+            "count": 1
+          }
+        },
+        {
+          "name": "css/page",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "js/chrome",
+          "raw": 94160,
+          "gzip": 35227,
+          "count": 39,
+          "budget": {
+            "gzip": 35022,
+            "count": 39
+          }
+        },
+        {
+          "name": "js/components",
+          "raw": 17334,
+          "gzip": 6987,
+          "count": 11,
+          "budget": {
+            "gzip": 6893,
+            "count": 11
+          }
+        },
+        {
+          "name": "js/inline",
+          "raw": 203,
+          "gzip": 162,
+          "count": 1,
+          "budget": {
+            "gzip": 162,
+            "count": 1
+          }
+        },
+        {
+          "name": "font/self-hosted",
+          "raw": 150048,
+          "gzip": 150240,
+          "count": 8,
+          "budget": {
+            "gzip": 150239,
+            "count": 8
+          }
+        }
+      ]
+    },
+    {
+      "route": "/alpha/network/",
+      "classes": [
+        {
+          "name": "css/base",
+          "raw": 228793,
+          "gzip": 40197,
+          "count": 1,
+          "budget": {
+            "gzip": 39945,
+            "count": 1
+          }
+        },
+        {
+          "name": "css/page",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "js/chrome",
+          "raw": 94160,
+          "gzip": 35227,
+          "count": 39,
+          "budget": {
+            "gzip": 35022,
+            "count": 39
+          }
+        },
+        {
+          "name": "js/components",
+          "raw": 15013,
+          "gzip": 5983,
+          "count": 10,
+          "budget": {
+            "gzip": 5896,
+            "count": 10
+          }
+        },
+        {
+          "name": "js/inline",
+          "raw": 203,
+          "gzip": 162,
+          "count": 1,
+          "budget": {
+            "gzip": 162,
+            "count": 1
+          }
+        },
+        {
+          "name": "font/self-hosted",
+          "raw": 150048,
+          "gzip": 150240,
+          "count": 8,
+          "budget": {
+            "gzip": 150239,
+            "count": 8
+          }
+        }
+      ]
+    },
+    {
+      "route": "/alpha/reference/",
+      "classes": [
+        {
+          "name": "css/base",
+          "raw": 228793,
+          "gzip": 40197,
+          "count": 1,
+          "budget": {
+            "gzip": 39945,
+            "count": 1
+          }
+        },
+        {
+          "name": "css/page",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "js/chrome",
+          "raw": 94160,
+          "gzip": 35227,
+          "count": 39,
+          "budget": {
+            "gzip": 35022,
+            "count": 39
+          }
+        },
+        {
+          "name": "js/components",
+          "raw": 45598,
+          "gzip": 17159,
+          "count": 20,
+          "budget": {
+            "gzip": 17011,
+            "count": 20
+          }
+        },
+        {
+          "name": "js/inline",
+          "raw": 203,
+          "gzip": 162,
+          "count": 1,
+          "budget": {
+            "gzip": 162,
+            "count": 1
+          }
+        },
+        {
+          "name": "font/self-hosted",
+          "raw": 150048,
+          "gzip": 150240,
+          "count": 8,
+          "budget": {
+            "gzip": 150239,
+            "count": 8
+          }
+        }
+      ]
+    },
+    {
+      "route": "/alpha/reports/",
+      "classes": [
+        {
+          "name": "css/base",
+          "raw": 228793,
+          "gzip": 40197,
+          "count": 1,
+          "budget": {
+            "gzip": 39945,
+            "count": 1
+          }
+        },
+        {
+          "name": "css/page",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "js/chrome",
+          "raw": 94160,
+          "gzip": 35227,
+          "count": 39,
+          "budget": {
+            "gzip": 35022,
+            "count": 39
+          }
+        },
+        {
+          "name": "js/components",
+          "raw": 15013,
+          "gzip": 5983,
+          "count": 10,
+          "budget": {
+            "gzip": 5896,
+            "count": 10
+          }
+        },
+        {
+          "name": "js/inline",
+          "raw": 203,
+          "gzip": 162,
+          "count": 1,
+          "budget": {
+            "gzip": 162,
+            "count": 1
+          }
+        },
+        {
+          "name": "font/self-hosted",
+          "raw": 150048,
+          "gzip": 150240,
+          "count": 8,
+          "budget": {
+            "gzip": 150239,
+            "count": 8
+          }
+        }
+      ]
+    },
+    {
+      "route": "/alpha/showpiece/",
+      "classes": [
+        {
+          "name": "css/base",
+          "raw": 228793,
+          "gzip": 40197,
+          "count": 1,
+          "budget": {
+            "gzip": 39945,
+            "count": 1
+          }
+        },
+        {
+          "name": "css/page",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "js/chrome",
+          "raw": 94160,
+          "gzip": 35227,
+          "count": 39,
+          "budget": {
+            "gzip": 35022,
+            "count": 39
+          }
+        },
+        {
+          "name": "js/components",
+          "raw": 15013,
+          "gzip": 5983,
+          "count": 10,
+          "budget": {
+            "gzip": 5896,
+            "count": 10
+          }
+        },
+        {
+          "name": "js/inline",
+          "raw": 203,
+          "gzip": 162,
+          "count": 1,
+          "budget": {
+            "gzip": 162,
+            "count": 1
+          }
+        },
+        {
+          "name": "font/self-hosted",
+          "raw": 150048,
+          "gzip": 150240,
+          "count": 8,
+          "budget": {
+            "gzip": 150239,
+            "count": 8
+          }
+        }
+      ]
+    },
+    {
+      "route": "/alpha/source-mode/",
+      "classes": [
+        {
+          "name": "css/base",
+          "raw": 228793,
+          "gzip": 40197,
+          "count": 1,
+          "budget": {
+            "gzip": 39945,
+            "count": 1
+          }
+        },
+        {
+          "name": "css/page",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "js/chrome",
+          "raw": 94160,
+          "gzip": 35227,
+          "count": 39,
+          "budget": {
+            "gzip": 35022,
+            "count": 39
+          }
+        },
+        {
+          "name": "js/components",
+          "raw": 15013,
+          "gzip": 5983,
+          "count": 10,
+          "budget": {
+            "gzip": 5896,
+            "count": 10
+          }
+        },
+        {
+          "name": "js/inline",
+          "raw": 203,
+          "gzip": 162,
+          "count": 1,
+          "budget": {
+            "gzip": 162,
+            "count": 1
+          }
+        },
+        {
+          "name": "font/self-hosted",
+          "raw": 150048,
+          "gzip": 150240,
+          "count": 8,
+          "budget": {
+            "gzip": 150239,
+            "count": 8
+          }
+        }
+      ]
+    },
+    {
+      "route": "/alpha/stale/",
+      "classes": [
+        {
+          "name": "css/base",
+          "raw": 228793,
+          "gzip": 40197,
+          "count": 1,
+          "budget": {
+            "gzip": 39945,
+            "count": 1
+          }
+        },
+        {
+          "name": "css/page",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "js/chrome",
+          "raw": 94160,
+          "gzip": 35227,
+          "count": 39,
+          "budget": {
+            "gzip": 35022,
+            "count": 39
+          }
+        },
+        {
+          "name": "js/components",
+          "raw": 15013,
+          "gzip": 5983,
+          "count": 10,
+          "budget": {
+            "gzip": 5896,
+            "count": 10
+          }
+        },
+        {
+          "name": "js/inline",
+          "raw": 203,
+          "gzip": 162,
+          "count": 1,
+          "budget": {
+            "gzip": 162,
+            "count": 1
+          }
+        },
+        {
+          "name": "font/self-hosted",
+          "raw": 150048,
+          "gzip": 150240,
+          "count": 8,
+          "budget": {
+            "gzip": 150239,
+            "count": 8
+          }
+        }
+      ]
+    },
+    {
+      "route": "/alpha/status/",
+      "classes": [
+        {
+          "name": "css/base",
+          "raw": 228793,
+          "gzip": 40197,
+          "count": 1,
+          "budget": {
+            "gzip": 39945,
+            "count": 1
+          }
+        },
+        {
+          "name": "css/page",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "js/chrome",
+          "raw": 94160,
+          "gzip": 35227,
+          "count": 39,
+          "budget": {
+            "gzip": 35022,
+            "count": 39
+          }
+        },
+        {
+          "name": "js/components",
+          "raw": 15013,
+          "gzip": 5983,
+          "count": 10,
+          "budget": {
+            "gzip": 5896,
+            "count": 10
+          }
+        },
+        {
+          "name": "js/inline",
+          "raw": 203,
+          "gzip": 162,
+          "count": 1,
+          "budget": {
+            "gzip": 162,
+            "count": 1
+          }
+        },
+        {
+          "name": "font/self-hosted",
+          "raw": 150048,
+          "gzip": 150240,
+          "count": 8,
+          "budget": {
+            "gzip": 150239,
+            "count": 8
+          }
+        }
+      ]
+    },
+    {
+      "route": "/alpha/timeline/",
+      "classes": [
+        {
+          "name": "css/base",
+          "raw": 228793,
+          "gzip": 40197,
+          "count": 1,
+          "budget": {
+            "gzip": 39945,
+            "count": 1
+          }
+        },
+        {
+          "name": "css/page",
+          "raw": 0,
+          "gzip": 0,
+          "count": 0,
+          "budget": {
+            "gzip": 0,
+            "count": 0
+          }
+        },
+        {
+          "name": "js/chrome",
+          "raw": 94160,
+          "gzip": 35227,
+          "count": 39,
+          "budget": {
+            "gzip": 35022,
+            "count": 39
+          }
+        },
+        {
+          "name": "js/components",
+          "raw": 17183,
+          "gzip": 6843,
+          "count": 11,
+          "budget": {
+            "gzip": 6753,
+            "count": 11
+          }
+        },
+        {
+          "name": "js/inline",
+          "raw": 203,
+          "gzip": 162,
+          "count": 1,
+          "budget": {
+            "gzip": 162,
+            "count": 1
+          }
+        },
+        {
+          "name": "font/self-hosted",
+          "raw": 150048,
+          "gzip": 150240,
+          "count": 8,
+          "budget": {
+            "gzip": 150239,
+            "count": 8
+          }
+        }
+      ]
+    }
+  ],
+  "totals": [
+    {
+      "route": "/alpha/",
+      "javascript": {
+        "raw": 109376,
+        "gzip": 41372
+      },
+      "css": {
+        "raw": 228793,
+        "gzip": 40197
+      }
+    },
+    {
+      "route": "/alpha/books/",
+      "javascript": {
+        "raw": 119107,
+        "gzip": 44796
+      },
+      "css": {
+        "raw": 228793,
+        "gzip": 40197
+      }
+    },
+    {
+      "route": "/alpha/books/alpha/",
+      "javascript": {
+        "raw": 109376,
+        "gzip": 41372
+      },
+      "css": {
+        "raw": 228793,
+        "gzip": 40197
+      }
+    },
+    {
+      "route": "/alpha/books/alpha/embed/",
+      "javascript": {
+        "raw": 0,
+        "gzip": 0
+      },
+      "css": {
+        "raw": 228793,
+        "gzip": 40197
+      }
+    },
+    {
+      "route": "/alpha/books/beta/",
+      "javascript": {
+        "raw": 112297,
+        "gzip": 42669
+      },
+      "css": {
+        "raw": 228793,
+        "gzip": 40197
+      }
+    },
+    {
+      "route": "/alpha/books/beta/embed/",
+      "javascript": {
+        "raw": 0,
+        "gzip": 0
+      },
+      "css": {
+        "raw": 228793,
+        "gzip": 40197
+      }
+    },
+    {
+      "route": "/alpha/books/delta/",
+      "javascript": {
+        "raw": 109376,
+        "gzip": 41372
+      },
+      "css": {
+        "raw": 228793,
+        "gzip": 40197
+      }
+    },
+    {
+      "route": "/alpha/books/delta/embed/",
+      "javascript": {
+        "raw": 0,
+        "gzip": 0
+      },
+      "css": {
+        "raw": 228793,
+        "gzip": 40197
+      }
+    },
+    {
+      "route": "/alpha/books/gamma/",
+      "javascript": {
+        "raw": 109376,
+        "gzip": 41372
+      },
+      "css": {
+        "raw": 228793,
+        "gzip": 40197
+      }
+    },
+    {
+      "route": "/alpha/books/gamma/embed/",
+      "javascript": {
+        "raw": 0,
+        "gzip": 0
+      },
+      "css": {
+        "raw": 228793,
+        "gzip": 40197
+      }
+    },
+    {
+      "route": "/alpha/changes/books/",
+      "javascript": {
+        "raw": 117890,
+        "gzip": 44260
+      },
+      "css": {
+        "raw": 228793,
+        "gzip": 40197
+      }
+    },
+    {
+      "route": "/alpha/changes/books/2026-05-01/",
+      "javascript": {
+        "raw": 117890,
+        "gzip": 44260
+      },
+      "css": {
+        "raw": 228793,
+        "gzip": 40197
+      }
+    },
+    {
+      "route": "/alpha/changes/books/2026-05-15/",
+      "javascript": {
+        "raw": 117890,
+        "gzip": 44260
+      },
+      "css": {
+        "raw": 228793,
+        "gzip": 40197
+      }
+    },
+    {
+      "route": "/alpha/charts/",
+      "javascript": {
+        "raw": 109376,
+        "gzip": 41372
+      },
+      "css": {
+        "raw": 228793,
+        "gzip": 40197
+      }
+    },
+    {
+      "route": "/alpha/cli-demo/",
+      "javascript": {
+        "raw": 114307,
+        "gzip": 43352
+      },
+      "css": {
+        "raw": 228793,
+        "gzip": 40197
+      }
+    },
+    {
+      "route": "/alpha/compare/",
+      "javascript": {
+        "raw": 141174,
+        "gzip": 52478
+      },
+      "css": {
+        "raw": 228793,
+        "gzip": 40197
+      }
+    },
+    {
+      "route": "/alpha/data-time/",
+      "javascript": {
+        "raw": 119107,
+        "gzip": 44796
+      },
+      "css": {
+        "raw": 228793,
+        "gzip": 40197
+      }
+    },
+    {
+      "route": "/alpha/dated-list/",
+      "javascript": {
+        "raw": 111422,
+        "gzip": 42290
+      },
+      "css": {
+        "raw": 228793,
+        "gzip": 40197
+      }
+    },
+    {
+      "route": "/alpha/explorer/",
+      "javascript": {
+        "raw": 136541,
+        "gzip": 50742
+      },
+      "css": {
+        "raw": 228793,
+        "gzip": 40197
+      }
+    },
+    {
+      "route": "/alpha/gallery-layout/",
+      "javascript": {
+        "raw": 118756,
+        "gzip": 44404
+      },
+      "css": {
+        "raw": 228793,
+        "gzip": 40197
+      }
+    },
+    {
+      "route": "/alpha/guide/",
+      "javascript": {
+        "raw": 114339,
+        "gzip": 43815
+      },
+      "css": {
+        "raw": 228793,
+        "gzip": 40197
+      }
+    },
+    {
+      "route": "/alpha/guide/upgrade/",
+      "javascript": {
+        "raw": 111697,
+        "gzip": 42376
+      },
+      "css": {
+        "raw": 228793,
+        "gzip": 40197
+      }
+    },
+    {
+      "route": "/alpha/network/",
+      "javascript": {
+        "raw": 109376,
+        "gzip": 41372
+      },
+      "css": {
+        "raw": 228793,
+        "gzip": 40197
+      }
+    },
+    {
+      "route": "/alpha/reference/",
+      "javascript": {
+        "raw": 139961,
+        "gzip": 52548
+      },
+      "css": {
+        "raw": 228793,
+        "gzip": 40197
+      }
+    },
+    {
+      "route": "/alpha/reports/",
+      "javascript": {
+        "raw": 109376,
+        "gzip": 41372
+      },
+      "css": {
+        "raw": 228793,
+        "gzip": 40197
+      }
+    },
+    {
+      "route": "/alpha/showpiece/",
+      "javascript": {
+        "raw": 109376,
+        "gzip": 41372
+      },
+      "css": {
+        "raw": 228793,
+        "gzip": 40197
+      }
+    },
+    {
+      "route": "/alpha/source-mode/",
+      "javascript": {
+        "raw": 109376,
+        "gzip": 41372
+      },
+      "css": {
+        "raw": 228793,
+        "gzip": 40197
+      }
+    },
+    {
+      "route": "/alpha/stale/",
+      "javascript": {
+        "raw": 109376,
+        "gzip": 41372
+      },
+      "css": {
+        "raw": 228793,
+        "gzip": 40197
+      }
+    },
+    {
+      "route": "/alpha/status/",
+      "javascript": {
+        "raw": 109376,
+        "gzip": 41372
+      },
+      "css": {
+        "raw": 228793,
+        "gzip": 40197
+      }
+    },
+    {
+      "route": "/alpha/timeline/",
+      "javascript": {
+        "raw": 111546,
+        "gzip": 42232
+      },
+      "css": {
+        "raw": 228793,
+        "gzip": 40197
+      }
+    }
+  ]
+}

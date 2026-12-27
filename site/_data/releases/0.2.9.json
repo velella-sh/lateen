@@ -1,0 +1,23 @@
+{
+  "tool": "lateen/release-ledger",
+  "version": 1,
+  "release": {
+    "version": "0.2.9",
+    "commit": "fdf843246cbfbb0237ec4d2a2674b66ea99d8d6f",
+    "mizzen": "0.2.9",
+    "npm": "https://www.npmjs.com/package/@velella/lateen/v/0.2.9",
+    "run": "https://github.com/velella-sh/lateen/actions/runs/52130086023"
+  },
+  "tarball": {
+    "candidate": "sha256:5827e953fccbee25b1cf09109428c3f6a7d8cc03ae14a6b8f544da1d30914d12",
+    "published": "sha256:5827e953fccbee25b1cf09109428c3f6a7d8cc03ae14a6b8f544da1d30914d12"
+  },
+  "evidence": {
+    "acceptance": "https://github.com/velella-sh/lateen/actions/runs/52130086023",
+    "published": "https://github.com/velella-sh/lateen/actions/runs/52130086023",
+    "accessibility": "/reports/0.2.9/a11y.json",
+    "performance": "/reports/0.2.9/performance.json"
+  },
+  "complete": true,
+  "problems": []
+}
