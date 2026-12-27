@@ -4,6 +4,12 @@ description: What changed in Lateen, release by release. Dates are UTC.
 layout: changelog
 permalink: /changelog/
 releases:
+  - version: 0.2.9
+    date: 2026-12-27
+    categories: Added,Changed,Fixed
+    body: |
+      <p>Adds a time slider over dated tool results, a docs health dashboard, a reader conformance export, public contract checkers, personal reading previews and more. The deprecated 0.2.6 token aliases now go in 0.2.10.</p>
+      <p><a href="https://github.com/velella-sh/lateen/blob/main/CHANGELOG.md">Read the complete package changelog</a>.</p>
   - version: 0.2.8
     date: 2026-12-02
     categories: Changed,Fixed

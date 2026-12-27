@@ -4,6 +4,39 @@ Releases of this package are tagged `v<version>`. Add a one-line fragment in `ch
 
 ## Unreleased
 
+## 0.2.9 — 2026-12-27
+
+Requires `@velella/mizzen@^0.2.9`. A patch release.
+
+### Added
+
+- Add a shareable reader journey from documentation search to reading, copying published source, and preparing an agent prompt, with keyboard, mobile, and no-JavaScript paths (#1565).
+- Publish a linkable What's Changed report from Mizzen's site diff, with an opt-in, browser-local indication when the report starts at the reader's last visited build (#1568).
+- `quality-report-embeds/v1` publishes linked HTML cards and badges plus deterministic SVG/JSON artifacts from official public report profiles, with explicit unknown states for missing or stale evidence and no client scripting (#1569).
+- The starter catalogue includes a homepage preview, live demo, copyable create command, and full Mizzen configuration for every shipped starter (#1570).
+- Add personal reading previews with locally saved text size, line width, spacing, and motion preferences, plus shareable preview links (#1572).
+- A public docs health dashboard with revision-specific evidence, accessible static cards, and a matching downloadable JSON artifact (#1573).
+- Add the public `@velella/lateen/conformance` export and `reader-profile/v1`: stable rules, JSON and Markdown reports, and browser conformance fixtures for landmarks, headings, focus, 400% reflow, print, no-JavaScript reading and navigation, readable typography, RTL, forced colors, and reduced motion on independent HTML sites (#1575).
+- The public `bidi-profile/v1` specification, report schema, Persian/Arabic/Hebrew corpus, and conformance checker validate isolation, code direction, punctuation, numerals, calendars, mixed text, and 400% reflow on independent HTML (#1576).
+- `@velella/lateen/conformance` now exposes `runConformance` and `conformanceMarkdown` to run reader, bidi and visual suites through one public entry point, with embedded JSON reports, equivalent escaped Markdown and explicit `not-run` results when Chromium is unavailable (#1577).
+- The public `override-contract/v1` specification, schema, fixtures, and conformance checker validate component and layout overrides, duplicate names, site-contained paths, and function exports without forking the theme (#1578).
+- The public `localization-contract/v1` specification, schema, fixtures, and Node checker validate English, Persian, and Arabic message catalogs, plurals, numerals, direction, interpolation, and explicit author-content fallback without adding page assets (#1579).
+- The public visual export now runs versioned external-site regression contracts across viewport, direction, color scheme, print, forced-colors, and no-JavaScript scenarios. It records browser and font evidence, emits JSON and Markdown reports, packages a runnable JavaScript export, and produces portable before/after/diff artifacts for real changes (#1580).
+- The public `public-report-profile/v1` specification and conformance reader validate independent Mizzen `ReportSet` JSON with explicit `pass`, `fail`, `unknown`, `not-run`, `stale`, and `not-applicable` semantics, plus safe JSON/Markdown output and installed-package acceptance (#1581).
+- An interactive Material for MkDocs and Nextra migration coverage report with example-level accuracy evidence and explicit manual migrations and gaps.
+- A local read-only MCP connection guide and `mcp-connect` directive that reuse code tabs and the published Mizzen CLI for client-specific configuration (#1584).
+- The public `rtl-dates/v1` specification, schema, fixtures, and Node checker validate Solar Hijri, Hijri, and Gregorian view models, authored date precision, UTC determinism, chronological ordering, and explicit manual fallbacks without adding page assets (#1585).
+- Theme Studio can copy a versioned share link for its preset, colors, fonts, radius, density, and preview mode. Links restore the live preview and YAML without sending settings to a server; invalid fragment values are removed with an accessible notice (#1566).
+- A tool result whose records carry a `timeline` of dated states gets a month slider: each row's state and a count per state follow the chosen month, with no markup from the tool module (#1916).
+
+### Changed
+
+- The removal of the deprecated 0.2.6 token aliases moves from 0.2.9 to 0.2.10. They still resolve and warn.
+
+### Fixed
+
+- Images written in a paragraph, such as a row of badges, sit side by side and follow the paragraph alignment instead of stacking one per line (#1914).
+
 ## 0.2.8 — 2026-12-02
 
 Requires `@velella/mizzen@^0.2.8`. A patch release; it changes no theme behaviour.
