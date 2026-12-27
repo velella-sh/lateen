@@ -259,7 +259,7 @@ test("the details link is escaped, never parsed as markup", () => {
   const out = render({ drift: { "/guide/": [{}] } }, { options: { drift: { detailsUrl: "/drift?a=1&b=2" } } });
   assert.ok(out);
   assert.match(out, /href="\/drift\?a=1&amp;b=2"/);
-  assert.doesNotMatch(out, /<script>/);
+  assert.ok(!out.toLowerCase().includes("<script"));
 });
 
 test("the state label, count, and next step follow the page language", () => {
@@ -417,7 +417,7 @@ test("the evidence link is escaped, never parsed as markup", () => {
   });
   assert.ok(out);
   assert.match(out, /href="\/drift\?a=1&amp;b=2"/);
-  assert.doesNotMatch(out, /<script>/);
+  assert.ok(!out.toLowerCase().includes("<script"));
 });
 
 test("mixed valid and invalid findings keep the count, severity, and list in agreement", () => {

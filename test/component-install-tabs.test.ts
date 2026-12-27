@@ -27,7 +27,7 @@ test("every manager has a radio, a tab and a panel with its own command", () => 
   assert.equal(out.match(/class="install-tabs-radio"/g)?.length, 3);
   for (const m of MANAGERS) {
     assert.match(out, new RegExp(`<label class="install-tabs-tab"><input [^>]*data-manager="${m.name}"[^>]*>${m.name}</label>`));
-    assert.match(out, new RegExp(`<code>${commandFor(m, "example-pkg").replace(/ /g, " ")}</code>`));
+    assert.match(out, new RegExp(`<code>${commandFor(m, "example-pkg")}</code>`));
   }
   assert.equal(out.match(/ checked/g)?.length, 1);
 });

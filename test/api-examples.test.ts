@@ -47,7 +47,7 @@ test("the same request target, scalar parameters and synthetic body appear in al
 
 test("unsafe servers, stale parameters and unsupported content fail safely", () => {
   const { tabs, manual } = requestSamplesOf({ ...operation, server: "https://user:SECRET@example.org?token=SECRET" });
-  assert.ok(tabs[0]?.text.includes("https://api.example.com/widgets/"));
+  assert.match(tabs[0]?.text ?? "", /https:\/\/api\.example\.com\/widgets\//);
   assert.doesNotMatch(JSON.stringify(tabs), /SECRET/);
   assert.equal(manual, true);
   assert.deepEqual(requestSamplesOf({ ...operation, parameters: [] }), { tabs: [], manual: true });

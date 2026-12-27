@@ -37,6 +37,6 @@ test("CI installs both ends of the declared Mizzen range and runs the acceptance
   assert.deepEqual(job.strategy?.matrix?.end, ["lowest", "highest"]);
   const commands = job.steps.map((step) => step.run ?? "").join("\n");
   assert.match(commands, /dependencies\["@velella\/mizzen"\]/, "both ends come from the range in package.json, so they cannot drift");
-  assert.match(commands, /npm install --no-save/);
+  assert.match(commands, /scripts\/npm-install\.ts --no-save/);
   assert.match(commands, /npm run test:acceptance/);
 });

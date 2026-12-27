@@ -53,6 +53,7 @@ import {
 } from "./contract.ts";
 import { browserEnv } from "./env.ts";
 import { countText, drawFacets, rowOf, type FacetWidget } from "./view.ts";
+import { safeBase } from "../../src/url.ts";
 
 export { FILTER_PARAM, ORDER_PARAM, QUERY_PARAM, SORT_PARAM } from "./state.ts";
 export * from "./contract.ts";
@@ -85,7 +86,7 @@ function attach(root: ExplorerElement, doc: ExplorerDocument, env: ExplorerEnv):
   field.setAttribute("role", "combobox");
   field.setAttribute("aria-expanded", "false");
 
-  const base = root.getAttribute("data-base") ?? "";
+  const base = safeBase(root.getAttribute("data-base") ?? "");
   const collection = root.getAttribute("data-collection") ?? "";
   const lang = root.getAttribute("data-lang") ?? "en";
   const noValue = root.getAttribute("data-explorer-no-value") ?? "";

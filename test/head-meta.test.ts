@@ -101,7 +101,7 @@ for (const name of LAYOUTS.filter((layout) => layout !== "base")) {
     assert.equal(feed?.getAttribute("type"), "application/atom+xml", "link attributes are kept");
     assert.equal(got.jsonLd.length, 1, "json-ld");
     assert.deepEqual(JSON.parse(got.jsonLd[0]!), SENTINEL.jsonLd[0]);
-    assert.deepEqual(got.scripts.filter((src) => src.includes("stats.example.com")), ["https://stats.example.com/sentinel.js"], "script");
+    assert.deepEqual(got.scripts.filter((src) => new URL(src).hostname === "stats.example.com"), ["https://stats.example.com/sentinel.js"], "script");
     assert.ok(head(markup).head.querySelector("script[src*='sentinel.js'][defer]") !== null, "script attributes are kept");
   });
 }
@@ -112,7 +112,7 @@ test("embedded prints the meta, scripts and noindex but not structured data, on 
   assert.ok(got.meta.includes("name:description=sentinel description"));
   assert.ok(got.meta.some((meta) => meta.startsWith("name:robots=")), "an embedded frame is never indexed");
   assert.deepEqual(got.jsonLd, [], "no JSON-LD in a frame");
-  assert.deepEqual(got.scripts.filter((src) => src.includes("stats")), ["https://stats.example.com/sentinel.js"], "scripts are printed");
+  assert.deepEqual(got.scripts.filter((src) => new URL(src).hostname === "stats.example.com"), ["https://stats.example.com/sentinel.js"], "scripts are printed");
 });
 
 // --- the real build ---------------------------------------------------------------------------

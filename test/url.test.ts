@@ -4,7 +4,7 @@
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { baseOf, basePath, safeHref, srcsetWithBase, withBase, withParams } from "../src/url.ts";
+import { baseOf, basePath, safeBase, safeHref, srcsetWithBase, withBase, withParams } from "../src/url.ts";
 
 test("other parameters and the fragment stay, in place", () => {
   assert.equal(
@@ -55,6 +55,17 @@ test("a query-only address stays query-only, and an empty one stays empty", () =
   assert.equal(withParams("?lang=fa", { records: "a,b" }), "?lang=fa&records=a%2Cb");
   assert.equal(withParams("", { records: "a" }), "?records=a");
   assert.equal(withParams(""), "");
+});
+
+test("safeBase keeps only root-relative path segments and encodes them", () => {
+  assert.equal(safeBase(""), "");
+  assert.equal(safeBase("/"), "");
+  assert.equal(safeBase("/docs"), "/docs");
+  assert.equal(safeBase("/docs/v1/"), "/docs/v1");
+  assert.equal(safeBase("/my docs"), "/my%20docs");
+  assert.equal(safeBase("//evil.example/x"), "/evil.example/x");
+  assert.equal(safeBase("javascript:alert(1)"), "/javascript%3Aalert(1)");
+  assert.equal(safeBase("/a/../b"), "/a/b");
 });
 
 test("withBase prefixes a root-relative path once, at a root or a subpath", () => {

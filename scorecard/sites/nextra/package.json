@@ -17,5 +17,9 @@
   },
   "devDependencies": {
     "pagefind": "1.6.0"
+  },
+  "overrides": {
+    "katex": "0.18.2",
+    "minimatch": "11.0.28"
   }
 }

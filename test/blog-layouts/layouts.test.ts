@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { JSDOM } from "jsdom";
 import { renderToString } from "preact-render-to-string";
 import type { LayoutProps, Page, Site, SiteConfig, SourcePos } from "@velella/mizzen/contracts";
 import list from "../../layouts/list.ts";
@@ -104,7 +105,7 @@ test("a post shows one title, its date, author name, description and highlighted
   assert.match(out, /<p class="post-description">The newest one.<\/p>/);
   assert.match(out, /<a class="post-archive" href="\/blog\/archive\/">Back to the archive<\/a>/);
   assert.match(out, /<div class="doc-body"><pre class="code"/);
-  assert.ok(out.replace(/<[^>]*>/g, "").includes("const answer = 42;"), "the highlighted body lost its code");
+  assert.ok((JSDOM.fragment(out).textContent ?? "").includes("const answer = 42;"), "the highlighted body lost its code");
   assert.match(out, /--shiki-light/, "the fence was not highlighted");
 });
 

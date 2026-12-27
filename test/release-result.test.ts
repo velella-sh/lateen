@@ -53,7 +53,7 @@ test("the CLI prints the verified state and exits 0", () => {
   const result = cli(state);
   assert.equal(result.status, 0);
   assert.match(result.stdout, /^Verified GitHub Release v0\.2\.3: post-publish acceptance passed/);
-  assert.ok(result.stdout.includes(run));
+  assert.match(result.stdout, /in https:\/\/github\.com\/velella-sh\/lateen\/actions\/runs\/1;/);
   assert.ok(result.stdout.includes(`sha256:${digest}`));
   assert.equal(result.stderr, "");
 });

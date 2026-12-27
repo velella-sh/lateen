@@ -1,4 +1,5 @@
 import type { Page } from "@velella/mizzen/contracts";
+import { stripTags } from "./html-text.ts";
 
 // Mizzen renders each directive separately, so IDs from a single Preact render can repeat on a page.
 const sequence = new WeakMap<Page, number>();
@@ -19,8 +20,7 @@ const ENTITIES: Readonly<Record<string, string>> = {
 
 /** The label as text, for lookup and for the unknown-term fallback: tags drop, entities decode. */
 export function labelText(html: string): string {
-  return html
-    .replace(/<[^>]*>/g, "")
+  return stripTags(html)
     .replace(/&(?:amp|lt|gt|quot|#39);/g, (entity) => ENTITIES[entity] ?? entity)
     .trim();
 }

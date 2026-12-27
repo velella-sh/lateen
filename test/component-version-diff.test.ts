@@ -598,7 +598,7 @@ test("text is escaped, never parsed as markup", () => {
     }),
   });
   assert.ok(out);
-  assert.doesNotMatch(out, /<script>/);
+  assert.ok(!out.toLowerCase().includes("<script"));
   assert.match(out, /&lt;script>alert\(&quot;x&quot;\)&lt;\/script> &amp;</);
   assert.match(out, /&lt;b>old&lt;\/b>/);
 });

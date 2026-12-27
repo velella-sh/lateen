@@ -1,6 +1,7 @@
 import { h } from "preact";
 import type { ComponentProps } from "@velella/mizzen/contracts";
 import { t } from "../../i18n/index.ts";
+import { stripTags } from "../../src/html-text.ts";
 
 /** The Markdown directive this component handles: `:::before-after`. */
 export const directive = "before-after";
@@ -20,8 +21,7 @@ export const SIGNS = { removed: "−", added: "+" } as const;
 
 /** The text of an HTML fragment: tags dropped and the common entities read back. */
 export function textOf(html: string): string {
-  return html
-    .replace(/<[^>]*>/g, "")
+  return stripTags(html)
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')

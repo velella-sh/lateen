@@ -247,7 +247,7 @@ jobs:
           set -euo pipefail
           range="$(node -p 'require("./package.json").dependencies["@velella/mizzen"]')"
           if [ "$END" = "lowest" ]; then version="$(node -p 'require("./package.json").dependencies["@velella/mizzen"].replace(/^[^0-9]+/, "")')"; else version="$range"; fi
-          npm install --no-save --no-audit --no-fund "@velella/mizzen@$version"
+          node scripts/npm-install.ts --no-save --no-audit --no-fund "@velella/mizzen@$version"
           echo "Mizzen $(node -p 'require("@velella/mizzen/package.json").version') for the $END end of $range" | tee -a "$GITHUB_STEP_SUMMARY"
         working-directory: lateen
       - name: Type check

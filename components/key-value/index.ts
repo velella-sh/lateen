@@ -1,5 +1,6 @@
 import { h } from "preact";
 import { parseJson } from "../../src/guards.ts";
+import { stripTags } from "../../src/html-text.ts";
 import type { ComponentProps } from "@velella/mizzen/contracts";
 
 /** The Markdown directive this component handles: `:::key-value` with one `key: value` per line. */
@@ -90,10 +91,9 @@ export function parseItems(raw: unknown): KeyValueItem[] {
  * paragraph of pairs reads line by line; `<br>` and block ends are treated as line breaks too.
  */
 export function parseBody(html: string): KeyValueItem[] {
-  const text = html
+  const text = stripTags(html
     .replace(/<br\s*\/?>/gi, "\n")
-    .replace(/<\/(?:p|div|li|dt|dd|h[1-6])>/gi, "\n")
-    .replace(/<[^>]*>/g, "");
+    .replace(/<\/(?:p|div|li|dt|dd|h[1-6])>/gi, "\n"));
   const items: KeyValueItem[] = [];
   for (const line of decodeText(text).split(/\r?\n/)) {
     const trimmed = line.trim();

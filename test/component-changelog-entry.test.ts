@@ -210,6 +210,18 @@ function sectionId(out: string): string {
   return match[1]!;
 }
 
+/** The values of one attribute in a rendered HTML fragment. */
+function attrValues(html: string, name: string): string[] {
+  return [...html.matchAll(new RegExp(`\\b${name}="([^"]*)"`, "g"))].map((match) => match[1] ?? "");
+}
+
+/** The self-link, version text id, and labelledby of one rendered entry. */
+function assertEntryIds(out: string, id: string): void {
+  assert.ok(attrValues(out, "href").includes(`#${id}`), `self-link of ${id}`);
+  assert.ok(attrValues(out, "id").includes(`changelog-version-${id}`), `version text id of ${id}`);
+  assert.ok(attrValues(out, "aria-labelledby").includes(`changelog-version-${id}`), `labels of ${id}`);
+}
+
 test("repeated versions keep the published id first and disambiguate in page order", () => {
   const page = pageFor();
   const first = renderOn(page, { version: "1.2.0", date: "2026-11-09" });
@@ -222,9 +234,7 @@ test("repeated versions keep the published id first and disambiguate in page ord
 
   for (const out of [first, second, third]) {
     const id = sectionId(out);
-    assert.ok(out.includes(`href="#${id}"`), `self-link of ${id}`);
-    assert.ok(out.includes(`<span id="changelog-version-${id}"`), `version text id of ${id}`);
-    assert.ok(out.includes(`aria-labelledby="changelog-version-${id}"`), `labels of ${id}`);
+    assertEntryIds(out, id);
     assert.match(out, /data-version="1\.2\.0"/);
     assert.match(out, />1\.2\.0<\/span>/);
   }
@@ -306,9 +316,9 @@ test("a section id never collides with another entry's version text id", () => {
   for (const out of [first, second]) {
     const id = sectionId(out);
     const textId = `changelog-version-${id}`;
-    assert.ok(out.includes(`href="#${id}"`), `self-link of ${id}`);
-    assert.ok(out.includes(`<span id="${textId}"`), `version text id of ${id}`);
-    assert.ok(out.includes(`aria-labelledby="${textId}"`), `labels of ${id}`);
+    assertEntryIds(out, id);
+    assert.ok(attrValues(out, "id").includes(textId), `version text id of ${id}`);
+    assert.ok(attrValues(out, "aria-labelledby").includes(textId), `labels of ${id}`);
   }
 
   const ids = [...`${first}${second}`.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]!);
@@ -323,7 +333,7 @@ test("Unicode and prerelease versions keep their authored text and still get uni
   assert.match(second, /data-version="نسخه ۳\.۰\.۰"/);
   assert.match(first, />نسخه ۲\.۰\.۰<\/span>/);
   assert.notEqual(sectionId(first), sectionId(second));
-  assert.ok(second.includes(`href="#${sectionId(second)}"`));
+  assert.ok(attrValues(second, "href").includes(`#${sectionId(second)}`));
 
   const prerelease = render({ version: "v2.0.0-rc.1+build.5" });
   assert.equal(sectionId(prerelease), "v2-0-0-rc-1-build-5");

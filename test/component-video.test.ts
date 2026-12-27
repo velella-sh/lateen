@@ -43,6 +43,7 @@ const css = ""; // lateen-legacy style sheet removed
 const TITLE = "Big Buck Bunny";
 const WATCH = "https://www.youtube.com/watch?v=aqz-KE-bpKQ";
 const EMBED = "https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ";
+const EMBED_MARKUP = /data-embed="https:\/\/www\.youtube-nocookie\.com\/embed\/aqz-KE-bpKQ"/;
 
 function render(props: VideoProps, lang = "en", html = "", base = ""): string {
   const input = {
@@ -121,7 +122,7 @@ test("a default YouTube video requests nothing remote: no thumbnail, image, trac
   const html = render({ src: WATCH, title: TITLE });
 
   assert.match(html, new RegExp(`^<div class="${VIDEO_CLASS}"`));
-  assert.match(html, new RegExp(`data-embed="${EMBED}"`));
+  assert.match(html, EMBED_MARKUP);
   assert.match(html, /data-title="Big Buck Bunny"/);
   assert.match(html, new RegExp(`<div class="${BOX_CLASS}"`));
   assert.match(html, new RegExp(`<div class="${POSTER_CLASS}"`));
@@ -195,7 +196,7 @@ test("a poster must be a local root-relative path; an explicit local poster rend
 
   const html = render({ src: WATCH, title: TITLE, poster: "/images/poster.jpg" });
   assert.match(html, new RegExp(`<img class="${IMAGE_CLASS}" src="/images/poster.jpg" alt[ >]`));
-  assert.doesNotMatch(html, /i.ytimg.com/);
+  assert.doesNotMatch(html, /i\.ytimg\.com/);
 });
 
 test("a remote poster is rejected, so no third party is asked before consent", () => {
@@ -215,7 +216,7 @@ test("a non-youtube source without a poster has no image, only the surface", () 
 test("youtube links normalise to the privacy host and keep the watch address for the link", () => {
   for (const src of [WATCH, "https://youtu.be/aqz-KE-bpKQ", "https://www.youtube.com/shorts/aqz-KE-bpKQ"]) {
     const html = render({ src, title: TITLE });
-    assert.match(html, new RegExp(`data-embed="${EMBED}"`));
+    assert.match(html, EMBED_MARKUP);
     assert.ok(httpsHref(src) === src, src);
     assert.doesNotMatch(html, /<img/);
   }
@@ -471,7 +472,7 @@ test("the title, the labels, and the link text are escaped", () => {
     "en",
     "<p>Authored body</p>",
   );
-  assert.doesNotMatch(html, /<script>/);
+  assert.ok(!html.toLowerCase().includes("<script"));
   assert.doesNotMatch(html, /<b>|<i>/);
   assert.match(html, /&lt;script>alert\(1\)&lt;\/script>/);
   assert.match(html, /data-title="&quot;>&lt;script>alert\(1\)&lt;\/script>"/);

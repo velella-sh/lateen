@@ -637,7 +637,7 @@ test("the reviewer and the reasons are escaped, never parsed as markup", () => {
   assert.ok(out);
   assert.match(out, /&lt;img src=x onerror=1>/);
   assert.match(out, /&lt;script>alert\(1\)&lt;\/script>/);
-  assert.doesNotMatch(out, /<script>/);
+  assert.ok(!out.toLowerCase().includes("<script"));
   assert.doesNotMatch(out, /<img/);
 });
 
@@ -747,7 +747,8 @@ test("future and malformed reviewer dates and digest values are dropped", () => 
       reviewers: { [install]: { date, author: "Ada" } },
     });
     assert.ok(out);
-    assert.doesNotMatch(out, /data-trust-build=|data-trust-reviewed=|<time |<script>/);
+    assert.doesNotMatch(out, /data-trust-build=|data-trust-reviewed=|<time /);
+    assert.ok(!out.toLowerCase().includes("<script"));
   }
 });
 

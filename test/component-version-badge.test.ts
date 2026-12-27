@@ -184,7 +184,7 @@ test("an unknown variant keeps the version escaped, in RTL and LTR pages alike",
 test("version text and its attribute are escaped, never parsed as markup", () => {
   const out = render({ version: '<script>alert("x")</script> &' });
   assert.ok(out);
-  assert.doesNotMatch(out, /<script>/);
+  assert.ok(!out.toLowerCase().includes("<script"));
   assert.match(out, /v&lt;script>alert\(&quot;x&quot;\)&lt;\/script> &amp;/);
   assert.match(out, /data-version="&lt;script>alert\(&quot;x&quot;\)&lt;\/script> &amp;"/);
   assert.match(out, /Added in version &lt;script>/);

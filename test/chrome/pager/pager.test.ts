@@ -180,7 +180,7 @@ test("escaping keeps titles as text and URLs as attributes", () => {
   const out = output({ next: hostile });
 
   assert.match(out, /<span class="pager-title"><bdi>&lt;script>alert\(&quot;x&quot;\)&lt;\/script><\/bdi><\/span>/);
-  assert.doesNotMatch(out, /<script>/);
+  assert.ok(!out.toLowerCase().includes("<script"));
   assert.match(out, /href="\/a\?x=1&amp;y=&quot;2&quot;"/);
 });
 
@@ -279,7 +279,7 @@ test("a section name is escaped text, never markup", () => {
     out.includes('<span class="pager-section"> · <bdi>&lt;script>alert(&quot;x&quot;)&lt;/script></bdi></span>'),
     out,
   );
-  assert.doesNotMatch(out, /<script>/);
+  assert.ok(!out.toLowerCase().includes("<script"));
 });
 
 test("the section label is server-rendered into plain links that work without JavaScript", () => {

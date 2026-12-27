@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { after, before, test } from "node:test";
+import { JSDOM } from "jsdom";
 import { build, type BuiltSite } from "./integration-helpers.ts";
 
 const IMAGE = "/img/pipeline.png";
@@ -63,7 +64,9 @@ test("the Markdown twin keeps the state's message", () => {
 
 test("the page's text carries every message with no script", () => {
   const html = readFileSync(join(site.out, "agents/index.html"), "utf8");
-  const text = html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, "");
+  const document = new JSDOM(html).window.document;
+  for (const script of document.querySelectorAll("script")) script.remove();
+  const text = document.body.textContent ?? "";
   for (const phrase of ["Back up first", "Copy the data directory before you upgrade.", "answer = 42", "The build pipeline", "Try again in a moment."]) {
     assert.ok(text.includes(phrase), `${phrase} is in the page text`);
   }

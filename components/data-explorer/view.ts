@@ -3,7 +3,7 @@
 
 import { URL_COLUMN, type IndexRow } from "./index-loader.ts";
 import { formatNumber, isEmptyCell, textOf, type Column, type ExplorerModel, type Facet } from "./state.ts";
-import { withBase } from "../../src/url.ts";
+import { safeHref, withBase } from "../../src/url.ts";
 import type { ExplorerDocument, ExplorerElement } from "./contract.ts";
 
 /** The count pattern for the page language's plural category. */
@@ -96,9 +96,10 @@ export function rowOf(
     } else {
       const text = textOf(value as Exclude<IndexRow[number], null | undefined>, column.kind, lang);
       td.setAttribute("data-value", String(value));
-      if (at === 0 && typeof url === "string" && url !== "") {
+      const href = at === 0 && typeof url === "string" && url !== "" ? safeHref(withBase(base, url)) : undefined;
+      if (href !== undefined) {
         const link = doc.createElement("a");
-        link.setAttribute("href", withBase(base, url));
+        link.setAttribute("href", href);
         link.textContent = text;
         td.append(link);
       } else {

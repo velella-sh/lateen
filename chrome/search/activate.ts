@@ -5,7 +5,7 @@
  */
 
 import type { PaletteAction, PaletteRun } from "../command-palette/actions.ts";
-import { withBase } from "../../src/url.ts";
+import { safeBase, withBase } from "../../src/url.ts";
 import { activeIndexOf, optionList, wordCount, type SearchRecord } from "./options.ts";
 import { filterActions, parsePalette } from "./palette.ts";
 import { readRecent, rememberRecent, browserStorage } from "./recent.ts";
@@ -23,11 +23,18 @@ import {
   type SearchParts,
 } from "./types.ts";
 
+/** One query parameter encoded like `URLSearchParams` (spaces as `+`, `!'()~` escaped). */
+function encodeParam(value: string): string {
+  return encodeURIComponent(value)
+    .replace(/[!'()~]/g, (char) => `%${char.charCodeAt(0).toString(16).toUpperCase()}`)
+    .replace(/%20/g, "+");
+}
+
 /** The address of the search page for `query`, carrying the current `scope` when the page has one. */
 export function resultsHref(query: string, scope?: string | null, base = ""): string {
-  const params = new URLSearchParams({ q: query });
-  if (scope !== undefined && scope !== null && scope !== "") params.set("scope", scope);
-  return `${withBase(base, SEARCH_PAGE_PATH)}?${params.toString()}`;
+  const params = [`q=${encodeParam(query)}`];
+  if (scope !== undefined && scope !== null && scope !== "") params.push(`scope=${encodeParam(scope)}`);
+  return `${withBase(base, SEARCH_PAGE_PATH)}?${params.join("&")}`;
 }
 
 /**
@@ -114,7 +121,7 @@ export function activate(parts: SearchParts, env: SearchEnv): () => void {
   const { dialog, button, close, input, results, status, clear, retry, all, scope } = parts;
   // A repeated initialization replaces the previous wiring rather than doubling every listener.
   activations.get(dialog)?.();
-  const base = dialog.getAttribute("data-base") ?? "";
+  const base = safeBase(dialog.getAttribute("data-base") ?? "");
   const messages = env.messages ?? MESSAGES;
   const lang = env.lang ?? "en";
   const palette = env.palette ?? parsePalette(parts.palette?.textContent ?? null, messages.actions);

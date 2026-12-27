@@ -12,6 +12,19 @@ export function basePath(base: string): string {
 }
 
 /**
+ * A site base path from untrusted text, such as a `data-base` attribute: its non-empty, non-dot
+ * segments are URI-encoded and prefixed with `/`, so the result is always root-relative and never
+ * carries another scheme or a protocol-relative host. The root is the empty string.
+ */
+export function safeBase(raw: string): string {
+  return raw
+    .split("/")
+    .filter((segment) => segment !== "" && segment !== "." && segment !== "..")
+    .map((segment) => `/${encodeURIComponent(segment)}`)
+    .join("");
+}
+
+/**
  * Prefixes a root-relative URL with the site's base path exactly once. Absolute, protocol-relative,
  * `data:`, and fragment URLs are left as written, so an external address never becomes a local one.
  */
