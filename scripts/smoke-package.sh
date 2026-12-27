@@ -15,14 +15,14 @@ trap 'rm -rf "$work"' EXIT
 # The exact installed engine, not the range in package.json: the consumer resolves the same Mizzen
 # version the acceptance gate checks against.
 mizzen="$(node -p "require(\"$lateen/node_modules/@velella/mizzen/package.json\").version")"
+preact="$(node -p "require(\"$lateen/node_modules/preact/package.json\").version")"
+types="$(node -p "require(\"$lateen/node_modules/@types/node/package.json\").version")"
 
 mkdir "$work/tar" "$work/project"
 (cd "$lateen" && npm pack --silent --pack-destination "$work/tar" >/dev/null)
 
 cd "$work/project"
 npm init -y >/dev/null
-preact="$(node -p 'require("preact/package.json").version')"
-types="$(node -p 'require("@types/node/package.json").version')"
 node "$lateen/scripts/npm-install.ts" --silent --no-audit --no-fund "$work"/tar/velella-lateen-*.tgz "preact@$preact" "@types/node@$types" "@velella/mizzen@$mizzen"
 
 # The entry now exports the card hook, which reads files, so the consumer has Node's types as any Node project does.
