@@ -126,12 +126,6 @@ jobs:
           node-version: ${{ hashFiles('lateen/.node-version') == '' && '24' || '' }}
           cache: npm
           cache-dependency-path: lateen/package-lock.json
-      - name: Set up npm
-        if: hashFiles('lateen/.node-version') != ''
-        working-directory: lateen
-        run: |
-          npm ci --prefix tools/npm --ignore-scripts --no-audit --no-fund
-          echo "$PWD/tools/npm/node_modules/.bin" >> "$GITHUB_PATH"
       - name: Check the tag target and choose the dist-tag
         id: meta
         working-directory: lateen
@@ -202,12 +196,6 @@ jobs:
           node-version: ${{ hashFiles('lateen/.node-version') == '' && '24' || '' }}
           cache: npm
           cache-dependency-path: lateen/package-lock.json
-      - name: Set up npm
-        if: hashFiles('lateen/.node-version') != ''
-        working-directory: lateen
-        run: |
-          npm ci --prefix tools/npm --ignore-scripts --no-audit --no-fund
-          echo "$PWD/tools/npm/node_modules/.bin" >> "$GITHUB_PATH"
       - name: Install
         run: npm ci --no-audit --no-fund
         working-directory: lateen
@@ -219,7 +207,7 @@ jobs:
           set -euo pipefail
           range="$(node -p 'require("./package.json").dependencies["@velella/mizzen"]')"
           if [ "$END" = "lowest" ]; then version="$(node -p 'require("./package.json").dependencies["@velella/mizzen"].replace(/^[^0-9]+/, "")')"; else version="$range"; fi
-          npm install --no-save --no-audit --no-fund "@velella/mizzen@$version"
+          node scripts/npm-install.ts --no-save --no-audit --no-fund "@velella/mizzen@$version"
           echo "Mizzen $(node -p 'require("@velella/mizzen/package.json").version') for the $END end of $range" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Install Chromium
         run: npx playwright install chromium
@@ -281,12 +269,6 @@ jobs:
           registry-url: https://registry.npmjs.org
           cache: npm
           cache-dependency-path: lateen/package-lock.json
-      - name: Set up npm
-        if: hashFiles('lateen/.node-version') != ''
-        working-directory: lateen
-        run: |
-          npm ci --prefix tools/npm --ignore-scripts --no-audit --no-fund
-          echo "$PWD/tools/npm/node_modules/.bin" >> "$GITHUB_PATH"
       - name: Install
         run: npm ci --no-audit --no-fund
         working-directory: lateen
@@ -338,12 +320,6 @@ jobs:
           node-version: ${{ hashFiles('lateen/.node-version') == '' && '24' || '' }}
           cache: npm
           cache-dependency-path: lateen/package-lock.json
-      - name: Set up npm
-        if: hashFiles('lateen/.node-version') != ''
-        working-directory: lateen
-        run: |
-          npm ci --prefix tools/npm --ignore-scripts --no-audit --no-fund
-          echo "$PWD/tools/npm/node_modules/.bin" >> "$GITHUB_PATH"
       - name: Install
         run: npm ci --no-audit --no-fund
         working-directory: lateen
@@ -370,7 +346,7 @@ jobs:
           dir="$(mktemp -d)"
           cd "$dir"
           npm init -y >/dev/null
-          npm install --no-fund "@velella/lateen@$VERSION"
+          node "$GITHUB_WORKSPACE/lateen/scripts/npm-install.ts" --no-fund "@velella/lateen@$VERSION"
           npm audit signatures
       - name: Prove the published tarball is the tested tarball
         id: verify

@@ -1,10 +1,10 @@
-# Shared Node/npm setup for workflows that check the repository out into a subdirectory.
+# Shared Node setup for workflows that check the repository out into a subdirectory.
 # The job checks out first (paths, refs, and fetch depth differ per job, and a local composite
 # action can only be referenced after a checkout), then calls this action with that directory.
-name: Set up Node and npm
+name: Set up Node
 description: >-
-  Pins Node from .node-version and npm from packageManager, restores the lockfile-keyed npm
-  cache, and runs npm ci in the checked-out directory.
+  Pins Node from .node-version, restores the lockfile-keyed npm cache, and runs npm ci in the
+  checked-out directory.
 
 inputs:
   path:
@@ -24,12 +24,6 @@ runs:
         node-version-file: ${{ inputs.path }}/.node-version
         cache: npm
         cache-dependency-path: ${{ inputs.cache-dependency-path || format('{0}/package-lock.json', inputs.path) }}
-    - name: Set up npm
-      shell: bash
-      working-directory: ${{ inputs.path }}
-      run: |
-        npm ci --prefix tools/npm --ignore-scripts --no-audit --no-fund
-        echo "$PWD/tools/npm/node_modules/.bin" >> "$GITHUB_PATH"
     - name: Install
       shell: bash
       working-directory: ${{ inputs.path }}

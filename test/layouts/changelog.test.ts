@@ -226,8 +226,9 @@ test("the compact version contents sits above the releases and links to each anc
   );
   assert.ok(page.indexOf(`class="${TOC_CLASS}"`) < sectionAt(page, "v2-0-0"), "the contents comes first");
 
+  const ids = new Set([...page.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]!));
   for (const match of page.matchAll(/<a href="#([^"]+)"/g)) {
-    assert.ok(page.includes(`id="${match[1]}"`), `#${match[1]} should point at a section`);
+    assert.ok(ids.has(match[1]!), `#${match[1]} should point at a section`);
   }
 });
 

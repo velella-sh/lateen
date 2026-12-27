@@ -259,7 +259,7 @@ test("escapes language names and marks current by code when the URL is mislabell
   const out = render(configWith({ languages: [EN, hostile] }), pageWith({ url: "/docs/guide/", lang: "en" }));
 
   assert.match(out, /&lt;script>alert\(&quot;x&quot;\)&lt;\/script> &amp; more/);
-  assert.doesNotMatch(out, /<script>/);
+  assert.ok(!out.toLowerCase().includes("<script"));
   assert.equal(hrefs(out)[1], "/docs/xx/guide/");
 });
 

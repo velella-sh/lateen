@@ -139,9 +139,9 @@ function oneLine(element: CompareElement | null): string {
   return (element?.textContent ?? "").replace(/\s+/g, " ").trim();
 }
 
-/** A table cell: its text with the pipe escaped, so a value never splits its row. */
+/** A table cell: its text with backslashes and pipes escaped, so a value never splits its row. */
 function markdownCell(text: string): string {
-  return text.replace(/\|/g, "\\|");
+  return text.replace(/\\/g, "\\\\").replace(/\|/g, "\\|");
 }
 
 /** The title a column header shows, before or after a picker moved it into its own span. */
@@ -197,7 +197,7 @@ export function comparisonMarkdown(root: CompareElement, pageUrl?: string): stri
   const links = heads.flatMap((head, at) => {
     const href = head.querySelector("a")?.getAttribute("href")?.trim() ?? "";
     if (href === "") return [];
-    const title = (titles[at] ?? "").replace(/([[\]])/g, "\\$1");
+    const title = (titles[at] ?? "").replace(/\\/g, "\\\\").replace(/([[\]])/g, "\\$1");
     return [`- [${title}](${addressOf(href, pageUrl)})`];
   });
   if (links.length > 0) lines.push("", ...links);

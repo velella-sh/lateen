@@ -544,6 +544,6 @@ test("a note's markup is written as text, never parsed as HTML", () => {
   firePointer(refElements[0], dom, "pointerenter", "mouse");
   assert.equal(popover.textContent, NOTE);
   assert.match(popoverElement.innerHTML, /&lt;script&gt;/);
-  assert.doesNotMatch(popoverElement.innerHTML, /<script>/);
+  assert.ok(!popoverElement.innerHTML.toLowerCase().includes("<script"));
 });
 

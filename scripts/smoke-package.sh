@@ -21,7 +21,9 @@ mkdir "$work/tar" "$work/project"
 
 cd "$work/project"
 npm init -y >/dev/null
-npm install --silent --no-audit --no-fund "$work"/tar/velella-lateen-*.tgz preact "@types/node" "@velella/mizzen@$mizzen"
+preact="$(node -p 'require("preact/package.json").version')"
+types="$(node -p 'require("@types/node/package.json").version')"
+node "$lateen/scripts/npm-install.ts" --silent --no-audit --no-fund "$work"/tar/velella-lateen-*.tgz "preact@$preact" "@types/node@$types" "@velella/mizzen@$mizzen"
 
 # The entry now exports the card hook, which reads files, so the consumer has Node's types as any Node project does.
 # An empty consumer type checks the package's exported paths by package name, with no import that

@@ -68,6 +68,13 @@ test("the same property in different rules is not a repeat", () => {
   assert.deepEqual(scanDuplicates("a.css", ".a { color: red; } .b { color: blue; } @media print { .a { color: black; } }"), []);
 });
 
+test("declarations balance nested parentheses and scan adversarial input in linear time", () => {
+  const css = ".a { width: calc((1px + 2px)); width: calc((1px + 2px)); }";
+  assert.equal(scanDuplicates("a.css", css).length, 1);
+  assert.deepEqual(scanDuplicates("a.css", "-:(()".repeat(10_000)), []);
+  assert.deepEqual(scanCss("a.css", "-:(()".repeat(10_000)), []);
+});
+
 test("the gate fails a fixture checkout with a conflicting declaration", () => {
   const base = mkdtempSync(join(tmpdir(), "lateen-design-"));
   try {

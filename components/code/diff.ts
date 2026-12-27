@@ -7,6 +7,7 @@
  */
 
 import { isHighlighted, type LineRange } from "./lines.ts";
+import { stripTags } from "../../src/html-text.ts";
 
 /** Class added to an inserted line; CSS renders its `+` marker. */
 export const INS_CLASS = "ins";
@@ -61,7 +62,7 @@ const DIFF_HEADER = /^(diff |index |--- |\+\+\+ |@@ )/;
 
 /** The HTML fragment's text: tags dropped, so a header split across token spans is still one text. */
 function textOf(html: string): string {
-  return html.replace(/<[^>]*>/g, "");
+  return stripTags(html);
 }
 
 /** Index of the first character outside tags, where a marker character lives; `0` when no tag leads. */

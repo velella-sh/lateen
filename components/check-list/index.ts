@@ -1,6 +1,7 @@
 import { h } from "preact";
 import type { ComponentProps } from "@velella/mizzen/contracts";
 import { t } from "../../i18n/index.ts";
+import { stripTags } from "../../src/html-text.ts";
 
 /** The Markdown directive this component handles: `:::check-list`. */
 export const directive = "check-list";
@@ -16,8 +17,7 @@ export interface Check {
 }
 
 function textOf(html: string): string {
-  return html
-    .replace(/<[^>]*>/g, "")
+  return stripTags(html)
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')

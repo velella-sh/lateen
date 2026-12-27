@@ -93,7 +93,7 @@ test("without JavaScript the citation has no button, and print keeps its address
   const out = render();
   assert.ok(out);
   assert.ok(!out.includes(`${BUTTON_CLASS}`), "the island adds the control, so SSR has none");
-  assert.ok(out.includes("https://example.com/lateen/components/button/"), "the address is visible text");
+  assert.match(out, />https:\/\/example\.com\/lateen\/components\/button\/</, "the address is visible text");
 
   const css = readUiCss();
   const print = css.slice(css.indexOf("@media print"));

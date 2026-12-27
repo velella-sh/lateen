@@ -1,6 +1,7 @@
 import { h } from "preact";
 import type { ComponentChildren } from "preact";
 import type { ComponentProps } from "@velella/mizzen/contracts";
+import { stripTags } from "../../src/html-text.ts";
 
 /** The three situations a page can be in when it has nothing to show. */
 export const STATE_KINDS = ["empty", "error", "not-found"] as const;
@@ -96,7 +97,7 @@ export function actionList(value: unknown): StateAction[] {
 export default function state({ props, html }: ComponentProps<StateDirectiveProps>) {
   const kind = (STATE_KINDS as readonly string[]).includes(props.kind ?? "") ? (props.kind as StateKind) : "empty";
   const authored = clean(props.description);
-  const description = authored ?? html.replace(/<[^>]*>/g, "").trim();
+  const description = authored ?? stripTags(html).trim();
   if (description === "") return null;
   const title = clean(props.title);
   const code = clean(props.code);

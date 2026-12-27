@@ -223,7 +223,7 @@ test("escapes text and attribute values, so config values stay text", () => {
   });
 
   assert.match(out, /&lt;script>alert\(&quot;x&quot;\)&lt;\/script> &amp; more/);
-  assert.doesNotMatch(out, /<script>/);
+  assert.ok(!out.toLowerCase().includes("<script"));
   assert.match(out, /data-announcement-id="a&quot; onmouseover=&quot;x"/);
 });
 

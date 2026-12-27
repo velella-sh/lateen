@@ -350,7 +350,7 @@ test("a malformed date is escaped like any other text: the line carries no marku
   const out = render(pageWith({ last_modified_at: '<script>alert("x")</script>' }));
 
   assert.ok(out);
-  assert.doesNotMatch(out, /<script>/);
+  assert.ok(!out.toLowerCase().includes("<script"));
   // The rejected value stays out of the page entirely; only the catalog wording is shown.
   assert.doesNotMatch(out, /alert|&lt;script/);
   assert.match(out, new RegExp(`>${stringsOf("en").changelog_date_unknown ?? ""}</span>`));
@@ -528,7 +528,7 @@ test("contributor names are escaped, never markup", () => {
   const out = render(pageWith(), reviewers({ author: '<script>alert("x")</script>' }));
 
   assert.ok(out);
-  assert.doesNotMatch(out, /<script>/);
+  assert.ok(!out.toLowerCase().includes("<script"));
   assert.match(out, /&lt;script>alert\(&quot;x&quot;\)&lt;\/script>/);
 });
 

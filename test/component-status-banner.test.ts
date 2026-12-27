@@ -302,7 +302,7 @@ test("a missing, blank, or unknown status renders nothing", () => {
 test("version text and the replacement URL are escaped, never parsed as markup", () => {
   const out = render({ status: "deprecated", version: '<script>alert("x")</script>', replacement: "/new?a=1&b=2" });
   assert.ok(out);
-  assert.doesNotMatch(out, /<script>/);
+  assert.ok(!out.toLowerCase().includes("<script"));
   assert.match(out, /<span class="status-banner-version-value" dir="ltr">&lt;script>alert\(&quot;x&quot;\)&lt;\/script><\/span>/);
   assert.match(out, /href="\/new\?a=1&amp;b=2"/);
   assert.match(out, />\/new\?a=1&amp;b=2<\/span>/);

@@ -27,7 +27,7 @@ test("only the search results page references the Pagefind index", () => {
     }
 
     const search = pages.get("/search/index.html")!;
-    const inline = [...search.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)]
+    const inline = [...search.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\b[^>]*>/gi)]
       .map((match) => match[1] ?? "")
       .filter((script) => script.includes(INDEX));
     assert.equal(inline.length, 1, "the results page starts the index from one inline script");

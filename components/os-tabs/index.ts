@@ -1,5 +1,6 @@
 import { h } from "preact";
 import type { ComponentProps } from "@velella/mizzen/contracts";
+import { stripTags } from "../../src/html-text.ts";
 
 /** The Markdown directive this component handles: `:::os-tabs`. */
 export const directive = "os-tabs";
@@ -63,9 +64,6 @@ const OS_NAMES: Readonly<Record<string, Os>> = {
 /** A heading that starts a section: `## macOS`, `### Windows`, and any attributes the Markdown stage adds. */
 const HEADING = /<h([23])\b[^>]*>([\s\S]*?)<\/h\1\s*>/gi;
 
-/** Tags in a heading, so its label becomes plain text rather than markup. */
-const TAG = /<[^>]*>/g;
-
 /** A named or numeric character reference in a heading. */
 const ENTITY = /&(?:#x([0-9a-f]+)|#(\d+)|([a-z][a-z0-9]*));/gi;
 
@@ -85,8 +83,7 @@ function decodeEntity(match: string, hex: string | undefined, decimal: string | 
 
 /** A heading's inner HTML as plain text: tags removed and character references decoded. */
 export function labelOf(html: string): string {
-  return html
-    .replace(TAG, "")
+  return stripTags(html)
     .replace(ENTITY, decodeEntity)
     .replace(/\s+/g, " ")
     .trim();

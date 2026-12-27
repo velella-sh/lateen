@@ -104,8 +104,61 @@ function declarationFindings(property: string, rawValue: string): Array<{ kind: 
   return out;
 }
 
-/** One `property: value` declaration, wherever it appears. */
-const DECLARATION = /([-\w]+)\s*:\s*((?:[^;{}()]|\([^)]*(?:\([^)]*\)[^)]*)*\))*)(?=[;}]|$)/g;
+/** One `property: value` declaration found in the text, with its start offset. */
+interface Declaration {
+  readonly index: number;
+  readonly property: string;
+  readonly value: string;
+}
+
+/**
+ * Yields every `property: value` declaration, wherever it appears, in one linear pass. Nested
+ * parentheses in the value are balanced; a declaration ends at a top-level `;`, `}` or the end of
+ * the text. Malformed candidates are skipped without rescanning their value, so adversarial input
+ * cannot trigger exponential backtracking the way a nested regex would.
+ */
+function* declarationsIn(text: string): Generator<Declaration> {
+  const property = /([-\w]+)\s*:/y;
+  let i = 0;
+  while (i < text.length) {
+    property.lastIndex = i;
+    const match = property.exec(text);
+    if (match === null) {
+      i += 1;
+      continue;
+    }
+    let j = property.lastIndex;
+    while (j < text.length && /\s/.test(text[j]!)) j += 1;
+    const valueStart = j;
+    let depth = 0;
+    let valid = true;
+    for (; j < text.length; j += 1) {
+      const ch = text[j];
+      if (ch === "(") depth += 1;
+      else if (ch === ")") {
+        if (depth === 0) {
+          valid = false;
+          break;
+        }
+        depth -= 1;
+      } else if (depth === 0 && (ch === ";" || ch === "}" || ch === "{")) break;
+    }
+    if (!valid) {
+      i = j + 1;
+      continue;
+    }
+    if (depth !== 0) {
+      i = j;
+      continue;
+    }
+    if (j < text.length && text[j] === "{") {
+      i = j + 1;
+      continue;
+    }
+    yield { index: match.index, property: match[1] ?? "", value: text.slice(valueStart, j) };
+    i = j;
+  }
+}
 
 /** Yields every rule block, at-rules included, and the blocks nested inside them. */
 function* ruleBlocks(css: string, offset = 0): Generator<{ selector: string; body: string; start: number }> {
@@ -149,9 +202,9 @@ export function scanDuplicates(file: string, css: string): Repeat[] {
   for (const { selector, body, start } of ruleBlocks(text)) {
     if (selector.startsWith("@")) continue;
     const seen = new Map<string, string>(); // property -> first value
-    for (const m of body.matchAll(DECLARATION)) {
-      const property = (m[1] ?? "").toLowerCase();
-      const value = (m[2] ?? "").trim();
+    for (const m of declarationsIn(body)) {
+      const property = m.property.toLowerCase();
+      const value = m.value.trim();
       const earlier = seen.get(property);
       if (earlier === undefined) {
         seen.set(property, value);
@@ -169,9 +222,9 @@ export function scanDuplicates(file: string, css: string): Repeat[] {
 export function scanCss(file: string, css: string): Finding[] {
   const text = stripNoise(css);
   const findings: Finding[] = [];
-  for (const m of text.matchAll(DECLARATION)) {
-    const property = m[1] ?? "";
-    const value = m[2] ?? "";
+  for (const m of declarationsIn(text)) {
+    const property = m.property;
+    const value = m.value;
     const line = text.slice(0, m.index).split("\n").length;
     for (const f of declarationFindings(property, value)) findings.push({ file, line, ...f });
   }

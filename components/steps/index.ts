@@ -2,6 +2,7 @@ import { h } from "preact";
 import type { Component } from "@velella/mizzen/contracts";
 import { t } from "../../i18n/index.ts";
 import { headingSlug } from "../../src/slug.ts";
+import { stripTags } from "../../src/html-text.ts";
 
 /** The Markdown directive this component handles: `:::steps`. */
 export const directive = "steps";
@@ -30,8 +31,7 @@ export function digitsOf(n: number, lang: string): string {
 
 /** The text of an HTML fragment: tags dropped, the common entities read back, space collapsed. */
 function textOf(html: string): string {
-  return html
-    .replace(/<[^>]*>/g, "")
+  return stripTags(html)
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')

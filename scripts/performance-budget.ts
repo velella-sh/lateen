@@ -353,7 +353,7 @@ export function inventory(dir: string, routes: readonly BuiltPage[]): Measuremen
       assets,
     };
 
-    for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)) {
+    for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi)) {
       const attrs = match[1] ?? "";
       const body = match[2] ?? "";
       const src = attr(attrs, "src");
@@ -417,7 +417,7 @@ export function routeAssets(dir: string, route: BuiltPage): AssetFile[] {
   }
 
   const seenModules = new Set<string>();
-  for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)) {
+  for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi)) {
     const attrs = match[1] ?? "";
     const body = match[2] ?? "";
     const src = attr(attrs, "src");

@@ -38,10 +38,11 @@ test("it is decorative: hidden from assistive technology, with no text, image or
     const out = render({ seed: "home", pattern });
     assert.match(out, /^<svg [^>]*aria-hidden="true"/);
     assert.match(out, /focusable="false"/);
-    assert.doesNotMatch(out, /<(title|desc|text|tspan|image|script|foreignObject|a)[ >]/);
+    assert.doesNotMatch(out, /<(title|desc|text|tspan|image|foreignObject|a)[ >]/);
+    assert.ok(!out.toLowerCase().includes("<script"));
     assert.doesNotMatch(out, /href|aria-label|role=|alt=|<img|https?:/i);
-    // Removing the tags leaves no characters, so the motif carries no text.
-    assert.equal(out.replace(/<[^>]*>/g, ""), "");
+    // Every character belongs to a tag, so the motif carries no text.
+    assert.match(out, /^(?:<[^>]+>)+$/);
   }
 });
 

@@ -321,5 +321,5 @@ test("publishing waits for the acceptance suite at both ends of the Mizzen range
   assert.deepEqual(range.strategy?.matrix?.end, ["lowest", "highest"], "the lower end is never skipped");
   const run = range.steps.map((step) => step.run ?? "").join("\n");
   assert.match(run, /test:acceptance/);
-  assert.match(run, /@velella\/mizzen@\$version/);
+  assert.match(run, /scripts\/npm-install\.ts[^\n]*@velella\/mizzen@\$version/);
 });
