@@ -156,11 +156,13 @@ is still counted under `js/lazy`.
 
 Measured on `/alpha/` in `fixtures/performance`: startup JavaScript fell from **35,126 B**
 `js/chrome` + **5,962 B** `js/components` + **162 B** inline = **41,250 B gzip** (49 module
-responses) to **15,406 B** + **1,197 B** + **162 B** = **16,765 B gzip** (22 module responses), a
-**24,485 B (59%)** cut. The deferred envelope is **25,773 B gzip** in 28 modules, counted as
-`js/lazy`; a reader who never opens search, source mode, or copy fetches none of it. First search
-opening now includes loading its deferred modules, which the mobile search budget below still
-checks.
+responses) to **15,807 B** + **1,197 B** + **162 B** = **17,166 B gzip** (25 module responses), a
+**24,084 B (58%)** cut. The deferred envelope is **25,218 B gzip** in 27 modules, counted as
+`js/lazy`; on a content page, a reader who never opens search, source mode, or copy fetches none of
+it. The search results page is the exception: it loads the dialog code on arrival so its ask
+section fills from the page's result list, and those modules are still counted under `js/lazy`.
+First search opening now includes loading its deferred modules, which the mobile search budget
+below still checks.
 
 Scrolling a loaded record list changes no rows and starts no new index read or filter work. Filtering
 runs only on input, after the typing pause.
@@ -228,13 +230,14 @@ reader who never searches downloads no index.
 ## Against the organization limits
 
 The organization asks for at most 30 KB of JavaScript and 40 KB of CSS per page. The lazy split
-brings the fixture's startup JavaScript under that limit on every route:
+brings the fixture's startup JavaScript under that limit on every measured content route (the
+search results page loads its dialog on arrival as noted above and is outside this fixture):
 
 | Route | CSS gzip | Startup JS gzip | Fonts gzip (declared upper bound) |
 | --- | ---: | ---: | ---: |
-| `/alpha/` (home/overview) | 40,159 | 16,765 | 150,239 |
-| `/alpha/books/` (list + record table) | 40,159 | 21,095 | 150,239 |
-| `/alpha/books/alpha/` (record layout) | 40,159 | 16,765 | 150,239 |
+| `/alpha/` (home/overview) | 40,159 | 17,166 | 150,239 |
+| `/alpha/books/` (list + record table) | 40,159 | 21,496 | 150,239 |
+| `/alpha/books/alpha/` (record layout) | 40,159 | 17,166 | 150,239 |
 
 `js/lazy` is budgeted separately and is not part of startup JavaScript: it is the deferred search,
 source-mode, and copy envelope that a reader pays only on first interaction. The 40 KB CSS ceiling

@@ -1,6 +1,7 @@
 {
   "reviewed": [
     "assets/theme/islands/chrome/ask-agent/island.js",
+    "assets/theme/islands/chrome/copy-markdown/wire.js",
     "assets/theme/islands/chrome/search-scope/island.js",
     "assets/theme/islands/chrome/search/activate.js",
     "assets/theme/islands/chrome/search/boot.js",

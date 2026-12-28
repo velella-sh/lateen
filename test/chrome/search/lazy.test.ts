@@ -46,6 +46,8 @@ function fakeEnv(platform: string, options: { eager?: boolean } = {}) {
   const listeners = new Set<(event: KeyEvent) => void>();
   let loads = 0;
   let resolveLoad: (() => void) | undefined;
+  let rejectLoad: ((error: Error) => void) | undefined;
+  const navigations: string[] = [];
   const env: LazySearchEnv = {
     platform,
     addEventListener(_type, listener) {
@@ -56,17 +58,25 @@ function fakeEnv(platform: string, options: { eager?: boolean } = {}) {
     },
     load() {
       loads += 1;
-      return new Promise<void>((resolve) => {
+      return new Promise<void>((resolve, reject) => {
         resolveLoad = resolve;
+        rejectLoad = reject;
       });
+    },
+    navigate(href) {
+      navigations.push(href);
     },
     ...(options.eager === undefined ? {} : { eager: options.eager }),
   };
   return {
     env,
     loads: () => loads,
+    navigations: () => navigations,
     resolve() {
       resolveLoad?.();
+    },
+    reject() {
+      rejectLoad?.(new Error("chunk failed"));
     },
     keydown(event: KeyEvent) {
       for (const listener of listeners) listener(event);
@@ -151,6 +161,27 @@ test("⌘K opens search on Apple platforms and Ctrl+K elsewhere, never while typ
   otherEnv.keydown(wrongModifier);
   assert.equal(wrongModifier.prevented, false);
   assert.equal(otherEnv.loads(), 0);
+});
+
+test("a failed chunk load falls back to the search link and retries on the next click", async () => {
+  const trigger = fakeTrigger("/search/");
+  const env = fakeEnv("Win32");
+  armSearch(trigger.trigger, null, env.env);
+
+  const first = { prevented: false, preventDefault() { this.prevented = true; } };
+  trigger.click(first);
+  assert.equal(env.loads(), 1);
+  env.reject();
+  await flush();
+  assert.equal(first.prevented, true);
+  assert.deepEqual(env.navigations(), ["/search/"], "the plain search link still navigates on failure");
+  assert.equal(trigger.clickCount(), 0);
+
+  trigger.click({ preventDefault() {} });
+  assert.equal(env.loads(), 2, "the next click retries the failed load");
+  env.resolve();
+  await flush();
+  assert.equal(trigger.clickCount(), 1);
 });
 
 test("the search results page loads the dialog code on load without opening the dialog", async () => {

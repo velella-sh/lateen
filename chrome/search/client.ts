@@ -4,6 +4,8 @@
  * panel). A reader who never opens search downloads none of that code or the Pagefind index.
  */
 
+import { hintFor, isSearchShortcut, isTypingTarget } from "./shortcut.ts";
+
 /** The trigger element, as the entry touches it. */
 export interface SearchTrigger {
   hidden: boolean;
@@ -40,38 +42,33 @@ export interface LazySearchEnv {
   readonly platform: string;
   addEventListener(type: "keydown", listener: (event: KeyEvent) => void): void;
   removeEventListener(type: "keydown", listener: (event: KeyEvent) => void): void;
-  /** Loads the dialog bootstrap; called once, on the first open. */
+  /** Loads the dialog bootstrap; called once per attempt, retried after a failure. */
   load(): Promise<unknown>;
+  /** Navigates to the plain search page when a load failure leaves an anchor fallback. */
+  navigate?(href: string): void;
   /** True on the search results page, where the ask section fills from the list on load. */
   readonly eager?: boolean | undefined;
-}
-
-const TYPING_TAGS = new Set(["INPUT", "TEXTAREA", "SELECT"]);
-
-function isTypingTarget(target: unknown): boolean {
-  if (target === null || typeof target !== "object") return false;
-  const element = target as { tagName?: unknown; isContentEditable?: unknown };
-  const tag = typeof element.tagName === "string" ? element.tagName.toUpperCase() : "";
-  return TYPING_TAGS.has(tag) || element.isContentEditable === true;
-}
-
-function isShortcut(event: KeyEvent, platform: string): boolean {
-  if (event.key?.toLowerCase() !== "k" || event.altKey === true || event.shiftKey === true) return false;
-  const mac = /mac|iphone|ipad|ipod/i.test(platform);
-  return mac ? event.metaKey === true && event.ctrlKey !== true : event.ctrlKey === true && event.metaKey !== true;
 }
 
 /** Reveals the trigger, writes its shortcut hint, and opens the dialog after the first activation. */
 export function armSearch(trigger: SearchTrigger, hint: KeyHint | null | undefined, env: LazySearchEnv): void {
   let loading: Promise<unknown> | undefined;
   let opened = false;
-  const ensureLoaded = (): Promise<unknown> => (loading ??= env.load());
+  const ensureLoaded = (): Promise<unknown> => {
+    if (loading === undefined) {
+      loading = env.load().catch((error: unknown) => {
+        loading = undefined;
+        throw error;
+      });
+    }
+    return loading;
+  };
   const href = trigger.getAttribute("href");
   if (href !== null) {
     trigger.setAttribute("role", "button");
     trigger.setAttribute("aria-haspopup", "dialog");
   }
-  if (hint !== null && hint !== undefined) hint.textContent = /mac|iphone|ipad|ipod/i.test(env.platform) ? "⌘K" : "Ctrl+K";
+  if (hint !== null && hint !== undefined) hint.textContent = hintFor(env.platform);
   trigger.hidden = false;
   trigger.setAttribute("aria-expanded", "false");
 
@@ -88,7 +85,9 @@ export function armSearch(trigger: SearchTrigger, hint: KeyHint | null | undefin
         detach();
         trigger.click();
       },
-      () => {},
+      () => {
+        if (href !== null) env.navigate?.(href);
+      },
     );
   }
   function onClick(event: TriggerEvent): void {
@@ -96,7 +95,7 @@ export function armSearch(trigger: SearchTrigger, hint: KeyHint | null | undefin
     open();
   }
   function onKey(event: KeyEvent): void {
-    if (!isShortcut(event, env.platform) || isTypingTarget(event.target)) return;
+    if (!isSearchShortcut(event, env.platform) || isTypingTarget(event.target)) return;
     event.preventDefault();
     open();
   }
@@ -118,6 +117,7 @@ interface BrowserDocument {
 }
 declare const document: BrowserDocument;
 declare const navigator: { readonly platform: string };
+declare const location: { href: string };
 
 if (typeof document !== "undefined") {
   const dialog = document.querySelector("[data-search]") as {
@@ -138,6 +138,9 @@ if (typeof document !== "undefined") {
       addEventListener: (type, listener) => document.addEventListener(type, listener),
       removeEventListener: (type, listener) => document.removeEventListener(type, listener),
       load: () => import("./boot.ts"),
+      navigate: (href) => {
+        location.href = href;
+      },
       eager: document.querySelector("[data-search-page]") !== null,
     });
   }

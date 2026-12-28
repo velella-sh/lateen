@@ -59,6 +59,35 @@ test("the switch is revealed before the mode code loads and loads on first click
   assert.equal(button.listeners(), 0);
 });
 
+test("a failed mode load is retried by the next click", async () => {
+  const button = fakeControl();
+  const root: SourceRoot = {
+    hidden: true,
+    querySelector: (selector) => (selector === ".source-mode-button" ? button.control : null),
+  };
+  let loads = 0;
+  let resolveLoad: (() => void) | undefined;
+  armSourceMode(root, {
+    search: "",
+    load: () => {
+      loads += 1;
+      if (loads === 1) return Promise.reject(new Error("chunk failed"));
+      return new Promise<void>((resolve) => {
+        resolveLoad = resolve;
+      });
+    },
+  });
+  button.click();
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  assert.equal(loads, 1);
+  assert.equal(button.clicks(), 0);
+  button.click();
+  assert.equal(loads, 2);
+  resolveLoad?.();
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  assert.equal(button.clicks(), 1);
+});
+
 test("a ?source= jump loads the mode on arrival without clicking the switch", async () => {
   const button = fakeControl();
   const root: SourceRoot = {

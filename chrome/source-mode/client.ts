@@ -23,7 +23,7 @@ export interface SourceRoot {
 /** Everything the entry reads; tests pass fakes, the browser the globals. */
 export interface LazySourceEnv {
   readonly search: string;
-  /** Loads the mode and stamps the labels; called once. */
+  /** Loads the mode and stamps the labels; called once per attempt, retried after a failure. */
   load(): Promise<unknown>;
 }
 
@@ -34,7 +34,15 @@ export function armSourceMode(root: SourceRoot, env: LazySourceEnv): void {
     .map((selector) => root.querySelector(selector) as SourceControl | null)
     .filter((control): control is SourceControl => control !== null);
   let loading: Promise<unknown> | undefined;
-  const ensureLoaded = (): Promise<unknown> => (loading ??= env.load());
+  const ensureLoaded = (): Promise<unknown> => {
+    if (loading === undefined) {
+      loading = env.load().catch((error: unknown) => {
+        loading = undefined;
+        throw error;
+      });
+    }
+    return loading;
+  };
   const record = controls.map((control) => {
     const onClick = (event: ClickEvent): void => {
       event.preventDefault();

@@ -13,9 +13,9 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 39388,
-        "gzip": 15406,
-        "count": 19
+        "raw": 40189,
+        "gzip": 15807,
+        "count": 21
       },
       "js/components": {
         "raw": 2682,
@@ -23,9 +23,9 @@
         "count": 3
       },
       "js/lazy": {
-        "raw": 70209,
-        "gzip": 25773,
-        "count": 28
+        "raw": 69039,
+        "gzip": 25218,
+        "count": 27
       },
       "js/inline": {
         "raw": 203,
@@ -148,9 +148,9 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 39388,
-        "gzip": 15406,
-        "count": 19
+        "raw": 40189,
+        "gzip": 15807,
+        "count": 21
       },
       "js/components": {
         "raw": 14522,
@@ -158,9 +158,9 @@
         "count": 7
       },
       "js/lazy": {
-        "raw": 68100,
-        "gzip": 24856,
-        "count": 27
+        "raw": 66930,
+        "gzip": 24301,
+        "count": 26
       },
       "js/inline": {
         "raw": 203,
@@ -283,9 +283,9 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 39388,
-        "gzip": 15406,
-        "count": 19
+        "raw": 40189,
+        "gzip": 15807,
+        "count": 21
       },
       "js/components": {
         "raw": 2682,
@@ -293,9 +293,9 @@
         "count": 3
       },
       "js/lazy": {
-        "raw": 70209,
-        "gzip": 25773,
-        "count": 28
+        "raw": 69039,
+        "gzip": 25218,
+        "count": 27
       },
       "js/inline": {
         "raw": 203,
@@ -553,9 +553,9 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 39388,
-        "gzip": 15406,
-        "count": 19
+        "raw": 40189,
+        "gzip": 15807,
+        "count": 21
       },
       "js/components": {
         "raw": 5603,
@@ -563,9 +563,9 @@
         "count": 6
       },
       "js/lazy": {
-        "raw": 70209,
-        "gzip": 25773,
-        "count": 28
+        "raw": 69039,
+        "gzip": 25218,
+        "count": 27
       },
       "js/inline": {
         "raw": 203,
@@ -823,9 +823,9 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 39388,
-        "gzip": 15406,
-        "count": 19
+        "raw": 40189,
+        "gzip": 15807,
+        "count": 21
       },
       "js/components": {
         "raw": 2682,
@@ -833,9 +833,9 @@
         "count": 3
       },
       "js/lazy": {
-        "raw": 70209,
-        "gzip": 25773,
-        "count": 28
+        "raw": 69039,
+        "gzip": 25218,
+        "count": 27
       },
       "js/inline": {
         "raw": 203,
@@ -1093,9 +1093,9 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 39388,
-        "gzip": 15406,
-        "count": 19
+        "raw": 40189,
+        "gzip": 15807,
+        "count": 21
       },
       "js/components": {
         "raw": 2682,
@@ -1103,9 +1103,9 @@
         "count": 3
       },
       "js/lazy": {
-        "raw": 70209,
-        "gzip": 25773,
-        "count": 28
+        "raw": 69039,
+        "gzip": 25218,
+        "count": 27
       },
       "js/inline": {
         "raw": 203,
@@ -1363,9 +1363,9 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 39388,
-        "gzip": 15406,
-        "count": 19
+        "raw": 40189,
+        "gzip": 15807,
+        "count": 21
       },
       "js/components": {
         "raw": 13305,
@@ -1373,9 +1373,9 @@
         "count": 6
       },
       "js/lazy": {
-        "raw": 68100,
-        "gzip": 24856,
-        "count": 27
+        "raw": 66930,
+        "gzip": 24301,
+        "count": 26
       },
       "js/inline": {
         "raw": 203,
@@ -1498,9 +1498,9 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 39388,
-        "gzip": 15406,
-        "count": 19
+        "raw": 40189,
+        "gzip": 15807,
+        "count": 21
       },
       "js/components": {
         "raw": 13305,
@@ -1508,9 +1508,9 @@
         "count": 6
       },
       "js/lazy": {
-        "raw": 68100,
-        "gzip": 24856,
-        "count": 27
+        "raw": 66930,
+        "gzip": 24301,
+        "count": 26
       },
       "js/inline": {
         "raw": 203,
@@ -1633,9 +1633,9 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 39388,
-        "gzip": 15406,
-        "count": 19
+        "raw": 40189,
+        "gzip": 15807,
+        "count": 21
       },
       "js/components": {
         "raw": 13305,
@@ -1643,9 +1643,9 @@
         "count": 6
       },
       "js/lazy": {
-        "raw": 68100,
-        "gzip": 24856,
-        "count": 27
+        "raw": 66930,
+        "gzip": 24301,
+        "count": 26
       },
       "js/inline": {
         "raw": 203,
@@ -1768,9 +1768,9 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 39388,
-        "gzip": 15406,
-        "count": 19
+        "raw": 40189,
+        "gzip": 15807,
+        "count": 21
       },
       "js/components": {
         "raw": 2682,
@@ -1778,9 +1778,9 @@
         "count": 3
       },
       "js/lazy": {
-        "raw": 70209,
-        "gzip": 25773,
-        "count": 28
+        "raw": 69039,
+        "gzip": 25218,
+        "count": 27
       },
       "js/inline": {
         "raw": 203,
@@ -1903,9 +1903,9 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 39388,
-        "gzip": 15406,
-        "count": 19
+        "raw": 40189,
+        "gzip": 15807,
+        "count": 21
       },
       "js/components": {
         "raw": 7613,
@@ -1913,9 +1913,9 @@
         "count": 6
       },
       "js/lazy": {
-        "raw": 70209,
-        "gzip": 25773,
-        "count": 28
+        "raw": 69039,
+        "gzip": 25218,
+        "count": 27
       },
       "js/inline": {
         "raw": 203,
@@ -2038,9 +2038,9 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 39388,
-        "gzip": 15406,
-        "count": 19
+        "raw": 40189,
+        "gzip": 15807,
+        "count": 21
       },
       "js/components": {
         "raw": 37551,
@@ -2048,9 +2048,9 @@
         "count": 11
       },
       "js/lazy": {
-        "raw": 67138,
-        "gzip": 24422,
-        "count": 26
+        "raw": 65968,
+        "gzip": 23867,
+        "count": 25
       },
       "js/inline": {
         "raw": 203,
@@ -2173,9 +2173,9 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 39388,
-        "gzip": 15406,
-        "count": 19
+        "raw": 40189,
+        "gzip": 15807,
+        "count": 21
       },
       "js/components": {
         "raw": 14522,
@@ -2183,9 +2183,9 @@
         "count": 7
       },
       "js/lazy": {
-        "raw": 68100,
-        "gzip": 24856,
-        "count": 27
+        "raw": 66930,
+        "gzip": 24301,
+        "count": 26
       },
       "js/inline": {
         "raw": 203,
@@ -2308,9 +2308,9 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 39388,
-        "gzip": 15406,
-        "count": 19
+        "raw": 40189,
+        "gzip": 15807,
+        "count": 21
       },
       "js/components": {
         "raw": 4728,
@@ -2318,9 +2318,9 @@
         "count": 4
       },
       "js/lazy": {
-        "raw": 70209,
-        "gzip": 25773,
-        "count": 28
+        "raw": 69039,
+        "gzip": 25218,
+        "count": 27
       },
       "js/inline": {
         "raw": 203,
@@ -2443,9 +2443,9 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 39388,
-        "gzip": 15406,
-        "count": 19
+        "raw": 40189,
+        "gzip": 15807,
+        "count": 21
       },
       "js/components": {
         "raw": 32918,
@@ -2453,9 +2453,9 @@
         "count": 13
       },
       "js/lazy": {
-        "raw": 67138,
-        "gzip": 24422,
-        "count": 26
+        "raw": 65968,
+        "gzip": 23867,
+        "count": 25
       },
       "js/inline": {
         "raw": 203,
@@ -2578,9 +2578,9 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 39388,
-        "gzip": 15406,
-        "count": 19
+        "raw": 40189,
+        "gzip": 15807,
+        "count": 21
       },
       "js/components": {
         "raw": 14171,
@@ -2588,9 +2588,9 @@
         "count": 7
       },
       "js/lazy": {
-        "raw": 68100,
-        "gzip": 24856,
-        "count": 27
+        "raw": 66930,
+        "gzip": 24301,
+        "count": 26
       },
       "js/inline": {
         "raw": 203,
@@ -2713,9 +2713,9 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 39388,
-        "gzip": 15406,
-        "count": 19
+        "raw": 40189,
+        "gzip": 15807,
+        "count": 21
       },
       "js/components": {
         "raw": 7645,
@@ -2723,9 +2723,9 @@
         "count": 9
       },
       "js/lazy": {
-        "raw": 70209,
-        "gzip": 25773,
-        "count": 28
+        "raw": 69039,
+        "gzip": 25218,
+        "count": 27
       },
       "js/inline": {
         "raw": 203,
@@ -2848,9 +2848,9 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 39388,
-        "gzip": 15406,
-        "count": 19
+        "raw": 40189,
+        "gzip": 15807,
+        "count": 21
       },
       "js/components": {
         "raw": 5003,
@@ -2858,9 +2858,9 @@
         "count": 4
       },
       "js/lazy": {
-        "raw": 70209,
-        "gzip": 25773,
-        "count": 28
+        "raw": 69039,
+        "gzip": 25218,
+        "count": 27
       },
       "js/inline": {
         "raw": 203,
@@ -2983,9 +2983,9 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 39388,
-        "gzip": 15406,
-        "count": 19
+        "raw": 40189,
+        "gzip": 15807,
+        "count": 21
       },
       "js/components": {
         "raw": 2682,
@@ -2993,9 +2993,9 @@
         "count": 3
       },
       "js/lazy": {
-        "raw": 70209,
-        "gzip": 25773,
-        "count": 28
+        "raw": 69039,
+        "gzip": 25218,
+        "count": 27
       },
       "js/inline": {
         "raw": 203,
@@ -3118,9 +3118,9 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 39388,
-        "gzip": 15406,
-        "count": 19
+        "raw": 40189,
+        "gzip": 15807,
+        "count": 21
       },
       "js/components": {
         "raw": 33267,
@@ -3128,9 +3128,9 @@
         "count": 13
       },
       "js/lazy": {
-        "raw": 70209,
-        "gzip": 25773,
-        "count": 28
+        "raw": 69039,
+        "gzip": 25218,
+        "count": 27
       },
       "js/inline": {
         "raw": 203,
@@ -3253,9 +3253,9 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 39388,
-        "gzip": 15406,
-        "count": 19
+        "raw": 40189,
+        "gzip": 15807,
+        "count": 21
       },
       "js/components": {
         "raw": 2682,
@@ -3263,9 +3263,9 @@
         "count": 3
       },
       "js/lazy": {
-        "raw": 70209,
-        "gzip": 25773,
-        "count": 28
+        "raw": 69039,
+        "gzip": 25218,
+        "count": 27
       },
       "js/inline": {
         "raw": 203,
@@ -3388,9 +3388,9 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 39388,
-        "gzip": 15406,
-        "count": 19
+        "raw": 40189,
+        "gzip": 15807,
+        "count": 21
       },
       "js/components": {
         "raw": 2682,
@@ -3398,9 +3398,9 @@
         "count": 3
       },
       "js/lazy": {
-        "raw": 70209,
-        "gzip": 25773,
-        "count": 28
+        "raw": 69039,
+        "gzip": 25218,
+        "count": 27
       },
       "js/inline": {
         "raw": 203,
@@ -3523,9 +3523,9 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 39388,
-        "gzip": 15406,
-        "count": 19
+        "raw": 40189,
+        "gzip": 15807,
+        "count": 21
       },
       "js/components": {
         "raw": 2682,
@@ -3533,9 +3533,9 @@
         "count": 3
       },
       "js/lazy": {
-        "raw": 70209,
-        "gzip": 25773,
-        "count": 28
+        "raw": 69039,
+        "gzip": 25218,
+        "count": 27
       },
       "js/inline": {
         "raw": 203,
@@ -3658,9 +3658,9 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 39388,
-        "gzip": 15406,
-        "count": 19
+        "raw": 40189,
+        "gzip": 15807,
+        "count": 21
       },
       "js/components": {
         "raw": 2682,
@@ -3668,9 +3668,9 @@
         "count": 3
       },
       "js/lazy": {
-        "raw": 70209,
-        "gzip": 25773,
-        "count": 28
+        "raw": 69039,
+        "gzip": 25218,
+        "count": 27
       },
       "js/inline": {
         "raw": 203,
@@ -3793,9 +3793,9 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 39388,
-        "gzip": 15406,
-        "count": 19
+        "raw": 40189,
+        "gzip": 15807,
+        "count": 21
       },
       "js/components": {
         "raw": 2682,
@@ -3803,9 +3803,9 @@
         "count": 3
       },
       "js/lazy": {
-        "raw": 70209,
-        "gzip": 25773,
-        "count": 28
+        "raw": 69039,
+        "gzip": 25218,
+        "count": 27
       },
       "js/inline": {
         "raw": 203,
@@ -3928,9 +3928,9 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 39388,
-        "gzip": 15406,
-        "count": 19
+        "raw": 40189,
+        "gzip": 15807,
+        "count": 21
       },
       "js/components": {
         "raw": 4852,
@@ -3938,9 +3938,9 @@
         "count": 4
       },
       "js/lazy": {
-        "raw": 70209,
-        "gzip": 25773,
-        "count": 28
+        "raw": 69039,
+        "gzip": 25218,
+        "count": 27
       },
       "js/inline": {
         "raw": 203,

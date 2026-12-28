@@ -32,20 +32,29 @@ export interface ScanBaseline {
   readonly entries: readonly ScanBaselineEntry[];
 }
 
-const SCAN = /\.(pages|records)\.(find|filter|some|findIndex|findLast)\(/g;
+const SCAN = /\.(pages|records)\??\.(find|filter|some|findIndex|findLast)\(/g;
 const BROWSER_ENTRY = /(?:^|\/)(?:client|boot|island)\.ts$/;
 
 /** Replaces comments, strings, and regex literals with spaces, keeping newlines so line numbers survive. */
 export function maskNonCode(source: string): string {
   let out = "";
   let i = 0;
-  let prev = "";
+  // The last significant token: a word, a single punctuator, or "value" after a literal/operand.
+  let last = "";
   let word = "";
-  const regexAfter = /[([{=,:;!&|?+\-*%<>~^]|^$/;
+  const regexAfter = /^[([{=,:;!&|?+\-*%<>~^]$/;
   const regexWord = new Set(["return", "case", "throw", "typeof", "void", "delete", "in", "of", "else", "do", "yield", "await", "new"]);
+  const isWordChar = (ch: string): boolean => /[A-Za-z0-9_$]/.test(ch);
+  const flushWord = (): void => {
+    if (word !== "") {
+      last = word;
+      word = "";
+    }
+  };
   while (i < source.length) {
     const ch = source[i] ?? "";
     const next = source[i + 1] ?? "";
+    if (word !== "" && !isWordChar(ch)) flushWord();
     if (ch === "/" && next === "/") {
       while (i < source.length && source[i] !== "\n") {
         out += " ";
@@ -66,7 +75,7 @@ export function maskNonCode(source: string): string {
       }
       continue;
     }
-    if (ch === "/" && (regexAfter.test(prev) || regexWord.has(word))) {
+    if (ch === "/" && (last === "" || regexAfter.test(last) || regexWord.has(last))) {
       out += " ";
       i += 1;
       let inClass = false;
@@ -87,8 +96,7 @@ export function maskNonCode(source: string): string {
         out += " ";
         i += 1;
       }
-      prev = "/";
-      word = "";
+      last = "value";
       continue;
     }
     if (ch === "'" || ch === '"' || ch === "`") {
@@ -111,16 +119,12 @@ export function maskNonCode(source: string): string {
         out += current === "\n" ? "\n" : " ";
         i += 1;
       }
-      prev = quote;
-      word = "";
+      last = "value";
       continue;
     }
     out += ch;
-    if (/[A-Za-z0-9_$]/.test(ch)) word += ch;
-    else if (!/\s/.test(ch)) {
-      word = "";
-      prev = ch;
-    }
+    if (isWordChar(ch)) word += ch;
+    else if (!/\s/.test(ch)) last = ch;
     i += 1;
   }
   return out;
