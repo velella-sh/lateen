@@ -29,3 +29,13 @@ releases:
     totals:
       javascript: 1078377
       css: 848820
+  - version: 0.2.9
+    a11y:
+      file: a11y.json
+      sha256: 192660c35592b0c9019449f5929f15a470339020c148162df9573ab5245f1c37
+    performance:
+      file: performance.json
+      sha256: 4041bbfe9f86bcd2e7c4ca078e5778648ddf091c165c9b4ed1a68445e058b8b2
+    totals:
+      javascript: 1134370
+      css: 1205910
