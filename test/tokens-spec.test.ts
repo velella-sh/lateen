@@ -6,6 +6,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { conformance, declarations, deprecatedNames, specTokens } from "../docs/spec/tokens/conformance.ts";
 import { renderPage } from "../scripts/token-contrast.ts";
+import { DEPRECATIONS } from "../src/deprecate.ts";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const read = (path: string): string => readFileSync(`${root}${path}`, "utf8");
@@ -28,7 +29,11 @@ test("every deprecated alias in the theme is in the spec with a removal release"
   for (const [, name] of root.matchAll(/^\s+(--[a-z0-9-]+): (?:var|color-mix)\(/gm)) {
     assert.ok(listed.has(name as string), `${name} is a deprecated alias missing from the spec`);
   }
-  assert.match(spec, /removed in 0\.2\.7/);
+  for (const { item, replacement, removedIn } of DEPRECATIONS) {
+    const name = item.slice("css-property:".length);
+    const token = replacement?.slice("css-property:".length);
+    assert.ok(spec.includes(`| \`${name}\` | \`${token}\` | ${removedIn} |`), `${name} must document its replacement and removal release`);
+  }
 });
 
 test("the conformance script rejects a missing token and a wrong type", () => {

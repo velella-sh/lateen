@@ -44,7 +44,7 @@ Do these in order:
 
 ### Deprecated token aliases
 
-The design-system tokens in 0.2.6 use one naming scheme: `--palette-*` for the raw palette, `--color-*` for roles. The old names still resolve, each as a one-line pointer to its replacement, so a site that reads one keeps working. They are deprecated in 0.2.6 and **will be removed in 0.2.7**, one release later. `--space-*` and `--radius-*` are tokens, not aliases, and stay. The [token spec](https://github.com/velella-sh/lateen/blob/main/docs/spec/tokens/v1.md) is the source of this list, and [Tokens and options](/tokens/) documents the tokens.
+The design-system tokens in 0.2.6 use one naming scheme: `--palette-*` for the raw palette, `--color-*` for roles. The old names still resolve, each as a one-line pointer to its replacement, so a site that reads one keeps working. They are deprecated in 0.2.6 and **will be removed in 0.3.0**. `--space-*` and `--radius-*` are tokens, not aliases, and stay. The [token spec](https://github.com/velella-sh/lateen/blob/main/docs/spec/tokens/v1.md) is the source of this list, and [Tokens and options](/tokens/) documents the tokens.
 
 | Deprecated | Use |
 | --- | --- |
