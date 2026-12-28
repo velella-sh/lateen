@@ -1,5 +1,6 @@
-import type { DataRecord, Page, Site } from "@velella/mizzen/contracts";
+import type { Collection, DataRecord, Page, Site } from "@velella/mizzen/contracts";
 import { isPublicField, publicFieldsOf } from "./public-fields.ts";
+import { recordOf, recordUrlOf } from "./site-index.ts";
 
 /** One field compared to a value, or to a field of the page's own record so a record can list its children. */
 export interface RecordFilter {
@@ -50,38 +51,39 @@ export type RecordSelection =
   | { readonly ok: true; readonly records: readonly SelectedRecord[] }
   | { readonly ok: false; readonly error: RecordError };
 
+/** A collection's projected records and field names, computed once per Site and collection. */
+interface PreparedCollection {
+  readonly records: readonly SelectedRecord[];
+  readonly fieldNames: ReadonlySet<string>;
+}
+
+/** Prepared collections and recent selections, keyed by Site. */
+const prepared = new WeakMap<Site, Map<string, PreparedCollection>>();
+const selections = new WeakMap<Site, Map<string, RecordSelection>>();
+const MAX_SELECTION_CACHE = 512;
+
 /** Equality as a data file writes it: `"3"` in a CSV equals `3` in a filter written in Markdown. */
 function same(a: unknown, b: unknown): boolean {
   if (a === b) return true;
   return a !== null && a !== undefined && b !== null && b !== undefined && String(a) === String(b);
 }
 
-/** The URL of every record page, keyed by collection and record id. */
-function urlsOf(site: Site): Map<string, string> {
-  const urls = new Map<string, string>();
-  for (const page of site.pages) {
-    const record = page.record;
-    if (record !== undefined) urls.set(`${record.collection}\u0000${record.id}`, page.url);
-  }
-  return urls;
-}
-
 /** The page's own record, so a filter can point at one of its fields or at its id. */
 function currentRecord(site: Site, page: Page): DataRecord | undefined {
   const current = page.record;
   if (current === undefined) return undefined;
-  return site.collections[current.collection]?.records.find((record) => record.id === current.id);
+  return recordOf(site, current.collection, current.id);
 }
 
 /** Every field name the records carry, plus `id`. */
-function fieldNamesOf(records: readonly DataRecord[]): Set<string> {
+function fieldNamesOf(records: readonly SelectedRecord[]): Set<string> {
   const names = new Set<string>(["id"]);
   for (const record of records) for (const name of Object.keys(record.fields)) names.add(name);
   return names;
 }
 
 /** The value of `field` on a record, or its id for `id`. */
-function valueOf(record: DataRecord, field: string): unknown {
+function valueOf(record: SelectedRecord | DataRecord, field: string): unknown {
   return field === "id" ? record.id : record.fields[field];
 }
 
@@ -89,6 +91,50 @@ function valueOf(record: DataRecord, field: string): unknown {
 function compare(a: unknown, b: unknown, lang: string): number {
   if (typeof a === "number" && typeof b === "number") return a - b;
   return String(a ?? "").localeCompare(String(b ?? ""), lang, { numeric: true });
+}
+
+function prepareCollection(site: Site, name: string, collection: Collection): PreparedCollection {
+  const records: SelectedRecord[] = collection.records.map((record) => {
+    const url = recordUrlOf(site, name, record.id);
+    const fields = publicFieldsOf(site, name, record.fields);
+    const derived = record.derived === undefined ? undefined : publicFieldsOf(site, name, record.derived);
+    return {
+      id: record.id,
+      fields,
+      ...(derived === undefined ? {} : { derived }),
+      ...(url === undefined ? {} : { url }),
+    };
+  });
+  return { records, fieldNames: fieldNamesOf(records) };
+}
+
+function preparedCollection(site: Site, name: string, collection: Collection): PreparedCollection {
+  let byName = prepared.get(site);
+  if (byName === undefined) {
+    byName = new Map();
+    prepared.set(site, byName);
+  }
+  const cached = byName.get(name);
+  if (cached !== undefined) return cached;
+  const value = prepareCollection(site, name, collection);
+  byName.set(name, value);
+  return value;
+}
+
+function selectionKey(page: Page, query: RecordQuery, expected: unknown): string {
+  const filter = query.filter;
+  const sort = query.sort;
+  return JSON.stringify([
+    query.collection,
+    filter?.field ?? null,
+    filter?.from ?? null,
+    filter?.equals === undefined ? null : [typeof filter.equals, String(filter.equals)],
+    expected === undefined ? null : [typeof expected, String(expected)],
+    sort?.field ?? null,
+    sort?.order ?? null,
+    query.limit ?? null,
+    page.lang,
+  ]);
 }
 
 /**
@@ -109,12 +155,9 @@ export function selectRecords(site: Site, page: Page, query: RecordQuery): Recor
     };
   }
 
-  const records = collection.records.map((record) => ({
-    ...record, fields: publicFieldsOf(site, query.collection, record.fields),
-  }));
-  const names = fieldNamesOf(records);
+  const source = preparedCollection(site, query.collection, collection);
   const { filter, sort } = query;
-  const wanted = [filter?.field, sort?.field].find((field) => field !== undefined && !names.has(field));
+  const wanted = [filter?.field, sort?.field].find((field) => field !== undefined && !source.fieldNames.has(field));
   if (wanted !== undefined) {
     return {
       ok: false,
@@ -125,16 +168,17 @@ export function selectRecords(site: Site, page: Page, query: RecordQuery): Recor
       },
     };
   }
-  let selected = records.slice();
 
-  if (filter !== undefined) {
-    const expected = filter.from === undefined ? filter.equals : (() => {
-      const reference = page.record;
-      if (reference === undefined || !isPublicField(site, reference.collection, filter.from)) return undefined;
+  let expected: unknown;
+  if (filter?.from !== undefined) {
+    const reference = page.record;
+    if (reference === undefined || !isPublicField(site, reference.collection, filter.from)) {
+      expected = undefined;
+    } else {
       const current = currentRecord(site, page);
-      return current === undefined ? undefined : valueOf(current, filter.from);
-    })();
-    if (filter.from !== undefined && expected === undefined) {
+      expected = current === undefined ? undefined : valueOf(current, filter.from);
+    }
+    if (expected === undefined) {
       return {
         ok: false,
         error: {
@@ -144,27 +188,34 @@ export function selectRecords(site: Site, page: Page, query: RecordQuery): Recor
         },
       };
     }
-    selected = selected.filter((record) => same(valueOf(record, filter.field), expected));
+  } else {
+    expected = filter?.equals;
   }
 
+  let byKey = selections.get(site);
+  if (byKey === undefined) {
+    byKey = new Map();
+    selections.set(site, byKey);
+  }
+  const key = selectionKey(page, query, expected);
+  const cached = byKey.get(key);
+  if (cached !== undefined) return cached;
+
+  let selected = source.records.slice();
+  if (filter !== undefined) {
+    selected = selected.filter((record) => same(valueOf(record, filter.field), expected));
+  }
   if (sort !== undefined) {
     const direction = sort.order === "desc" ? -1 : 1;
     selected.sort((a, b) => direction * compare(valueOf(a, sort.field), valueOf(b, sort.field), page.lang));
   }
-
   if (query.limit !== undefined && query.limit >= 0) selected = selected.slice(0, query.limit);
 
-  const urls = urlsOf(site);
-  return {
-    ok: true,
-    records: selected.map((record) => {
-      const url = urls.get(`${query.collection}\u0000${record.id}`);
-      return {
-        id: record.id,
-        fields: record.fields,
-        ...(record.derived === undefined ? {} : { derived: publicFieldsOf(site, query.collection, record.derived) }),
-        ...(url === undefined ? {} : { url }),
-      };
-    }),
-  };
+  const selection: RecordSelection = { ok: true, records: selected };
+  if (byKey.size >= MAX_SELECTION_CACHE) {
+    const oldest = byKey.keys().next().value;
+    if (oldest !== undefined) byKey.delete(oldest);
+  }
+  byKey.set(key, selection);
+  return selection;
 }

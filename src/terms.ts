@@ -107,6 +107,9 @@ export function glossaryPage(site: Site, pageLang: string): string | undefined {
   return page === "" ? undefined : page;
 }
 
+/** Site → language → terms, so each directive reads the glossary without re-projecting every record. */
+const termCaches = new WeakMap<Site, Map<string, readonly Term[]>>();
+
 /**
  * Every term of the glossary collection in `pageLang`, falling back to the site's default language
  * for a record or field with no translation. A site with no glossary option, or one naming a
@@ -121,8 +124,15 @@ export function selectTerms(site: Site, pageLang: string): readonly Term[] {
 
   const defaultLang = site.config.lang;
   const lang = pageLang.trim() === "" ? defaultLang : pageLang.trim();
+  let byLang = termCaches.get(site);
+  if (byLang === undefined) {
+    byLang = new Map();
+    termCaches.set(site, byLang);
+  }
+  const cached = byLang.get(lang);
+  if (cached !== undefined) return cached;
 
-  return collection.records.flatMap((record) => {
+  const terms = collection.records.flatMap((record) => {
     const fields = publicFieldsOf(site, name, record.fields);
     const term = textOf(localized(fields.term, lang, defaultLang)).trim();
     if (term === "") return [];
@@ -135,6 +145,37 @@ export function selectTerms(site: Site, pageLang: string): readonly Term[] {
       },
     ];
   });
+  byLang.set(lang, terms);
+  return terms;
+}
+
+interface TermLookup {
+  readonly byId: ReadonlyMap<string, Term>;
+  readonly byTerm: ReadonlyMap<string, Term>;
+  readonly byAlias: ReadonlyMap<string, Term>;
+}
+
+const termLookups = new WeakMap<readonly Term[], TermLookup>();
+
+function lookupOf(terms: readonly Term[]): TermLookup {
+  const cached = termLookups.get(terms);
+  if (cached !== undefined) return cached;
+  const byId = new Map<string, Term>();
+  const byTerm = new Map<string, Term>();
+  const byAlias = new Map<string, Term>();
+  for (const term of terms) {
+    const id = normalizeTerm(term.id);
+    if (!byId.has(id)) byId.set(id, term);
+    const text = normalizeTerm(term.term);
+    if (!byTerm.has(text)) byTerm.set(text, term);
+    for (const alias of term.aliases) {
+      const key = normalizeTerm(alias);
+      if (!byAlias.has(key)) byAlias.set(key, term);
+    }
+  }
+  const lookup = { byId, byTerm, byAlias };
+  termLookups.set(terms, lookup);
+  return lookup;
 }
 
 /**
@@ -144,9 +185,6 @@ export function selectTerms(site: Site, pageLang: string): readonly Term[] {
 export function findTerm(terms: readonly Term[], query: string): Term | undefined {
   const wanted = normalizeTerm(query);
   if (wanted === "") return undefined;
-  return (
-    terms.find((term) => normalizeTerm(term.id) === wanted) ??
-    terms.find((term) => normalizeTerm(term.term) === wanted) ??
-    terms.find((term) => term.aliases.some((alias) => normalizeTerm(alias) === wanted))
-  );
+  const lookup = lookupOf(terms);
+  return lookup.byId.get(wanted) ?? lookup.byTerm.get(wanted) ?? lookup.byAlias.get(wanted);
 }

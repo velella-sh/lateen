@@ -5,6 +5,7 @@ import { ArrowDown, ArrowUp, CornerDownLeft, Search, X } from "lucide";
 import { patternOf, t } from "../../i18n/index.ts";
 import { icon } from "../../src/icon.ts";
 import { resolveNetworkOptions } from "../../src/options.ts";
+import { hasSearchPage } from "../../src/site-index.ts";
 import { withBase } from "../../src/url.ts";
 import askAgent from "../ask-agent/index.ts";
 import commandPalette from "../command-palette/index.ts";
@@ -180,7 +181,7 @@ const search = (props: Parameters<Chrome>[0] & SourceModeVisibility) => {
           {
             class: "search-all",
             "data-search-all": "",
-            ...(props.site.pages.some((page) => page.url === "/search/")
+            ...(hasSearchPage(props.site)
               ? { href: withBase(props.site.config.base, "/search/") }
               : {}),
             hidden: true,

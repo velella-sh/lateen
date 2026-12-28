@@ -14,15 +14,30 @@ function sourcePath(page: Page): string {
   return page.source.file.replace(/\\/g, "/").replace(/^\.\//, "");
 }
 
+interface ParsedVersion {
+  readonly version: string | undefined;
+  readonly path: string;
+}
+
+const parsed = new WeakMap<Page, ParsedVersion>();
+
+function parsedVersion(page: Page): ParsedVersion {
+  const cached = parsed.get(page);
+  if (cached !== undefined) return cached;
+  const source = sourcePath(page);
+  const first = source.split("/")[0] ?? "";
+  const version = VERSION_FOLDER.test(first) ? first : undefined;
+  const value = { version, path: version === undefined ? source : source.slice(version.length + 1) };
+  parsed.set(page, value);
+  return value;
+}
+
 /** The page's version folder, or undefined for the current docs. */
 export function versionOf(page: Page): string | undefined {
-  const first = sourcePath(page).split("/")[0] ?? "";
-  return VERSION_FOLDER.test(first) ? first : undefined;
+  return parsedVersion(page).version;
 }
 
 /** The path inside the page's version, such as `guide/install.md`; the current docs keep their whole path. */
 export function versionPath(page: Page): string {
-  const source = sourcePath(page);
-  const version = versionOf(page);
-  return version === undefined ? source : source.slice(version.length + 1);
+  return parsedVersion(page).path;
 }

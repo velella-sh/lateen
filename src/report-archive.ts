@@ -1,6 +1,6 @@
 import { h } from "preact";
 import type { ComponentChildren } from "preact";
-import type { LayoutProps, Page, RecordProps } from "@velella/mizzen/contracts";
+import type { LayoutProps, Page, RecordProps, Site } from "@velella/mizzen/contracts";
 import { CARD_CLASS } from "../components/cards/index.ts";
 import { t } from "../i18n/index.ts";
 import { calendarDate, configuredCalendar } from "./dates.ts";
@@ -21,30 +21,74 @@ function runOf(props: LayoutProps, record: RecordProps) {
     : { date, commit, fields };
 }
 
+interface ReportArchiveIndex {
+  /** The first gallery page for each `lang + collection` pair. */
+  readonly galleries: ReadonlyMap<string, Page>;
+  /** First-page lists by `lang + collection`, in site order. */
+  readonly lists: ReadonlyMap<string, readonly Page[]>;
+  /** Latest page results for each `lang + collection + latest URL`. */
+  readonly latest: Map<string, Page | null>;
+}
+
+const archives = new WeakMap<Site, ReportArchiveIndex>();
+
+function reportArchiveIndex(site: Site): ReportArchiveIndex {
+  const cached = archives.get(site);
+  if (cached !== undefined) return cached;
+  const galleries = new Map<string, Page>();
+  const lists = new Map<string, Page[]>();
+  for (const candidate of site.pages) {
+    const list = candidate.list;
+    if (list === undefined) continue;
+    const key = `${candidate.lang}\u0000${list.collection}`;
+    if (
+      candidate.frontMatter?.layout === "gallery" &&
+      isRecord(candidate.frontMatter.reportArchive) &&
+      !galleries.has(key)
+    ) {
+      galleries.set(key, candidate);
+    }
+    if (list.pagination.page === 1 && list.records[0] !== undefined) {
+      const group = lists.get(key);
+      if (group === undefined) lists.set(key, [candidate]);
+      else group.push(candidate);
+    }
+  }
+  const index: ReportArchiveIndex = { galleries, lists, latest: new Map() };
+  archives.set(site, index);
+  return index;
+}
+
 /** The latest list defines the current run, including when the gallery is filtered or paginated. */
 export function latestReportOf(props: LayoutProps, collection: string): Page | undefined {
   const { site, page } = props;
   const archive = isRecord(page.frontMatter.reportArchive) ? page.frontMatter.reportArchive : undefined;
   const configured = safeHref(archive?.latest);
-  return site.pages.find((candidate) => {
+  const index = reportArchiveIndex(site);
+  const key = `${page.lang}\u0000${collection}\u0000${configured ?? ""}`;
+  const cached = index.latest.get(key);
+  if (cached !== undefined) return cached ?? undefined;
+
+  const candidates = index.lists.get(`${page.lang}\u0000${collection}`) ?? [];
+  const latest = candidates.find((candidate) => {
     const list = candidate.list;
     const first = list?.records[0];
-    if (candidate.lang !== page.lang || list?.collection !== collection || list.pagination.page !== 1 || first === undefined) return false;
+    if (first === undefined) return false;
     const matches = configured === undefined
       ? /\/latest\/?$/.test(candidate.url)
       : candidate.url === withBase(site.config.base, configured);
     return matches && runOf(props, first) !== undefined;
   });
+  index.latest.set(key, latest ?? null);
+  return latest;
 }
 
 /** The stable latest URL is also available to older archived records. */
 export function reportArchiveNotice(props: LayoutProps): ComponentChildren {
   const { record, page } = props;
   if (record === undefined || page.record?.view !== undefined || runOf(props, record) === undefined) return null;
-  const gallery = props.site.pages.find((candidate) =>
-    candidate.lang === page.lang && candidate.frontMatter.layout === "gallery" &&
-    candidate.list?.collection === record.collection && isRecord(candidate.frontMatter.reportArchive),
-  );
+  const index = reportArchiveIndex(props.site);
+  const gallery = index.galleries.get(`${page.lang}\u0000${record.collection}`);
   const latest = latestReportOf(gallery === undefined ? props : { ...props, page: gallery }, record.collection);
   return latest === undefined || latest.url === page.url ? null : h(
     "p",

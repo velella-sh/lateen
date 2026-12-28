@@ -186,30 +186,102 @@ function normalizedPath(value: string): string {
   return value.replace(/\\/g, "/").replace(/^(\.\/)+/, "");
 }
 
+interface IndexedPage {
+  readonly page: DataPage;
+  readonly order: number;
+}
+
+/** Lookups over one versions data file, built once per Site. */
+interface DataIndex {
+  readonly byKey: ReadonlyMap<string, DataPage>;
+  readonly byAnyUrl: ReadonlyMap<string, IndexedPage>;
+  readonly byKeyUrl: ReadonlyMap<string, IndexedPage>;
+  readonly byNormalizedKey: ReadonlyMap<string, IndexedPage>;
+  readonly entries: ReadonlyMap<DataPage, ReadonlyMap<string, Entry>>;
+}
+
+interface VersionContext {
+  readonly base: string;
+  readonly defaultVersion: string | undefined;
+  readonly data: VersionsData | undefined;
+  readonly homes: ReadonlyMap<string, string> | undefined;
+  readonly index: DataIndex | undefined;
+}
+
+const contexts = new WeakMap<Site, VersionContext>();
+
+function indexData(data: VersionsData, base: string): DataIndex {
+  const byKey = new Map<string, DataPage>();
+  const byAnyUrl = new Map<string, IndexedPage>();
+  const byKeyUrl = new Map<string, IndexedPage>();
+  const byNormalizedKey = new Map<string, IndexedPage>();
+  const entries = new Map<DataPage, ReadonlyMap<string, Entry>>();
+  const add = (map: Map<string, IndexedPage>, key: string, value: IndexedPage): void => {
+    if (!map.has(key)) map.set(key, value);
+  };
+  data.pages.forEach((page, order) => {
+    if (!byKey.has(page.key)) byKey.set(page.key, page);
+    const indexed = { page, order };
+    for (const entry of page.entries) add(byAnyUrl, withBase(base, entry.url), indexed);
+    const keyUrl = withBase(base, page.key);
+    add(byAnyUrl, keyUrl, indexed);
+    add(byKeyUrl, keyUrl, indexed);
+    add(byNormalizedKey, normalizedPath(page.key), indexed);
+    const byVersion = new Map<string, Entry>();
+    for (const entry of page.entries) if (!byVersion.has(entry.version)) byVersion.set(entry.version, entry);
+    entries.set(page, byVersion);
+  });
+  return { byKey, byAnyUrl, byKeyUrl, byNormalizedKey, entries };
+}
+
+function contextOf(site: Site): VersionContext {
+  const cached = contexts.get(site);
+  if (cached !== undefined) return cached;
+  const base = basePath(site.config.base);
+  const data = dataOf(site.data.docsVersions) ?? (isRouting(site.data.versions) ? undefined : dataOf(site.data.versions));
+  const context: VersionContext = {
+    base,
+    defaultVersion: defaultVersionOf(site),
+    data,
+    homes: data === undefined ? undefined : homesOf(data, base),
+    index: data === undefined ? undefined : indexData(data, base),
+  };
+  contexts.set(site, context);
+  return context;
+}
+
 /**
  * The data page that holds `page`, through `byUrl`, an entry's URL, a URL-shaped key, or the page's source path.
  * The default release's canonical page has the version folder in its source but not in the data's path key, so the
  * default version is stripped before comparing.
  */
-function pageOf(data: VersionsData, base: string, page: Page, defaultVersion: string | undefined): DataPage | undefined {
+function pageOf(context: VersionContext, page: Page): DataPage | undefined {
+  const data = context.data!;
+  const index = context.index!;
+  const base = context.base;
   const pageUrl = page.url;
   const path = data.byUrl.get(pageUrl) ?? (page.aliasOf === undefined ? undefined : data.byUrl.get(page.aliasOf));
   if (path !== undefined) {
-    const found = data.pages.find((candidate) => candidate.key === path);
+    const found = index.byKey.get(path);
     if (found !== undefined) return found;
   }
-  const urlMatch = data.pages.find(
-    (candidate) =>
-      candidate.entries.some((entry) => withBase(base, entry.url) === pageUrl) ||
-      withBase(base, candidate.key) === pageUrl ||
-      withBase(base, candidate.key) === page.aliasOf,
-  );
-  if (urlMatch !== undefined) return urlMatch;
+  const byPageUrl = index.byAnyUrl.get(pageUrl);
+  const byAlias = page.aliasOf === undefined ? undefined : index.byKeyUrl.get(page.aliasOf);
+  if (byPageUrl !== undefined || byAlias !== undefined) {
+    if (byPageUrl === undefined) return byAlias!.page;
+    if (byAlias === undefined || byPageUrl.order <= byAlias.order) return byPageUrl.page;
+    return byAlias.page;
+  }
 
   const source = normalizedPath(page.source.file);
-  const prefix = defaultVersion === undefined ? undefined : `${defaultVersion}/`;
+  const prefix = context.defaultVersion === undefined ? undefined : `${context.defaultVersion}/`;
   const versions = prefix !== undefined && source.startsWith(prefix) ? [source, source.slice(prefix.length)] : [source];
-  return data.pages.find((candidate) => versions.includes(normalizedPath(candidate.key)));
+  let found: IndexedPage | undefined;
+  for (const version of versions) {
+    const candidate = index.byNormalizedKey.get(version);
+    if (candidate !== undefined && (found === undefined || candidate.order < found.order)) found = candidate;
+  }
+  return found?.page;
 }
 
 /**
@@ -300,19 +372,21 @@ function publishedLinks(site: Site, page: Page): readonly VersionLink[] | undefi
   });
 }
 
-/** The versions a page can switch between, from explicit data, front matter, or published releases. */
-export function versionsOf(site: Site, page: Page): readonly VersionLink[] | undefined {
-  const base = basePath(site.config.base);
-  const data = dataOf(site.data.docsVersions) ?? (isRouting(site.data.versions) ? undefined : dataOf(site.data.versions));
+const versionResults = new WeakMap<Site, WeakMap<Page, readonly VersionLink[] | undefined>>();
+
+function computeVersionsOf(site: Site, page: Page): readonly VersionLink[] | undefined {
+  const context = contextOf(site);
+  const { base, data } = context;
 
   if (data !== undefined) {
-    const current = pageOf(data, base, page, defaultVersionOf(site));
+    const current = pageOf(context, page);
     if (current === undefined) return publishedLinks(site, page);
 
-    const homes = homesOf(data, base);
+    const homes = context.homes!;
+    const entries = context.index!.entries.get(current);
     const links: VersionLink[] = [];
     for (const [version, home] of homes) {
-      const entry = current.entries.find((candidate) => candidate.version === version);
+      const entry = entries?.get(version);
       const url = entry === undefined ? home : withBase(base, entry.url);
       if (safeHref(url, ["https:"]) === undefined) continue;
       links.push({
@@ -325,7 +399,7 @@ export function versionsOf(site: Site, page: Page): readonly VersionLink[] | und
     // The default release answers at both its canonical and versioned URLs; the canonical page matches no entry,
     // so mark the release the routing file names as default.
     if (!links.some((link) => link.current) && !links.some((link) => link.url === page.url)) {
-      const fallback = versionOf(page) ?? defaultVersionOf(site);
+      const fallback = versionOf(page) ?? context.defaultVersion;
       const index = links.findIndex((link) => link.version === fallback);
       if (index >= 0) links[index] = { ...links[index]!, current: true };
     }
@@ -347,6 +421,19 @@ export function versionsOf(site: Site, page: Page): readonly VersionLink[] | und
     });
   }
   return links.length === 0 ? undefined : links;
+}
+
+/** The versions a page can switch between, from explicit data, front matter, or published releases. */
+export function versionsOf(site: Site, page: Page): readonly VersionLink[] | undefined {
+  let byPage = versionResults.get(site);
+  if (byPage === undefined) {
+    byPage = new WeakMap();
+    versionResults.set(site, byPage);
+  }
+  if (byPage.has(page)) return byPage.get(page);
+  const versions = computeVersionsOf(site, page);
+  byPage.set(page, versions);
+  return versions;
 }
 
 /**

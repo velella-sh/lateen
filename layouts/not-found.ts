@@ -4,6 +4,7 @@ import { stateView } from "../components/state/index.ts";
 import { hrefFor, resolvedLanguages } from "../chrome/language-switcher/index.ts";
 import shell, { footer } from "../chrome/shell/index.ts";
 import { t } from "../i18n/index.ts";
+import { searchResultsPageOf } from "../src/site-index.ts";
 import { baseOf, withBase } from "../src/url.ts";
 import { renderBase } from "./shared/base.ts";
 
@@ -36,11 +37,11 @@ export function homeHref(config: SiteConfig, lang: string): string {
 
 /** The 404 content, in the page's own language: a code, a message, and home/search actions. */
 function content(props: LayoutProps) {
-  const { config, pages } = props.site;
+  const { config } = props.site;
   const lang = props.page.lang;
   const searchPage = config.search === false || config.outputs.search === false
     ? undefined
-    : pages.find((page) => page.url === "/search/" || page.frontMatter.layout === "search-results");
+    : searchResultsPageOf(props.site);
   return stateView({
     kind: "not-found",
     code: "404",
