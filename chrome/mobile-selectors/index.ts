@@ -2,7 +2,7 @@ import { h } from "preact";
 import type { ComponentChildren } from "preact";
 import type { ChromeProps, Direction } from "@velella/mizzen/contracts";
 import { t } from "../../i18n/index.ts";
-import { guidanceOf, languageEntries } from "../language-switcher/index.ts";
+import { guidanceOf, languageEntries, resolvedLanguages } from "../language-switcher/index.ts";
 import { projectLinks } from "../project-switcher/index.ts";
 import { versionsOf } from "../version-switcher/index.ts";
 
@@ -180,6 +180,7 @@ export function projectSelector(props: ChromeProps, classes?: SelectorClasses) {
 
 /** The languages as the mobile selector, with each entry's real page or unavailable state. */
 export function languageSelector({ site, page }: ChromeProps) {
+  if (resolvedLanguages(site.config).length < 2) return null;
   const entries = languageEntries(site, page);
   if (entries.length < 2) return null;
 

@@ -54,44 +54,79 @@ function canonicalFirst(a: Page, b: Page): number {
   return a.url < b.url ? -1 : a.url > b.url ? 1 : 0;
 }
 
+/** The version notice's page lookups: one canonical-order pass per site. */
+interface NoticePageIndex {
+  readonly byVersionPath: ReadonlyMap<string, Page>;
+  readonly versionHomes: ReadonlyMap<string, Page>;
+  readonly siteHome: Page | undefined;
+}
+
+const noticeSettings = new WeakMap<Site, Settings | null>();
+const noticePages = new WeakMap<Site, NoticePageIndex>();
+
+function settingsFor(site: Site): Settings | undefined {
+  const cached = noticeSettings.get(site);
+  if (cached !== undefined) return cached ?? undefined;
+  const settings = settingsOf(site.data.versions);
+  noticeSettings.set(site, settings ?? null);
+  return settings;
+}
+
+function pageKey(version: string | undefined, path: string): string {
+  return `${version ?? ""}\u0000${path}`;
+}
+
+function pagesFor(site: Site): NoticePageIndex {
+  const cached = noticePages.get(site);
+  if (cached !== undefined) return cached;
+  const byVersionPath = new Map<string, Page>();
+  const versionHomes = new Map<string, Page>();
+  let siteHome: Page | undefined;
+  for (const candidate of [...site.pages].sort(canonicalFirst)) {
+    const version = versionOf(candidate);
+    const path = pathOf(candidate);
+    const key = pageKey(version, path);
+    if (!byVersionPath.has(key)) byVersionPath.set(key, candidate);
+    if (INDEX_FILE.test(path)) {
+      if (version === undefined) {
+        if (siteHome === undefined) siteHome = candidate;
+      } else if (!versionHomes.has(version)) {
+        versionHomes.set(version, candidate);
+      }
+    }
+  }
+  const index: NoticePageIndex = { byVersionPath, versionHomes, siteHome };
+  noticePages.set(site, index);
+  return index;
+}
+
 /** The first page in `version` (or the current docs when undefined) at `path`, when one exists. */
-function pageAt(site: Site, version: string | undefined, path: string): Page | undefined {
-  return [...site.pages]
-    .sort(canonicalFirst)
-    .find((candidate) => versionOf(candidate) === version && pathOf(candidate) === path);
+function pageAt(index: NoticePageIndex, version: string | undefined, path: string): Page | undefined {
+  return index.byVersionPath.get(pageKey(version, path));
 }
 
 /** The version's home page when the site publishes one, such as `v2/index.md` at `/v2/`. */
-function versionHome(site: Site, version: string): Page | undefined {
-  return [...site.pages]
-    .sort(canonicalFirst)
-    .find((candidate) => versionOf(candidate) === version && INDEX_FILE.test(pathOf(candidate)));
-}
-
-/** The site's home page, used when the target version publishes no home of its own. */
-function siteHome(site: Site): Page | undefined {
-  return [...site.pages]
-    .sort(canonicalFirst)
-    .find((candidate) => versionOf(candidate) === undefined && INDEX_FILE.test(pathOf(candidate)));
+function versionHome(index: NoticePageIndex, version: string): Page | undefined {
+  return index.versionHomes.get(version);
 }
 
 /** The link into `target`, preferring the same page and falling back only to pages the model holds. */
 function destination(
-  site: Site,
+  index: NoticePageIndex,
   path: string,
   target: string | undefined,
 ): Pick<VersionNotice, "targetVersion" | "href" | "target"> {
-  const equivalent = pageAt(site, target, path);
+  const equivalent = pageAt(index, target, path);
   if (equivalent !== undefined) return { ...(target === undefined ? {} : { targetVersion: target }), href: equivalent.url, target: "page" };
 
-  const home = target === undefined ? undefined : versionHome(site, target);
+  const home = target === undefined ? undefined : versionHome(index, target);
   if (home !== undefined) {
     return target === undefined
       ? { href: home.url, target: "home" }
       : { targetVersion: target, href: home.url, target: "home" };
   }
 
-  const root = siteHome(site);
+  const root = index.siteHome;
   return { ...(target === undefined ? {} : { targetVersion: target }), ...(root === undefined ? {} : { href: root.url }), target: root === undefined ? "none" : "site" };
 }
 
@@ -106,7 +141,7 @@ function destination(
  * in the model, never built from a name. A page outside the dispositions has no notice.
  */
 export function noticeOf(site: Site, page: Page): VersionNotice | undefined {
-  const settings = settingsOf(site.data.versions);
+  const settings = settingsFor(site);
   if (settings === undefined) return undefined;
 
   const version = versionOf(page);
@@ -115,13 +150,13 @@ export function noticeOf(site: Site, page: Page): VersionNotice | undefined {
   if (version === settings.default) {
     const target = settings.old[0];
     if (target === undefined) return { version, status: "default", target: "none" };
-    return { version, status: "default", ...destination(site, pathOf(page), target) };
+    return { version, status: "default", ...destination(pagesFor(site), pathOf(page), target) };
   }
 
   if (!settings.old.includes(version)) return undefined;
 
   const target = settings.default === CURRENT ? undefined : settings.default;
-  return { version, status: "old", ...destination(site, pathOf(page), target) };
+  return { version, status: "old", ...destination(pagesFor(site), pathOf(page), target) };
 }
 
 /** The label of the page's own state: the current release, or a release the default replaced. */

@@ -2,7 +2,7 @@ import { h } from "preact";
 import type { Chrome } from "@velella/mizzen/contracts";
 import { ChevronDown, Languages } from "lucide";
 import { icon } from "../../src/icon.ts";
-import { languageEntries, switcherLabels } from "./model.ts";
+import { languageEntries, resolvedLanguages, switcherLabels } from "./model.ts";
 
 export type { LanguageEntry, SwitcherLabels, SwitcherLanguage } from "./model.ts";
 export {
@@ -31,6 +31,7 @@ export {
  * languages because every language lives on the same origin and `THEME_KEY` is origin-wide.
  */
 const languageSwitcher: Chrome = ({ site, page }) => {
+  if (resolvedLanguages(site.config).length < 2) return null;
   const entries = languageEntries(site, page);
   if (entries.length < 2) return null;
 

@@ -1,6 +1,6 @@
 import { h } from "preact";
 import type { ComponentChildren } from "preact";
-import type { Layout, LayoutProps, Page } from "@velella/mizzen/contracts";
+import type { Layout, LayoutProps, Page, Site } from "@velella/mizzen/contracts";
 import { factsOf } from "../components/guide-summary/index.ts";
 import { t } from "../i18n/index.ts";
 import { articleHeader, articleShell } from "./shared/index.ts";
@@ -64,6 +64,35 @@ export function groupsOf(pages: readonly Page[]): GuideGroup[] {
   return groups;
 }
 
+/** One site's guide groups and where each guide sits in them. */
+export interface GuideIndex {
+  readonly groups: readonly GuideGroup[];
+  readonly byUrl: ReadonlyMap<string, { readonly group: GuideGroup; readonly index: number }>;
+}
+
+const guideIndexes = new WeakMap<Site, GuideIndex>();
+
+/** Builds the guide groups and URL positions once per Site. */
+export function guideIndexOf(site: Site): GuideIndex {
+  const cached = guideIndexes.get(site);
+  if (cached !== undefined) return cached;
+  const groups = groupsOf(site.pages);
+  const byUrl = new Map<string, { readonly group: GuideGroup; readonly index: number }>();
+  for (const group of groups) {
+    group.guides.forEach((guide, index) => {
+      if (!byUrl.has(guide.url)) byUrl.set(guide.url, { group, index });
+    });
+  }
+  const index: GuideIndex = { groups, byUrl };
+  guideIndexes.set(site, index);
+  return index;
+}
+
+/** The guide groups for a site, computed once per Site. */
+export function guideGroupsOf(site: Site): readonly GuideGroup[] {
+  return guideIndexOf(site).groups;
+}
+
 /** A guide's time and risk, formatted by the summary bar's `factsOf`; nothing when neither is set. */
 function facts(page: Page): ComponentChildren {
   const values = factsOf(page);
@@ -117,7 +146,7 @@ function content(props: LayoutProps): ComponentChildren {
     "article",
     { class: "doc guide-index", "data-pagefind-body": true },
     articleHeader(props, { tools: articleTools(props) }),
-    ...groupsOf(props.site.pages).map((guides) => group(guides, props.page.lang)),
+    ...guideGroupsOf(props.site).map((guides) => group(guides, props.page.lang)),
   );
 }
 

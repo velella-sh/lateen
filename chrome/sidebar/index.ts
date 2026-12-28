@@ -2,6 +2,7 @@ import { h, type ComponentChildren } from "preact";
 import type { Chrome, NavGroup, NavItem, NavLink, NavTree, Site } from "@velella/mizzen/contracts";
 import { t } from "../../i18n/index.ts";
 import { resolveNavigationOptions } from "../../src/options.ts";
+import { pagesInFolder } from "../../src/site-index.ts";
 
 /** A group with more pages under it than this renders as one link, not every child. */
 const MAX_LISTED = 20;
@@ -33,21 +34,33 @@ function under(url: string, prefix: string): boolean {
   return boundary === "" || boundary === "/";
 }
 
+const leavesCache = new WeakMap<readonly NavItem[], NavLink[]>();
+
 /** Every link in a subtree, in reading order. */
 function leaves(items: readonly NavItem[]): NavLink[] {
+  const cached = leavesCache.get(items);
+  if (cached !== undefined) return cached;
   const out: NavLink[] = [];
   for (const item of items) {
     if (isGroup(item)) out.push(...leaves(item.children));
     else out.push(item);
   }
+  leavesCache.set(items, out);
   return out;
 }
 
+const markCache = new WeakMap<NavItem, { readonly url: string; readonly value: boolean }>();
+
 /** True when the subtree marks itself on `url`: it holds the page, or a section whose `match` covers it. */
 function marks(item: NavItem, url: string): boolean {
-  if (isGroup(item)) return item.children.some((child) => marks(child, url));
-  if (item.url === url) return true;
-  return item.match !== undefined && under(url, item.match);
+  const cached = markCache.get(item);
+  if (cached !== undefined && cached.url === url) return cached.value;
+  let value: boolean;
+  if (isGroup(item)) value = item.children.some((child) => marks(child, url));
+  else if (item.url === url) value = true;
+  else value = item.match !== undefined && under(url, item.match);
+  markCache.set(item, { url, value });
+  return value;
 }
 
 /** The folder a page URL lives in, with the site base kept on the root page. */
@@ -71,8 +84,8 @@ function siblingPages(site: Site, group: NavGroup, url: string): NavLink[] {
   const seen = new Set([...leaves(group.children).map((link) => link.url), url]);
   const folder = parentUrl(url, site.config.base);
   const siblings: NavLink[] = [];
-  for (const page of site.pages) {
-    if (seen.has(page.url) || parentUrl(page.url, site.config.base) !== folder) continue;
+  for (const page of pagesInFolder(site, folder)) {
+    if (seen.has(page.url)) continue;
     seen.add(page.url);
     siblings.push({ title: page.title, url: page.url });
   }
@@ -83,25 +96,45 @@ function siblingPages(site: Site, group: NavGroup, url: string): NavLink[] {
  * FNV-1a over the group's structural path, depth, and descendant urls: a stable, bounded identity
  * that survives retitling and translation while keeping two different groups with the same urls apart.
  */
+const groupIdCache = new WeakMap<readonly NavLink[], Map<string, string>>();
+
 function groupId(pages: readonly NavLink[], depth: number, path: string): string {
+  let byPath = groupIdCache.get(pages);
+  if (byPath === undefined) {
+    byPath = new Map();
+    groupIdCache.set(pages, byPath);
+  }
+  const key = `${depth}\u0000${path}`;
+  const cached = byPath.get(key);
+  if (cached !== undefined) return cached;
   const urls = `${path}\n${depth}\n${[...new Set(pages.map((page) => page.url))].sort(byCodePoint).join("\n")}`;
   let hash = 0x811c9dc5;
   for (let i = 0; i < urls.length; i += 1) {
     hash ^= urls.charCodeAt(i);
     hash = Math.imul(hash, 0x01000193) >>> 0;
   }
-  return `g${hash.toString(36)}`;
+  const id = `g${hash.toString(36)}`;
+  byPath.set(key, id);
+  return id;
 }
 
+const prefixCache = new WeakMap<readonly NavLink[], string | undefined>();
+
 /** Longest shared prefix of site-local urls, cut back to a `/`: the `match` of a collapsed section. */
-function sectionPrefix(urls: readonly string[]): string | undefined {
-  if (urls.length === 0 || !urls.every((url) => url.startsWith("/"))) return undefined;
-  let prefix = urls[0]!;
-  for (const url of urls) {
-    while (!url.startsWith(prefix)) prefix = prefix.slice(0, -1);
+function sectionPrefix(pages: readonly NavLink[]): string | undefined {
+  if (prefixCache.has(pages)) return prefixCache.get(pages);
+  let result: string | undefined;
+  const urls = pages.map((page) => page.url);
+  if (urls.length > 0 && urls.every((url) => url.startsWith("/"))) {
+    let prefix = urls[0]!;
+    for (const url of urls) {
+      while (!url.startsWith(prefix)) prefix = prefix.slice(0, -1);
+    }
+    const cut = prefix.lastIndexOf("/");
+    result = cut > 0 ? prefix.slice(0, cut + 1) : undefined;
   }
-  const cut = prefix.lastIndexOf("/");
-  return cut > 0 ? prefix.slice(0, cut + 1) : undefined;
+  prefixCache.set(pages, result);
+  return result;
 }
 
 /** `aria-current` of a link: `page` when it is the page, `true` when its section covers the page. */
@@ -123,7 +156,7 @@ function linkNode(link: NavLink, url: string) {
 /** A large section: one link to its first page, active on any page under the shared prefix. */
 function collapsedNode(group: NavGroup, pages: readonly NavLink[], url: string) {
   const first = pages[0]!;
-  const prefix = sectionPrefix(pages.map((page) => page.url));
+  const prefix = sectionPrefix(pages);
   const current =
     url === first.url ? "page" : prefix !== undefined && under(url, prefix) ? "true" : undefined;
   return h(

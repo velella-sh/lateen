@@ -4,6 +4,7 @@ import { t } from "../../i18n/index.ts";
 import { textOf as trimmed } from "../../src/guards.ts";
 import { inlinePopoverId, labelText } from "../../src/inline-popover.ts";
 import { glossaryCollectionName, glossaryPage, selectTerms, findTerm, type Term } from "../../src/terms.ts";
+import { recordPageOf } from "../../src/site-index.ts";
 import { baseOf, withBase } from "../../src/url.ts";
 
 export { labelText } from "../../src/inline-popover.ts";
@@ -66,8 +67,7 @@ export function termHref(site: Site, page: Page, term: Term): string | undefined
 
   const collection = glossaryCollectionName(site);
   if (collection === undefined) return undefined;
-  return site.pages.find((candidate) => candidate.record?.collection === collection && candidate.record.id === term.id)
-    ?.url;
+  return recordPageOf(site, collection, term.id)?.url;
 }
 
 /**

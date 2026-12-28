@@ -98,12 +98,24 @@ function normalizePrefix(prefix: string): string {
   return segments.length === 0 ? "" : `/${segments.join("/")}`;
 }
 
-/**
- * The languages the switcher lists: `config.languages` in config order, else the site language alone.
- * Entries without a code are dropped, and a repeated code keeps its first entry, so the list is as
- * deterministic as the config it reads.
- */
-export function resolvedLanguages(config: SiteConfig): readonly SwitcherLanguage[] {
+interface LanguageSpec {
+  readonly language: SwitcherLanguage;
+  readonly key: string;
+  readonly segments: readonly string[];
+}
+
+interface LanguageConfigContext {
+  readonly languages: readonly SwitcherLanguage[];
+  readonly specs: readonly LanguageSpec[];
+  readonly byKey: ReadonlyMap<string, SwitcherLanguage>;
+  readonly specByKey: ReadonlyMap<string, LanguageSpec>;
+  readonly byPrefix: readonly LanguageSpec[];
+  readonly baseSegments: readonly string[];
+}
+
+const configContexts = new WeakMap<SiteConfig, LanguageConfigContext>();
+
+function resolveLanguagesRaw(config: SiteConfig): readonly SwitcherLanguage[] {
   const configured = config.languages.filter((language: LanguageConfig) => typeof language.code === "string" && language.code.trim() !== "");
   if (configured.length === 0) return [{ code: config.lang, name: config.lang, prefix: "" }];
 
@@ -120,6 +132,45 @@ export function resolvedLanguages(config: SiteConfig): readonly SwitcherLanguage
   return languages;
 }
 
+function configContext(config: SiteConfig): LanguageConfigContext {
+  const cached = configContexts.get(config);
+  if (cached !== undefined) return cached;
+  const languages = resolveLanguagesRaw(config);
+  const specs: LanguageSpec[] = languages.map((language) => ({
+    language,
+    key: tagKey(language.code),
+    segments: pathSegments(language.prefix),
+  }));
+  const byKey = new Map<string, SwitcherLanguage>();
+  const specByKey = new Map<string, LanguageSpec>();
+  for (const spec of specs) {
+    if (!byKey.has(spec.key)) byKey.set(spec.key, spec.language);
+    if (!specByKey.has(spec.key)) specByKey.set(spec.key, spec);
+  }
+  const byPrefix = [...specs].sort((a, b) =>
+    b.segments.length - a.segments.length || byCodePoint(a.language.code, b.language.code)
+  );
+  const context: LanguageConfigContext = {
+    languages,
+    specs,
+    byKey,
+    specByKey,
+    byPrefix,
+    baseSegments: pathSegments(config.base),
+  };
+  configContexts.set(config, context);
+  return context;
+}
+
+/**
+ * The languages the switcher lists: `config.languages` in config order, else the site language alone.
+ * Entries without a code are dropped, and a repeated code keeps its first entry, so the list is as
+ * deterministic as the config it reads.
+ */
+export function resolvedLanguages(config: SiteConfig): readonly SwitcherLanguage[] {
+  return configContext(config).languages;
+}
+
 /**
  * The path a page's translations share: the page URL with `base` and its own language prefix removed.
  * The language is the configured one whose code equals `page.lang`, else the one whose prefix the URL
@@ -127,23 +178,26 @@ export function resolvedLanguages(config: SiteConfig): readonly SwitcherLanguage
  * split at `/ja`.
  */
 export function pagePaths(config: SiteConfig, page: Pick<Page, "url" | "lang">): PagePaths {
-  const languages = resolvedLanguages(config);
+  const context = configContext(config);
   let segments = pathSegments(page.url);
 
-  const base = pathSegments(config.base);
-  if (base.length > 0 && startsWithSegments(segments, base)) segments = segments.slice(base.length);
+  const { baseSegments } = context;
+  if (baseSegments.length > 0 && startsWithSegments(segments, baseSegments)) segments = segments.slice(baseSegments.length);
 
-  const byCode = languages.find((language) => tagKey(language.code) === tagKey(page.lang));
-  const byPrefix = languages
-    .filter((language) => startsWithSegments(segments, pathSegments(language.prefix)))
-    .sort((a, b) => pathSegments(b.prefix).length - pathSegments(a.prefix).length || byCodePoint(a.code, b.code))[0];
+  const byCodeSpec = context.specByKey.get(tagKey(page.lang));
+  let byPrefixSpec: LanguageSpec | undefined;
+  for (const spec of context.byPrefix) {
+    if (startsWithSegments(segments, spec.segments)) {
+      byPrefixSpec = spec;
+      break;
+    }
+  }
 
-  let current = byCode;
-  const byCodePath = byCode === undefined ? [] : pathSegments(byCode.prefix);
-  if (byCode !== undefined && !startsWithSegments(segments, byCodePath)) current = byPrefix;
-  if (current === undefined) current = byPrefix;
-
-  const currentPrefix = pathSegments(current?.prefix ?? "");
+  const currentSpec = byCodeSpec !== undefined && startsWithSegments(segments, byCodeSpec.segments)
+    ? byCodeSpec
+    : byPrefixSpec;
+  const current = currentSpec?.language;
+  const currentPrefix = currentSpec?.segments ?? [];
   const rest = currentPrefix.length > 0 && startsWithSegments(segments, currentPrefix)
     ? segments.slice(currentPrefix.length)
     : segments;
@@ -233,26 +287,93 @@ function mappedHref(
   return value === undefined ? undefined : safeHref(base, value);
 }
 
+interface PageIdentity {
+  readonly current: SwitcherLanguage | undefined;
+  readonly rest: string;
+  readonly identity: string;
+}
+
+interface LanguageSiteContext {
+  readonly context: LanguageConfigContext;
+  readonly alternates: Alternates | undefined;
+  readonly chain: readonly string[];
+  readonly identities: WeakMap<Page, PageIdentity>;
+  readonly entries: WeakMap<Page, readonly LanguageEntry[]>;
+  translationIndex?: ReadonlyMap<string, ReadonlyMap<string, Page>>;
+  directions?: ReadonlyMap<string, Direction>;
+}
+
+const siteContexts = new WeakMap<Site, LanguageSiteContext>();
+const EMPTY_TRANSLATIONS: ReadonlyMap<string, Page> = new Map();
+
+function siteContext(site: Site): LanguageSiteContext {
+  const cached = siteContexts.get(site);
+  if (cached !== undefined) return cached;
+  const data = site.data ?? {};
+  const context: LanguageSiteContext = {
+    context: configContext(site.config),
+    alternates: alternatesOf(data),
+    chain: fallbackChain(site.config, data),
+    identities: new WeakMap(),
+    entries: new WeakMap(),
+  };
+  siteContexts.set(site, context);
+  return context;
+}
+
+function identityOfPage(site: Site, context: LanguageSiteContext, page: Page): PageIdentity {
+  const cached = context.identities.get(page);
+  if (cached !== undefined) return cached;
+  const { current, rest } = pagePaths(site.config, page);
+  const value = { current, rest, identity: identityOf(page, rest) };
+  context.identities.set(page, value);
+  return value;
+}
+
 /**
- * The pages that share `identity`, by lower-case language tag. Pages are read in URL order so a
+ * The pages that share each identity, by lower-case language tag. Pages are read in URL order so a
  * repeated language gives the same page every time. Assets are left out: a translation is a page to
  * read, not a file to download.
  */
-function translationsOf(site: Site, identity: string): ReadonlyMap<string, Page> {
-  const translations = new Map<string, Page>();
+function translationIndexFor(
+  site: Site,
+  context: LanguageSiteContext,
+): ReadonlyMap<string, ReadonlyMap<string, Page>> {
+  if (context.translationIndex !== undefined) return context.translationIndex;
+  const index = new Map<string, Map<string, Page>>();
   const pages = [...site.pages].sort((a, b) => byCodePoint(a.url, b.url));
   for (const candidate of pages) {
     if (candidate.kind === "asset") continue;
-    if (identityOf(candidate, pagePaths(site.config, candidate).rest) !== identity) continue;
+    const identity = identityOfPage(site, context, candidate).identity;
+    let translations = index.get(identity);
+    if (translations === undefined) {
+      translations = new Map();
+      index.set(identity, translations);
+    }
     const key = tagKey(candidate.lang);
     if (!translations.has(key)) translations.set(key, candidate);
   }
-  return translations;
+  context.translationIndex = index;
+  return index;
+}
+
+/** The direction of the first page in `tag`, when the site builds any. */
+export function languageDirectionOf(site: Site, tag: string): Direction | undefined {
+  const context = siteContext(site);
+  if (context.directions === undefined) {
+    const directions = new Map<string, Direction>();
+    for (const page of site.pages) {
+      const key = tagKey(page.lang);
+      if (!directions.has(key)) directions.set(key, page.dir);
+    }
+    context.directions = directions;
+  }
+  return context.directions.get(tagKey(tag));
 }
 
 /** The name and direction of a page's language, as the config or the page itself gives them. */
-function actualLanguageOf(site: Site, page: Page): ActualLanguage {
-  const configured = resolvedLanguages(site.config).find((language) => tagKey(language.code) === tagKey(page.lang));
+function actualLanguageOf(context: LanguageSiteContext, page: Page): ActualLanguage {
+  const configured = context.context.byKey.get(tagKey(page.lang));
   return { code: page.lang, name: configured?.name ?? page.lang, dir: page.dir };
 }
 
@@ -263,12 +384,13 @@ function actualLanguageOf(site: Site, page: Page): ActualLanguage {
  */
 function languageEntry(
   site: Site,
+  context: LanguageSiteContext,
   page: Page,
   language: SwitcherLanguage,
   current: SwitcherLanguage | undefined,
   identity: string,
   alternates: Alternates | undefined,
-  translations: ReadonlyMap<string, Page>,
+  translations: () => ReadonlyMap<string, Page>,
   chain: readonly string[],
 ): LanguageEntry {
   const mapped = mappedHref(alternates, identity, language, site.config.base);
@@ -277,12 +399,13 @@ function languageEntry(
   }
   if (mapped !== undefined) return { language, state: "translated", href: mapped };
 
+  const translated = translations();
   for (const tag of [language.code, ...chain]) {
     for (const form of tagChain(tag)) {
-      const found = translations.get(form);
+      const found = translated.get(form);
       if (found === undefined) continue;
       if (form === tagKey(language.code)) return { language, state: "translated", href: found.url };
-      return { language, state: "fallback", href: found.url, actual: actualLanguageOf(site, found) };
+      return { language, state: "fallback", href: found.url, actual: actualLanguageOf(context, found) };
     }
   }
 
@@ -362,24 +485,17 @@ export function alternateLinks(site: Site, page: Page): LinkTag[] {
   const languages = resolvedLanguages(site.config);
   if (languages.length < 2) return [];
 
-  const { current, rest } = pagePaths(site.config, page);
-  const identity = identityOf(page, rest);
-  const translations = translationsOf(site, identity);
-  const alternates = alternatesOf(site.data);
-  const chain = fallbackChain(site.config, site.data);
-
   const links: LinkTag[] = [];
   const seen = new Set<string>();
   let xDefault: string | undefined;
-  for (const language of languages) {
-    const entry = languageEntry(site, page, language, current, identity, alternates, translations, chain);
+  for (const entry of languageEntries(site, page)) {
     if (entry.state !== "current" && entry.state !== "translated") continue;
     if (entry.href === undefined) continue;
     const href = absoluteUrl(site.config, entry.href);
     if (href === undefined || seen.has(href)) continue;
     seen.add(href);
-    links.push({ rel: "alternate", href, attrs: { hreflang: language.code } });
-    if (tagKey(language.code) === tagKey(site.config.lang)) xDefault = href;
+    links.push({ rel: "alternate", href, attrs: { hreflang: entry.language.code } });
+    if (tagKey(entry.language.code) === tagKey(site.config.lang)) xDefault = href;
   }
 
   if (xDefault !== undefined) links.push({ rel: "alternate", href: xDefault, attrs: { hreflang: "x-default" } });
@@ -391,12 +507,30 @@ export function alternateLinks(site: Site, page: Page): LinkTag[] {
  * mobile selector read this one model, so both offer exactly the pages the site really builds.
  */
 export function languageEntries(site: Site, page: Page): readonly LanguageEntry[] {
-  const { current, rest } = pagePaths(site.config, page);
-  const alternates = alternatesOf(site.data);
-  const identity = identityOf(page, rest);
-  const translations = translationsOf(site, identity);
-  const chain = fallbackChain(site.config, site.data);
-  return resolvedLanguages(site.config).map((language) =>
-    languageEntry(site, page, language, current, identity, alternates, translations, chain),
+  const context = siteContext(site);
+  const cached = context.entries.get(page);
+  if (cached !== undefined) return cached;
+  const { current, identity } = identityOfPage(site, context, page);
+  let translations: ReadonlyMap<string, Page> | undefined;
+  const translationsOfIdentity = (): ReadonlyMap<string, Page> => {
+    if (translations === undefined) {
+      translations = translationIndexFor(site, context).get(identity) ?? EMPTY_TRANSLATIONS;
+    }
+    return translations;
+  };
+  const entries = context.context.languages.map((language) =>
+    languageEntry(
+      site,
+      context,
+      page,
+      language,
+      current,
+      identity,
+      context.alternates,
+      translationsOfIdentity,
+      context.chain,
+    ),
   );
+  context.entries.set(page, entries);
+  return entries;
 }

@@ -322,6 +322,24 @@ function isBook(page: Page): boolean {
   return page.frontMatter.layout === "book";
 }
 
+/** Page lookups for one site: URL keys for chapters, and the book page that prints each section. */
+interface BookSiteIndex {
+  readonly pagesByKey: ReadonlyMap<string, Page>;
+  readonly bookPageByKey?: ReadonlyMap<string, Page>;
+}
+
+const bookSiteIndexes = new WeakMap<object, BookSiteIndex>();
+
+function bookSiteIndex(site: Pick<Site, "pages" | "nav" | "config">): BookSiteIndex {
+  const cached = bookSiteIndexes.get(site);
+  if (cached !== undefined) return cached;
+  const pagesByKey = new Map<string, Page>();
+  for (const candidate of site.pages) pagesByKey.set(urlKey(candidate.url), candidate);
+  const index: BookSiteIndex = { pagesByKey };
+  bookSiteIndexes.set(site, index);
+  return index;
+}
+
 /**
  * Reads the book a page asks for: walks the branch of `site.nav` named by `book.section` in order and
  * places each page it links to as a chapter. A link that names no page of the site (an external link,
@@ -335,8 +353,7 @@ export function bookOf(site: Site, page: Page, pageHtmlOf: (page: Page) => strin
   if (branch === undefined) return { ok: false, reason: "unknown", section };
 
   const siteOrigin = originOf(site.config.url);
-  const pages = new Map<string, Page>();
-  for (const candidate of site.pages) pages.set(urlKey(candidate.url), candidate);
+  const pages = bookSiteIndex(site).pagesByKey;
 
   // First pass: the chapters and their ids, so a link in an early chapter can point at a later one.
   const placed = new Set<string>([urlKey(page.url)]);
@@ -426,14 +443,23 @@ function linkedKeys(items: readonly NavItem[], siteOrigin: string | undefined, o
  */
 export function bookPageFor(site: Pick<Site, "pages" | "nav" | "config">, page: Page): Page | undefined {
   if (isBook(page)) return undefined;
-  const key = urlKey(page.url);
-  const siteOrigin = originOf(site.config.url);
-  for (const candidate of site.pages) {
-    if (!isBook(candidate)) continue;
-    const section = sectionOf(candidate);
-    if (section === undefined) continue;
-    const branch = branchOf(site, section);
-    if (branch !== undefined && linkedKeys(branch.items, siteOrigin).has(key)) return candidate;
+  const index = bookSiteIndex(site);
+  let bookPageByKey = index.bookPageByKey;
+  if (bookPageByKey === undefined) {
+    const map = new Map<string, Page>();
+    const siteOrigin = originOf(site.config.url);
+    for (const candidate of site.pages) {
+      if (!isBook(candidate)) continue;
+      const section = sectionOf(candidate);
+      if (section === undefined) continue;
+      const branch = branchOf(site, section);
+      if (branch === undefined) continue;
+      for (const key of linkedKeys(branch.items, siteOrigin)) {
+        if (!map.has(key)) map.set(key, candidate);
+      }
+    }
+    bookPageByKey = map;
+    bookSiteIndexes.set(site, { ...index, bookPageByKey });
   }
-  return undefined;
+  return bookPageByKey.get(urlKey(page.url));
 }

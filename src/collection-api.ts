@@ -3,6 +3,7 @@ import type { ComponentChildren } from "preact";
 import type { Island, LayoutProps } from "@velella/mizzen/contracts";
 import collectionApiSchema from "../components/collection-api-schema/index.ts";
 import { componentProps } from "./component-props.ts";
+import { recordOf } from "./site-index.ts";
 import { t } from "../i18n/index.ts";
 
 /** Links to Mizzen's newest active API version for this collection, with a deprecated fallback. */
@@ -17,7 +18,7 @@ export function collectionApi(layout: LayoutProps): ComponentChildren {
   const lifecycle = collection?.lifecycle;
   if (record !== undefined && lifecycle?.retired?.length && !lifecycle.machine) {
     // Layout fields can be localized and filtered. Mizzen uses the source field for lifecycle decisions.
-    const source = site.collections[name]?.records.find(({ id }) => id === record.id);
+    const source = recordOf(site, name, record.id);
     const value = source?.fields[lifecycle.field ?? "state"];
     const state = typeof value === "number" ? String(value) : value;
     if (typeof state === "string" && state !== "" && lifecycle.retired.includes(state)) return null;

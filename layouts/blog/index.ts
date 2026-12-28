@@ -81,12 +81,40 @@ export function authorProfileOf(site: Site, record: Readonly<Record<string, unkn
   };
 }
 
+interface BlogSiteIndex {
+  readonly authors: ReadonlyMap<string, Page>;
+  readonly archive: Page | undefined;
+}
+
+const blogIndexes = new WeakMap<Site, BlogSiteIndex>();
+
+/** Author pages and the first archive page, found in one pass over the pages. */
+function blogIndexOf(site: Site): BlogSiteIndex {
+  const cached = blogIndexes.get(site);
+  if (cached !== undefined) return cached;
+  const authors = new Map<string, Page>();
+  let archive: Page | undefined;
+  for (const page of site.pages) {
+    const blog = blogOf(page);
+    if (blog === undefined) continue;
+    if (archive === undefined && blog.kind === "archive") archive = page;
+    if (blog.kind !== "author") continue;
+    const id = mapping(blog.author)?.id;
+    if (typeof id === "string" && !authors.has(id)) authors.set(id, page);
+  }
+  const index: BlogSiteIndex = { authors, archive };
+  blogIndexes.set(site, index);
+  return index;
+}
+
 /** The page that lists a post's author, when the site publishes one. */
 export function authorPageOf(site: Site, id: string): Page | undefined {
-  return site.pages.find((page) => {
-    if (blogKindOf(page) !== "author") return false;
-    return mapping(blogOf(page)?.author)?.id === id;
-  });
+  return blogIndexOf(site).authors.get(id);
+}
+
+/** The site's first archive page, if it publishes one. */
+export function blogArchivePageOf(site: Site): Page | undefined {
+  return blogIndexOf(site).archive;
 }
 
 /** The archive URL: the configured route under the site's base, never the build's output folder. */

@@ -1,7 +1,7 @@
 import { h } from "preact";
 import { pageToolSlot } from "./shared/page-tool.ts";
 import type { ComponentChildren } from "preact";
-import type { DataRecord, Heading, Island, Layout, LayoutProps, RecordPos } from "@velella/mizzen/contracts";
+import type { Island, Layout, LayoutProps } from "@velella/mizzen/contracts";
 import breadcrumb from "../chrome/breadcrumb/index.ts";
 import lastUpdated from "../chrome/last-updated/index.ts";
 import { docPageFooter } from "../chrome/page-footer/index.ts";
@@ -24,6 +24,7 @@ import { baseOf, safeHref } from "../src/url.ts";
 import { componentProps } from "../src/component-props.ts";
 import { pageHtml } from "../src/article-html.ts";
 import { collectionFeeds } from "../src/collection-feeds.ts";
+import { pageOfUrl } from "../src/site-index.ts";
 import { fieldsOf } from "../components/record-history/index.ts";
 
 /** Class on the embed code the record offers; `record.css` places it. */
@@ -35,10 +36,18 @@ const EMBED_CLASS = "record-embed";
 const HISTORY_ISLAND = "assets/theme/islands/components/record-history/client.js";
 
 /** The page's own headings plus the facts panel first, on a copy so the page itself stays untouched. */
-function tocFor(props: LayoutProps): LayoutProps {
-  if (factsOf(props).length === 0) return props;
-  const heading: Heading = { depth: 2, id: FACTS_ID, text: t(props.page.lang, "record_facts"), pos: props.page.source };
-  return { ...props, page: { ...props.page, headings: [heading, ...props.page.headings] } };
+function tocFor(props: LayoutProps, facts = factsOf(props)): LayoutProps {
+  if (facts.length === 0) return props;
+  return {
+    ...props,
+    page: {
+      ...props.page,
+      headings: [
+        { depth: 2 as const, id: FACTS_ID, text: t(props.page.lang, "record_facts"), pos: props.page.source },
+        ...props.page.headings,
+      ],
+    },
+  };
 }
 
 /**
@@ -77,7 +86,7 @@ function namedViews(props: LayoutProps): ComponentChildren {
 function replacementNotice(props: LayoutProps): ComponentChildren {
   const href = replacementOf(props.page.record?.replacementUrl);
   if (href === undefined) return null;
-  const label = props.site.pages.find((page) => page.url === href)?.title ?? href;
+  const label = pageOfUrl(props.site, href)?.title ?? href;
   return h(
     "p",
     { class: classNameOf("deprecated"), role: "note" },
@@ -97,7 +106,7 @@ function replacementNotice(props: LayoutProps): ComponentChildren {
  * same page actions a doc page keeps: last updated, copy Markdown, the page agent menu, and block actions.
  * The layout names no collection and no field: everything comes from the page and its data.
  */
-function article(props: LayoutProps): ComponentChildren {
+function article(props: LayoutProps, withFacts: LayoutProps, facts: ReturnType<typeof factsOf>): ComponentChildren {
   return h(
     "article",
     { class: "record", "data-pagefind-body": true },
@@ -117,11 +126,11 @@ function article(props: LayoutProps): ComponentChildren {
       ),
     ),
     recordHeader(props),
-    tocFold(tocFor(props)) as ComponentChildren,
+    tocFold(withFacts) as ComponentChildren,
     staleSlot(props),
     replacementNotice(props),
     summaryOf(props),
-    factsPanel(props),
+    factsPanel(props, facts),
     collectionApi(props),
     lastUpdated(props) as ComponentChildren,
     h("div", { class: "record-body", dangerouslySetInnerHTML: { __html: pageHtml(props.page.html, props.page.lang) } }),
@@ -147,13 +156,14 @@ const record: Layout = (props) => {
   if (fieldsOf(props.record?.changes ?? []).length > 0 && !islands.some((island) => island.src === historyIsland.src)) {
     islands.push(historyIsland);
   }
-  return props.record === undefined
-    ? renderDoc(props)
-    : articleShell(props, {
-        base: { showSourceMode: false },
-        main: article(props),
-        aside: toc(tocFor(props)) as ComponentChildren,
-      });
+  if (props.record === undefined) return renderDoc(props);
+  const facts = factsOf(props);
+  const withFacts = tocFor(props, facts);
+  return articleShell(props, {
+    base: { showSourceMode: false },
+    main: article(props, withFacts, facts),
+    aside: toc(withFacts) as ComponentChildren,
+  });
 };
 
 export default record;

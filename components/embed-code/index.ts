@@ -3,6 +3,7 @@ import type { ComponentChildren } from "preact";
 import type { ComponentProps, Page, Site } from "@velella/mizzen/contracts";
 import code from "../code/index.ts";
 import { absoluteUrl, embeddedOf, isEmbedded } from "../../layouts/embedded.ts";
+import { pageOfPath } from "../../src/site-index.ts";
 import { t } from "../../i18n/index.ts";
 import { frameSnippet, htmlSnippet, markdownSnippet, SANDBOX, type FrameInfo, type SnippetInfo } from "./snippet.ts";
 
@@ -51,15 +52,27 @@ export interface Variant extends FrameInfo {
 
 /** The pages of the site, found by path ignoring a trailing slash. */
 function findPage(site: Site, src: string): Page | undefined {
-  const path = (value: string): string => {
-    try {
-      return new URL(value, "https://x.invalid").pathname.replace(/\/+$/, "");
-    } catch {
-      return value;
-    }
-  };
-  const wanted = path(src);
-  return site.pages.find((page) => path(page.url) === wanted);
+  return pageOfPath(site, src);
+}
+
+/** Embedded pages grouped by the full page they show, each list in URL order, built once per Site. */
+const embeddedGroups = new WeakMap<Site, ReadonlyMap<string, readonly Page[]>>();
+
+function embeddedGroupsOf(site: Site): ReadonlyMap<string, readonly Page[]> {
+  const cached = embeddedGroups.get(site);
+  if (cached !== undefined) return cached;
+  const groups = new Map<string, Page[]>();
+  for (const page of site.pages) {
+    if (!isEmbedded(page)) continue;
+    const of = embeddedOf(page).of;
+    if (of === undefined) continue;
+    const group = groups.get(of);
+    if (group === undefined) groups.set(of, [page]);
+    else group.push(page);
+  }
+  for (const group of groups.values()) group.sort((a, b) => (a.url < b.url ? -1 : a.url > b.url ? 1 : 0));
+  embeddedGroups.set(site, groups);
+  return groups;
 }
 
 /** Short facts for the copies: the page's `description` and the `embedded.facts` list, as text. */
@@ -90,10 +103,8 @@ export function variantsOf(site: Site, target: Page | undefined, src: string, ti
     return { src: absolute, title, height: settings?.height ?? 360, scheme: settings?.scheme ?? "auto" };
   };
   const of = target === undefined || !isEmbedded(target) ? undefined : embeddedOf(target).of;
-  const siblings =
-    of === undefined
-      ? [target]
-      : site.pages.filter((page) => isEmbedded(page) && embeddedOf(page).of === of).sort((a, b) => (a.url < b.url ? -1 : a.url > b.url ? 1 : 0));
+  const group = of === undefined ? undefined : embeddedGroupsOf(site).get(of);
+  const siblings = group === undefined || group.length === 0 ? [target] : group;
   const variants: Variant[] = [];
   for (const page of siblings.length === 0 ? [target] : siblings) {
     const variant = frame(page, page?.url ?? src);

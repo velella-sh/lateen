@@ -1,7 +1,7 @@
 import { h } from "preact";
 import type { Direction, Page, Site } from "@velella/mizzen/contracts";
 import { t } from "../../i18n/index.ts";
-import { guidanceOf, resolvedLanguages } from "./model.ts";
+import { guidanceOf, languageDirectionOf, resolvedLanguages } from "./model.ts";
 
 /** A language tag in the form matching compares: trimmed, lower case, `_` read as `-`. */
 function tagKey(tag: string): string {
@@ -38,7 +38,7 @@ export function translationNotice(site: Site, page: Pick<Page, "url" | "lang">) 
 
   const shown = languages.find((language) => tagKey(language.code) === tagKey(page.lang));
   const dir: Direction =
-    site.pages.find((candidate) => tagKey(candidate.lang) === tagKey(asked.code))?.dir ??
+    languageDirectionOf(site, asked.code) ??
     (RTL.has(tagKey(asked.code).split("-")[0] ?? "") ? "rtl" : "ltr");
   const guidance = guidanceOf({ lang: asked.code, dir });
 
