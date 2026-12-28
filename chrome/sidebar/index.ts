@@ -2,7 +2,7 @@ import { h, type ComponentChildren } from "preact";
 import type { Chrome, NavGroup, NavItem, NavLink, NavTree, Site } from "@velella/mizzen/contracts";
 import { t } from "../../i18n/index.ts";
 import { resolveNavigationOptions } from "../../src/options.ts";
-import { pagesInFolder } from "../../src/site-index.ts";
+import { pagesInFolder, parentUrl } from "../../src/site-index.ts";
 
 /** A group with more pages under it than this renders as one link, not every child. */
 const MAX_LISTED = 20;
@@ -61,14 +61,6 @@ function marks(item: NavItem, url: string): boolean {
   else value = item.match !== undefined && under(url, item.match);
   markCache.set(item, { url, value });
   return value;
-}
-
-/** The folder a page URL lives in, with the site base kept on the root page. */
-function parentUrl(url: string, base: string): string {
-  const trimmed = url.endsWith("/") ? url.slice(0, -1) : url;
-  const cut = trimmed.lastIndexOf("/");
-  const parent = cut <= 0 ? "/" : trimmed.slice(0, cut + 1);
-  return parent === "/" && base !== "" ? `${base}/` : parent;
 }
 
 /** True when no nested group also holds `url`, so only the closest branch gets the sibling list. */

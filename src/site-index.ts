@@ -26,7 +26,7 @@ const pageIndexes = new WeakMap<object, SitePageIndex>();
 const recordIndexes = new WeakMap<Collection, ReadonlyMap<string, DataRecord>>();
 
 /** The folder a page URL lives in, with the site base kept on the root page. */
-function parentUrl(url: string, base: string): string {
+export function parentUrl(url: string, base: string): string {
   const trimmed = url.endsWith("/") ? url.slice(0, -1) : url;
   const cut = trimmed.lastIndexOf("/");
   const parent = cut <= 0 ? "/" : trimmed.slice(0, cut + 1);
