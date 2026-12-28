@@ -42,19 +42,27 @@ export function maskNonCode(source: string): string {
   // The last significant token: a word, a single punctuator, or "value" after a literal/operand.
   let last = "";
   let word = "";
+  let wordPrev = "";
   const regexAfter = /^[([{=,:;!&|?+\-*%<>~^]$/;
   const regexWord = new Set(["return", "case", "throw", "typeof", "void", "delete", "in", "of", "else", "do", "yield", "await", "new"]);
   const isWordChar = (ch: string): boolean => /[A-Za-z0-9_$]/.test(ch);
   const flushWord = (): void => {
     if (word !== "") {
-      last = word;
+      last = wordPrev === "." || wordPrev === "?" ? "value" : word;
       word = "";
+      wordPrev = "";
     }
   };
   while (i < source.length) {
     const ch = source[i] ?? "";
     const next = source[i + 1] ?? "";
     if (word !== "" && !isWordChar(ch)) flushWord();
+    if ((ch === "+" || ch === "-") && next === ch) {
+      out += `${ch}${next}`;
+      last = "value";
+      i += 2;
+      continue;
+    }
     if (ch === "/" && next === "/") {
       while (i < source.length && source[i] !== "\n") {
         out += " ";
@@ -123,8 +131,10 @@ export function maskNonCode(source: string): string {
       continue;
     }
     out += ch;
-    if (isWordChar(ch)) word += ch;
-    else if (!/\s/.test(ch)) last = ch;
+    if (isWordChar(ch)) {
+      if (word === "") wordPrev = last;
+      word += ch;
+    } else if (!/\s/.test(ch)) last = ch;
     i += 1;
   }
   return out;

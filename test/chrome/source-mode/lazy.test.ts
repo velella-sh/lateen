@@ -59,6 +59,27 @@ test("the switch is revealed before the mode code loads and loads on first click
   assert.equal(button.listeners(), 0);
 });
 
+test("two clicks while the mode loads replay only one toggle", async () => {
+  const button = fakeControl();
+  const root: SourceRoot = {
+    hidden: true,
+    querySelector: (selector) => (selector === ".source-mode-button" ? button.control : null),
+  };
+  let resolveLoad: (() => void) | undefined;
+  armSourceMode(root, {
+    search: "",
+    load: () =>
+      new Promise<void>((resolve) => {
+        resolveLoad = resolve;
+      }),
+  });
+  button.click();
+  button.click();
+  resolveLoad?.();
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  assert.equal(button.clicks(), 1);
+});
+
 test("a failed mode load is retried by the next click", async () => {
   const button = fakeControl();
   const root: SourceRoot = {

@@ -26,7 +26,16 @@ test("the scanner finds a site page scan, a collection record scan, and ignores 
   const calls = [...masked.matchAll(/\.(pages|records)\??\.(find|filter|some|findIndex|findLast)\(/g)].map((match) => match[0]);
   assert.deepEqual(calls, [".pages.find(", ".records.filter(", ".pages?.some("]);
   assert.equal(masked.split("\n").length, source.split("\n").length, "masking keeps line numbers");
-  assert.match(maskNonCode("const half = total / 2;\nconst page = site.pages.find(() => true);\n"), /site\.pages\.find\(/);
+  for (const line of [
+    "const half = total / 2;",
+    "const half = i++ / 2;",
+    "const half = i-- / 2;",
+    "const share = result.delete / 2;",
+    "const value = other?.return / 2;",
+  ]) {
+    const next = maskNonCode(`${line}\nconst page = site.pages.find(() => true);\n`);
+    assert.match(next, /site\.pages\.find\(/, line);
+  }
 });
 
 test("the current source matches its checked-in baseline", () => {

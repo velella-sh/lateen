@@ -33,7 +33,7 @@
         "properties": {
           "route": { "type": "string" },
           "css": { "type": "integer", "description": "Gzip delta across css/base and css/page." },
-          "javascript": { "type": "integer", "description": "Gzip delta across js/chrome, js/components, and js/inline." },
+          "javascript": { "type": "integer", "description": "Gzip delta across js/chrome, js/components, js/lazy, and js/inline." },
           "font": { "type": "integer", "description": "Gzip delta of font/self-hosted." },
           "total": { "type": "integer" },
           "assets": {
@@ -47,7 +47,7 @@
                 "path": { "type": "string" },
                 "class": {
                   "type": "string",
-                  "enum": ["css/base", "css/page", "js/chrome", "js/components", "js/inline", "font/self-hosted"]
+                  "enum": ["css/base", "css/page", "js/chrome", "js/components", "js/lazy", "js/inline", "font/self-hosted"]
                 },
                 "base": { "type": "integer", "minimum": 0 },
                 "head": { "type": "integer", "minimum": 0 },

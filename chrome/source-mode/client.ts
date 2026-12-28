@@ -34,6 +34,7 @@ export function armSourceMode(root: SourceRoot, env: LazySourceEnv): void {
     .map((selector) => root.querySelector(selector) as SourceControl | null)
     .filter((control): control is SourceControl => control !== null);
   let loading: Promise<unknown> | undefined;
+  let opened = false;
   const ensureLoaded = (): Promise<unknown> => {
     if (loading === undefined) {
       loading = env.load().catch((error: unknown) => {
@@ -45,9 +46,12 @@ export function armSourceMode(root: SourceRoot, env: LazySourceEnv): void {
   };
   const record = controls.map((control) => {
     const onClick = (event: ClickEvent): void => {
+      if (opened) return;
       event.preventDefault();
       void ensureLoaded().then(
         () => {
+          if (opened) return;
+          opened = true;
           detach();
           control.click();
         },
