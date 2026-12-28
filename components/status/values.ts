@@ -6,11 +6,22 @@ import { toneOf, type StatusTone } from "./index.ts";
 /** What a rendered status shows for a data value. */
 export type ResolvedStatus = { tone: StatusTone; label: string };
 
+/** The values map per site options object, so a config is read once though every fact asks. */
+const configs = new WeakMap<object, Record<string, unknown> | undefined>();
+const resolutions = new WeakMap<object, Map<string, ResolvedStatus>>();
+
+function valuesOfOptions(options: unknown): Record<string, unknown> | undefined {
+  if (!isRecord(options)) return undefined;
+  if (configs.has(options)) return configs.get(options);
+  const status = optionOf(options, "status");
+  const values = isRecord(status) && isRecord(status.values) ? status.values : undefined;
+  configs.set(options, values);
+  return values;
+}
+
 /** The `theme.options.status.values` map as the config wrote it, or undefined when the site has none. */
 export function valuesOf(config: Pick<SiteConfig, "theme"> | undefined): Record<string, unknown> | undefined {
-  const options = optionOf(config?.theme?.options, "status");
-  if (!isRecord(options) || !isRecord(options.values)) return undefined;
-  return options.values;
+  return valuesOfOptions(config?.theme?.options);
 }
 
 /** The label for a language: its own text, then its primary subtag (`fa-IR` reads `fa`), then English. */
@@ -35,8 +46,23 @@ export function resolveStatus(
   lang: string,
   config: Pick<SiteConfig, "theme"> | undefined,
 ): ResolvedStatus {
+  const options = config?.theme?.options;
+  const cacheKey = `${lang}\u0000${value}`;
+  if (isRecord(options)) {
+    const cached = resolutions.get(options)?.get(cacheKey);
+    if (cached !== undefined) return cached;
+  }
   const values = valuesOf(config);
   const entry = values !== undefined && Object.hasOwn(values, value) ? values[value] : undefined;
   if (!isRecord(entry)) return { tone: "neutral", label: value };
-  return { tone: toneOf(entry.tone), label: labelOf(entry.label, lang) ?? value };
+  const resolved: ResolvedStatus = { tone: toneOf(entry.tone), label: labelOf(entry.label, lang) ?? value };
+  if (isRecord(options)) {
+    let byKey = resolutions.get(options);
+    if (byKey === undefined) {
+      byKey = new Map();
+      resolutions.set(options, byKey);
+    }
+    byKey.set(cacheKey, resolved);
+  }
+  return resolved;
 }

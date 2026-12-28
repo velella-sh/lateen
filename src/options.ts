@@ -4,7 +4,9 @@
  * changes what the network chrome shows.
  */
 
-import { isRecord } from "./guards.ts";
+import { isRecord, optionOf } from "./guards.ts";
+
+export { optionOf } from "./guards.ts";
 
 /** The two places the project switcher can appear. */
 export const SWITCHER_POSITIONS = ["header", "footer"] as const;
@@ -32,21 +34,6 @@ export const DEFAULT_NETWORK_OPTIONS: NetworkOptions = {
   position: "header",
 };
 
-/** True for a plain object, never an array or `null`. */
-/**
- * The value at a dotted path under `theme.options`, or `undefined` when the path is absent or does
- * not lead through objects. Every path this returns is listed in `schema/options.schema.json`;
- * `test/options-schema.test.ts` fails when a unit names one the schema does not.
- */
-export function optionOf(options: unknown, path: string): unknown {
-  let value = options;
-  for (const key of path.split(".")) {
-    if (!isRecord(value)) return undefined;
-    value = value[key];
-  }
-  return value;
-}
-
 /** An option value the theme cannot use, named by its path in `mizzen.yml`. */
 function reject(option: string, expected: string, value: unknown): never {
   throw new Error(`${option} ${expected}; got ${JSON.stringify(value)}.`);
@@ -59,28 +46,46 @@ function flag(value: unknown, option: string, fallback: boolean): boolean {
   return value;
 }
 
+/** Resolves an option once per site options object, the way the engine hands one object to every unit. */
+function remembered<T>(cache: WeakMap<object, T>, options: unknown, resolve: () => T): T {
+  if (!isRecord(options)) return resolve();
+  const cached = cache.get(options);
+  if (cached !== undefined) return cached;
+  const resolved = resolve();
+  cache.set(options, resolved);
+  return resolved;
+}
+
+const networkCache = new WeakMap<object, NetworkOptions>();
+const navigationCache = new WeakMap<object, NavigationOptions>();
+const imageCache = new WeakMap<object, ImageOptions>();
+const tocCache = new WeakMap<object, boolean>();
+
 /**
  * Reads `theme.options.network`: `switcher` and `footer` each turn one part off, and `position` moves
  * the switcher to the header (the default) or the footer. Setting search to false limits search to
- * the current project. A missing block or member keeps its default; an unknown value throws with the `theme.options.network.<key>` path in the message.
+ * the current project. A missing block or member keeps its default; an unknown value throws with the
+ * `theme.options.network.<key>` path in the message.
  */
 export function resolveNetworkOptions(options: unknown): NetworkOptions {
-  if (!isRecord(options)) return DEFAULT_NETWORK_OPTIONS;
-  const network = options.network;
-  if (network === undefined) return DEFAULT_NETWORK_OPTIONS;
-  if (!isRecord(network)) reject("theme.options.network", "must be an object", network);
+  return remembered(networkCache, options, () => {
+    if (!isRecord(options)) return DEFAULT_NETWORK_OPTIONS;
+    const network = options.network;
+    if (network === undefined) return DEFAULT_NETWORK_OPTIONS;
+    if (!isRecord(network)) reject("theme.options.network", "must be an object", network);
 
-  const position = network.position;
-  if (position !== undefined && !SWITCHER_POSITIONS.includes(position as SwitcherPosition)) {
-    reject("theme.options.network.position", 'must be "header" or "footer"', position);
-  }
+    const position = network.position;
+    if (position !== undefined && !SWITCHER_POSITIONS.includes(position as SwitcherPosition)) {
+      reject("theme.options.network.position", 'must be "header" or "footer"', position);
+    }
 
-  return {
-    switcher: flag(network.switcher, "theme.options.network.switcher", DEFAULT_NETWORK_OPTIONS.switcher),
-    footer: flag(network.footer, "theme.options.network.footer", DEFAULT_NETWORK_OPTIONS.footer),
-    search: flag(network.search, "theme.options.network.search", DEFAULT_NETWORK_OPTIONS.search),
-    position: (position ?? DEFAULT_NETWORK_OPTIONS.position) as SwitcherPosition,
-  };
+    return {
+      switcher: flag(network.switcher, "theme.options.network.switcher", DEFAULT_NETWORK_OPTIONS.switcher),
+      footer: flag(network.footer, "theme.options.network.footer", DEFAULT_NETWORK_OPTIONS.footer),
+      search: flag(network.search, "theme.options.network.search", DEFAULT_NETWORK_OPTIONS.search),
+      position: (position ?? DEFAULT_NETWORK_OPTIONS.position) as SwitcherPosition,
+    };
+  });
 }
 
 /** What the sidebar reads from `theme.options.navigation`. */
@@ -99,12 +104,14 @@ export const DEFAULT_NAVIGATION_OPTIONS: NavigationOptions = {
  * its group. A missing block, or a missing member, keeps its default; anything else throws.
  */
 export function resolveNavigationOptions(options: unknown): NavigationOptions {
-  const navigation = optionOf(options, "navigation");
-  if (navigation === undefined) return DEFAULT_NAVIGATION_OPTIONS;
-  if (!isRecord(navigation)) reject("theme.options.navigation", "must be an object", navigation);
-  return {
-    siblings: flag(navigation.siblings, "theme.options.navigation.siblings", DEFAULT_NAVIGATION_OPTIONS.siblings),
-  };
+  return remembered(navigationCache, options, () => {
+    const navigation = optionOf(options, "navigation");
+    if (navigation === undefined) return DEFAULT_NAVIGATION_OPTIONS;
+    if (!isRecord(navigation)) reject("theme.options.navigation", "must be an object", navigation);
+    return {
+      siblings: flag(navigation.siblings, "theme.options.navigation.siblings", DEFAULT_NAVIGATION_OPTIONS.siblings),
+    };
+  });
 }
 
 /** The two values of `theme.options.images.zoom`. */
@@ -127,14 +134,16 @@ export const DEFAULT_IMAGE_OPTIONS: ImageOptions = { zoom: "off" };
  * keeps its default; anything else throws with the option path in the message.
  */
 export function resolveImageOptions(options: unknown): ImageOptions {
-  const images = optionOf(options, "images");
-  if (images === undefined) return DEFAULT_IMAGE_OPTIONS;
-  if (!isRecord(images)) reject("theme.options.images", "must be an object", images);
-  const zoom = images.zoom;
-  if (zoom !== undefined && !IMAGE_ZOOM_MODES.includes(zoom as ImageZoomMode)) {
-    reject("theme.options.images.zoom", 'must be "off" or "auto"', zoom);
-  }
-  return { zoom: (zoom ?? DEFAULT_IMAGE_OPTIONS.zoom) as ImageZoomMode };
+  return remembered(imageCache, options, () => {
+    const images = optionOf(options, "images");
+    if (images === undefined) return DEFAULT_IMAGE_OPTIONS;
+    if (!isRecord(images)) reject("theme.options.images", "must be an object", images);
+    const zoom = images.zoom;
+    if (zoom !== undefined && !IMAGE_ZOOM_MODES.includes(zoom as ImageZoomMode)) {
+      reject("theme.options.images.zoom", 'must be "off" or "auto"', zoom);
+    }
+    return { zoom: (zoom ?? DEFAULT_IMAGE_OPTIONS.zoom) as ImageZoomMode };
+  });
 }
 
 /** Every option path the page documents, so the documentation test and the reader see one list. */
@@ -150,5 +159,7 @@ export const NETWORK_OPTION_PATHS = [
  * Absent keeps `true`; anything but a boolean throws with the option's path in the message.
  */
 export function tocCollapsible(options: unknown): boolean {
-  return flag(optionOf(options, "toc.collapsible"), "theme.options.toc.collapsible", true);
+  return remembered(tocCache, options, () =>
+    flag(optionOf(options, "toc.collapsible"), "theme.options.toc.collapsible", true),
+  );
 }

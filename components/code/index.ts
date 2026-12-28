@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { createRequire } from "node:module";
 import { h } from "preact";
 import type { ComponentProps } from "@velella/mizzen/contracts";
 import { codeBackgrounds } from "../../src/brand.ts";
@@ -14,10 +15,11 @@ import { codeTitleHtml } from "./title.ts";
 import { escapeHtml } from "./escape.ts";
 import { t } from "../../i18n/index.ts";
 import { parseSpan } from "../../src/source-span.ts";
-import { createHighlighterCoreSync } from "shiki/core";
-import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
-import { bundledLanguages } from "shiki/langs";
 import type { HighlighterCore, LanguageRegistration, ThemeRegistration } from "shiki/core";
+
+type ShikiCore = typeof import("shiki/core");
+type ShikiEngine = typeof import("shiki/engine/javascript");
+type ShikiLangs = typeof import("shiki/langs");
 
 /** The Markdown directive this component handles: `:::code{lang="ts"}`. */
 export const directive = "code";
@@ -80,14 +82,39 @@ export function buildTheme(mode: Mode): ThemeRegistration {
   };
 }
 
+/** Shiki is loaded on the first highlighted block, not when the theme's layouts are imported. */
+let themeRequire: NodeRequire | undefined;
+let grammarRequire: NodeRequire | undefined;
 let highlighter: HighlighterCore | undefined;
+
+function requireTheme(id: string): unknown {
+  themeRequire ??= createRequire(import.meta.url);
+  return themeRequire(id);
+}
+
+function requireGrammar(id: string): unknown {
+  if (grammarRequire === undefined) {
+    const entry = createRequire(import.meta.url).resolve("shiki/core");
+    grammarRequire = createRequire(entry);
+  }
+  return grammarRequire(id);
+}
+
 function get(): HighlighterCore {
-  highlighter ??= createHighlighterCoreSync({
+  if (highlighter !== undefined) return highlighter;
+  const { createHighlighterCoreSync } = requireTheme("shiki/core") as ShikiCore;
+  const { createJavaScriptRegexEngine } = requireTheme("shiki/engine/javascript") as ShikiEngine;
+  const created = createHighlighterCoreSync({
     themes: [buildTheme("light"), buildTheme("dark")],
     langs: [],
     engine: createJavaScriptRegexEngine(),
   });
-  return highlighter;
+  for (const lang of DEFAULT_LANGUAGES) {
+    const grammar = requireGrammar(`@shikijs/langs/${lang}`) as { default: LanguageRegistration[] };
+    created.loadLanguageSync(grammar.default);
+  }
+  highlighter = created;
+  return created;
 }
 
 /** Languages whose grammar is loaded. Only these are highlighted; anything else renders as plain text. */
@@ -125,12 +152,13 @@ function importGrammar(load: GrammarLoader): Promise<GrammarModule> {
  * A grammar that fails to import or register rejects this call and stays unloaded; the other grammars in the
  * same call still load, and a later call retries the failed one.
  */
-export async function loadGrammars(langs: Iterable<string>, loaders: GrammarLoaders = bundledLanguages): Promise<void> {
+export async function loadGrammars(langs: Iterable<string>, loaders?: GrammarLoaders): Promise<void> {
   const hl = get();
+  const table = (loaders ?? (requireTheme("shiki/langs") as ShikiLangs).bundledLanguages) as GrammarLoaders;
   const loaded = new Set(hl.getLoadedLanguages());
   const requested = new Map<string, GrammarLoader>();
   for (const lang of langs) {
-    const load = loaders[lang];
+    const load = table[lang];
     if (load && !loaded.has(lang)) requested.set(lang, load);
   }
   const names = [...requested.keys()];
@@ -155,8 +183,8 @@ export async function loadGrammars(langs: Iterable<string>, loaders: GrammarLoad
 }
 
 /**
- * Grammars loaded with the module, so a code block is highlighted without the site listing its languages:
- * the ones a docs site writes most. A site that needs another calls {@link loadGrammars}.
+ * Grammars loaded with the highlighter on its first highlighted block, so a code block works without the
+ * site listing its languages: the ones a docs site writes most. A site that needs another calls {@link loadGrammars}.
  */
 export const DEFAULT_LANGUAGES = [
   "bash", "css", "diff", "html", "javascript", "json", "markdown", "powershell", "shellscript", "toml", "tsx", "typescript", "yaml",
@@ -164,8 +192,6 @@ export const DEFAULT_LANGUAGES = [
 
 /** Short names a fence may use for a loaded grammar. */
 const ALIASES: Record<string, string> = { sh: "shellscript", shell: "shellscript", zsh: "shellscript", js: "javascript", ts: "typescript", md: "markdown", yml: "yaml", ps1: "powershell" };
-
-await loadGrammars(DEFAULT_LANGUAGES);
 
 /** Highlight the same source identically regardless of build load. */
 function highlightedHtml(text: string, language: string, backdrops?: CodeBackdrops): string {

@@ -377,13 +377,20 @@ export function wcagChecksOf(site: Site, from: string | undefined): readonly Wca
   return checks.length > 0 ? checks : undefined;
 }
 
+const numberFormats = new Map<string, Intl.NumberFormat | null>();
+
 /** A count in the page language's own digits. */
 export function formatNumber(lang: string, value: number): string {
-  try {
-    return new Intl.NumberFormat(lang).format(value);
-  } catch {
-    return String(value);
+  let formatter = numberFormats.get(lang);
+  if (formatter === undefined) {
+    try {
+      formatter = new Intl.NumberFormat(lang);
+    } catch {
+      formatter = null;
+    }
+    numberFormats.set(lang, formatter);
   }
+  return formatter === null ? String(value) : formatter.format(value);
 }
 
 /** Bytes as a number in the page language's digits, with the unit the budget uses. */

@@ -30,16 +30,21 @@ const STYLES: Record<string, DateStyle> = {
 const CALENDARS: ReadonlySet<string> = new Set(Intl.supportedValuesOf("calendar"));
 const NUMBERING_SYSTEMS: ReadonlySet<string> = new Set(Intl.supportedValuesOf("numberingSystem"));
 
+const styles = new Map<string, DateStyle>();
+
 /**
  * The style for `lang`, honoring `-u-ca-` and `-u-nu-` preferences that this runtime supports.
  * Malformed tags use the default style, and an unsupported preference falls back to the language's
  * safe default, so a bad tag never throws.
  */
 function dateStyle(lang: string): DateStyle {
+  const cached = styles.get(lang);
+  if (cached !== undefined) return cached;
   let locale: Intl.Locale;
   try {
     locale = new Intl.Locale(lang);
   } catch {
+    styles.set(lang, GREGORIAN);
     return GREGORIAN;
   }
 
@@ -48,12 +53,14 @@ function dateStyle(lang: string): DateStyle {
   const calendar = locale.calendar;
   const numberingSystem = locale.numberingSystem;
 
-  return {
+  const style = {
     locale: base.locale,
     calendar: calendar !== undefined && CALENDARS.has(calendar) ? calendar : base.calendar,
     numberingSystem:
       numberingSystem !== undefined && NUMBERING_SYSTEMS.has(numberingSystem) ? numberingSystem : base.numberingSystem,
   };
+  styles.set(lang, style);
+  return style;
 }
 
 /** Formatting is pinned to UTC, so the build machine's time zone cannot move a date a day. */
@@ -108,14 +115,22 @@ const OPTIONS: Record<DatePrecision, Intl.DateTimeFormatOptions> = {
   day: { year: "numeric", month: "long", day: "numeric" },
 };
 
+/** Formatters per style and field set, so a page's dates reuse the negotiated formatter. */
+const formatters = new Map<string, Intl.DateTimeFormat>();
+
 /** Formatting in the language's calendar and digits, at midnight UTC. */
 function formatter(style: DateStyle, options: Intl.DateTimeFormatOptions): Intl.DateTimeFormat {
-  return new Intl.DateTimeFormat(style.locale, {
+  const key = `${style.locale}|${style.calendar}|${style.numberingSystem}|${options.year ?? ""}|${options.month ?? ""}|${options.day ?? ""}|${options.numberingSystem ?? ""}`;
+  const cached = formatters.get(key);
+  if (cached !== undefined) return cached;
+  const created = new Intl.DateTimeFormat(style.locale, {
     calendar: style.calendar,
     numberingSystem: style.numberingSystem,
     timeZone: TIME_ZONE,
     ...options,
   });
+  formatters.set(key, created);
+  return created;
 }
 
 /**
