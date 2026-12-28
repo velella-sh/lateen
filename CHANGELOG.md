@@ -4,6 +4,18 @@ Releases of this package are tagged `v<version>`. Add a one-line fragment in `ch
 
 ## Unreleased
 
+## 0.2.10 — 2026-12-28
+
+Requires `@velella/mizzen@^0.2.9`.
+
+### Changed
+
+- Large-site rendering indexes page, folder, record, translation, version, guide, blog, archive, embed, and term lookups once per site instead of scanning pages or records per page or fact (#1920, #1925, #1926, #1927).
+- Single-language sites skip language-switcher translation work, and multilanguage translation/alternate links share one per-site index with identical HTML output (#1920, #1925).
+- Cut render-path DOM and startup cost: page transforms use lightweight HTML parsing without JSDOM fragments, Shiki and parse5 load on demand, and navigation, icon, and field formatting reuse per-site caches (#1922).
+- Load search, source mode, and copy Markdown code on demand to reduce the JavaScript loaded by default (#1924).
+- Keep the deprecated 0.2.6 CSS token aliases working through the 0.2.x series. Their removal moves to 0.3.0.
+
 ## 0.2.9 — 2026-12-27
 
 Requires `@velella/mizzen@^0.2.9`. A patch release.

@@ -4,6 +4,12 @@ description: What changed in Lateen, release by release. Dates are UTC.
 layout: changelog
 permalink: /changelog/
 releases:
+  - version: 0.2.10
+    date: 2026-12-28
+    categories: Changed
+    body: |
+      <p>Large sites reuse indexes for page and record lookups. Rendering uses lighter HTML parsing, and search, source mode, and copy Markdown load JavaScript on demand. The deprecated CSS token aliases still work and are scheduled for removal in 0.3.0.</p>
+      <p><a href="https://github.com/velella-sh/lateen/blob/main/CHANGELOG.md">Read the complete package changelog</a>.</p>
   - version: 0.2.9
     date: 2026-12-27
     categories: Added,Changed,Fixed
