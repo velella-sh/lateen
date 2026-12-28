@@ -6,7 +6,7 @@
  *
  * The visible row belongs to the search dialog's one listbox (`chrome/search/client.ts`); this unit
  * only publishes the panel's data and, on the search results page, a static section that works
- * without JavaScript. `chrome/ask-agent/client.ts` reads both.
+ * without JavaScript. `chrome/ask-agent/island.ts` reads both.
  */
 
 import { h } from "preact";
@@ -145,7 +145,7 @@ export default askAgent;
 /**
  * The search results page's static section: what asking your agent does, and the site's own
  * `llms.txt` when it publishes one. Without JavaScript this is the whole answer; with it,
- * `chrome/ask-agent/client.ts` adds the panel for the page's query. A site that publishes no
+ * `chrome/ask-agent/island.ts` adds the panel for the page's query. A site that publishes no
  * Markdown twins has no prompt to offer here, so the section stays out.
  */
 export function askAgentSection(props: ChromeProps): unknown {

@@ -20,9 +20,26 @@ function focusablePre(html: string): string {
   );
 }
 
+/**
+ * Marks plain content images for delivery: the first image stays eager for LCP, later images load
+ * lazily, and missing decoders decode off the main thread. Authored values are never overwritten.
+ */
+function imageDelivery(html: string): string {
+  if (!/<img[\s>]/i.test(html)) return html;
+  const fragment = JSDOM.fragment(html);
+  const images = Array.from(fragment.querySelectorAll("img"));
+  images.forEach((img, index) => {
+    if (!img.hasAttribute("loading")) img.setAttribute("loading", index === 0 ? "eager" : "lazy");
+    if (!img.hasAttribute("decoding")) img.setAttribute("decoding", "async");
+  });
+  const container = fragment.ownerDocument.createElement("div");
+  container.append(fragment);
+  return container.innerHTML;
+}
+
 /** Prepare a rendered page body while keeping its source and legacy anchors. */
 export function pageHtml(source: string, lang: string): string {
-  const html = mathHtml(source, lang);
+  const html = imageDelivery(mathHtml(source, lang));
   if (!/<h[2-4]\b/i.test(html)) return html;
   const fragment = JSDOM.fragment(html);
   if (!anchorMarkdownHeadings(fragment, lang)) return html;

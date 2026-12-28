@@ -111,8 +111,9 @@ classes:
 | --- | --- |
 | `css/base` | The shared stylesheet bundle every page loads. |
 | `css/page` | The bundle of the page's layout and component styles. |
-| `js/chrome` | Chrome islands (theme chrome such as the header, sidebar, and table of contents) and the modules they import. |
-| `js/components` | Islands of the components the page uses, and the modules they import. |
+| `js/chrome` | Chrome islands (theme chrome such as the header, sidebar, and table of contents) and the modules they import statically at startup. |
+| `js/components` | Islands of the components the page uses, and the modules they import statically at startup. |
+| `js/lazy` | Modules reached through a dynamic `import()`: deferred code a page only fetches on first use. |
 | `js/inline` | Inline JavaScript the page evaluates, such as the theme script in `<head>`. |
 | `font/self-hosted` | The font files the stylesheets the page loads declare in an `@font-face`. |
 
@@ -132,6 +133,34 @@ authored `width` and `height` so its space exists before the image is fetched.
 The font class also records the files behind its totals, so `budget.json` lists every font response
 with its URL, the stylesheet that declares it, and the family, weight, style, `font-display`, and
 `format()` of the face that asked for it.
+
+A dynamic `import()` is not startup code: `js/lazy` counts every module it can reach, including
+static imports inside those modules, while `js/chrome` and `js/components` count only the modules
+with a static import path from the page's scripts. Lazy modules stay budgeted under their own class,
+and startup budgets do not hide them. Modules reached statically from another island stay in the
+startup class even if a second island also reaches them through `import()`.
+
+### Lazy chrome inventory
+
+Before the lazy split, every `client.ts` was imported on every page: 17 chrome entries and their
+static graphs. The table records the large entries in `fixtures/performance` and where they now live.
+Sizes are minified bytes before gzip in the built fixture, after the entries changed; the lazy code
+is still counted under `js/lazy`.
+
+| Chrome unit | Startup before (minified) | After | Behaviour |
+| --- | --- | --- | --- |
+| `search` + `command-palette` + `ask-agent` | ~57.9 KB across 27 modules (search graph) + separate `ask-agent/client.js` entry | trigger-only entry; dialog, Pagefind loader, palette, and ask panel load on first open | `/` and `⌘K`/`Ctrl+K` work; the results page loads the dialog on arrival and keeps its ask section filling from the list. |
+| `source-mode` | 14.5 KB across 6 modules | switch-only entry; `boot.ts` loads on first click or `?source=` | Switch is visible at once; command palette still presses the same button. |
+| `copy-markdown` + `page-agent-menu` | 3.9 KB each, shared copy island | button-only entries; shared island loads on first click | Buttons reveal as before; the copy island is fetched once for either control. |
+| `code-copy`, `drawer`, `footnote-popover`, `toc`, `sidebar`, `theme-toggle`, `shell`, `skip-links`, `announcement`, `page-footer`, `project-switcher`, `trust-panel-keys` | startup | startup (unchanged) | Small always-needed chrome; kept to preserve keyboard, theme, TOC, and layout behaviour. |
+
+Measured on `/alpha/` in `fixtures/performance`: startup JavaScript fell from **35,126 B**
+`js/chrome` + **5,962 B** `js/components` + **162 B** inline = **41,250 B gzip** (49 module
+responses) to **15,406 B** + **1,197 B** + **162 B** = **16,765 B gzip** (22 module responses), a
+**24,485 B (59%)** cut. The deferred envelope is **25,773 B gzip** in 28 modules, counted as
+`js/lazy`; a reader who never opens search, source mode, or copy fetches none of it. First search
+opening now includes loading its deferred modules, which the mobile search budget below still
+checks.
 
 Scrolling a loaded record list changes no rows and starts no new index read or filter work. Filtering
 runs only on input, after the typing pause.
@@ -161,7 +190,14 @@ place, so changing records does not fetch or parse the shared index again.
   `data:` URI) is outside this budget and also fails: the theme self-hosts, and a remote face is a
   privacy and availability question before it is a byte question.
 
-Images and the HTML prose stay outside the budget. The measurement is a transfer-and-startup proxy: it
+Images and the HTML prose stay outside the budget. Plain content images are marked for delivery in
+`src/article-html.ts`: the first image keeps `loading="eager"` for LCP, later images get
+`loading="lazy"`, and every image without an authored value gets `decoding="async"`; authored
+loading or decoding values are preserved. Figure components already ship lazy/async defaults and
+reserve dimensions. The audit found the base CSS (228,793 B raw / 40,159 B gzip) and the eight
+declared self-hosted font faces (150,048 B raw / 150,239 B gzip declared upper bound) are the
+largest static costs; the font set already uses `unicode-range` subsets, `font-display: optional`,
+direction-aware preloads, and conditional mono preloads, so no face was removed. The measurement is a transfer-and-startup proxy: it
 does not time a browser, a device, or a network. The font numbers are an upper bound on purpose: they
 count every face the loaded CSS declares, including one a browser may skip because its `unicode-range`
 (U+0600 and friends on a Latin page) or its `font-display: optional` timing keeps it out of the first
@@ -172,10 +208,10 @@ controls.
 
 `node scripts/asset-manifest.ts` builds the same fixture and writes `reports/asset-manifest.json`, or the
 `--report <file>` path. The file records one row per route and response: stylesheets, the startup module
-of each external script and the modules it imports, inline scripts as `inline:<n>`, and font files. Each
-row has the output path, the asset class, and the raw and gzip size. Routes are ordered by URL and a
-route's assets by path, so a diff names what changed. The file validates against
-`schema/asset-manifest.schema.json`.
+of each external script and the static modules it imports, deferred dynamic-import modules under
+`js/lazy`, inline scripts as `inline:<n>`, and font files. Each row has the output path, the asset
+class, and the raw and gzip size. Routes are ordered by URL and a route's assets by path, so a diff
+names what changed. The file validates against `schema/asset-manifest.schema.json`.
 
 The manifest is the route's dependency list in one place. A simple article must have no `js/components`
 response: a component island there is a new global dependency, and `test/asset-manifest.test.ts` fails
@@ -191,9 +227,46 @@ reader who never searches downloads no index.
 
 ## Against the organization limits
 
-The organization asks for at most 30 KB of JavaScript and 40 KB of CSS per page. Measured on the fixture with this script, CSS is 27,698 B gzip on every route, under 40 KB. JavaScript is not under 30 KB: `js/chrome` alone is about 33.3 KB gzip on the busiest route, and a page with component islands reaches about 50 KB. Almost all of it loads with the page, because the islands import one another statically; only about 1.8 KB is reached through `import()`.
+The organization asks for at most 30 KB of JavaScript and 40 KB of CSS per page. The lazy split
+brings the fixture's startup JavaScript under that limit on every route:
 
-The theme accepts this and does not claim the 30 KB limit. The budget stays a regression baseline, so JavaScript may not grow, and a change that cuts it should lower the baseline. If the limit ever becomes a requirement, the way to meet it is to load `source-mode`, `ask-agent`, `code-copy` and search on first use, which is about 10 KB gzip, not to loosen how the script counts.
+| Route | CSS gzip | Startup JS gzip | Fonts gzip (declared upper bound) |
+| --- | ---: | ---: | ---: |
+| `/alpha/` (home/overview) | 40,159 | 16,765 | 150,239 |
+| `/alpha/books/` (list + record table) | 40,159 | 21,095 | 150,239 |
+| `/alpha/books/alpha/` (record layout) | 40,159 | 16,765 | 150,239 |
+
+`js/lazy` is budgeted separately and is not part of startup JavaScript: it is the deferred search,
+source-mode, and copy envelope that a reader pays only on first interaction. The 40 KB CSS ceiling
+is measured at 40,159 B gzip, just under 40,960 B, and the font total is the static declaration
+upper bound described above; the budgets stay regression baselines.
+
+### Consumer fixture budgets
+
+The same fixture pages are the consumer-representative set: home/overview, list with record table,
+and record layout. `fixtures/performance/lighthouse-budgets.json` records their CSS, startup JS, and
+font ceilings (40 KB CSS, 30 KB startup JS, 160 KB declared fonts); `node scripts/lighthouse-fixture.ts`
+builds the fixture and checks them, and `test/lighthouse-fixture.test.ts` fails when the checked-in
+budget drifts past them or a representative route disappears. The CI test job runs the check after
+the byte budget.
+
+## Render scaling and scan guards
+
+`node scripts/render-benchmark.ts` generates a synthetic docs site at two page counts (default
+1,000 and 3,000; `--sizes 200,600` is a quicker check), builds each with the installed Mizzen and
+this theme, and prints wall time and time per page. It fails when time per page grows by more than
+2x the page-count factor (a near-quadratic scan looks like the page-count factor itself; the limit
+allows normal runner noise) or when the large build passes the absolute ceiling (4 s startup
+allowance plus 40 ms per page). The CI test job runs `npm run test:render-benchmark` (150 and 450
+pages) after the byte budget.
+
+`node scripts/scan-guard.ts` (and `test/render-scan-guard.test.ts`) scans server render paths under
+`layouts/`, `chrome/`, `components/`, and `src/` for whole-list `site.pages.find/filter/some/
+findIndex/findLast` and collection `records.find/...` scans, ignoring comments, strings, and regex
+literals. Existing occurrences live in `fixtures/performance/render-scans.json` with counts; a new
+occurrence fails with the file, line, and call, and removing one requires ratcheting the baseline
+down with `--write`. Together the guard catches a reintroduced scan at review time and the benchmark
+catches a superlinear build even when the scan is hidden behind a helper.
 
 ## Adjustment policy
 

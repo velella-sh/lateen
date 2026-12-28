@@ -28,6 +28,30 @@ test("the packaged performance fixture loads component islands only where used",
     assert.ok(simple);
     assert.deepEqual(islandEntries(simple), [], "a simple article loads no component island");
 
+    // Heavy chrome code is deferred under js/lazy: search, ask agent, source mode, and the copy
+    // island are not startup responses, though the tiny trigger entries still reveal their controls.
+    const lazyPaths = simple.assets.filter((asset) => asset.class === "js/lazy").map((asset) => asset.path);
+    for (const path of [
+      "assets/theme/islands/chrome/search/boot.js",
+      "assets/theme/islands/chrome/search/activate.js",
+      "assets/theme/islands/chrome/ask-agent/island.js",
+      "assets/theme/islands/chrome/source-mode/boot.js",
+      "assets/theme/islands/chrome/copy-markdown/island.js",
+    ]) {
+      assert.ok(lazyPaths.includes(path), `${path} is deferred under js/lazy`);
+    }
+    assert.equal(
+      simple.assets.some(
+        (asset) =>
+          asset.class !== "js/lazy" &&
+          /\/chrome\/(?:search\/(?:boot|activate|options|render)|ask-agent\/island|source-mode\/boot|copy-markdown\/island)\.js$/.test(
+            asset.path,
+          ),
+      ),
+      false,
+      "no heavy chrome module is a startup response",
+    );
+
     const consuming = manifest.routes.find((route) => route.route === "/alpha/compare/");
     assert.ok(consuming);
     assert.deepEqual(

@@ -5,7 +5,7 @@ import { test } from "node:test";
 import { JSDOM } from "jsdom";
 import type { ChromeProps, Pager, Site, SiteConfig, SourcePos, Trail } from "@velella/mizzen/contracts";
 import { askConfig } from "../../../chrome/ask-agent/index.ts";
-import { activateAskAgent, type AskDocument, type AskElement, type AskResult } from "../../../chrome/ask-agent/client.ts";
+import { activateAskAgent, type AskDocument, type AskElement, type AskResult } from "../../../chrome/ask-agent/island.ts";
 import { pageWith } from "../../helpers/page.ts";
 
 const pos: SourcePos = { file: "index.md", line: 1, column: 1, endLine: 1, endColumn: 1 };

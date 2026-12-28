@@ -1,0 +1,77 @@
+// The copy entries reveal their hidden button at once and load the shared island only when the
+// reader presses it. This drives the browser entry with a fake document, clipboard, and fetch.
+import assert from "node:assert/strict";
+import { test } from "node:test";
+
+function stubGlobal(name: string, value: unknown): () => void {
+  const original = Object.getOwnPropertyDescriptor(globalThis, name);
+  Object.defineProperty(globalThis, name, { configurable: true, writable: true, value });
+  return () => {
+    if (original === undefined) delete (globalThis as Record<string, unknown>)[name];
+    else Object.defineProperty(globalThis, name, original);
+  };
+}
+
+function setup(selector: string, statusSelector: string) {
+  const attrs = new Map<string, string>();
+  const listeners: Array<() => void> = [];
+  const button = {
+    hidden: true,
+    dataset: { markdown: "/page/index.md", copied: "Copied", copyFailed: "Failed" },
+    addEventListener(_type: string, listener: () => void) {
+      listeners.push(listener);
+    },
+  };
+  const status = { textContent: "", attrs: attrs as Map<string, string>, setAttribute(name: string, value: string) { attrs.set(name, value); }, removeAttribute(name: string) { attrs.delete(name); } };
+  const document = {
+    querySelector(query: string) {
+      return query === selector ? button : query === statusSelector ? status : null;
+    },
+  };
+  let writes: string[] = [];
+  const navigator = { clipboard: { writeText: (text: string) => { writes.push(text); return Promise.resolve(); } } };
+  const fetch = async (url: string) => ({ ok: true, status: 200, text: async () => `markdown:${url}` });
+  return { button, status, document, navigator, fetch, writes: () => writes, click: () => listeners.forEach((listener) => listener()) };
+}
+
+test("copy-markdown reveals the button and copies through the island loaded on click", async () => {
+  const fake = setup("[data-copy-markdown-button]", "[data-copy-markdown-status]");
+  const restoreDocument = stubGlobal("document", fake.document);
+  const restoreNavigator = stubGlobal("navigator", fake.navigator);
+  const restoreFetch = stubGlobal("fetch", fake.fetch);
+  try {
+    const url = new URL("../../../chrome/copy-markdown/client.ts", import.meta.url);
+    url.search = "lazy-entry-test";
+    await import(url.href);
+    assert.equal(fake.button.hidden, false);
+    fake.click();
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    assert.deepEqual(fake.writes(), ["markdown:/page/index.md"]);
+    assert.equal(fake.status.textContent, "Copied");
+  } finally {
+    restoreFetch();
+    restoreNavigator();
+    restoreDocument();
+  }
+});
+
+test("the page agent menu reveals its button and shares the same island", async () => {
+  const fake = setup("[data-page-agent-copy]", "[data-page-agent-status]");
+  const restoreDocument = stubGlobal("document", fake.document);
+  const restoreNavigator = stubGlobal("navigator", fake.navigator);
+  const restoreFetch = stubGlobal("fetch", fake.fetch);
+  try {
+    const url = new URL("../../../chrome/page-agent-menu/client.ts", import.meta.url);
+    url.search = "lazy-entry-test";
+    await import(url.href);
+    assert.equal(fake.button.hidden, false);
+    fake.click();
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    assert.deepEqual(fake.writes(), ["markdown:/page/index.md"]);
+    assert.equal(fake.status.textContent, "Copied");
+  } finally {
+    restoreFetch();
+    restoreNavigator();
+    restoreDocument();
+  }
+});

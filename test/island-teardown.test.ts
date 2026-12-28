@@ -40,7 +40,7 @@ import { activate as activateGallery, type GalleryDocument } from "../components
 import { activate as activateTable, type SortDocument } from "../components/record-table/client.ts";
 import { activate as activateCompare, type CompareDocument, type CompareEnv } from "../components/compare/client.ts";
 import { activate as activateDrawer, type DrawerControl, type DrawerDialog, type DrawerEnv } from "../chrome/drawer/client.ts";
-import { activate as activateCopyMarkdown, type ActivateEnv, type CopyButton, type CopyStatus } from "../chrome/copy-markdown/client.ts";
+import { activate as activateCopyMarkdown, type ActivateEnv, type CopyButton, type CopyStatus } from "../chrome/copy-markdown/island.ts";
 import { activate as activateCodeCopy, type CopyDocument } from "../chrome/code-copy/client.ts";
 import { waitFor } from "./helpers/wait.ts";
 

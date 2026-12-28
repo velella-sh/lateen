@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { renderToString } from "preact-render-to-string";
 import type { ChromeProps, Page, Pager, Site, SiteConfig, SourcePos, Trail } from "@velella/mizzen/contracts";
 import askAgent, { askAgentSection, askConfig, askJson } from "../../../chrome/ask-agent/index.ts";
-import { parseAskConfig } from "../../../chrome/ask-agent/client.ts";
+import { parseAskConfig } from "../../../chrome/ask-agent/island.ts";
 import { buildPrompt, DEFAULT_STRINGS, PAGE_LIMIT, TEXT_LIMIT, type PromptPage } from "../../../chrome/ask-agent/prompt.ts";
 
 const pos: SourcePos = { file: "index.md", line: 1, column: 1, endLine: 1, endColumn: 1 };

@@ -1,0 +1,30 @@
+// Plain content images keep the first image eager for LCP and lazy-load later images, with async
+// decoding, while an authored loading/decoding value stays untouched. The built-page case proves the
+// attributes reach the HTML a consumer site publishes.
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { articleHtml } from "../src/article-html.ts";
+import { build } from "./integration-helpers.ts";
+
+test("the first content image stays eager and later images load lazily with async decoding", () => {
+  const source = '<p><img src="/first.png" alt="First" width="640" height="360"></p><p><img src="/later.png" alt="Later"></p>';
+  const html = articleHtml(source);
+  assert.match(html, /<img src="\/first\.png" alt="First" width="640" height="360" loading="eager" decoding="async">/);
+  assert.match(html, /<img src="\/later\.png" alt="Later" loading="lazy" decoding="async">/);
+});
+
+test("authored loading and decoding values are preserved", () => {
+  const source = '<p><img src="/hero.png" alt="Hero" loading="eager" decoding="sync"></p><p><img src="/next.png" alt="Next" loading="lazy"></p>';
+  const html = articleHtml(source);
+  assert.match(html, /<img src="\/hero\.png" alt="Hero" loading="eager" decoding="sync">/);
+  assert.match(html, /<img src="\/next\.png" alt="Next" loading="lazy" decoding="async">/);
+});
+
+test("a built Markdown page publishes the image delivery attributes", () => {
+  const site = build("integration", process.env, {
+    "images.md": '---\ntitle: Images\nlayout: doc\npermalink: /images/\n---\n\n![One](/one.png)\n\n![Two](/two.png)\n',
+  });
+  const page = site.html("/images/");
+  assert.match(page, /<img src="\/one\.png" alt="One" loading="eager" decoding="async">/);
+  assert.match(page, /<img src="\/two\.png" alt="Two" loading="lazy" decoding="async">/);
+});

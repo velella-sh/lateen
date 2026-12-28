@@ -1,0 +1,23 @@
+{
+  "note": "Transfer ceilings for the consumer-representative routes of fixtures/performance: the home overview, the record table list, and a record layout page. CSS and font ceilings keep the organization limits (40 KB CSS, 160 KB declared fonts) with a little gzip headroom; startup JavaScript must stay under the 30 KB organization limit by keeping search, source mode, and copy code out of the initial bundle.",
+  "routes": {
+    "/alpha/": {
+      "role": "home / short documentation article",
+      "maxCssGzip": 40960,
+      "maxInitialJsGzip": 30720,
+      "maxFontGzip": 163840
+    },
+    "/alpha/books/": {
+      "role": "list layout with the record table",
+      "maxCssGzip": 40960,
+      "maxInitialJsGzip": 30720,
+      "maxFontGzip": 163840
+    },
+    "/alpha/books/alpha/": {
+      "role": "record layout page",
+      "maxCssGzip": 40960,
+      "maxInitialJsGzip": 30720,
+      "maxFontGzip": 163840
+    }
+  }
+}

@@ -10,10 +10,10 @@ import {
   type SourceEnv,
   type SwitchPart,
   type SwitchRoot,
-} from "../chrome/source-mode/client.ts";
+} from "../chrome/source-mode/boot.ts";
 import { stringsOf } from "../i18n/index.ts";
 import { paletteActions } from "../chrome/command-palette/actions.ts";
-import { liveHandlers } from "../chrome/search/client.ts";
+import { liveHandlers } from "../chrome/search/handlers.ts";
 
 function renderFor(lang: string): string {
   const page = { lang, dir: lang === "en" ? "ltr" : "rtl" } as unknown as Page;

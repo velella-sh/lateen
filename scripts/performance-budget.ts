@@ -28,7 +28,7 @@ export const TOLERANCE_BYTES = 256;
 export const FONT_CLASS = "font/self-hosted";
 
 /** Each route counts its assets in these classes. Order is the order they are printed and checked. */
-export const ASSET_CLASSES = ["css/base", "css/page", "js/chrome", "js/components", "js/inline", FONT_CLASS] as const;
+export const ASSET_CLASSES = ["css/base", "css/page", "js/chrome", "js/components", "js/lazy", "js/inline", FONT_CLASS] as const;
 export type AssetClass = (typeof ASSET_CLASSES)[number];
 
 /**
@@ -183,14 +183,27 @@ export function builtPages(dir: string): BuiltPage[] {
   return pages.sort((a, b) => (a.url < b.url ? -1 : a.url > b.url ? 1 : 0));
 }
 
-/** A relative module specifier: `from "./x.js"`, `import "./x.js"`, `import("./x.js")`, or an `export … from`. */
-const RELATIVE_IMPORT = /(?:\bfrom|\bimport)\s*\(?\s*["'](\.{1,2}\/[^"']+)["']/g;
+/**
+ * A relative module specifier: `from "./x.js"`, `import "./x.js"`, `import("./x.js")`, or an
+ * `export … from`. The first group is `(` when the import is dynamic, so the static startup graph
+ * stays separate from the modules a page only fetches on first use.
+ */
+const RELATIVE_IMPORT = /(?:\bfrom|\bimport)\s*(\(?)\s*["'](\.{1,2}\/[^"']+)["']/g;
+
+function relativeImports(source: string, file: string): { file: string; dynamic: boolean }[] {
+  return [...source.matchAll(RELATIVE_IMPORT)].map((match) => ({
+    file: posix.normalize(posix.join(posix.dirname(file), match[2] as string)),
+    dynamic: match[1] === "(",
+  }));
+}
 
 /**
- * The entry module and every module it imports with a relative path, each once, in discovery order.
- * Bare specifiers cannot appear in an island: the engine rejects them before the browser sees one.
+ * The entry module and every module it imports statically with a relative path, each once, in
+ * discovery order. A dynamic `import()` is recorded in `dynamicRoots` instead of walked here, so it
+ * is counted separately as lazy code. Bare specifiers cannot appear in an island: the engine rejects
+ * them before the browser sees one.
  */
-export function moduleFiles(dir: string, entry: string, seen: Set<string>): string[] {
+export function moduleFiles(dir: string, entry: string, seen: Set<string>, dynamicRoots: string[] = []): string[] {
   const found: string[] = [];
   const queue = [entry];
   while (queue.length > 0) {
@@ -199,10 +212,25 @@ export function moduleFiles(dir: string, entry: string, seen: Set<string>): stri
     seen.add(file);
     found.push(file);
     const source = readFileSync(join(dir, file), "utf8");
-    for (const match of source.matchAll(RELATIVE_IMPORT)) {
-      const specifier = match[1] as string;
-      queue.push(posix.normalize(posix.join(posix.dirname(file), specifier)));
+    for (const imported of relativeImports(source, file)) {
+      if (imported.dynamic) dynamicRoots.push(imported.file);
+      else queue.push(imported.file);
     }
+  }
+  return found;
+}
+
+/** Every module reached from the dynamic roots, including their static dependencies, once each. */
+function lazyModuleFiles(dir: string, roots: readonly string[], initial: Set<string>, seen: Set<string>): string[] {
+  const found: string[] = [];
+  const queue = [...roots];
+  while (queue.length > 0) {
+    const file = queue.shift() as string;
+    if (initial.has(file) || seen.has(file)) continue;
+    seen.add(file);
+    found.push(file);
+    const source = readFileSync(join(dir, file), "utf8");
+    for (const imported of relativeImports(source, file)) queue.push(imported.file);
   }
   return found;
 }
@@ -302,6 +330,8 @@ export function inventory(dir: string, routes: readonly BuiltPage[]): Measuremen
     const result = emptyRoute();
     const html = readFileSync(route.html, "utf8");
     const seenModules = new Set<string>();
+    const seenLazy = new Set<string>();
+    const dynamicRoots: string[] = [];
     const from = pageDir(dir, route.html);
 
     const add = (assetClass: AssetClass, bytes: number, compressed: number): void => {
@@ -358,7 +388,7 @@ export function inventory(dir: string, routes: readonly BuiltPage[]): Measuremen
       const body = match[2] ?? "";
       const src = attr(attrs, "src");
       if (src !== undefined) {
-        for (const file of moduleFiles(dir, resolveOutput(dir, src, from, `page ${route.url}`), seenModules)) {
+        for (const file of moduleFiles(dir, resolveOutput(dir, src, from, `page ${route.url}`), seenModules, dynamicRoots)) {
           const bytes = readFileSync(join(dir, file));
           add(classOf(file), bytes.byteLength, gzip(bytes));
         }
@@ -367,6 +397,11 @@ export function inventory(dir: string, routes: readonly BuiltPage[]): Measuremen
       if (!isJavaScript(attr(attrs, "type")) || body.trim() === "") continue;
       const bytes = Buffer.from(body);
       add("js/inline", bytes.byteLength, gzip(bytes));
+    }
+
+    for (const file of lazyModuleFiles(dir, dynamicRoots, seenModules, seenLazy)) {
+      const bytes = readFileSync(join(dir, file));
+      add("js/lazy", bytes.byteLength, gzip(bytes));
     }
 
     measured[route.url] = result;
@@ -417,12 +452,14 @@ export function routeAssets(dir: string, route: BuiltPage): AssetFile[] {
   }
 
   const seenModules = new Set<string>();
+  const seenLazy = new Set<string>();
+  const dynamicRoots: string[] = [];
   for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi)) {
     const attrs = match[1] ?? "";
     const body = match[2] ?? "";
     const src = attr(attrs, "src");
     if (src !== undefined) {
-      for (const file of moduleFiles(dir, resolveOutput(dir, src, from, `page ${route.url}`), seenModules)) {
+      for (const file of moduleFiles(dir, resolveOutput(dir, src, from, `page ${route.url}`), seenModules, dynamicRoots)) {
         add(file, classOf(file), readFileSync(join(dir, file)));
       }
       continue;
@@ -430,6 +467,9 @@ export function routeAssets(dir: string, route: BuiltPage): AssetFile[] {
     if (!isJavaScript(attr(attrs, "type")) || body.trim() === "") continue;
     inlineScripts += 1;
     add(`inline:${inlineScripts}`, "js/inline", Buffer.from(body));
+  }
+  for (const file of lazyModuleFiles(dir, dynamicRoots, seenModules, seenLazy)) {
+    add(file, "js/lazy", readFileSync(join(dir, file)));
   }
 
   return [...assets.values()].sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
@@ -624,8 +664,9 @@ export function buildPerformanceReport(
 const NOTE =
   "Measured baseline for fixtures/performance, not a product target. Update with `node scripts/performance-budget.ts --update` " +
   "and explain in the pull request what grew and why. gzip is level 9 per asset; count is the stylesheets, modules, inline " +
-  "scripts, or font files the route loads. A font counts once per route whichever stylesheet or face declares it, so the " +
-  "font/self-hosted assets list the file, its URL, and the @font-face behind the totals.";
+  "scripts, or font files the route loads. A module reached through dynamic import() is counted under js/lazy so deferred " +
+  "code stays budgeted without counting as startup work. A font counts once per route whichever stylesheet or face declares " +
+  "it, so the font/self-hosted assets list the file, its URL, and the @font-face behind the totals.";
 
 export function main(argv = process.argv.slice(2)): void {
   const measured = measure();

@@ -1,23 +1,34 @@
 /*
- * Page agent menu island: the menu's copy button runs the same page copy island as
- * `chrome/copy-markdown` (`../copy-markdown/island.ts`), so both buttons fetch the same Markdown twin
- * and report the same loading, success, failure, and unsupported states.
+ * Page agent menu entry: reveals the hidden copy button and loads the shared copy island on first
+ * click, so the menu ships no copy code until the reader uses it.
  */
 
-import { activate, browserFetch, globals, type CopyButton, type CopyStatus } from "../copy-markdown/island.ts";
+interface CopyButton {
+  hidden: boolean;
+  dataset: { markdown?: string };
+  addEventListener(type: "click", listener: () => void): void;
+}
+interface CopyStatus {
+  textContent: string | null;
+  setAttribute?(name: string, value: string): void;
+  removeAttribute?(name: string): void;
+}
+interface Clipboard {
+  writeText(text: string): Promise<void>;
+}
 
-export { activate, copy } from "../copy-markdown/island.ts";
-export type { Clipboard, CopyButton, CopyEnv, CopyStatus } from "../copy-markdown/island.ts";
+declare const document: { querySelector(selector: string): unknown };
+declare const navigator: { readonly clipboard?: Clipboard | undefined };
 
-// The island runs when the browser loads it; nothing happens in a runtime without a document.
-if (globals.document !== undefined) {
-  const button = globals.document.querySelector("[data-page-agent-copy]");
-  const status = globals.document.querySelector("[data-page-agent-status]");
-  if (button !== null && status !== null) {
-    activate(button as CopyButton, {
-      clipboard: globals.navigator?.clipboard,
-      fetchText: browserFetch,
-      status: status as CopyStatus,
+if (typeof document !== "undefined") {
+  const button = document.querySelector("[data-page-agent-copy]") as CopyButton | null;
+  const status = document.querySelector("[data-page-agent-status]") as CopyStatus | null;
+  if (button !== null && status !== null && navigator.clipboard !== undefined && button.dataset.markdown) {
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      void import("../copy-markdown/island.ts").then(({ copy, browserFetch }) => {
+        void copy(button, { clipboard: navigator.clipboard, fetchText: browserFetch, status });
+      }, () => {});
     });
   }
 }

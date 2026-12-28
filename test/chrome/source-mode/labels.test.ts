@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { JSDOM } from "jsdom";
-import { labelable, stampLabels, type SourceBlock } from "../../../chrome/source-mode/client.ts";
+import { labelable, stampLabels, type SourceBlock } from "../../../chrome/source-mode/boot.ts";
 
 function blocks(html: string, dir: "ltr" | "rtl" = "ltr") {
   const dom = new JSDOM(`<!doctype html><html dir="${dir}"><body><main class="doc-body">${html}</main></body></html>`);

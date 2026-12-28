@@ -10,7 +10,7 @@ import {
   type Clipboard,
   type CopyButton,
   type CopyStatus,
-} from "../../../chrome/copy-markdown/client.ts";
+} from "../../../chrome/copy-markdown/island.ts";
 const pos: SourcePos = { file: "docs/guide/install.md", line: 3, column: 1, endLine: 9, endColumn: 1 };
 
 function siteConfig(base = "/example"): SiteConfig {

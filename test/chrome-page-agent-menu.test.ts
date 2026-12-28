@@ -12,7 +12,7 @@ import {
   type CopyButton,
   type CopyEnv,
   type CopyStatus,
-} from "../chrome/page-agent-menu/client.ts";
+} from "../chrome/copy-markdown/island.ts";
 
 const pos: SourcePos = { file: "docs/guide/install.md", line: 3, column: 1, endLine: 9, endColumn: 1 };
 
