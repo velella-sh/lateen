@@ -40,7 +40,9 @@ export function wireCopyButton(
       ({ copy, browserFetch }) => {
         void copy(button, { clipboard: globals.navigator?.clipboard, fetchText: browserFetch, status });
       },
-      () => {},
+      () => {
+        if (button.dataset.copyFailed !== undefined) status.textContent = button.dataset.copyFailed;
+      },
     );
   });
 }

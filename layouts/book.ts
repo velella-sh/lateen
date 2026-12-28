@@ -135,7 +135,12 @@ function problem(props: LayoutProps, found: BookProblem): ComponentChildren {
 function article(props: LayoutProps): ComponentChildren {
   const { site, page } = props;
   // `articleHtml` adds the focus stop on a scrolling code fence and the table wrapper, as on every page.
-  const found = bookOf(site, page, (chapterPage) => articleHtml(chapterPage.html, chapterPage.lang));
+  let firstImage = true;
+  const found = bookOf(site, page, (chapterPage) => {
+    const html = articleHtml(chapterPage.html, chapterPage.lang, undefined, { eagerFirst: firstImage });
+    if (/<img[\s>]/i.test(chapterPage.html)) firstImage = false;
+    return html;
+  });
   if (!found.ok) return h("article", { class: BOOK_CLASS, "data-pagefind-ignore": true }, problem(props, found));
   const lang = page.lang;
   return h(

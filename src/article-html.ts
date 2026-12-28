@@ -13,6 +13,11 @@ export const ZOOM_MIN_WIDTH = 720;
 /** Turn on plain-image zoom: `prefix` keeps the panel ids unique when one page is built in several pieces. */
 export type ImageZoom = { readonly prefix?: string };
 
+/** Options for image delivery; a later page segment passes `eagerFirst: false` so only the page's first image waits eagerly. */
+export interface ImageDelivery {
+  readonly eagerFirst?: boolean | undefined;
+}
+
 /** A plain fence scrolls sideways, so the keyboard must be able to reach it. */
 function focusablePre(html: string): string {
   return html.replace(/<pre((?:\s[^\s=>]+(?:="[^"]*")?)*)>/g, (tag, attrs: string) =>
@@ -24,12 +29,12 @@ function focusablePre(html: string): string {
  * Marks plain content images for delivery: the first image stays eager for LCP, later images load
  * lazily, and missing decoders decode off the main thread. Authored values are never overwritten.
  */
-function imageDelivery(html: string): string {
+function imageDelivery(html: string, eagerFirst = true): string {
   if (!/<img[\s>]/i.test(html)) return html;
   const fragment = JSDOM.fragment(html);
   const images = Array.from(fragment.querySelectorAll("img"));
   images.forEach((img, index) => {
-    if (!img.hasAttribute("loading")) img.setAttribute("loading", index === 0 ? "eager" : "lazy");
+    if (!img.hasAttribute("loading")) img.setAttribute("loading", eagerFirst && index === 0 ? "eager" : "lazy");
     if (!img.hasAttribute("decoding")) img.setAttribute("decoding", "async");
   });
   const container = fragment.ownerDocument.createElement("div");
@@ -38,8 +43,8 @@ function imageDelivery(html: string): string {
 }
 
 /** Prepare a rendered page body while keeping its source and legacy anchors. */
-export function pageHtml(source: string, lang: string): string {
-  const html = imageDelivery(mathHtml(source, lang));
+export function pageHtml(source: string, lang: string, images: ImageDelivery = {}): string {
+  const html = imageDelivery(mathHtml(source, lang), images.eagerFirst ?? true);
   if (!/<h[2-4]\b/i.test(html)) return html;
   const fragment = JSDOM.fragment(html);
   if (!anchorMarkdownHeadings(fragment, lang)) return html;
@@ -90,8 +95,11 @@ function zoomImages(html: string, lang: string, prefix: string): string {
  * Keep the table display and its header relationships while the outer box scrolls, and let a plain
  * code fence take focus. With `zoom`, large plain images open larger in the shared zoom panel.
  */
-export function articleHtml(source: string, lang = "en", zoom?: ImageZoom): string {
-  const html = zoom === undefined ? pageHtml(focusablePre(source), lang) : zoomImages(pageHtml(focusablePre(source), lang), lang, zoom.prefix ?? "image-zoom-");
+export function articleHtml(source: string, lang = "en", zoom?: ImageZoom, images: ImageDelivery = {}): string {
+  const html =
+    zoom === undefined
+      ? pageHtml(focusablePre(source), lang, images)
+      : zoomImages(pageHtml(focusablePre(source), lang, images), lang, zoom.prefix ?? "image-zoom-");
   if (!/<table[\s>]/i.test(html)) return html;
 
   const fragment = JSDOM.fragment(html);

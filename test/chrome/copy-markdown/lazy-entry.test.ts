@@ -56,6 +56,54 @@ test("copy-markdown reveals the button and copies through the island loaded on c
   }
 });
 
+test("a failed copy chunk announces failure and the next click retries", async () => {
+  let attempts = 0;
+  let copied = 0;
+  let listener: (() => void) | undefined;
+  const button = {
+    hidden: true,
+    dataset: { markdown: "/page/index.md", copied: "Copied", copyFailed: "Copy failed" },
+    addEventListener(_type: string, next: () => void) {
+      listener = next;
+    },
+  };
+  const status = { textContent: "" };
+  wireCopyButton(
+    "[button]",
+    "[status]",
+    () => {
+      attempts += 1;
+      if (attempts === 1) return Promise.reject(new Error("chunk failed"));
+      return Promise.resolve({
+        copy: () => {
+          copied += 1;
+          return Promise.resolve();
+        },
+        browserFetch: () => Promise.resolve(""),
+      } as never);
+    },
+    {
+      document: {
+        querySelector(selector: string) {
+          return selector === "[button]" ? button : selector === "[status]" ? status : null;
+        },
+      },
+      navigator: { clipboard: { writeText: () => Promise.resolve() } },
+      fetch: () => Promise.resolve({ ok: true, text: () => Promise.resolve("") }),
+    },
+  );
+  assert.equal(button.hidden, false);
+  listener?.();
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  assert.equal(attempts, 1);
+  assert.equal(copied, 0);
+  assert.equal(status.textContent, "Copy failed");
+  listener?.();
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  assert.equal(attempts, 2);
+  assert.equal(copied, 1);
+});
+
 test("wireCopyButton keeps the button hidden without a clipboard, fetch, or Markdown address", () => {
   for (const [label, globals, markdown] of [
     ["no clipboard", { document: {}, navigator: {}, fetch: () => {} }, "/page/index.md"],

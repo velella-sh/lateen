@@ -20,11 +20,44 @@ test("authored loading and decoding values are preserved", () => {
   assert.match(html, /<img src="\/next\.png" alt="Next" loading="lazy" decoding="async">/);
 });
 
+test("a later page segment can turn off the eager first image", () => {
+  const html = articleHtml('<p><img src="/lead.png" alt="Lead"></p>', "en", undefined, { eagerFirst: false });
+  assert.match(html, /loading="lazy"/);
+  assert.doesNotMatch(html, /loading="eager"/);
+});
+
 test("a built Markdown page publishes the image delivery attributes", () => {
   const site = build("integration", process.env, {
     "images.md": '---\ntitle: Images\nlayout: doc\npermalink: /images/\n---\n\n![One](/one.png)\n\n![Two](/two.png)\n',
   });
   const page = site.html("/images/");
+  assert.match(page, /<img src="\/one\.png" alt="One" loading="eager" decoding="async">/);
+  assert.match(page, /<img src="\/two\.png" alt="Two" loading="lazy" decoding="async">/);
+});
+
+test("a tutorial only marks the document's first image eager, not each step's first image", () => {
+  const site = build("integration", process.env, {
+    "tutorial-images.md": [
+      "---",
+      "title: Images Tutorial",
+      "layout: tutorial",
+      "permalink: /tutorial-images/",
+      "steps:",
+      "  - { title: First, id: first }",
+      "  - { title: Second, id: second }",
+      "---",
+      "",
+      "## First",
+      "",
+      "![One](/one.png)",
+      "",
+      "## Second",
+      "",
+      "![Two](/two.png)",
+      "",
+    ].join("\n"),
+  });
+  const page = site.html("/tutorial-images/");
   assert.match(page, /<img src="\/one\.png" alt="One" loading="eager" decoding="async">/);
   assert.match(page, /<img src="\/two\.png" alt="Two" loading="lazy" decoding="async">/);
 });

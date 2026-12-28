@@ -4,7 +4,7 @@
  * panel). A reader who never opens search downloads none of that code or the Pagefind index.
  */
 
-import { hintFor, isSearchShortcut, isTypingTarget } from "./shortcut.ts";
+import { hintFor, isSearchShortcut, isTypingTarget, type ShortcutEvent, type ShortcutHint } from "./shortcut.ts";
 
 /** The trigger element, as the entry touches it. */
 export interface SearchTrigger {
@@ -21,27 +21,11 @@ export interface TriggerEvent {
   preventDefault(): void;
 }
 
-/** A keyboard event on the document. */
-export interface KeyEvent {
-  readonly key?: string | undefined;
-  readonly metaKey?: boolean | undefined;
-  readonly ctrlKey?: boolean | undefined;
-  readonly altKey?: boolean | undefined;
-  readonly shiftKey?: boolean | undefined;
-  readonly target?: unknown;
-  preventDefault(): void;
-}
-
-/** The hint inside the trigger. */
-export interface KeyHint {
-  textContent: string | null;
-}
-
 /** Everything the entry reads; tests pass fakes, the browser the globals. */
 export interface LazySearchEnv {
   readonly platform: string;
-  addEventListener(type: "keydown", listener: (event: KeyEvent) => void): void;
-  removeEventListener(type: "keydown", listener: (event: KeyEvent) => void): void;
+  addEventListener(type: "keydown", listener: (event: ShortcutEvent) => void): void;
+  removeEventListener(type: "keydown", listener: (event: ShortcutEvent) => void): void;
   /** Loads the dialog bootstrap; called once per attempt, retried after a failure. */
   load(): Promise<unknown>;
   /** Navigates to the plain search page when a load failure leaves an anchor fallback. */
@@ -51,7 +35,7 @@ export interface LazySearchEnv {
 }
 
 /** Reveals the trigger, writes its shortcut hint, and opens the dialog after the first activation. */
-export function armSearch(trigger: SearchTrigger, hint: KeyHint | null | undefined, env: LazySearchEnv): void {
+export function armSearch(trigger: SearchTrigger, hint: ShortcutHint | null | undefined, env: LazySearchEnv): void {
   let loading: Promise<unknown> | undefined;
   let opened = false;
   const ensureLoaded = (): Promise<unknown> => {
@@ -94,7 +78,7 @@ export function armSearch(trigger: SearchTrigger, hint: KeyHint | null | undefin
     if (href !== null) event.preventDefault();
     open();
   }
-  function onKey(event: KeyEvent): void {
+  function onKey(event: ShortcutEvent): void {
     if (!isSearchShortcut(event, env.platform) || isTypingTarget(event.target)) return;
     event.preventDefault();
     open();
@@ -112,8 +96,8 @@ export function armSearch(trigger: SearchTrigger, hint: KeyHint | null | undefin
 
 interface BrowserDocument {
   querySelector(selector: string): unknown;
-  addEventListener(type: "keydown", listener: (event: KeyEvent) => void): void;
-  removeEventListener(type: "keydown", listener: (event: KeyEvent) => void): void;
+  addEventListener(type: "keydown", listener: (event: ShortcutEvent) => void): void;
+  removeEventListener(type: "keydown", listener: (event: ShortcutEvent) => void): void;
 }
 declare const document: BrowserDocument;
 declare const navigator: { readonly platform: string };
@@ -133,7 +117,7 @@ if (typeof document !== "undefined") {
     within("[data-search-results]") !== null &&
     within("[data-search-status]") !== null
   ) {
-    armSearch(trigger, document.querySelector("[data-search-open] .search-trigger-key") as KeyHint | null, {
+    armSearch(trigger, document.querySelector("[data-search-open] .search-trigger-key") as ShortcutHint | null, {
       platform: navigator.platform,
       addEventListener: (type, listener) => document.addEventListener(type, listener),
       removeEventListener: (type, listener) => document.removeEventListener(type, listener),

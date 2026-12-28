@@ -32,12 +32,25 @@ export interface ScanBaseline {
   readonly entries: readonly ScanBaselineEntry[];
 }
 
-const SCAN = /\.(pages|records)\s*\??\.\s*(find|filter|some|findIndex|findLastIndex|findLast)\s*\(/g;
+const SCAN =
+  /\.(pages|records)\s*\??\.\s*(find|filter|some|every|map|flatMap|includes|reduce|forEach|findIndex|findLastIndex|findLast)\s*\(/g;
+const LOOP = /\bfor\s*\([^)]*\bof\s+[^)]*\.(pages|records)\b/g;
 const BROWSER_ENTRY = /(?:^|\/)(?:client|boot|island)\.ts$/;
+
+function scanMatches(masked: string): { index: number; call: string }[] {
+  const found: { index: number; call: string }[] = [];
+  for (const match of masked.matchAll(SCAN)) {
+    found.push({ index: match.index ?? 0, call: `.${match[1]}.${match[2]}(` });
+  }
+  for (const match of masked.matchAll(LOOP)) {
+    found.push({ index: match.index ?? 0, call: `.${match[1]}.for...of` });
+  }
+  return found.sort((a, b) => a.index - b.index);
+}
 
 /** The normalized scan calls in already-masked code, in source order. */
 export function scanCalls(masked: string): string[] {
-  return [...masked.matchAll(SCAN)].map((match) => `.${match[1]}.${match[2]}(`);
+  return scanMatches(masked).map((match) => match.call);
 }
 
 function maskRange(source: string, start: number, stopAtBrace: boolean): { text: string; index: number } {
@@ -206,9 +219,9 @@ export function scanRenderSources(repo: string = root): ScanFinding[] {
     const rel = relative(repo, file).split("\\").join("/");
     const source = readFileSync(file, "utf8");
     const masked = maskNonCode(source);
-    for (const match of masked.matchAll(SCAN)) {
-      const line = masked.slice(0, match.index ?? 0).split("\n").length;
-      findings.push({ file: rel, line, call: `.${match[1]}.${match[2]}(` });
+    for (const match of scanMatches(masked)) {
+      const line = masked.slice(0, match.index).split("\n").length;
+      findings.push({ file: rel, line, call: match.call });
     }
   }
   return findings;

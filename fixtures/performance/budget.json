@@ -3,8 +3,8 @@
   "routes": {
     "/alpha/": {
       "css/base": {
-        "raw": 228793,
-        "gzip": 40159,
+        "raw": 228812,
+        "gzip": 40171,
         "count": 1
       },
       "css/page": {
@@ -13,8 +13,8 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 40315,
-        "gzip": 15858,
+        "raw": 40402,
+        "gzip": 15883,
         "count": 21
       },
       "js/components": {
@@ -40,7 +40,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "400",
             "style": "normal",
@@ -52,7 +52,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "700",
             "style": "normal",
@@ -64,7 +64,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "400",
             "style": "normal",
@@ -76,7 +76,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "500",
             "style": "normal",
@@ -88,7 +88,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "700",
             "style": "normal",
@@ -100,7 +100,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "400",
             "style": "normal",
@@ -112,7 +112,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "500",
             "style": "normal",
@@ -124,7 +124,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "700",
             "style": "normal",
@@ -138,8 +138,8 @@
     },
     "/alpha/books/": {
       "css/base": {
-        "raw": 228793,
-        "gzip": 40159,
+        "raw": 228812,
+        "gzip": 40171,
         "count": 1
       },
       "css/page": {
@@ -148,8 +148,8 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 40315,
-        "gzip": 15858,
+        "raw": 40402,
+        "gzip": 15883,
         "count": 21
       },
       "js/components": {
@@ -175,7 +175,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "400",
             "style": "normal",
@@ -187,7 +187,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "700",
             "style": "normal",
@@ -199,7 +199,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "400",
             "style": "normal",
@@ -211,7 +211,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "500",
             "style": "normal",
@@ -223,7 +223,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "700",
             "style": "normal",
@@ -235,7 +235,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "400",
             "style": "normal",
@@ -247,7 +247,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "500",
             "style": "normal",
@@ -259,7 +259,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "700",
             "style": "normal",
@@ -273,8 +273,8 @@
     },
     "/alpha/books/alpha/": {
       "css/base": {
-        "raw": 228793,
-        "gzip": 40159,
+        "raw": 228812,
+        "gzip": 40171,
         "count": 1
       },
       "css/page": {
@@ -283,8 +283,8 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 40315,
-        "gzip": 15858,
+        "raw": 40402,
+        "gzip": 15883,
         "count": 21
       },
       "js/components": {
@@ -310,7 +310,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "400",
             "style": "normal",
@@ -322,7 +322,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "700",
             "style": "normal",
@@ -334,7 +334,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "400",
             "style": "normal",
@@ -346,7 +346,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "500",
             "style": "normal",
@@ -358,7 +358,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "700",
             "style": "normal",
@@ -370,7 +370,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "400",
             "style": "normal",
@@ -382,7 +382,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "500",
             "style": "normal",
@@ -394,7 +394,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "700",
             "style": "normal",
@@ -408,8 +408,8 @@
     },
     "/alpha/books/alpha/embed/": {
       "css/base": {
-        "raw": 228793,
-        "gzip": 40159,
+        "raw": 228812,
+        "gzip": 40171,
         "count": 1
       },
       "css/page": {
@@ -445,7 +445,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "400",
             "style": "normal",
@@ -457,7 +457,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "700",
             "style": "normal",
@@ -469,7 +469,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "400",
             "style": "normal",
@@ -481,7 +481,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "500",
             "style": "normal",
@@ -493,7 +493,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "700",
             "style": "normal",
@@ -505,7 +505,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "400",
             "style": "normal",
@@ -517,7 +517,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "500",
             "style": "normal",
@@ -529,7 +529,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "700",
             "style": "normal",
@@ -543,8 +543,8 @@
     },
     "/alpha/books/beta/": {
       "css/base": {
-        "raw": 228793,
-        "gzip": 40159,
+        "raw": 228812,
+        "gzip": 40171,
         "count": 1
       },
       "css/page": {
@@ -553,8 +553,8 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 40315,
-        "gzip": 15858,
+        "raw": 40402,
+        "gzip": 15883,
         "count": 21
       },
       "js/components": {
@@ -580,7 +580,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "400",
             "style": "normal",
@@ -592,7 +592,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "700",
             "style": "normal",
@@ -604,7 +604,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "400",
             "style": "normal",
@@ -616,7 +616,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "500",
             "style": "normal",
@@ -628,7 +628,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "700",
             "style": "normal",
@@ -640,7 +640,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "400",
             "style": "normal",
@@ -652,7 +652,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "500",
             "style": "normal",
@@ -664,7 +664,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "700",
             "style": "normal",
@@ -678,8 +678,8 @@
     },
     "/alpha/books/beta/embed/": {
       "css/base": {
-        "raw": 228793,
-        "gzip": 40159,
+        "raw": 228812,
+        "gzip": 40171,
         "count": 1
       },
       "css/page": {
@@ -715,7 +715,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "400",
             "style": "normal",
@@ -727,7 +727,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "700",
             "style": "normal",
@@ -739,7 +739,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "400",
             "style": "normal",
@@ -751,7 +751,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "500",
             "style": "normal",
@@ -763,7 +763,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "700",
             "style": "normal",
@@ -775,7 +775,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "400",
             "style": "normal",
@@ -787,7 +787,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "500",
             "style": "normal",
@@ -799,7 +799,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "700",
             "style": "normal",
@@ -813,8 +813,8 @@
     },
     "/alpha/books/delta/": {
       "css/base": {
-        "raw": 228793,
-        "gzip": 40159,
+        "raw": 228812,
+        "gzip": 40171,
         "count": 1
       },
       "css/page": {
@@ -823,8 +823,8 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 40315,
-        "gzip": 15858,
+        "raw": 40402,
+        "gzip": 15883,
         "count": 21
       },
       "js/components": {
@@ -850,7 +850,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "400",
             "style": "normal",
@@ -862,7 +862,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "700",
             "style": "normal",
@@ -874,7 +874,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "400",
             "style": "normal",
@@ -886,7 +886,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "500",
             "style": "normal",
@@ -898,7 +898,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "700",
             "style": "normal",
@@ -910,7 +910,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "400",
             "style": "normal",
@@ -922,7 +922,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "500",
             "style": "normal",
@@ -934,7 +934,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "700",
             "style": "normal",
@@ -948,8 +948,8 @@
     },
     "/alpha/books/delta/embed/": {
       "css/base": {
-        "raw": 228793,
-        "gzip": 40159,
+        "raw": 228812,
+        "gzip": 40171,
         "count": 1
       },
       "css/page": {
@@ -985,7 +985,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "400",
             "style": "normal",
@@ -997,7 +997,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "700",
             "style": "normal",
@@ -1009,7 +1009,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "400",
             "style": "normal",
@@ -1021,7 +1021,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "500",
             "style": "normal",
@@ -1033,7 +1033,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "700",
             "style": "normal",
@@ -1045,7 +1045,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "400",
             "style": "normal",
@@ -1057,7 +1057,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "500",
             "style": "normal",
@@ -1069,7 +1069,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "700",
             "style": "normal",
@@ -1083,8 +1083,8 @@
     },
     "/alpha/books/gamma/": {
       "css/base": {
-        "raw": 228793,
-        "gzip": 40159,
+        "raw": 228812,
+        "gzip": 40171,
         "count": 1
       },
       "css/page": {
@@ -1093,8 +1093,8 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 40315,
-        "gzip": 15858,
+        "raw": 40402,
+        "gzip": 15883,
         "count": 21
       },
       "js/components": {
@@ -1120,7 +1120,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "400",
             "style": "normal",
@@ -1132,7 +1132,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "700",
             "style": "normal",
@@ -1144,7 +1144,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "400",
             "style": "normal",
@@ -1156,7 +1156,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "500",
             "style": "normal",
@@ -1168,7 +1168,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "700",
             "style": "normal",
@@ -1180,7 +1180,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "400",
             "style": "normal",
@@ -1192,7 +1192,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "500",
             "style": "normal",
@@ -1204,7 +1204,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "700",
             "style": "normal",
@@ -1218,8 +1218,8 @@
     },
     "/alpha/books/gamma/embed/": {
       "css/base": {
-        "raw": 228793,
-        "gzip": 40159,
+        "raw": 228812,
+        "gzip": 40171,
         "count": 1
       },
       "css/page": {
@@ -1255,7 +1255,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "400",
             "style": "normal",
@@ -1267,7 +1267,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "700",
             "style": "normal",
@@ -1279,7 +1279,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "400",
             "style": "normal",
@@ -1291,7 +1291,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "500",
             "style": "normal",
@@ -1303,7 +1303,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "700",
             "style": "normal",
@@ -1315,7 +1315,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "400",
             "style": "normal",
@@ -1327,7 +1327,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "500",
             "style": "normal",
@@ -1339,7 +1339,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "700",
             "style": "normal",
@@ -1353,8 +1353,8 @@
     },
     "/alpha/changes/books/": {
       "css/base": {
-        "raw": 228793,
-        "gzip": 40159,
+        "raw": 228812,
+        "gzip": 40171,
         "count": 1
       },
       "css/page": {
@@ -1363,8 +1363,8 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 40315,
-        "gzip": 15858,
+        "raw": 40402,
+        "gzip": 15883,
         "count": 21
       },
       "js/components": {
@@ -1390,7 +1390,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "400",
             "style": "normal",
@@ -1402,7 +1402,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "700",
             "style": "normal",
@@ -1414,7 +1414,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "400",
             "style": "normal",
@@ -1426,7 +1426,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "500",
             "style": "normal",
@@ -1438,7 +1438,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "700",
             "style": "normal",
@@ -1450,7 +1450,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "400",
             "style": "normal",
@@ -1462,7 +1462,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "500",
             "style": "normal",
@@ -1474,7 +1474,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "700",
             "style": "normal",
@@ -1488,8 +1488,8 @@
     },
     "/alpha/changes/books/2026-05-01/": {
       "css/base": {
-        "raw": 228793,
-        "gzip": 40159,
+        "raw": 228812,
+        "gzip": 40171,
         "count": 1
       },
       "css/page": {
@@ -1498,8 +1498,8 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 40315,
-        "gzip": 15858,
+        "raw": 40402,
+        "gzip": 15883,
         "count": 21
       },
       "js/components": {
@@ -1525,7 +1525,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "400",
             "style": "normal",
@@ -1537,7 +1537,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "700",
             "style": "normal",
@@ -1549,7 +1549,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "400",
             "style": "normal",
@@ -1561,7 +1561,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "500",
             "style": "normal",
@@ -1573,7 +1573,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "700",
             "style": "normal",
@@ -1585,7 +1585,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "400",
             "style": "normal",
@@ -1597,7 +1597,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "500",
             "style": "normal",
@@ -1609,7 +1609,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "700",
             "style": "normal",
@@ -1623,8 +1623,8 @@
     },
     "/alpha/changes/books/2026-05-15/": {
       "css/base": {
-        "raw": 228793,
-        "gzip": 40159,
+        "raw": 228812,
+        "gzip": 40171,
         "count": 1
       },
       "css/page": {
@@ -1633,8 +1633,8 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 40315,
-        "gzip": 15858,
+        "raw": 40402,
+        "gzip": 15883,
         "count": 21
       },
       "js/components": {
@@ -1660,7 +1660,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "400",
             "style": "normal",
@@ -1672,7 +1672,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "700",
             "style": "normal",
@@ -1684,7 +1684,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "400",
             "style": "normal",
@@ -1696,7 +1696,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "500",
             "style": "normal",
@@ -1708,7 +1708,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "700",
             "style": "normal",
@@ -1720,7 +1720,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "400",
             "style": "normal",
@@ -1732,7 +1732,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "500",
             "style": "normal",
@@ -1744,7 +1744,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "700",
             "style": "normal",
@@ -1758,8 +1758,8 @@
     },
     "/alpha/charts/": {
       "css/base": {
-        "raw": 228793,
-        "gzip": 40159,
+        "raw": 228812,
+        "gzip": 40171,
         "count": 1
       },
       "css/page": {
@@ -1768,8 +1768,8 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 40315,
-        "gzip": 15858,
+        "raw": 40402,
+        "gzip": 15883,
         "count": 21
       },
       "js/components": {
@@ -1795,7 +1795,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "400",
             "style": "normal",
@@ -1807,7 +1807,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "700",
             "style": "normal",
@@ -1819,7 +1819,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "400",
             "style": "normal",
@@ -1831,7 +1831,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "500",
             "style": "normal",
@@ -1843,7 +1843,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "700",
             "style": "normal",
@@ -1855,7 +1855,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "400",
             "style": "normal",
@@ -1867,7 +1867,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "500",
             "style": "normal",
@@ -1879,7 +1879,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "700",
             "style": "normal",
@@ -1893,8 +1893,8 @@
     },
     "/alpha/cli-demo/": {
       "css/base": {
-        "raw": 228793,
-        "gzip": 40159,
+        "raw": 228812,
+        "gzip": 40171,
         "count": 1
       },
       "css/page": {
@@ -1903,8 +1903,8 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 40315,
-        "gzip": 15858,
+        "raw": 40402,
+        "gzip": 15883,
         "count": 21
       },
       "js/components": {
@@ -1930,7 +1930,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "400",
             "style": "normal",
@@ -1942,7 +1942,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "700",
             "style": "normal",
@@ -1954,7 +1954,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "400",
             "style": "normal",
@@ -1966,7 +1966,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "500",
             "style": "normal",
@@ -1978,7 +1978,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "700",
             "style": "normal",
@@ -1990,7 +1990,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "400",
             "style": "normal",
@@ -2002,7 +2002,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "500",
             "style": "normal",
@@ -2014,7 +2014,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "700",
             "style": "normal",
@@ -2028,8 +2028,8 @@
     },
     "/alpha/compare/": {
       "css/base": {
-        "raw": 228793,
-        "gzip": 40159,
+        "raw": 228812,
+        "gzip": 40171,
         "count": 1
       },
       "css/page": {
@@ -2038,8 +2038,8 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 40315,
-        "gzip": 15858,
+        "raw": 40402,
+        "gzip": 15883,
         "count": 21
       },
       "js/components": {
@@ -2065,7 +2065,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "400",
             "style": "normal",
@@ -2077,7 +2077,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "700",
             "style": "normal",
@@ -2089,7 +2089,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "400",
             "style": "normal",
@@ -2101,7 +2101,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "500",
             "style": "normal",
@@ -2113,7 +2113,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "700",
             "style": "normal",
@@ -2125,7 +2125,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "400",
             "style": "normal",
@@ -2137,7 +2137,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "500",
             "style": "normal",
@@ -2149,7 +2149,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "700",
             "style": "normal",
@@ -2163,8 +2163,8 @@
     },
     "/alpha/data-time/": {
       "css/base": {
-        "raw": 228793,
-        "gzip": 40159,
+        "raw": 228812,
+        "gzip": 40171,
         "count": 1
       },
       "css/page": {
@@ -2173,8 +2173,8 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 40315,
-        "gzip": 15858,
+        "raw": 40402,
+        "gzip": 15883,
         "count": 21
       },
       "js/components": {
@@ -2200,7 +2200,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "400",
             "style": "normal",
@@ -2212,7 +2212,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "700",
             "style": "normal",
@@ -2224,7 +2224,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "400",
             "style": "normal",
@@ -2236,7 +2236,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "500",
             "style": "normal",
@@ -2248,7 +2248,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "700",
             "style": "normal",
@@ -2260,7 +2260,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "400",
             "style": "normal",
@@ -2272,7 +2272,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "500",
             "style": "normal",
@@ -2284,7 +2284,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "700",
             "style": "normal",
@@ -2298,8 +2298,8 @@
     },
     "/alpha/dated-list/": {
       "css/base": {
-        "raw": 228793,
-        "gzip": 40159,
+        "raw": 228812,
+        "gzip": 40171,
         "count": 1
       },
       "css/page": {
@@ -2308,8 +2308,8 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 40315,
-        "gzip": 15858,
+        "raw": 40402,
+        "gzip": 15883,
         "count": 21
       },
       "js/components": {
@@ -2335,7 +2335,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "400",
             "style": "normal",
@@ -2347,7 +2347,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "700",
             "style": "normal",
@@ -2359,7 +2359,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "400",
             "style": "normal",
@@ -2371,7 +2371,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "500",
             "style": "normal",
@@ -2383,7 +2383,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "700",
             "style": "normal",
@@ -2395,7 +2395,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "400",
             "style": "normal",
@@ -2407,7 +2407,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "500",
             "style": "normal",
@@ -2419,7 +2419,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "700",
             "style": "normal",
@@ -2433,8 +2433,8 @@
     },
     "/alpha/explorer/": {
       "css/base": {
-        "raw": 228793,
-        "gzip": 40159,
+        "raw": 228812,
+        "gzip": 40171,
         "count": 1
       },
       "css/page": {
@@ -2443,8 +2443,8 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 40315,
-        "gzip": 15858,
+        "raw": 40402,
+        "gzip": 15883,
         "count": 21
       },
       "js/components": {
@@ -2470,7 +2470,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "400",
             "style": "normal",
@@ -2482,7 +2482,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "700",
             "style": "normal",
@@ -2494,7 +2494,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "400",
             "style": "normal",
@@ -2506,7 +2506,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "500",
             "style": "normal",
@@ -2518,7 +2518,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "700",
             "style": "normal",
@@ -2530,7 +2530,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "400",
             "style": "normal",
@@ -2542,7 +2542,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "500",
             "style": "normal",
@@ -2554,7 +2554,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "700",
             "style": "normal",
@@ -2568,8 +2568,8 @@
     },
     "/alpha/gallery-layout/": {
       "css/base": {
-        "raw": 228793,
-        "gzip": 40159,
+        "raw": 228812,
+        "gzip": 40171,
         "count": 1
       },
       "css/page": {
@@ -2578,8 +2578,8 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 40315,
-        "gzip": 15858,
+        "raw": 40402,
+        "gzip": 15883,
         "count": 21
       },
       "js/components": {
@@ -2605,7 +2605,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "400",
             "style": "normal",
@@ -2617,7 +2617,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "700",
             "style": "normal",
@@ -2629,7 +2629,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "400",
             "style": "normal",
@@ -2641,7 +2641,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "500",
             "style": "normal",
@@ -2653,7 +2653,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "700",
             "style": "normal",
@@ -2665,7 +2665,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "400",
             "style": "normal",
@@ -2677,7 +2677,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "500",
             "style": "normal",
@@ -2689,7 +2689,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "700",
             "style": "normal",
@@ -2703,8 +2703,8 @@
     },
     "/alpha/guide/": {
       "css/base": {
-        "raw": 228793,
-        "gzip": 40159,
+        "raw": 228812,
+        "gzip": 40171,
         "count": 1
       },
       "css/page": {
@@ -2713,8 +2713,8 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 40315,
-        "gzip": 15858,
+        "raw": 40402,
+        "gzip": 15883,
         "count": 21
       },
       "js/components": {
@@ -2740,7 +2740,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "400",
             "style": "normal",
@@ -2752,7 +2752,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "700",
             "style": "normal",
@@ -2764,7 +2764,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "400",
             "style": "normal",
@@ -2776,7 +2776,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "500",
             "style": "normal",
@@ -2788,7 +2788,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "700",
             "style": "normal",
@@ -2800,7 +2800,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "400",
             "style": "normal",
@@ -2812,7 +2812,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "500",
             "style": "normal",
@@ -2824,7 +2824,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "700",
             "style": "normal",
@@ -2838,8 +2838,8 @@
     },
     "/alpha/guide/upgrade/": {
       "css/base": {
-        "raw": 228793,
-        "gzip": 40159,
+        "raw": 228812,
+        "gzip": 40171,
         "count": 1
       },
       "css/page": {
@@ -2848,8 +2848,8 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 40315,
-        "gzip": 15858,
+        "raw": 40402,
+        "gzip": 15883,
         "count": 21
       },
       "js/components": {
@@ -2875,7 +2875,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "400",
             "style": "normal",
@@ -2887,7 +2887,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "700",
             "style": "normal",
@@ -2899,7 +2899,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "400",
             "style": "normal",
@@ -2911,7 +2911,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "500",
             "style": "normal",
@@ -2923,7 +2923,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "700",
             "style": "normal",
@@ -2935,7 +2935,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "400",
             "style": "normal",
@@ -2947,7 +2947,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "500",
             "style": "normal",
@@ -2959,7 +2959,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "700",
             "style": "normal",
@@ -2973,8 +2973,8 @@
     },
     "/alpha/network/": {
       "css/base": {
-        "raw": 228793,
-        "gzip": 40159,
+        "raw": 228812,
+        "gzip": 40171,
         "count": 1
       },
       "css/page": {
@@ -2983,8 +2983,8 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 40315,
-        "gzip": 15858,
+        "raw": 40402,
+        "gzip": 15883,
         "count": 21
       },
       "js/components": {
@@ -3010,7 +3010,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "400",
             "style": "normal",
@@ -3022,7 +3022,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "700",
             "style": "normal",
@@ -3034,7 +3034,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "400",
             "style": "normal",
@@ -3046,7 +3046,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "500",
             "style": "normal",
@@ -3058,7 +3058,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "700",
             "style": "normal",
@@ -3070,7 +3070,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "400",
             "style": "normal",
@@ -3082,7 +3082,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "500",
             "style": "normal",
@@ -3094,7 +3094,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "700",
             "style": "normal",
@@ -3108,8 +3108,8 @@
     },
     "/alpha/reference/": {
       "css/base": {
-        "raw": 228793,
-        "gzip": 40159,
+        "raw": 228812,
+        "gzip": 40171,
         "count": 1
       },
       "css/page": {
@@ -3118,8 +3118,8 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 40315,
-        "gzip": 15858,
+        "raw": 40402,
+        "gzip": 15883,
         "count": 21
       },
       "js/components": {
@@ -3145,7 +3145,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "400",
             "style": "normal",
@@ -3157,7 +3157,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "700",
             "style": "normal",
@@ -3169,7 +3169,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "400",
             "style": "normal",
@@ -3181,7 +3181,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "500",
             "style": "normal",
@@ -3193,7 +3193,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "700",
             "style": "normal",
@@ -3205,7 +3205,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "400",
             "style": "normal",
@@ -3217,7 +3217,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "500",
             "style": "normal",
@@ -3229,7 +3229,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "700",
             "style": "normal",
@@ -3243,8 +3243,8 @@
     },
     "/alpha/reports/": {
       "css/base": {
-        "raw": 228793,
-        "gzip": 40159,
+        "raw": 228812,
+        "gzip": 40171,
         "count": 1
       },
       "css/page": {
@@ -3253,8 +3253,8 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 40315,
-        "gzip": 15858,
+        "raw": 40402,
+        "gzip": 15883,
         "count": 21
       },
       "js/components": {
@@ -3280,7 +3280,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "400",
             "style": "normal",
@@ -3292,7 +3292,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "700",
             "style": "normal",
@@ -3304,7 +3304,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "400",
             "style": "normal",
@@ -3316,7 +3316,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "500",
             "style": "normal",
@@ -3328,7 +3328,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "700",
             "style": "normal",
@@ -3340,7 +3340,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "400",
             "style": "normal",
@@ -3352,7 +3352,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "500",
             "style": "normal",
@@ -3364,7 +3364,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "700",
             "style": "normal",
@@ -3378,8 +3378,8 @@
     },
     "/alpha/showpiece/": {
       "css/base": {
-        "raw": 228793,
-        "gzip": 40159,
+        "raw": 228812,
+        "gzip": 40171,
         "count": 1
       },
       "css/page": {
@@ -3388,8 +3388,8 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 40315,
-        "gzip": 15858,
+        "raw": 40402,
+        "gzip": 15883,
         "count": 21
       },
       "js/components": {
@@ -3415,7 +3415,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "400",
             "style": "normal",
@@ -3427,7 +3427,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "700",
             "style": "normal",
@@ -3439,7 +3439,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "400",
             "style": "normal",
@@ -3451,7 +3451,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "500",
             "style": "normal",
@@ -3463,7 +3463,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "700",
             "style": "normal",
@@ -3475,7 +3475,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "400",
             "style": "normal",
@@ -3487,7 +3487,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "500",
             "style": "normal",
@@ -3499,7 +3499,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "700",
             "style": "normal",
@@ -3513,8 +3513,8 @@
     },
     "/alpha/source-mode/": {
       "css/base": {
-        "raw": 228793,
-        "gzip": 40159,
+        "raw": 228812,
+        "gzip": 40171,
         "count": 1
       },
       "css/page": {
@@ -3523,8 +3523,8 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 40315,
-        "gzip": 15858,
+        "raw": 40402,
+        "gzip": 15883,
         "count": 21
       },
       "js/components": {
@@ -3550,7 +3550,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "400",
             "style": "normal",
@@ -3562,7 +3562,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "700",
             "style": "normal",
@@ -3574,7 +3574,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "400",
             "style": "normal",
@@ -3586,7 +3586,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "500",
             "style": "normal",
@@ -3598,7 +3598,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "700",
             "style": "normal",
@@ -3610,7 +3610,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "400",
             "style": "normal",
@@ -3622,7 +3622,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "500",
             "style": "normal",
@@ -3634,7 +3634,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "700",
             "style": "normal",
@@ -3648,8 +3648,8 @@
     },
     "/alpha/stale/": {
       "css/base": {
-        "raw": 228793,
-        "gzip": 40159,
+        "raw": 228812,
+        "gzip": 40171,
         "count": 1
       },
       "css/page": {
@@ -3658,8 +3658,8 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 40315,
-        "gzip": 15858,
+        "raw": 40402,
+        "gzip": 15883,
         "count": 21
       },
       "js/components": {
@@ -3685,7 +3685,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "400",
             "style": "normal",
@@ -3697,7 +3697,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "700",
             "style": "normal",
@@ -3709,7 +3709,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "400",
             "style": "normal",
@@ -3721,7 +3721,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "500",
             "style": "normal",
@@ -3733,7 +3733,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "700",
             "style": "normal",
@@ -3745,7 +3745,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "400",
             "style": "normal",
@@ -3757,7 +3757,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "500",
             "style": "normal",
@@ -3769,7 +3769,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "700",
             "style": "normal",
@@ -3783,8 +3783,8 @@
     },
     "/alpha/status/": {
       "css/base": {
-        "raw": 228793,
-        "gzip": 40159,
+        "raw": 228812,
+        "gzip": 40171,
         "count": 1
       },
       "css/page": {
@@ -3793,8 +3793,8 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 40315,
-        "gzip": 15858,
+        "raw": 40402,
+        "gzip": 15883,
         "count": 21
       },
       "js/components": {
@@ -3820,7 +3820,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "400",
             "style": "normal",
@@ -3832,7 +3832,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "700",
             "style": "normal",
@@ -3844,7 +3844,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "400",
             "style": "normal",
@@ -3856,7 +3856,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "500",
             "style": "normal",
@@ -3868,7 +3868,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "700",
             "style": "normal",
@@ -3880,7 +3880,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "400",
             "style": "normal",
@@ -3892,7 +3892,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "500",
             "style": "normal",
@@ -3904,7 +3904,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "700",
             "style": "normal",
@@ -3918,8 +3918,8 @@
     },
     "/alpha/timeline/": {
       "css/base": {
-        "raw": 228793,
-        "gzip": 40159,
+        "raw": 228812,
+        "gzip": 40171,
         "count": 1
       },
       "css/page": {
@@ -3928,8 +3928,8 @@
         "count": 0
       },
       "js/chrome": {
-        "raw": 40315,
-        "gzip": 15858,
+        "raw": 40402,
+        "gzip": 15883,
         "count": 21
       },
       "js/components": {
@@ -3955,7 +3955,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-400-normal-14425ba9c695763c.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "400",
             "style": "normal",
@@ -3967,7 +3967,7 @@
           {
             "path": "assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
             "url": "/alpha/assets/theme/fonts/jetbrains-mono/jetbrains-mono-latin-700-normal-d0d4e818808f2a0b.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "JetBrains Mono",
             "weight": "700",
             "style": "normal",
@@ -3979,7 +3979,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-400-normal-849290ef12a2eeb9.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "400",
             "style": "normal",
@@ -3991,7 +3991,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-500-normal-19874318747181a6.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "500",
             "style": "normal",
@@ -4003,7 +4003,7 @@
           {
             "path": "assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
             "url": "/alpha/assets/theme/fonts/manrope/manrope-latin-700-normal-d2a12c85a831e4b5.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Manrope",
             "weight": "700",
             "style": "normal",
@@ -4015,7 +4015,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-400-normal-e31830d3a52e0259.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "400",
             "style": "normal",
@@ -4027,7 +4027,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-500-normal-d3bc3b18900b5655.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "500",
             "style": "normal",
@@ -4039,7 +4039,7 @@
           {
             "path": "assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
             "url": "/alpha/assets/theme/fonts/vazirmatn/vazirmatn-arabic-700-normal-aa79f9419fa0f5ef.woff2",
-            "stylesheet": "assets/theme/base-af4cc9196f344e5f.css",
+            "stylesheet": "assets/theme/base-a252655e33f1fd7c.css",
             "family": "Vazirmatn",
             "weight": "700",
             "style": "normal",

@@ -26,6 +26,8 @@ test("the scanner finds a site page scan, a collection record scan, and ignores 
     "  .filter((candidate) => candidate.ok);",
     "const last = collection.records.findLastIndex((entry) => entry.ok);",
     "const templated = `${site.pages.some((entry) => entry.ok)}`;",
+    "const all = site.pages.every((entry) => entry.ok);",
+    "for (const page of collection.records) console.log(page);",
   ].join("\n");
   const masked = maskNonCode(source);
   assert.deepEqual(scanCalls(masked), [
@@ -35,6 +37,8 @@ test("the scanner finds a site page scan, a collection record scan, and ignores 
     ".pages.filter(",
     ".records.findLastIndex(",
     ".pages.some(",
+    ".pages.every(",
+    ".records.for...of",
   ]);
   assert.equal(masked.split("\n").length, source.split("\n").length, "masking keeps line numbers");
   for (const line of [

@@ -4,12 +4,11 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   armSearch,
-  type KeyEvent,
-  type KeyHint,
   type LazySearchEnv,
   type SearchTrigger,
   type TriggerEvent,
 } from "../../../chrome/search/client.ts";
+import type { ShortcutEvent as KeyEvent, ShortcutHint as KeyHint } from "../../../chrome/search/shortcut.ts";
 
 function fakeTrigger(href: string | null = "/search/") {
   const attrs = new Map<string, string>();

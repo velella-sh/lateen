@@ -7,6 +7,7 @@ import details, { BODY_CLASS, DEFAULT_SUMMARY, DETAILS_CLASS, SUMMARY_CLASS, typ
 import { reveal, watch, type FragmentDocument, type FragmentWindow } from "../components/details/client.ts";
 import { siteConfig } from "./helpers/site.ts";
 import { pageWith } from "./helpers/page.ts";
+import { readUiCss } from "./ui-css-helpers.ts";
 
 const pos: SourcePos = { file: "docs/guide/setup.md", line: 4, column: 1, endLine: 9, endColumn: 1 };
 
@@ -174,4 +175,9 @@ test("an imported details title is used when the summary is blank", () => {
   const props = { title: "How it works" };
   assert.match(render({ ...props, summary: " " }), />How it works<\/summary>/);
   assert.match(render({ ...props, summary: "Overview" }), />Overview<\/summary>/);
+});
+
+test("the disclosure body is not given the trailing-source-label padding", () => {
+  const css = readUiCss();
+  assert.match(css, /:is\(\.details, details\.soft\) > :last-child:not\(summary\):not\(\.details-body\)\s*\{[^}]*padding-block-end:\s*var\(--space-3\)/);
 });

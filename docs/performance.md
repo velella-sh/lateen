@@ -156,8 +156,8 @@ is still counted under `js/lazy`.
 
 Measured on `/alpha/` in `fixtures/performance`: startup JavaScript fell from **35,126 B**
 `js/chrome` + **5,962 B** `js/components` + **162 B** inline = **41,250 B gzip** (49 module
-responses) to **15,858 B** + **1,197 B** + **162 B** = **17,217 B gzip** (25 module responses), a
-**24,033 B (58%)** cut. The deferred envelope is **25,128 B gzip** in 27 modules, counted as
+responses) to **15,883 B** + **1,197 B** + **162 B** = **17,242 B gzip** (25 module responses), a
+**24,008 B (58%)** cut. The deferred envelope is **25,128 B gzip** in 27 modules, counted as
 `js/lazy`; on a content page, a reader who never opens search, source mode, or copy fetches none of
 it. The search results page is the exception: it loads the dialog code on arrival so its ask
 section fills from the page's result list, and those modules are still counted under `js/lazy`.
@@ -196,7 +196,7 @@ Images and the HTML prose stay outside the budget. Plain content images are mark
 `src/article-html.ts`: the first image keeps `loading="eager"` for LCP, later images get
 `loading="lazy"`, and every image without an authored value gets `decoding="async"`; authored
 loading or decoding values are preserved. Figure components already ship lazy/async defaults and
-reserve dimensions. The audit found the base CSS (228,793 B raw / 40,159 B gzip) and the eight
+reserve dimensions. The audit found the base CSS (228,812 B raw / 40,171 B gzip) and the eight
 declared self-hosted font faces (150,048 B raw / 150,239 B gzip declared upper bound) are the
 largest static costs; the font set already uses `unicode-range` subsets, `font-display: optional`,
 direction-aware preloads, and conditional mono preloads, so no face was removed. The measurement is a transfer-and-startup proxy: it
@@ -235,13 +235,13 @@ search results page loads its dialog on arrival as noted above and is outside th
 
 | Route | CSS gzip | Startup JS gzip | Fonts gzip (declared upper bound) |
 | --- | ---: | ---: | ---: |
-| `/alpha/` (home/overview) | 40,159 | 17,217 | 150,239 |
-| `/alpha/books/` (list + record table) | 40,159 | 21,547 | 150,239 |
-| `/alpha/books/alpha/` (record layout) | 40,159 | 17,217 | 150,239 |
+| `/alpha/` (home/overview) | 40,171 | 17,242 | 150,239 |
+| `/alpha/books/` (list + record table) | 40,171 | 21,572 | 150,239 |
+| `/alpha/books/alpha/` (record layout) | 40,171 | 17,242 | 150,239 |
 
 `js/lazy` is budgeted separately and is not part of startup JavaScript: it is the deferred search,
 source-mode, and copy envelope that a reader pays only on first interaction. The 40 KB CSS ceiling
-is measured at 40,159 B gzip, just under 40,960 B, and the font total is the static declaration
+is measured at 40,171 B gzip, just under 40,960 B, and the font total is the static declaration
 upper bound described above; the budgets stay regression baselines.
 
 ### Consumer fixture budgets
@@ -264,9 +264,10 @@ allowance plus 40 ms per page). The CI test job runs `npm run test:render-benchm
 1,000 and 3,000 pages after the byte budget.
 
 `node scripts/scan-guard.ts` (and `test/render-scan-guard.test.ts`) scans server render paths under
-`layouts/`, `chrome/`, `components/`, and `src/` for whole-list `site.pages.find/filter/some/
-findIndex/findLast` and collection `records.find/...` scans, ignoring comments, strings, and regex
-literals. Existing occurrences live in `fixtures/performance/render-scans.json` with counts; a new
+`layouts/`, `chrome/`, `components/`, and `src/` for whole-list `.pages` and `.records` calls
+(`find`, `filter`, `some`, `every`, `map`, `flatMap`, `includes`, `reduce`, `forEach`, `findIndex`,
+`findLastIndex`, `findLast`) and `for ... of` loops, ignoring comments, strings, template literal
+text, and regex literals. Existing occurrences live in `fixtures/performance/render-scans.json` with counts; a new
 occurrence fails with the file, line, and call, and removing one requires ratcheting the baseline
 down with `--write`. Together the guard catches a reintroduced scan at review time and the benchmark
 catches a superlinear build even when the scan is hidden behind a helper.
