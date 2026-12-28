@@ -179,5 +179,5 @@ test("an imported details title is used when the summary is blank", () => {
 
 test("the disclosure body is not given the trailing-source-label padding", () => {
   const css = readUiCss();
-  assert.match(css, /:is\(\.details, details\.soft\) > :last-child:not\(summary\):not\(\.details-body\)\s*\{[^}]*padding-block-end:\s*var\(--space-3\)/);
+  assert.match(css, /:is\(\.details, details\.soft\) > :last-child:not\(summary\):not\(\.details-body\):not\(\.source-label\)\s*\{[^}]*padding-block-end:\s*var\(--space-3\)/);
 });

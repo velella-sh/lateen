@@ -26,6 +26,12 @@ test("a later page segment can turn off the eager first image", () => {
   assert.doesNotMatch(html, /loading="eager"/);
 });
 
+test("a self-closing image gets the delivery attributes too", () => {
+  const html = articleHtml('<p><img src="/hero.png" alt="Hero"/></p>');
+  assert.match(html, /loading="eager"/);
+  assert.match(html, /decoding="async"/);
+});
+
 test("a built Markdown page publishes the image delivery attributes", () => {
   const site = build("integration", process.env, {
     "images.md": '---\ntitle: Images\nlayout: doc\npermalink: /images/\n---\n\n![One](/one.png)\n\n![Two](/two.png)\n',
@@ -45,13 +51,18 @@ test("a tutorial only marks the document's first image eager, not each step's fi
       "steps:",
       "  - { title: First, id: first }",
       "  - { title: Second, id: second }",
+      "  - { title: Third, id: third }",
       "---",
       "",
       "## First",
       "",
-      "![One](/one.png)",
+      "<!-- <img src=\"/old.png\" alt=\"Old\"> -->",
       "",
       "## Second",
+      "",
+      "![One](/one.png)",
+      "",
+      "## Third",
       "",
       "![Two](/two.png)",
       "",
@@ -60,4 +71,14 @@ test("a tutorial only marks the document's first image eager, not each step's fi
   const page = site.html("/tutorial-images/");
   assert.match(page, /<img src="\/one\.png" alt="One" loading="eager" decoding="async">/);
   assert.match(page, /<img src="\/two\.png" alt="Two" loading="lazy" decoding="async">/);
+});
+
+test("a book only marks the first chapter image eager", () => {
+  const site = build("book-site", process.env, {
+    "guide/index.md": "---\ntitle: Overview\n---\n\n![Cover](/cover.png)\n",
+    "guide/install.md": "---\ntitle: Install\n---\n\n![Step](/step.png)\n",
+  });
+  const page = site.html("/book/");
+  assert.match(page, /<img src="\/cover\.png" alt="Cover" loading="eager" decoding="async">/);
+  assert.match(page, /<img src="\/step\.png" alt="Step" loading="lazy" decoding="async">/);
 });

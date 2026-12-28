@@ -13,7 +13,7 @@ import pager from "../chrome/pager/index.ts";
 import { renderPageStatus } from "../components/page-status/render.ts";
 import { renderReadingTime } from "../components/reading-time/render.ts";
 import { renderVersionNotice } from "../components/version-notice/render.ts";
-import { articleHtml, imageZoom, type ImageZoom } from "../src/article-html.ts";
+import { articleHtml, hasImages, imageZoom, type ImageZoom } from "../src/article-html.ts";
 import { articleHeader, articleShell, statusProps } from "./shared/index.ts";
 import { articleTools } from "./shared/page-tools.ts";
 
@@ -186,7 +186,7 @@ function body(page: Page, options: unknown, steps: readonly TutorialStep[]): Com
   let firstImage = true;
   const render = (html: string, zoom: ImageZoom | undefined): string => {
     const out = articleHtml(html, page.lang, zoom, { eagerFirst: firstImage });
-    if (/<img[\s>]/i.test(html)) firstImage = false;
+    if (hasImages(html)) firstImage = false;
     return out;
   };
   return h(

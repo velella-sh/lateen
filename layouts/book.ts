@@ -2,7 +2,7 @@ import { Fragment, h } from "preact";
 import type { ComponentChildren } from "preact";
 import type { Layout, LayoutProps } from "@velella/mizzen/contracts";
 import { t } from "../i18n/index.ts";
-import { articleHtml } from "../src/article-html.ts";
+import { articleHtml, hasImages } from "../src/article-html.ts";
 import { bookOf, bookText, type Book, type BookChapter, type BookNode, type BookProblem } from "../src/book.ts";
 import { renderBase } from "./shared/base.ts";
 
@@ -138,7 +138,7 @@ function article(props: LayoutProps): ComponentChildren {
   let firstImage = true;
   const found = bookOf(site, page, (chapterPage) => {
     const html = articleHtml(chapterPage.html, chapterPage.lang, undefined, { eagerFirst: firstImage });
-    if (/<img[\s>]/i.test(chapterPage.html)) firstImage = false;
+    if (hasImages(chapterPage.html)) firstImage = false;
     return html;
   });
   if (!found.ok) return h("article", { class: BOOK_CLASS, "data-pagefind-ignore": true }, problem(props, found));

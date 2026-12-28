@@ -196,7 +196,7 @@ Images and the HTML prose stay outside the budget. Plain content images are mark
 `src/article-html.ts`: the first image keeps `loading="eager"` for LCP, later images get
 `loading="lazy"`, and every image without an authored value gets `decoding="async"`; authored
 loading or decoding values are preserved. Figure components already ship lazy/async defaults and
-reserve dimensions. The audit found the base CSS (228,812 B raw / 40,171 B gzip) and the eight
+reserve dimensions. The audit found the base CSS (228,831 B raw / 40,179 B gzip) and the eight
 declared self-hosted font faces (150,048 B raw / 150,239 B gzip declared upper bound) are the
 largest static costs; the font set already uses `unicode-range` subsets, `font-display: optional`,
 direction-aware preloads, and conditional mono preloads, so no face was removed. The measurement is a transfer-and-startup proxy: it
@@ -235,13 +235,13 @@ search results page loads its dialog on arrival as noted above and is outside th
 
 | Route | CSS gzip | Startup JS gzip | Fonts gzip (declared upper bound) |
 | --- | ---: | ---: | ---: |
-| `/alpha/` (home/overview) | 40,171 | 17,242 | 150,239 |
-| `/alpha/books/` (list + record table) | 40,171 | 21,572 | 150,239 |
-| `/alpha/books/alpha/` (record layout) | 40,171 | 17,242 | 150,239 |
+| `/alpha/` (home/overview) | 40,179 | 17,242 | 150,239 |
+| `/alpha/books/` (list + record table) | 40,179 | 21,572 | 150,239 |
+| `/alpha/books/alpha/` (record layout) | 40,179 | 17,242 | 150,239 |
 
 `js/lazy` is budgeted separately and is not part of startup JavaScript: it is the deferred search,
 source-mode, and copy envelope that a reader pays only on first interaction. The 40 KB CSS ceiling
-is measured at 40,171 B gzip, just under 40,960 B, and the font total is the static declaration
+is measured at 40,179 B gzip, just under 40,960 B, and the font total is the static declaration
 upper bound described above; the budgets stay regression baselines.
 
 ### Consumer fixture budgets

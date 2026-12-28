@@ -29,8 +29,14 @@ function focusablePre(html: string): string {
  * Marks plain content images for delivery: the first image stays eager for LCP, later images load
  * lazily, and missing decoders decode off the main thread. Authored values are never overwritten.
  */
+/** True when the HTML contains a real image element, ignoring images inside comments or code. */
+export function hasImages(html: string): boolean {
+  if (!/<img[\s/>]/i.test(html)) return false;
+  return JSDOM.fragment(html).querySelector("img") !== null;
+}
+
 function imageDelivery(html: string, eagerFirst = true): string {
-  if (!/<img[\s>]/i.test(html)) return html;
+  if (!hasImages(html)) return html;
   const fragment = JSDOM.fragment(html);
   const images = Array.from(fragment.querySelectorAll("img"));
   images.forEach((img, index) => {
