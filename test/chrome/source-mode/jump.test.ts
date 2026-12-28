@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { JSDOM } from "jsdom";
-import { activate, findJump, stamp, type SourceBlock, type SwitchPart, type SwitchRoot } from "../../../chrome/source-mode/client.ts";
+import { activate, findJump, stamp, type SourceBlock, type SwitchPart, type SwitchRoot } from "../../../chrome/source-mode/boot.ts";
 
 const HTML = `<p data-src="docs/a.md:3:1-5:10">one</p><p data-src="docs/a.md:9:1-9:20">two</p>`;
 

@@ -64,8 +64,22 @@ function referenceMathHtml(html: string, lang: string): string {
   return container.innerHTML;
 }
 
+function referenceImageDelivery(source: string): string {
+  if (!/<img[\s/>]/i.test(source)) return source;
+  const fragment = JSDOM.fragment(source);
+  const images = [...fragment.querySelectorAll("img")];
+  if (images.length === 0) return source;
+  images.forEach((img, index) => {
+    if (!img.hasAttribute("loading")) img.setAttribute("loading", index === 0 ? "eager" : "lazy");
+    if (!img.hasAttribute("decoding")) img.setAttribute("decoding", "async");
+  });
+  const container = fragment.ownerDocument.createElement("div");
+  container.append(fragment);
+  return container.innerHTML;
+}
+
 function referencePageHtml(source: string, lang: string): string {
-  const html = referenceMathHtml(source, lang);
+  const html = referenceImageDelivery(referenceMathHtml(source, lang));
   if (!/<h[2-4]\b/i.test(html)) return html;
   const fragment = JSDOM.fragment(html);
   if (!referenceAnchorMarkdownHeadings(fragment, lang)) return html;

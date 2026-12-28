@@ -33,20 +33,18 @@ import {
   type SearchNode,
   type SearchResults,
 } from "../../../chrome/search/render.ts";
-import {
-  activate,
-  resultsHref,
-  trap,
-  type SearchButton,
-  type SearchClose,
-  type SearchDialog,
-  type SearchEnv,
-  type SearchEvent,
-  type SearchFocusable,
-  type SearchInput,
-  type SearchParts,
-  type SearchStatus,
-} from "../../../chrome/search/client.ts";
+import { activate, resultsHref, trap } from "../../../chrome/search/activate.ts";
+import type {
+  SearchButton,
+  SearchClose,
+  SearchDialog,
+  SearchEnv,
+  SearchEvent,
+  SearchFocusable,
+  SearchInput,
+  SearchParts,
+  SearchStatus,
+} from "../../../chrome/search/types.ts";
 import { readUiCss } from "../../ui-css-helpers.ts";
 import { siteConfig } from "../../helpers/site.ts";
 

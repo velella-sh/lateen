@@ -13,7 +13,7 @@ import pager from "../chrome/pager/index.ts";
 import { renderPageStatus } from "../components/page-status/render.ts";
 import { renderReadingTime } from "../components/reading-time/render.ts";
 import { renderVersionNotice } from "../components/version-notice/render.ts";
-import { articleHtml, imageZoom } from "../src/article-html.ts";
+import { articleHtml, hasImages, imageZoom, type ImageZoom } from "../src/article-html.ts";
 import { articleHeader, articleShell, statusProps } from "./shared/index.ts";
 import { articleTools } from "./shared/page-tools.ts";
 
@@ -154,17 +154,16 @@ function stepNav(page: Page, steps: readonly TutorialStep[], index: number): Com
 /** One step: its progress text, the step's rendered body, and the links to the adjacent steps. */
 function stepSection(
   page: Page,
-  options: unknown,
   steps: readonly TutorialStep[],
   step: TutorialStep,
   index: number,
-  segmentHtml: string,
+  bodyHtml: string,
 ): ComponentChildren {
   return h(
     "section",
     { class: "tutorial-step", "data-step": String(index + 1) },
     h("p", { class: "tutorial-step-progress" }, stepCount(page.lang, index, steps.length)),
-    h("div", { class: "tutorial-step-body", dangerouslySetInnerHTML: { __html: articleHtml(segmentHtml, page.lang, imageZoom(options, `image-zoom-step-${index + 1}-`)) } }),
+    h("div", { class: "tutorial-step-body", dangerouslySetInnerHTML: { __html: bodyHtml } }),
     stepNav(page, steps, index),
   );
 }
@@ -184,11 +183,17 @@ function body(page: Page, options: unknown, steps: readonly TutorialStep[]): Com
     return h("div", { class: "doc-body", dangerouslySetInnerHTML: { __html: articleHtml(page.html, page.lang, imageZoom(options)) } });
   }
 
+  let firstImage = true;
+  const render = (html: string, zoom: ImageZoom | undefined): string => {
+    const out = articleHtml(html, page.lang, zoom, { eagerFirst: firstImage });
+    if (hasImages(html)) firstImage = false;
+    return out;
+  };
   return h(
     "div",
     { class: "doc-body tutorial-body" },
-    split.intro === "" ? null : h("div", { class: "tutorial-intro", dangerouslySetInnerHTML: { __html: articleHtml(split.intro, page.lang, imageZoom(options, "image-zoom-intro-")) } }),
-    ...split.segments.map((segment, index) => stepSection(page, options, steps, segment.step, index, segment.html)),
+    split.intro === "" ? null : h("div", { class: "tutorial-intro", dangerouslySetInnerHTML: { __html: render(split.intro, imageZoom(options, "image-zoom-intro-")) } }),
+    ...split.segments.map((segment, index) => stepSection(page, steps, segment.step, index, render(segment.html, imageZoom(options, `image-zoom-step-${index + 1}-`)))),
   );
 }
 

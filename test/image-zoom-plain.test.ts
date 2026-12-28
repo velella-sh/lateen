@@ -8,7 +8,7 @@ const large = '<p><img src="/big.png" alt="Big" width="1200" height="600"></p>';
 
 test("with zoom auto, a large plain image gets the shared panel", () => {
   const html = articleHtml(large, "en", on);
-  assert.match(html, /<div class="figure-zoomable"><button type="button" class="figure-zoom" popovertarget="image-zoom-1" aria-label="Enlarge image: Big"><img src="\/big\.png" alt="Big" width="1200" height="600"><\/button>/);
+  assert.match(html, /<div class="figure-zoomable"><button type="button" class="figure-zoom" popovertarget="image-zoom-1" aria-label="Enlarge image: Big"><img src="\/big\.png" alt="Big" width="1200" height="600" loading="eager" decoding="async"><\/button>/);
   assert.match(html, /<div id="image-zoom-1" popover="auto" class="figure-zoom-panel" role="dialog" aria-label="Big">/);
   assert.match(html, /class="figure-zoom-full" href="\/big\.png"/);
 });

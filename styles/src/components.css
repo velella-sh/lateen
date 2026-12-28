@@ -687,7 +687,7 @@
   :is(.details, details.soft) > :not(summary) {
     padding-inline: var(--space-4);
   }
-  :is(.details, details.soft) > :not(summary):last-child {
+  :is(.details, details.soft) > :last-child:not(summary):not(.details-body):not(.source-label) {
     padding-block-end: var(--space-3);
   }
   .details-body > :first-child {

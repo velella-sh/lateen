@@ -11,7 +11,7 @@ import {
   type SourceEnv,
   type SwitchPart,
   type SwitchRoot,
-} from "../chrome/source-mode/client.ts";
+} from "../chrome/source-mode/boot.ts";
 
 const MESSAGES: Record<string, string> = {
   "mode-count": "{n} blocks with a source position.",

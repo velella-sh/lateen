@@ -14,6 +14,7 @@ const measured: Measurements = {
     "css/page": measurement(500, 150),
     "js/chrome": measurement(2000, 700, 2),
     "js/components": measurement(0, 0, 0),
+    "js/lazy": measurement(1000, 400),
     "js/inline": measurement(400, 180),
     "font/self-hosted": { ...measurement(5000, 2500, 2), assets: [] },
   },
@@ -22,6 +23,7 @@ const measured: Measurements = {
     "css/page": measurement(0, 0, 0),
     "js/chrome": measurement(2000, 700, 2),
     "js/components": measurement(0, 0, 0),
+    "js/lazy": measurement(1000, 400),
     "js/inline": measurement(300, 120),
     "font/self-hosted": { ...measurement(5000, 2500, 2), assets: [] },
   },
@@ -34,6 +36,7 @@ const budget: Budget = {
       "css/page": measurement(0, 0, 0),
       "js/chrome": measurement(2000, 700, 2),
       "js/components": measurement(0, 0, 0),
+      "js/lazy": measurement(1000, 400),
       "js/inline": measurement(300, 120),
       "font/self-hosted": { ...measurement(5000, 2500, 2), assets: [] },
     },
@@ -57,6 +60,7 @@ test("routes and classes are ordered stably, whatever order the measurement arri
     "css/page",
     "js/chrome",
     "js/components",
+    "js/lazy",
     "js/inline",
     "font/self-hosted",
   ]);
@@ -80,7 +84,7 @@ test("the totals add JavaScript and CSS per route, and only those", () => {
     totals: { route: string; javascript: { raw: number; gzip: number }; css: { raw: number; gzip: number } }[];
   };
   assert.deepEqual(report.totals, [
-    { route: "/", javascript: { raw: 2300, gzip: 820 }, css: { raw: 1000, gzip: 300 } },
-    { route: "/guide/", javascript: { raw: 2400, gzip: 880 }, css: { raw: 1500, gzip: 450 } },
+    { route: "/", javascript: { raw: 3300, gzip: 1220 }, css: { raw: 1000, gzip: 300 } },
+    { route: "/guide/", javascript: { raw: 3400, gzip: 1280 }, css: { raw: 1500, gzip: 450 } },
   ]);
 });

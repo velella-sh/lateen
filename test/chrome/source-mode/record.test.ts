@@ -15,7 +15,7 @@ import type {
 } from "@velella/mizzen/contracts";
 import record from "../../../layouts/record.ts";
 import sourceMode from "../../../chrome/source-mode/index.ts";
-import { stamp, type SourceBlock, type SourceLabel } from "../../../chrome/source-mode/client.ts";
+import { stamp, type SourceBlock, type SourceLabel } from "../../../chrome/source-mode/boot.ts";
 import { stringsOf } from "../../../i18n/index.ts";
 
 const dataFile = "data/books.yml";

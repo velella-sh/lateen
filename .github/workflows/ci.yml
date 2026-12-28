@@ -98,6 +98,18 @@ jobs:
         if: needs.changes.outputs.code == 'true'
         run: npm run test:performance
         working-directory: lateen
+      - name: Render scan guard
+        if: needs.changes.outputs.code == 'true'
+        run: npm run test:render-scans
+        working-directory: lateen
+      - name: Render scaling benchmark
+        if: needs.changes.outputs.code == 'true'
+        run: npm run test:render-benchmark
+        working-directory: lateen
+      - name: Consumer fixture budgets
+        if: needs.changes.outputs.code == 'true'
+        run: npm run test:consumer-budget
+        working-directory: lateen
       - name: Asset manifest
         if: needs.changes.outputs.code == 'true'
         run: node scripts/asset-manifest.ts --report reports/asset-manifest.json

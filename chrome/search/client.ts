@@ -1,71 +1,131 @@
 /*
- * Search dialog and command palette: loads the Pagefind index on first open, runs the query, groups
- * page results by section, groups the page's actions under "Actions", and keeps keyboard focus inside
- * the dialog. No index is fetched until the reader opens search, so a page that never searches
- * downloads no search JavaScript data.
- *
- * The field is a combobox and the list is the listbox it controls. Every row this module
- * produces puts its option role on its own control, so a keyboard, a pointer, and assistive tech all meet
- * one element, and the active option is the control the field names in `aria-activedescendant`: the arrow
- * keys, a pointer entering a row, and a redraw all move that one active option, and focus stays in the
- * field while the dialog is open. A redraw re-resolves the active option by key, so the field can never
- * point at a row the new query removed.
- *
- * The action list arrives as inert JSON from `chrome/command-palette/`; this module parses it,
- * filters it on the same query as the page results, and runs the chosen action. The module and its
- * client-only helper (`shortcut.ts`) import no server module, so they are safe to serve as an island.
- *
- * Module boundaries: the pure modules below own their own exports, and callers — tests included —
- * import them directly. `client.ts` is the thin entry: it re-exports the public surface and loads the bootstrap.
- *
- * - Option model (pure, `options.ts`): the row types (`OptionKind`, `SearchRecord`, `ResultGroup`,
- *   `OptionRow`, `OptionGroup`, `OptionList`, `OptionLabels`, `AskOption`), grouping (`sectionOf`,
- *   `groupBySection`), positional ids (`optionId`, `groupId`), duplicate-safe keys (`resultKey`,
- *   `actionKey`, `askKey`), the link guard `safeHref`, `wordCount`, and `optionList`, which assembles
- *   one query's rows. Active-row resolution is `activeIndexOf`, the key-to-index lookup `draw` runs
- *   after a redraw. Depends only on `src/search/merge.ts` and the palette's data types.
- * - DOM rendering (`render.ts`): `renderOptions` and the `*Node`/`*Content` helpers turn an
- *   `OptionList` into elements through the `SearchDocument`/`SearchElement` interfaces
- *   (`RenderedOption`, `OptionRender`); they make no query or identity decisions of their own.
- * - Palette validation (pure, `palette.ts`): `parsePalette`, `isPaletteRun`, and their private guards
- *   read the inert JSON, and `matchesAction`/`filterActions` filter it on the query; every malformed
- *   shape falls back to an empty palette.
- * - Localization (pure, `messages.ts`): `SearchMessages`, `MESSAGES`, `PLURAL_CATEGORIES`,
- *   `pluralCategory`, `emptyMessage`, `countMessage`, `fillMessage`, `messagesFrom`, `langFrom` —
- *   the page language's strings and CLDR plural rules, read from the dialog's `data-search-*`
- *   attributes.
- * - Loader (`loader.ts`): `indexUrl`, `loadIndex`, the `PagefindApi`/`SearchHit` types, and
- *   `createIndexLoader`, which owns the once-only load, its shared in-flight promise, and its retry;
- *   `begin` inside `activate` only decides what to announce.
- * - Types (`types.ts`): the element, part, and environment interfaces, `SEARCH_PAGE_PATH`, `RESULT_LIMIT`.
- * - Activation (`activate.ts`): `activate`, `trap`, and the all-results link (`resultsHref`) wire the
- *   parts together; this is the only boundary that touches dialog state, focus, and event listeners.
- *   `activate` is idempotent per dialog and returns a teardown that removes every listener it attached.
- * - Handlers (`handlers.ts`): `liveHandlers`, the browser's theme, copy, source, and section actions.
- * - Bootstrap (`boot.ts`): finds the page's parts and activates them when a document exists.
- * Dependencies point one way — activation → rendering / loader / localization → option model /
- * palette validation — and the pure modules never import back, so a split introduces no cycles.
+ * Search entry: reveals the header trigger and loads the dialog, Pagefind loader, command palette,
+ * and ask agent on the first open (or on load for the search results page, whose list needs the ask
+ * panel). A reader who never opens search downloads none of that code or the Pagefind index.
  */
 
-import { THEME_KEY } from "../theme-toggle/key.ts";
-import "./boot.ts";
+import { hintFor, isSearchShortcut, isTypingTarget, type ShortcutEvent, type ShortcutHint } from "./shortcut.ts";
 
-export { THEME_KEY };
-export { activate, resultsHref, trap } from "./activate.ts";
-export { liveHandlers } from "./handlers.ts";
-export { RESULT_LIMIT, SEARCH_PAGE_PATH } from "./types.ts";
-export type {
-  PaletteHandlers,
-  SearchAction,
-  SearchButton,
-  SearchClose,
-  SearchDialog,
-  SearchEnv,
-  SearchEvent,
-  SearchFocusable,
-  SearchInput,
-  SearchLink,
-  SearchPaletteSource,
-  SearchParts,
-  SearchStatus,
-} from "./types.ts";
+/** The trigger element, as the entry touches it. */
+export interface SearchTrigger {
+  hidden: boolean;
+  getAttribute(name: string): string | null;
+  setAttribute(name: string, value: string): void;
+  addEventListener(type: string, listener: (event: TriggerEvent) => void): void;
+  removeEventListener(type: string, listener: (event: TriggerEvent) => void): void;
+  click(): void;
+}
+
+/** A click on the trigger. */
+export interface TriggerEvent {
+  preventDefault(): void;
+}
+
+/** Everything the entry reads; tests pass fakes, the browser the globals. */
+export interface LazySearchEnv {
+  readonly platform: string;
+  addEventListener(type: "keydown", listener: (event: ShortcutEvent) => void): void;
+  removeEventListener(type: "keydown", listener: (event: ShortcutEvent) => void): void;
+  /** Loads the dialog bootstrap; called once per attempt, retried after a failure. */
+  load(): Promise<unknown>;
+  /** Navigates to the plain search page when a load failure leaves an anchor fallback. */
+  navigate?(href: string): void;
+  /** True on the search results page, where the ask section fills from the list on load. */
+  readonly eager?: boolean | undefined;
+}
+
+/** Reveals the trigger, writes its shortcut hint, and opens the dialog after the first activation. */
+export function armSearch(trigger: SearchTrigger, hint: ShortcutHint | null | undefined, env: LazySearchEnv): void {
+  let loading: Promise<unknown> | undefined;
+  let opened = false;
+  const ensureLoaded = (): Promise<unknown> => {
+    if (loading === undefined) {
+      loading = env.load().catch((error: unknown) => {
+        loading = undefined;
+        throw error;
+      });
+    }
+    return loading;
+  };
+  const href = trigger.getAttribute("href");
+  if (href !== null) {
+    trigger.setAttribute("role", "button");
+    trigger.setAttribute("aria-haspopup", "dialog");
+  }
+  if (hint !== null && hint !== undefined) hint.textContent = hintFor(env.platform);
+  trigger.hidden = false;
+  trigger.setAttribute("aria-expanded", "false");
+
+  const detach = (): void => {
+    trigger.removeEventListener("click", onClick);
+    env.removeEventListener("keydown", onKey);
+  };
+  function open(): void {
+    if (opened) return;
+    void ensureLoaded().then(
+      () => {
+        if (opened) return;
+        opened = true;
+        detach();
+        trigger.click();
+      },
+      () => {
+        if (href !== null) env.navigate?.(href);
+      },
+    );
+  }
+  function onClick(event: TriggerEvent): void {
+    if (href !== null) event.preventDefault();
+    open();
+  }
+  function onKey(event: ShortcutEvent): void {
+    if (!isSearchShortcut(event, env.platform) || isTypingTarget(event.target)) return;
+    event.preventDefault();
+    open();
+  }
+  trigger.addEventListener("click", onClick);
+  env.addEventListener("keydown", onKey);
+
+  if (env.eager === true) {
+    void ensureLoaded().then(
+      () => detach(),
+      () => {},
+    );
+  }
+}
+
+interface BrowserDocument {
+  querySelector(selector: string): unknown;
+  addEventListener(type: "keydown", listener: (event: ShortcutEvent) => void): void;
+  removeEventListener(type: "keydown", listener: (event: ShortcutEvent) => void): void;
+}
+declare const document: BrowserDocument;
+declare const navigator: { readonly platform: string };
+declare const location: { href: string };
+
+if (typeof document !== "undefined") {
+  const dialog = document.querySelector("[data-search]") as {
+    querySelector(selector: string): unknown;
+  } | null;
+  const trigger = document.querySelector("[data-search-open]") as SearchTrigger | null;
+  const within = (selector: string): unknown => dialog?.querySelector(selector) ?? null;
+  if (
+    dialog !== null &&
+    trigger !== null &&
+    within("[data-search-close]") !== null &&
+    within("[data-search-input]") !== null &&
+    within("[data-search-results]") !== null &&
+    within("[data-search-status]") !== null
+  ) {
+    armSearch(trigger, document.querySelector("[data-search-open] .search-trigger-key") as ShortcutHint | null, {
+      platform: navigator.platform,
+      addEventListener: (type, listener) => document.addEventListener(type, listener),
+      removeEventListener: (type, listener) => document.removeEventListener(type, listener),
+      load: () => import("./boot.ts"),
+      navigate: (href) => {
+        location.href = href;
+      },
+      eager: document.querySelector("[data-search-page]") !== null,
+    });
+  }
+}

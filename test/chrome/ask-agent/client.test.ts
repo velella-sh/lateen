@@ -8,7 +8,7 @@ import {
   type AskDocument,
   type AskElement,
   type AskResult,
-} from "../../../chrome/ask-agent/client.ts";
+} from "../../../chrome/ask-agent/island.ts";
 
 const pos: SourcePos = { file: "index.md", line: 1, column: 1, endLine: 1, endColumn: 1 };
 const trail: Trail = [];

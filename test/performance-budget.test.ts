@@ -39,8 +39,10 @@ function fixture(): { dir: string; html: string } {
   };
   write("assets/theme/base-aaaa.css", "body{color:red}");
   write("assets/theme/page-bbbb.css", ".tabs{display:flex}");
-  write("assets/theme/islands/chrome/toc/client.js", 'import{key}from"./key.js";console.log(key)');
+  write("assets/theme/islands/chrome/toc/client.js", 'import{key}from"./key.js";import("./lazy.js");console.log(key)');
   write("assets/theme/islands/chrome/toc/key.js", "export const key = 1;");
+  write("assets/theme/islands/chrome/toc/lazy.js", 'import{dep}from"./lazy-dep.js";console.log(dep)');
+  write("assets/theme/islands/chrome/toc/lazy-dep.js", "export const dep = 2;");
   write("assets/theme/islands/components/tabs/client.js", 'import{sync}from"../code-tabs/sync.js";sync()');
   write("assets/theme/islands/components/code-tabs/sync.js", "export function sync(){}");
   const html = [
@@ -71,9 +73,15 @@ test("inventory counts both CSS bundles, each island module once, and inline Jav
     assert.equal(result["css/page"].count, 1);
     assert.equal(result["css/page"].raw, Buffer.byteLength(".tabs{display:flex}"));
 
-    // The chrome island and the module it imports are two modules, counted once each.
+    // The chrome island and the module it imports statically are two startup modules; the dynamic
+    // import and its dependency are deferred, counted under js/lazy instead.
     assert.equal(result["js/chrome"].count, 2);
-    assert.equal(result["js/chrome"].raw, Buffer.byteLength('import{key}from"./key.js";console.log(key)') + Buffer.byteLength("export const key = 1;"));
+    assert.equal(result["js/chrome"].raw, Buffer.byteLength('import{key}from"./key.js";import("./lazy.js");console.log(key)') + Buffer.byteLength("export const key = 1;"));
+    assert.equal(result["js/lazy"].count, 2);
+    assert.equal(
+      result["js/lazy"].raw,
+      Buffer.byteLength('import{dep}from"./lazy-dep.js";console.log(dep)') + Buffer.byteLength("export const dep = 2;"),
+    );
     // The component island and the module it shares with code tabs are two more.
     assert.equal(result["js/components"].count, 2);
 

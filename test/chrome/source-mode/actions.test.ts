@@ -4,7 +4,7 @@ import { JSDOM } from "jsdom";
 import { h } from "preact";
 import { render } from "preact-render-to-string";
 import type { ChromeProps } from "@velella/mizzen/contracts";
-import { stamp, type SourceActions, type SourceBlock } from "../../../chrome/source-mode/client.ts";
+import { stamp, type SourceActions, type SourceBlock } from "../../../chrome/source-mode/boot.ts";
 import sourceMode from "../../../chrome/source-mode/index.ts";
 import { lineUrlOf } from "../../../src/repository.ts";
 

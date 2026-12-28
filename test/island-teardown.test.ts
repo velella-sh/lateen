@@ -11,7 +11,6 @@
 //                             (see chrome/search/search.test.ts)                (WeakMap prevents a double wire)
 // chrome/drawer               button/close click, dialog close/click/  `env.signal` aborts the wiring
 //                             keydown, link click, viewport change
-// chrome/copy-markdown        button click                             `env.signal` aborts the wiring
 // chrome/code-copy            created button clicks, window hashchange listeners live on created nodes;
 //                             (module scope)                           the hashchange mark lives for the page
 // chrome/ask-agent            panel button/link listeners              listeners live on the panel it builds
@@ -40,7 +39,6 @@ import { activate as activateGallery, type GalleryDocument } from "../components
 import { activate as activateTable, type SortDocument } from "../components/record-table/client.ts";
 import { activate as activateCompare, type CompareDocument, type CompareEnv } from "../components/compare/client.ts";
 import { activate as activateDrawer, type DrawerControl, type DrawerDialog, type DrawerEnv } from "../chrome/drawer/client.ts";
-import { activate as activateCopyMarkdown, type ActivateEnv, type CopyButton, type CopyStatus } from "../chrome/copy-markdown/client.ts";
 import { activate as activateCodeCopy, type CopyDocument } from "../chrome/code-copy/client.ts";
 import { waitFor } from "./helpers/wait.ts";
 
@@ -392,44 +390,6 @@ test("aborting the drawer's signal detaches every listener at once", () => {
   assert.equal(dialog.open, false, "the aborted wiring opens nothing");
   assert.equal(buttonTarget.count("click"), 0, "the abort detached the listener");
   assert.equal(dialogTarget.count("keydown"), 0, "the abort detached the dialog's wiring");
-});
-
-// ---------------------------------------------------------------------------
-// chrome/copy-markdown
-// ---------------------------------------------------------------------------
-
-test("aborting the copy island's signal detaches the click", () => {
-  const controller = new AbortController();
-  const buttonTarget = signalTarget();
-  const button = {
-    hidden: true,
-    dataset: { markdown: "/index.md", copied: "Copied", copyFailed: "Copy failed" },
-    click() {
-      buttonTarget.fire("click");
-    },
-    addEventListener: buttonTarget.addEventListener,
-  } satisfies CopyButton & { click(): void };
-  const status: CopyStatus = { textContent: "" };
-  const fetched: string[] = [];
-  const env: ActivateEnv = {
-    status,
-    signal: controller.signal,
-    clipboard: { writeText: () => Promise.resolve() },
-    fetchText: (url: string) => {
-      fetched.push(url);
-      return Promise.resolve("# Page\n");
-    },
-  };
-
-  activateCopyMarkdown(button, env);
-  assert.equal(button.hidden, false);
-
-  controller.abort();
-  button.click();
-
-  assert.deepEqual(fetched, [], "nothing is fetched after the abort");
-  assert.equal(status.textContent, "", "nothing is announced after the abort");
-  assert.equal(buttonTarget.count("click"), 0);
 });
 
 // ---------------------------------------------------------------------------

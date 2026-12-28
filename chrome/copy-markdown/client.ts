@@ -1,33 +1,8 @@
 /*
- * Copy Markdown island: fetches the page's Markdown twin and writes it to the clipboard.
- * The behavior itself lives in `island.ts`, shared with the page agent menu,
- * so both page actions reveal, load, succeed, fail, and fall back the same way. The button stays
- * hidden unless the browser has both a clipboard and `fetch`, so a visitor without JavaScript (or
- * without the APIs) never sees a control that would do nothing. Nothing is requested until the
- * reader asks for a copy.
+ * Copy Markdown entry: reveals the hidden button and loads the copy island on first click, so a
+ * reader who never copies the page downloads none of the copy code.
  */
 
-import { activate, browserFetch, globals, type CopyButton, type CopyStatus } from "./island.ts";
+import { wireCopyButton } from "./wire.ts";
 
-export { activate, copy } from "./island.ts";
-export type {
-  ActivateEnv,
-  Clipboard,
-  CopyButton,
-  CopyEnv,
-  CopyStatus,
-} from "./island.ts";
-
-// The island runs when the browser loads it; nothing happens in a runtime without a document.
-if (globals.document !== undefined) {
-  const document = globals.document;
-  const button = document.querySelector("[data-copy-markdown-button]");
-  const status = document.querySelector("[data-copy-markdown-status]");
-  if (button !== null && status !== null) {
-    activate(button as CopyButton, {
-      clipboard: globals.navigator?.clipboard,
-      fetchText: browserFetch,
-      status: status as CopyStatus,
-    });
-  }
-}
+wireCopyButton("[data-copy-markdown-button]", "[data-copy-markdown-status]", () => import("./island.ts"));

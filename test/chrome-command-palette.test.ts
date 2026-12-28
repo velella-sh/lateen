@@ -30,20 +30,20 @@ import {
   type SearchNode,
   type SearchResults,
 } from "../chrome/search/render.ts";
-import {
-  activate,
-  liveHandlers,
-  THEME_KEY,
-  type SearchButton,
-  type SearchClose,
-  type SearchDialog,
-  type SearchEvent,
-  type SearchFocusable,
-  type SearchInput,
-  type SearchPaletteSource,
-  type SearchParts,
-  type SearchStatus,
-} from "../chrome/search/client.ts";
+import { activate } from "../chrome/search/activate.ts";
+import { liveHandlers } from "../chrome/search/handlers.ts";
+import { THEME_KEY } from "../chrome/theme-toggle/key.ts";
+import type {
+  SearchButton,
+  SearchClose,
+  SearchDialog,
+  SearchEvent,
+  SearchFocusable,
+  SearchInput,
+  SearchPaletteSource,
+  SearchParts,
+  SearchStatus,
+} from "../chrome/search/types.ts";
 import { languages, stringsOf, t } from "../i18n/index.ts";
 import { siteConfig } from "./helpers/site.ts";
 

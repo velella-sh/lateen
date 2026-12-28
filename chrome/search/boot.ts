@@ -4,7 +4,7 @@
  */
 
 import { activateShortcuts, type ShortcutEvent, type ShortcutHint } from "./shortcut.ts";
-import { activateAskAgent, parseAskConfig, type AskDocument, type AskElement, type AskResult } from "../ask-agent/client.ts";
+import { activateAskAgent, parseAskConfig, type AskDocument, type AskElement, type AskResult } from "../ask-agent/island.ts";
 import { parseJson } from "../../src/guards.ts";
 import type { SiteNetwork } from "@velella/mizzen/contracts";
 import { browserFetch } from "../copy-markdown/island.ts";
