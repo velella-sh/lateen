@@ -7,6 +7,7 @@ import { textOf as footerText } from "../../src/guards.ts";
 import { icon } from "../../src/icon.ts";
 import { safeHref, withBase } from "../../src/url.ts";
 import { optionOf, resolveNetworkOptions } from "../../src/options.ts";
+import { hasSearchPage } from "../../src/site-index.ts";
 import languageSwitcher from "../language-switcher/index.ts";
 import { translationNotice } from "../language-switcher/notice.ts";
 import projectSwitcher from "../project-switcher/index.ts";
@@ -87,7 +88,7 @@ export function isCurrentSection(url: string, pageUrl: string, base: string): bo
  * that page there is nothing to link to, so it stays hidden until the island reveals it.
  */
 function searchTrigger({ site, page }: Pick<Parameters<Chrome>[0], "site" | "page">) {
-  const link = site.pages.some((candidate) => candidate.url === "/search/");
+  const link = hasSearchPage(site);
   return h(
     link ? "a" : "button",
     {

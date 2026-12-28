@@ -40,31 +40,49 @@ function ships(code: string): code is Language {
   return (languages as readonly string[]).includes(code.toLowerCase());
 }
 
+/** Shipped catalogs by language tag, so a page's tag is matched once. */
+const catalogs = new Map<string, Language>();
+
 /**
  * The catalog for a site language: the language itself, else its primary subtag (`fa-IR` reads
  * `fa`), else English with a diagnostic. A site may name any language code.
  */
 function catalogFor(lang: string): Language {
   const code = lang.toLowerCase();
-  if (ships(code)) return code;
+  const cached = catalogs.get(code);
+  if (cached !== undefined) return cached;
+  if (ships(code)) {
+    catalogs.set(code, code);
+    return code;
+  }
   const primary = code.split(/[-_]/)[0] ?? "";
-  if (ships(primary)) return primary;
+  if (ships(primary)) {
+    catalogs.set(code, primary);
+    return primary;
+  }
   report(`no ${JSON.stringify(lang)} catalog; using ${fallback}`);
   return fallback;
 }
 
-/** The text for `key` and the catalog it came from, with the documented fallback and diagnostics. */
-function resolve(lang: string, key: string): { readonly text: string; readonly catalog: Language } {
+/** Resolved messages that need no diagnostic, with the direction of their text. */
+const messages = new Map<string, { readonly text: string; readonly direction: "ltr" | "rtl" | undefined }>();
+
+/** The text for `key` and its direction, with the documented fallback and diagnostics. */
+function resolve(lang: string, key: string): { readonly text: string; readonly direction: "ltr" | "rtl" | undefined } {
+  const cacheKey = `${lang}\u0000${key}`;
+  const cached = messages.get(cacheKey);
+  if (cached !== undefined) return cached;
   const catalog = catalogFor(lang);
   const text = tables[catalog][key] ?? (catalog === fallback ? undefined : tables[fallback][key]);
   if (text !== undefined) {
-    if (catalog !== fallback && !(key in tables[catalog])) {
-      report(`${JSON.stringify(key)} is missing from ${catalog}; using ${fallback}`);
-    }
-    return { text, catalog };
+    const known = catalog === fallback || key in tables[catalog];
+    if (!known) report(`${JSON.stringify(key)} is missing from ${catalog}; using ${fallback}`);
+    const resolved = { text, direction: directionOf(text) };
+    if (known) messages.set(cacheKey, resolved);
+    return resolved;
   }
   report(`unknown message key ${JSON.stringify(key)}`);
-  return { text: key, catalog };
+  return { text: key, direction: directionOf(key) };
 }
 
 /** Characters that read right to left: Hebrew, Arabic, Syriac, Thaana, N'Ko, and their forms. */
@@ -106,8 +124,7 @@ export function patternOf(lang: string, key: string): string {
  * value instead of reading as a complete sentence that lost it.
  */
 export function t(lang: string, key: string, values: Readonly<Record<string, string | number>> = {}): string {
-  const { text } = resolve(lang, key);
-  const direction = directionOf(text);
+  const { text, direction } = resolve(lang, key);
   return text.replace(/\{(\w+)\}/g, (placeholder, name: string) => {
     const value = values[name];
     if (value === undefined) {

@@ -1,6 +1,18 @@
-import { JSDOM } from "jsdom";
 import type { Heading, NavGroup, NavItem, Page, Site } from "@velella/mizzen/contracts";
 import { isRecord } from "./guards.ts";
+import {
+  attributeOf,
+  closest,
+  createElement,
+  elementsOf,
+  parseFragment,
+  removeNode,
+  replaceNode,
+  serializeFragment,
+  setAttribute,
+  textContent,
+  type HtmlElement,
+} from "./html-ast.ts";
 
 /**
  * The model behind `layout: book`: one branch of the navigation turned into chapters, and each
@@ -225,28 +237,35 @@ function navKey(url: string, siteOrigin: string | undefined): string | undefined
 }
 
 /** Replaces `element` with a heading of another level that keeps its attributes and content. */
-function retag(element: Element, name: string): void {
-  const replacement = element.ownerDocument.createElement(name);
-  for (const { name: attribute, value } of Array.from(element.attributes)) replacement.setAttribute(attribute, value);
-  replacement.append(...Array.from(element.childNodes));
-  element.replaceWith(replacement);
+function retag(element: HtmlElement, name: string): void {
+  const parent = element.parentNode;
+  if (parent === null) return;
+  const replacement = createElement(
+    name,
+    element.attrs.map((attribute) => [attribute.name, attribute.value] as const),
+    element.childNodes,
+  );
+  replaceNode(parent, element, [replacement]);
 }
 
 /**
  * Moves every heading one level down, so the chapter's own title is the only `h2` and the page's
  * sections sit under it. `h6` stays. A leading `h1` that repeats the chapter title is dropped.
  */
-function demoteHeadings(root: Element, title: string): void {
-  const first = root.querySelector("h1");
-  if (first !== null && (first.textContent ?? "").trim() === title.trim()) first.remove();
-  for (const heading of Array.from(root.querySelectorAll("h1, h2, h3, h4, h5"))) {
+function demoteHeadings(root: ReturnType<typeof parseFragment>, title: string): void {
+  const first = elementsOf(root, (element) => element.tagName === "h1")[0];
+  if (first !== undefined && textContent(first).trim() === title.trim()) {
+    const parent = first.parentNode;
+    if (parent !== null) removeNode(parent, first);
+  }
+  for (const heading of elementsOf(root, (element) => /^h[1-5]$/.test(element.tagName))) {
     retag(heading, `h${Number(heading.tagName.slice(1)) + 1}`);
   }
 }
 
 /** True when `element` sits inside code, whose text is shown as written and never linked. */
-function inCode(element: Element): boolean {
-  return element.closest("pre, code") !== null;
+function inCode(element: HtmlElement): boolean {
+  return closest(element, (ancestor) => ancestor.tagName === "pre" || ancestor.tagName === "code") !== undefined;
 }
 
 /**
@@ -282,32 +301,40 @@ function rewriteAddress(value: string, page: Page, chapter: string, targets: Tar
  * level lower. Links inside code blocks are left as they are.
  */
 export function chapterHtml(html: string, page: Page, chapter: string, targets: Targets): string {
-  const fragment = JSDOM.fragment(html);
-  const root = fragment.ownerDocument.createElement("div");
-  root.append(fragment);
+  const root = parseFragment(html);
+  const elements = elementsOf(root);
 
-  for (const element of Array.from(root.querySelectorAll("[id]"))) {
-    element.setAttribute("id", scoped(chapter, element.getAttribute("id") ?? ""));
+  for (const element of elements) {
+    const id = attributeOf(element, "id");
+    if (id !== undefined) setAttribute(element, "id", scoped(chapter, id));
   }
   for (const name of ID_REFERENCES) {
-    for (const element of Array.from(root.querySelectorAll(`[${name}]`))) {
-      element.setAttribute(name, tokens(element.getAttribute(name) ?? "").map((id) => scoped(chapter, id)).join(" "));
+    for (const element of elements) {
+      const value = attributeOf(element, name);
+      if (value !== undefined) {
+        setAttribute(element, name, tokens(value).map((id) => scoped(chapter, id)).join(" "));
+      }
     }
   }
-  for (const element of Array.from(root.querySelectorAll("a[href], area[href]"))) {
-    if (inCode(element)) continue;
-    element.setAttribute("href", rewriteAddress(element.getAttribute("href") ?? "", page, chapter, targets));
+  for (const element of elements) {
+    if (element.tagName !== "a" && element.tagName !== "area") continue;
+    const href = attributeOf(element, "href");
+    if (href === undefined || inCode(element)) continue;
+    setAttribute(element, "href", rewriteAddress(href, page, chapter, targets));
   }
-  for (const element of Array.from(root.querySelectorAll("use[href^='#']"))) {
-    element.setAttribute("href", rewriteAddress(element.getAttribute("href") ?? "", page, chapter, targets));
+  for (const element of elements) {
+    const href = attributeOf(element, "href");
+    if (element.tagName !== "use" || href === undefined || !href.startsWith("#")) continue;
+    setAttribute(element, "href", rewriteAddress(href, page, chapter, targets));
   }
-  for (const element of Array.from(root.querySelectorAll("img[src], source[src], video[src], audio[src], track[src]"))) {
-    const src = element.getAttribute("src") ?? "";
-    if (src === "" || src.startsWith("#")) continue;
-    element.setAttribute("src", rewriteAddress(src, page, chapter, { byUrl: new Map(), siteOrigin: targets.siteOrigin }));
+  for (const element of elements) {
+    if (!["img", "source", "video", "audio", "track"].includes(element.tagName)) continue;
+    const src = attributeOf(element, "src");
+    if (src === undefined || src === "" || src.startsWith("#")) continue;
+    setAttribute(element, "src", rewriteAddress(src, page, chapter, { byUrl: new Map(), siteOrigin: targets.siteOrigin }));
   }
   demoteHeadings(root, page.title);
-  return root.innerHTML;
+  return serializeFragment(root);
 }
 
 /** The `h2` headings of a page, as the contents list shows them. */
@@ -320,6 +347,24 @@ function chapterHeadings(headings: readonly Heading[], chapter: string): BookHea
 /** True when a page is itself a book, which cannot be a chapter of another. */
 function isBook(page: Page): boolean {
   return page.frontMatter.layout === "book";
+}
+
+/** Page lookups for one site: URL keys for chapters, and the book page that prints each section. */
+interface BookSiteIndex {
+  readonly pagesByKey: ReadonlyMap<string, Page>;
+  readonly bookPageByKey?: ReadonlyMap<string, Page>;
+}
+
+const bookSiteIndexes = new WeakMap<object, BookSiteIndex>();
+
+function bookSiteIndex(site: Pick<Site, "pages" | "nav" | "config">): BookSiteIndex {
+  const cached = bookSiteIndexes.get(site);
+  if (cached !== undefined) return cached;
+  const pagesByKey = new Map<string, Page>();
+  for (const candidate of site.pages) pagesByKey.set(urlKey(candidate.url), candidate);
+  const index: BookSiteIndex = { pagesByKey };
+  bookSiteIndexes.set(site, index);
+  return index;
 }
 
 /**
@@ -335,8 +380,7 @@ export function bookOf(site: Site, page: Page, pageHtmlOf: (page: Page) => strin
   if (branch === undefined) return { ok: false, reason: "unknown", section };
 
   const siteOrigin = originOf(site.config.url);
-  const pages = new Map<string, Page>();
-  for (const candidate of site.pages) pages.set(urlKey(candidate.url), candidate);
+  const pages = bookSiteIndex(site).pagesByKey;
 
   // First pass: the chapters and their ids, so a link in an early chapter can point at a later one.
   const placed = new Set<string>([urlKey(page.url)]);
@@ -426,14 +470,23 @@ function linkedKeys(items: readonly NavItem[], siteOrigin: string | undefined, o
  */
 export function bookPageFor(site: Pick<Site, "pages" | "nav" | "config">, page: Page): Page | undefined {
   if (isBook(page)) return undefined;
-  const key = urlKey(page.url);
-  const siteOrigin = originOf(site.config.url);
-  for (const candidate of site.pages) {
-    if (!isBook(candidate)) continue;
-    const section = sectionOf(candidate);
-    if (section === undefined) continue;
-    const branch = branchOf(site, section);
-    if (branch !== undefined && linkedKeys(branch.items, siteOrigin).has(key)) return candidate;
+  const index = bookSiteIndex(site);
+  let bookPageByKey = index.bookPageByKey;
+  if (bookPageByKey === undefined) {
+    const map = new Map<string, Page>();
+    const siteOrigin = originOf(site.config.url);
+    for (const candidate of site.pages) {
+      if (!isBook(candidate)) continue;
+      const section = sectionOf(candidate);
+      if (section === undefined) continue;
+      const branch = branchOf(site, section);
+      if (branch === undefined) continue;
+      for (const key of linkedKeys(branch.items, siteOrigin)) {
+        if (!map.has(key)) map.set(key, candidate);
+      }
+    }
+    bookPageByKey = map;
+    bookSiteIndexes.set(site, { ...index, bookPageByKey });
   }
-  return undefined;
+  return bookPageByKey.get(urlKey(page.url));
 }

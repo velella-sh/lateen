@@ -156,8 +156,8 @@ is still counted under `js/lazy`.
 
 Measured on `/alpha/` in `fixtures/performance`: startup JavaScript fell from **35,126 B**
 `js/chrome` + **5,962 B** `js/components` + **162 B** inline = **41,250 B gzip** (49 module
-responses) to **15,883 B** + **1,197 B** + **162 B** = **17,242 B gzip** (25 module responses), a
-**24,008 B (58%)** cut. The deferred envelope is **25,128 B gzip** in 27 modules, counted as
+responses) to **15,883 B** + **1,259 B** + **162 B** = **17,304 B gzip** (25 module responses), a
+**23,946 B (58%)** cut. The deferred envelope is **24,280 B gzip** in 26 modules, counted as
 `js/lazy`; on a content page, a reader who never opens search, source mode, or copy fetches none of
 it. The search results page is the exception: it loads the dialog code on arrival so its ask
 section fills from the page's result list, and those modules are still counted under `js/lazy`.
@@ -235,9 +235,9 @@ search results page loads its dialog on arrival as noted above and is outside th
 
 | Route | CSS gzip | Startup JS gzip | Fonts gzip (declared upper bound) |
 | --- | ---: | ---: | ---: |
-| `/alpha/` (home/overview) | 40,179 | 17,242 | 150,239 |
-| `/alpha/books/` (list + record table) | 40,179 | 21,572 | 150,239 |
-| `/alpha/books/alpha/` (record layout) | 40,179 | 17,242 | 150,239 |
+| `/alpha/` (home/overview) | 40,179 | 17,304 | 150,239 |
+| `/alpha/books/` (list + record table) | 40,179 | 21,634 | 150,239 |
+| `/alpha/books/alpha/` (record layout) | 40,179 | 17,304 | 150,239 |
 
 `js/lazy` is budgeted separately and is not part of startup JavaScript: it is the deferred search,
 source-mode, and copy envelope that a reader pays only on first interaction. The 40 KB CSS ceiling

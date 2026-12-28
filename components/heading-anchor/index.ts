@@ -1,9 +1,20 @@
 import { h } from "preact";
 import type { ComponentChildren } from "preact";
-import { renderToString } from "preact-render-to-string";
 import { t } from "../../i18n/index.ts";
 import { Link } from "lucide";
-import { icon } from "../../src/icon.ts";
+import { icon, iconHtml } from "../../src/icon.ts";
+import {
+  appendNodes,
+  attributeOf,
+  createElement,
+  elementsOf,
+  hasClass as hasHtmlClass,
+  parseFragment,
+  serializeFragment,
+  setAttribute,
+  setChildren,
+  textContent,
+} from "../../src/html-ast.ts";
 
 /** Class on the link that points at the heading. */
 export const ANCHOR_CLASS = "heading-anchor";
@@ -80,25 +91,44 @@ function anchorElement(id: string, label: string) {
   );
 }
 
-/** Adds permalinks to Markdown headings while preserving their slugs and earlier alias anchors. */
-export function anchorMarkdownHeadings(fragment: DocumentFragment, lang: string): boolean {
+/** Preact's attribute escaping, matching `renderToString` for anchor attributes. */
+function escapeAttribute(value: string): string {
+  return value.replace(/["&<]/g, (char) => (char === '"' ? "&quot;" : char === "&" ? "&amp;" : "&lt;"));
+}
+
+/** The anchor as markup with the cached icon markup, avoiding a full render per heading. */
+function anchorHtml(id: string, label: string): string {
+  return `<a class="${ANCHOR_CLASS}" href="#${escapeAttribute(id)}" aria-label="${escapeAttribute(label)}">${iconHtml({ node: Link })}</a>`;
+}
+
+/**
+ * The same heading anchors over an HTML string, used by the render path without building a DOM.
+ * Returns the original string when no heading changes.
+ */
+export function anchorHeadingsHtml(html: string, lang: string): string {
+  const fragment = parseFragment(html);
+  const headings = elementsOf(
+    fragment,
+    (element) =>
+      (LEVELS as readonly string[]).includes(element.tagName) &&
+      attributeOf(element, "id") !== undefined &&
+      attributeOf(element, "data-src") !== undefined,
+  );
   const label = t(lang, "heading_anchor_label");
-  const headings = Array.from(fragment.querySelectorAll(LEVELS.map((level) => `${level}[id][data-src]`).join(",")));
   let changed = false;
   for (const heading of headings) {
-    const id = heading.id;
-    if (!id || heading.querySelector(`.${ANCHOR_CLASS}`)) continue;
-    const text = fragment.ownerDocument.createElement("span");
-    text.id = textIdFor(id);
-    text.className = TEXT_CLASS;
-    text.append(...heading.childNodes);
-    heading.append(text);
-    heading.setAttribute("aria-labelledby", text.id);
-    heading.setAttribute("data-heading-anchor", "");
-    heading.insertAdjacentHTML("beforeend", renderToString(anchorElement(id, linkName(label, text.textContent ?? "", id))));
+    const id = attributeOf(heading, "id");
+    if (id === undefined || id === "") continue;
+    if (elementsOf(heading, (element) => hasHtmlClass(element, ANCHOR_CLASS)).length > 0) continue;
+    const text = createElement("span", [["id", textIdFor(id)], ["class", TEXT_CLASS]], heading.childNodes);
+    setChildren(heading, [text]);
+    setAttribute(heading, "aria-labelledby", textIdFor(id));
+    setAttribute(heading, "data-heading-anchor", "");
+    const anchor = parseFragment(anchorHtml(id, linkName(label, textContent(text), id)));
+    appendNodes(heading, anchor.childNodes);
     changed = true;
   }
-  return changed;
+  return changed ? serializeFragment(fragment) : html;
 }
 
 /** Minimal hast node the rehype step walks. */

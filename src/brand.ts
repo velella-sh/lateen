@@ -7,14 +7,42 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { DENSITIES, INTENSITIES, RADII, DEFAULT_CODE, brandTokens, tokensCss, type Brand, type Density, type FontFamily, type FontFile, type Intensity, type Neutral, type NeutralScheme, type Radius, type Showpiece } from "./brand-tokens.ts";
-import type { Accent, BrandToken } from "./accent.ts";
+import { DENSITIES, INTENSITIES, RADII, DEFAULT_CODE, brandCss as renderBrandCss, brandTokens as computeBrandTokens, tokensCss, type Brand, type Density, type FontFamily, type FontFile, type Intensity, type Neutral, type NeutralScheme, type Radius, type Showpiece } from "./brand-tokens.ts";
+import type { Accent, BrandToken, BrandTokens } from "./accent.ts";
 import { isRecord } from "./guards.ts";
 import { mix, parseHex, toHex } from "./color.ts";
 
 export type { BrandToken, BrandTokens } from "./accent.ts";
-export { DENSITIES, INTENSITIES, RADII, DEFAULT_CODE, DEFAULT_COLORS, DEFAULT_RADIUS, DEFAULT_SPACE, brandCss, brandTokens, fontFaces, tokensCss } from "./brand-tokens.ts";
+export { DENSITIES, INTENSITIES, RADII, DEFAULT_CODE, DEFAULT_COLORS, DEFAULT_RADIUS, DEFAULT_SPACE, fontFaces, tokensCss } from "./brand-tokens.ts";
 export type { Brand, Density, FontFamily, FontFile, Intensity, Radius, Showpiece } from "./brand-tokens.ts";
+
+/** Brand tokens are a pure function of the resolved brand, cached per resolved brand object. */
+const tokenCache = new WeakMap<Brand, BrandTokens>();
+
+export function brandTokens(brand: Brand): BrandTokens {
+  const cached = tokenCache.get(brand);
+  if (cached !== undefined) return cached;
+  const tokens = computeBrandTokens(brand);
+  tokenCache.set(brand, tokens);
+  return tokens;
+}
+
+/** Brand CSS per brand and output options, so the base layout does not rebuild tokens every page. */
+const cssCache = new WeakMap<Brand, Map<string, string>>();
+
+export function brandCss(brand: Brand, { base = "", selector = ":root:root" }: { base?: string; selector?: string } = {}): string {
+  let byOptions = cssCache.get(brand);
+  if (byOptions === undefined) {
+    byOptions = new Map();
+    cssCache.set(brand, byOptions);
+  }
+  const key = `${base}\u0000${selector}`;
+  const cached = byOptions.get(key);
+  if (cached !== undefined) return cached;
+  const css = renderBrandCss(brand, { base, selector });
+  byOptions.set(key, css);
+  return css;
+}
 
 /** The shipped presets, one JSON file of brand options per preset. */
 export const PRESETS_DIR = new URL("../tokens/presets/", import.meta.url);
@@ -35,8 +63,12 @@ const isHex = (value: unknown): value is string => typeof value === "string" && 
 
 const colour = (value: string): string => toHex(parseHex(value) ?? { r: 0, g: 0, b: 0 });
 
+/** The shipped presets, read once; a custom directory is read fresh. */
+let shippedPresets: ReadonlyMap<string, unknown> | undefined;
+
 /** The shipped preset options, by name, in file-name order. */
 export function readPresets(dir: URL | string = PRESETS_DIR): ReadonlyMap<string, unknown> {
+  if (dir === PRESETS_DIR && shippedPresets !== undefined) return shippedPresets;
   const folder = typeof dir === "string" ? dir : fileURLToPath(dir);
   const presets = new Map<string, unknown>();
   for (const file of readdirSync(folder).filter((name) => name.endsWith(".json")).sort()) {
@@ -44,6 +76,7 @@ export function readPresets(dir: URL | string = PRESETS_DIR): ReadonlyMap<string
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name)) throw new Error(`${file}: a preset name is lowercase kebab-case`);
     presets.set(name, JSON.parse(readFileSync(join(folder, file), "utf8")) as unknown);
   }
+  if (dir === PRESETS_DIR) shippedPresets = presets;
   return presets;
 }
 
@@ -208,7 +241,19 @@ function brandOptions(value: unknown, option: string, problems: BrandProblem[]):
  * values. An unknown preset, a malformed family, or a value that is not a colour is ignored and
  * returned as a problem, so the build keeps going and the page says what was ignored.
  */
+const brandCache = new WeakMap<object, BrandResult>();
+
 export function resolveBrand(options: unknown, dir: URL | string = PRESETS_DIR): BrandResult {
+  if (dir === PRESETS_DIR && isRecord(options)) {
+    const cached = brandCache.get(options);
+    if (cached !== undefined) return cached;
+  }
+  const result = resolveBrandUncached(options, dir);
+  if (dir === PRESETS_DIR && isRecord(options)) brandCache.set(options, result);
+  return result;
+}
+
+function resolveBrandUncached(options: unknown, dir: URL | string): BrandResult {
   const problems: BrandProblem[] = [];
   if (!isRecord(options)) return { problems };
   let preset: Brand | undefined;

@@ -11,6 +11,11 @@ const TITLE_ID = "toc-title";
 /** Id of the list the collapse button controls. */
 const LIST_ID = "toc-list";
 
+/** The entries and hierarchy per heading list, reused by the outline, fold, and tools toggle on one page. */
+const entryCache = new WeakMap<readonly Heading[], Map<string, Heading[]>>();
+type Node = { heading: Heading; children: Node[] };
+const hierarchyCache = new WeakMap<readonly Heading[], Node[]>();
+
 /**
  * Headings the TOC shows, in document order: the levels the page's `toc` range lists (2 to 3 when the
  * engine gives none), without a heading flagged `{.no-toc}`. A page whose `toc` is `false` lists none.
@@ -19,7 +24,17 @@ function entries(page: Pick<Page, "headings" | "toc">): Heading[] {
   if (page.toc === false) return [];
   const min = page.toc?.min ?? 2;
   const max = page.toc?.max ?? 3;
-  return page.headings.filter((heading) => heading.toc !== false && heading.depth >= min && heading.depth <= max);
+  let byRange = entryCache.get(page.headings);
+  if (byRange === undefined) {
+    byRange = new Map();
+    entryCache.set(page.headings, byRange);
+  }
+  const key = `${min}:${max}`;
+  const cached = byRange.get(key);
+  if (cached !== undefined) return cached;
+  const filtered = page.headings.filter((heading) => heading.toc !== false && heading.depth >= min && heading.depth <= max);
+  byRange.set(key, filtered);
+  return filtered;
 }
 
 function link(heading: Heading) {
@@ -28,14 +43,17 @@ function link(heading: Heading) {
 
 /** Keep the same heading hierarchy in the column and the narrow-screen disclosure, at any listed depth. */
 function nestedList(items: readonly Heading[], id?: string) {
-  type Node = { heading: Heading; children: Node[] };
-  const roots: Node[] = [];
-  const stack: Node[] = [];
-  for (const heading of items) {
-    const node: Node = { heading, children: [] };
-    while (stack.length > 0 && stack[stack.length - 1]!.heading.depth >= heading.depth) stack.pop();
-    (stack.length > 0 ? stack[stack.length - 1]!.children : roots).push(node);
-    stack.push(node);
+  let roots = hierarchyCache.get(items);
+  if (roots === undefined) {
+    roots = [];
+    const stack: Node[] = [];
+    for (const heading of items) {
+      const node: Node = { heading, children: [] };
+      while (stack.length > 0 && stack[stack.length - 1]!.heading.depth >= heading.depth) stack.pop();
+      (stack.length > 0 ? stack[stack.length - 1]!.children : roots).push(node);
+      stack.push(node);
+    }
+    hierarchyCache.set(items, roots);
   }
   const render = (nodes: readonly Node[]): ReturnType<typeof h> =>
     h(

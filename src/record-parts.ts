@@ -8,6 +8,7 @@ import { claimsOf } from "./evidence.ts";
 import { DERIVED_PREFIX, dataValue, fieldValueOf, formatField, isEmpty, kindOf, valueState } from "./fields.ts";
 import { isRecord } from "./guards.ts";
 import { languageName } from "./language.ts";
+import { pageOfUrl, recordOf } from "./site-index.ts";
 import { safeHref } from "./url.ts";
 
 /** Id of the facts panel; the record page's table of contents links to it. */
@@ -116,7 +117,7 @@ export function summaryOf(props: LayoutProps): ComponentChildren {
 function dataRecordOf(props: LayoutProps): DataRecord | undefined {
   const pageRecord = props.page.record;
   if (pageRecord === undefined) return undefined;
-  return props.site.collections[pageRecord.collection]?.records.find((record) => record.id === pageRecord.id);
+  return recordOf(props.site, pageRecord.collection, pageRecord.id);
 }
 
 /** The engine's position for one fact, or undefined when it gave none: no position is guessed. */
@@ -182,15 +183,15 @@ function factValue(props: LayoutProps, fact: Fact, value: ComponentChildren): Co
 }
 
 /** The key facts panel: labels and values from the page, with no empty row and no panel without facts. */
-export function factsPanel(props: LayoutProps): ComponentChildren {
+export function factsPanel(props: LayoutProps, facts: ReturnType<typeof factsOf> = factsOf(props)): ComponentChildren {
   const record = props.record;
-  const facts = factsOf(props);
   if (record === undefined || facts.length === 0) return null;
   const row = (fact: Fact): ComponentChildren => {
     const value = fact.field === "id" ? record.id : fieldValueOf(record, fact.field);
     const state = valueState(value);
     const fallback = fallbackLang(props, fact.field);
     const claims = claimsOf(props.site, record.collection, record.id, fact.field);
+    const src = dataSrcOf(factPosition(props, fact));
     return h(
       Fragment,
       null,
@@ -201,9 +202,7 @@ export function factsPanel(props: LayoutProps): ComponentChildren {
           class: `${VALUE_CLASS} ${FACT_CLASS}`,
           "data-kind": fact.kind,
           ...(state === undefined ? {} : { "data-state": state }),
-          ...(dataSrcOf(factPosition(props, fact)) === undefined
-            ? {}
-            : { "data-src": dataSrcOf(factPosition(props, fact)) }),
+          ...(src === undefined ? {} : { "data-src": src }),
         },
         fallback === undefined
           ? null
@@ -268,7 +267,7 @@ export function relatedPanel(props: LayoutProps): ComponentChildren {
       null,
       h("h3", null, relation),
       h("ul", null, records.map((record) => {
-        const targetPage = props.site.pages.find((page) => page.url === record.url);
+        const targetPage = pageOfUrl(props.site, record.url);
         const configured = targetPage === undefined
           ? []
           : factsOf({ ...props, page: targetPage, record: { ...record, links: {} } });

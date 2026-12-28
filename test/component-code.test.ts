@@ -34,7 +34,7 @@ test("sourceText strips tags and decodes entities", () => {
   assert.equal(sourceText('<pre><code class="language-ts">a &lt; b &amp;&amp; c\n</code></pre>'), "a < b && c");
 });
 
-test("loads the default grammars with the module, and others only when asked", async () => {
+test("loads the default grammars on first use, and others only when asked", async () => {
   for (const lang of DEFAULT_LANGUAGES) assert.ok(loadedLanguages().includes(lang), lang);
   assert.ok(!loadedLanguages().includes("python"));
   await loadGrammars(["python", "nope"]);

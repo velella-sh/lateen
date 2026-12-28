@@ -2,14 +2,8 @@
   "note": "Existing whole-list scans in render paths. A new count fails test/render-scan-guard.test.ts.",
   "entries": [
     {
-      "file": "chrome/language-switcher/notice.ts",
-      "call": ".pages.find(",
-      "count": 1,
-      "reason": "Existing scan; indexed by the large-site render benchmark and removed when the path is indexed."
-    },
-    {
-      "file": "chrome/search/index.ts",
-      "call": ".pages.some(",
+      "file": "chrome/language-switcher/model.ts",
+      "call": ".pages.for...of",
       "count": 1,
       "reason": "Existing scan; indexed by the large-site render benchmark and removed when the path is indexed."
     },
@@ -20,38 +14,20 @@
       "reason": "Existing scan; indexed by the large-site render benchmark and removed when the path is indexed."
     },
     {
-      "file": "chrome/shell/index.ts",
-      "call": ".pages.some(",
-      "count": 1,
-      "reason": "Existing scan; indexed by the large-site render benchmark and removed when the path is indexed."
-    },
-    {
-      "file": "chrome/sidebar/index.ts",
-      "call": ".pages.for...of",
-      "count": 1,
-      "reason": "Existing scan; indexed by the large-site render benchmark and removed when the path is indexed."
-    },
-    {
       "file": "chrome/version-switcher/index.ts",
-      "call": ".pages.find(",
+      "call": ".pages.for...of",
       "count": 3,
       "reason": "Existing scan; indexed by the large-site render benchmark and removed when the path is indexed."
     },
     {
       "file": "chrome/version-switcher/index.ts",
-      "call": ".pages.for...of",
-      "count": 3,
+      "call": ".pages.forEach(",
+      "count": 1,
       "reason": "Existing scan; indexed by the large-site render benchmark and removed when the path is indexed."
     },
     {
       "file": "components/bar-chart/index.ts",
       "call": ".records.map(",
-      "count": 1,
-      "reason": "Existing scan; indexed by the large-site render benchmark and removed when the path is indexed."
-    },
-    {
-      "file": "components/citation/index.ts",
-      "call": ".records.find(",
       "count": 1,
       "reason": "Existing scan; indexed by the large-site render benchmark and removed when the path is indexed."
     },
@@ -69,13 +45,7 @@
     },
     {
       "file": "components/embed-code/index.ts",
-      "call": ".pages.filter(",
-      "count": 1,
-      "reason": "Existing scan; indexed by the large-site render benchmark and removed when the path is indexed."
-    },
-    {
-      "file": "components/embed-code/index.ts",
-      "call": ".pages.find(",
+      "call": ".pages.for...of",
       "count": 1,
       "reason": "Existing scan; indexed by the large-site render benchmark and removed when the path is indexed."
     },
@@ -99,13 +69,7 @@
     },
     {
       "file": "components/related-guides/index.ts",
-      "call": ".pages.filter(",
-      "count": 1,
-      "reason": "Existing scan; indexed by the large-site render benchmark and removed when the path is indexed."
-    },
-    {
-      "file": "components/term/index.ts",
-      "call": ".pages.find(",
+      "call": ".pages.for...of",
       "count": 1,
       "reason": "Existing scan; indexed by the large-site render benchmark and removed when the path is indexed."
     },
@@ -122,14 +86,14 @@
       "reason": "Existing scan; indexed by the large-site render benchmark and removed when the path is indexed."
     },
     {
-      "file": "layouts/blog/feed.ts",
-      "call": ".pages.find(",
+      "file": "components/version-notice/render.ts",
+      "call": ".pages.for...of",
       "count": 1,
       "reason": "Existing scan; indexed by the large-site render benchmark and removed when the path is indexed."
     },
     {
       "file": "layouts/blog/index.ts",
-      "call": ".pages.find(",
+      "call": ".pages.for...of",
       "count": 1,
       "reason": "Existing scan; indexed by the large-site render benchmark and removed when the path is indexed."
     },
@@ -137,12 +101,6 @@
       "file": "layouts/list.ts",
       "call": ".records.map(",
       "count": 2,
-      "reason": "Existing scan; indexed by the large-site render benchmark and removed when the path is indexed."
-    },
-    {
-      "file": "layouts/record.ts",
-      "call": ".pages.find(",
-      "count": 1,
       "reason": "Existing scan; indexed by the large-site render benchmark and removed when the path is indexed."
     },
     {
@@ -158,45 +116,9 @@
       "reason": "Existing scan; indexed by the large-site render benchmark and removed when the path is indexed."
     },
     {
-      "file": "src/collection-api.ts",
-      "call": ".records.find(",
-      "count": 1,
-      "reason": "Existing scan; indexed by the large-site render benchmark and removed when the path is indexed."
-    },
-    {
       "file": "src/conformance.ts",
       "call": ".pages.for...of",
       "count": 5,
-      "reason": "Existing scan; indexed by the large-site render benchmark and removed when the path is indexed."
-    },
-    {
-      "file": "src/evidence.ts",
-      "call": ".records.find(",
-      "count": 1,
-      "reason": "Existing scan; indexed by the large-site render benchmark and removed when the path is indexed."
-    },
-    {
-      "file": "src/record-parts.ts",
-      "call": ".pages.find(",
-      "count": 1,
-      "reason": "Existing scan; indexed by the large-site render benchmark and removed when the path is indexed."
-    },
-    {
-      "file": "src/record-parts.ts",
-      "call": ".records.find(",
-      "count": 1,
-      "reason": "Existing scan; indexed by the large-site render benchmark and removed when the path is indexed."
-    },
-    {
-      "file": "src/records.ts",
-      "call": ".pages.for...of",
-      "count": 1,
-      "reason": "Existing scan; indexed by the large-site render benchmark and removed when the path is indexed."
-    },
-    {
-      "file": "src/records.ts",
-      "call": ".records.find(",
-      "count": 1,
       "reason": "Existing scan; indexed by the large-site render benchmark and removed when the path is indexed."
     },
     {
@@ -207,8 +129,8 @@
     },
     {
       "file": "src/report-archive.ts",
-      "call": ".pages.find(",
-      "count": 2,
+      "call": ".pages.for...of",
+      "count": 1,
       "reason": "Existing scan; indexed by the large-site render benchmark and removed when the path is indexed."
     },
     {
@@ -221,6 +143,18 @@
       "file": "src/scorecard-report.ts",
       "call": ".pages.map(",
       "count": 3,
+      "reason": "Existing scan; indexed by the large-site render benchmark and removed when the path is indexed."
+    },
+    {
+      "file": "src/site-index.ts",
+      "call": ".pages.for...of",
+      "count": 1,
+      "reason": "Existing scan; indexed by the large-site render benchmark and removed when the path is indexed."
+    },
+    {
+      "file": "src/site-index.ts",
+      "call": ".records.for...of",
+      "count": 1,
       "reason": "Existing scan; indexed by the large-site render benchmark and removed when the path is indexed."
     },
     {

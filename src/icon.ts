@@ -27,6 +27,8 @@ import {
 } from "lucide";
 import type { IconNode } from "lucide";
 
+const htmlCache = new WeakMap<IconNode, Map<string | undefined, string>>();
+
 export function icon({ node, class: className }: { node: IconNode; class?: string }) {
   return h(
     "svg",
@@ -49,7 +51,17 @@ export function icon({ node, class: className }: { node: IconNode; class?: strin
 }
 
 export function iconHtml(options: Parameters<typeof icon>[0]): string {
-  return renderToString(icon(options));
+  const { node, class: className } = options;
+  let byClass = htmlCache.get(node);
+  if (byClass === undefined) {
+    byClass = new Map();
+    htmlCache.set(node, byClass);
+  }
+  const cached = byClass.get(className);
+  if (cached !== undefined) return cached;
+  const rendered = renderToString(icon(options));
+  byClass.set(className, rendered);
+  return rendered;
 }
 
 const ICONS = {

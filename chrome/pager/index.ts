@@ -1,5 +1,5 @@
 import { h } from "preact";
-import type { Chrome, NavItem, NavLink, Site } from "@velella/mizzen/contracts";
+import type { Chrome, NavItem, NavLink, NavTree, Site } from "@velella/mizzen/contracts";
 import { ArrowLeft, ArrowRight } from "lucide";
 import { t } from "../../i18n/index.ts";
 import { icon } from "../../src/icon.ts";
@@ -9,19 +9,31 @@ function arrow(kind: "prev" | "next") {
   return icon({ node: kind === "prev" ? ArrowLeft : ArrowRight, class: "pager-arrow" });
 }
 
-/** True when a navigation list holds a leaf at `url`. */
-function holds(items: readonly NavItem[], url: string): boolean {
-  return items.some((item) => ("url" in item ? item.url === url : holds(item.children, url)));
+/** Leaf urls to top-level group titles, built once per navigation tree. */
+const sectionMaps = new WeakMap<NavTree, Map<string, string>>();
+
+function sectionMap(nav: NavTree): Map<string, string> {
+  const cached = sectionMaps.get(nav);
+  if (cached !== undefined) return cached;
+  const map = new Map<string, string>();
+  const add = (items: readonly NavItem[], title: string): void => {
+    for (const item of items) {
+      if ("children" in item) add(item.children, title);
+      else if (!map.has(item.url)) map.set(item.url, title);
+    }
+  };
+  for (const items of Object.values(nav)) {
+    for (const item of items) {
+      if ("children" in item) add(item.children, item.title);
+    }
+  }
+  sectionMaps.set(nav, map);
+  return map;
 }
 
 /** The title of the top-level navigation group that holds `url`. */
 function sectionOf(site: Site, url: string): string | undefined {
-  for (const items of Object.values(site.nav)) {
-    for (const item of items) {
-      if ("children" in item && holds(item.children, url)) return item.title;
-    }
-  }
-  return undefined;
+  return sectionMap(site.nav).get(url);
 }
 
 /**

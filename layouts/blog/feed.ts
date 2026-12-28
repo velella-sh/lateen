@@ -4,7 +4,7 @@ import { h } from "preact";
 import { t } from "../../i18n/index.ts";
 import { icon } from "../../src/icon.ts";
 import { safeHref, WEB_PROTOCOLS } from "../../src/url.ts";
-import { blogKindOf, postsOf } from "./index.ts";
+import { blogArchivePageOf, blogKindOf, postsOf } from "./index.ts";
 
 const ATOM = "application/atom+xml";
 
@@ -17,7 +17,7 @@ export function blogFeedHref({ page, site }: LayoutProps): string | undefined {
   const origin = url === undefined ? null : URL.parse(url);
   if (origin === null || !WEB_PROTOCOLS.some((scheme) => scheme === origin.protocol)) return undefined;
 
-  const archive = kind === "archive" ? page : site.pages.find((entry) => blogKindOf(entry) === "archive");
+  const archive = kind === "archive" ? page : blogArchivePageOf(site);
   if (archive === undefined || postsOf(archive).length === 0) return undefined;
   return safeHref(archive.url.replace(/[^/]+\/$/, "") + "feed.xml");
 }

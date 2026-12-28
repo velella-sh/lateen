@@ -6,6 +6,7 @@ import { calendarDate, configuredCalendar } from "../../src/dates.ts";
 import { fieldValueOf } from "../../src/fields.ts";
 import { textOf as trimmed } from "../../src/guards.ts";
 import { isPublicField } from "../../src/public-fields.ts";
+import { recordOf as recordById } from "../../src/site-index.ts";
 import { baseOf, withBase } from "../../src/url.ts";
 
 /** The Markdown directive this component handles: `::citation{source="handbook"}`. */
@@ -50,7 +51,7 @@ const textOf = (value: unknown): string => trimmed(value) ?? "";
 /** The page's record as the site model holds it, so its fields and configured dates can be read. */
 function recordOf(site: Site | undefined, page: Page | undefined): DataRecord | undefined {
   const reference = page?.record;
-  return reference === undefined ? undefined : site?.collections[reference.collection]?.records.find((record) => record.id === reference.id);
+  return reference === undefined ? undefined : recordById(site, reference.collection, reference.id);
 }
 
 /**
