@@ -4,8 +4,8 @@
  * control's status region. Both page actions run this one implementation, so the same denial or
  * failed request gives the same visible, announced answer wherever the reader asked.
  *
- * The module is pure; each unit's `client.ts` passes the browser's button, status region, clipboard,
- * and `fetch`.
+ * The module is pure; `chrome/copy-markdown/wire.ts` loads it for both copy entries and passes the
+ * browser's button, status region, clipboard, and `fetch`.
  */
 
 import { writeClipboard, type Clipboard } from "../clipboard/result.ts";
@@ -18,7 +18,7 @@ export type { Clipboard };
 export interface CopyButton {
   hidden: boolean;
   dataset: { markdown?: string; copied?: string; copyFailed?: string };
-  addEventListener(type: "click", listener: () => void, options?: { signal?: AbortSignal | undefined }): void;
+  addEventListener(type: "click", listener: () => void): void;
 }
 
 /** The status region the island announces the result on. */
@@ -33,11 +33,6 @@ export interface CopyEnv {
   clipboard?: Clipboard | undefined;
   fetchText?: ((url: string) => Promise<string>) | undefined;
   status: CopyStatus;
-}
-
-export interface ActivateEnv extends CopyEnv {
-  /** Aborting detaches the click listener. Absent, the listener lives for the page. */
-  signal?: AbortSignal | undefined;
 }
 
 /** Buttons with a copy already in flight; a second press waits for the first answer. */
@@ -71,17 +66,6 @@ export function copy(button: CopyButton, env: CopyEnv): Promise<void> {
       (ok) => finish(ok ? button.dataset.copied : button.dataset.copyFailed),
       () => finish(button.dataset.copyFailed),
     );
-}
-
-/** Reveals the copy button when the browser can fetch and write to the clipboard. */
-export function activate(button: CopyButton, env: ActivateEnv): void {
-  if (env.clipboard === undefined || env.fetchText === undefined) return;
-  if (button.dataset.markdown === undefined || button.dataset.markdown === "") return;
-  const signal = env.signal;
-  button.hidden = false;
-  button.addEventListener("click", () => {
-    void copy(button, env);
-  }, { signal });
 }
 
 /** The browser environment: the page's clipboard, `fetch`, and an element query. */

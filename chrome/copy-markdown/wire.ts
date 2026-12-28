@@ -11,6 +11,7 @@ type CopyIsland = typeof import("./island.ts");
 export interface CopyEntryGlobals {
   readonly document?: { querySelector(selector: string): unknown } | undefined;
   readonly navigator?: { readonly clipboard?: Clipboard | undefined } | undefined;
+  readonly fetch?: unknown;
 }
 
 /** Wires one copy button and status region to the lazily loaded shared island. */
@@ -24,7 +25,15 @@ export function wireCopyButton(
   if (document === undefined) return;
   const button = document.querySelector(buttonSelector) as CopyButton | null;
   const status = document.querySelector(statusSelector) as CopyStatus | null;
-  if (button === null || status === null || globals.navigator?.clipboard === undefined || !button.dataset.markdown) return;
+  if (
+    button === null ||
+    status === null ||
+    globals.navigator?.clipboard === undefined ||
+    typeof globals.fetch !== "function" ||
+    !button.dataset.markdown
+  ) {
+    return;
+  }
   button.hidden = false;
   button.addEventListener("click", () => {
     void load().then(

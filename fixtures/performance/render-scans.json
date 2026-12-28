@@ -44,6 +44,12 @@
       "reason": "Existing scan; indexed by the large-site render benchmark and removed when the path is indexed."
     },
     {
+      "file": "components/related-guides/index.ts",
+      "call": ".pages.filter(",
+      "count": 1,
+      "reason": "Existing scan; indexed by the large-site render benchmark and removed when the path is indexed."
+    },
+    {
       "file": "components/term/index.ts",
       "call": ".pages.find(",
       "count": 1,

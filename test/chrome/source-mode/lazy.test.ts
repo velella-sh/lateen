@@ -109,6 +109,31 @@ test("a failed mode load is retried by the next click", async () => {
   assert.equal(button.clicks(), 1);
 });
 
+test("a click during a ?source= load retries the load without replaying a toggle", async () => {
+  const button = fakeControl();
+  const root: SourceRoot = {
+    hidden: true,
+    querySelector: (selector) => (selector === ".source-mode-button" ? button.control : null),
+  };
+  let loads = 0;
+  let resolveLoad: (() => void) | undefined;
+  armSourceMode(root, {
+    search: "?source=guide.md:3",
+    load: () => {
+      loads += 1;
+      return new Promise<void>((resolve) => {
+        resolveLoad = resolve;
+      });
+    },
+  });
+  button.click();
+  assert.equal(loads, 1);
+  resolveLoad?.();
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  assert.equal(button.clicks(), 0, "boot owns the jump state and no toggle follows");
+  assert.equal(button.listeners(), 0);
+});
+
 test("a ?source= jump loads the mode on arrival without clicking the switch", async () => {
   const button = fakeControl();
   const root: SourceRoot = {

@@ -2,6 +2,7 @@
 // reader presses it. This drives the browser entry with a fake document, clipboard, and fetch.
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { wireCopyButton } from "../../../chrome/copy-markdown/wire.ts";
 
 function stubGlobal(name: string, value: unknown): () => void {
   const original = Object.getOwnPropertyDescriptor(globalThis, name);
@@ -52,6 +53,46 @@ test("copy-markdown reveals the button and copies through the island loaded on c
     restoreFetch();
     restoreNavigator();
     restoreDocument();
+  }
+});
+
+test("wireCopyButton keeps the button hidden without a clipboard, fetch, or Markdown address", () => {
+  for (const [label, globals, markdown] of [
+    ["no clipboard", { document: {}, navigator: {}, fetch: () => {} }, "/page/index.md"],
+    ["no fetch", { document: {}, navigator: { clipboard: { writeText: () => Promise.resolve() } } }, "/page/index.md"],
+    [
+      "no markdown address",
+      { document: {}, navigator: { clipboard: { writeText: () => Promise.resolve() } }, fetch: () => {} },
+      "",
+    ],
+  ] as const) {
+    let listener: (() => void) | undefined;
+    const button = {
+      hidden: true,
+      dataset: { markdown },
+      addEventListener(_type: string, next: () => void) {
+        listener = next;
+      },
+    };
+    const status = { textContent: "" };
+    const document = {
+      querySelector(selector: string) {
+        return selector === "[button]" ? button : selector === "[status]" ? status : null;
+      },
+    };
+    let loads = 0;
+    wireCopyButton(
+      "[button]",
+      "[status]",
+      () => {
+        loads += 1;
+        return Promise.reject(new Error("must not load"));
+      },
+      { ...globals, document },
+    );
+    assert.equal(button.hidden, true, label);
+    assert.equal(listener, undefined, `${label}: no click is wired`);
+    assert.equal(loads, 0, `${label}: the island is not loaded`);
   }
 });
 

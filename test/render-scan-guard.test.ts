@@ -9,6 +9,7 @@ import {
   baselinePath,
   compareScans,
   maskNonCode,
+  scanCalls,
   scanRenderSources,
   type ScanBaseline,
 } from "../scripts/scan-guard.ts";
@@ -21,10 +22,20 @@ test("the scanner finds a site page scan, a collection record scan, and ignores 
     "const page = site.pages.find((candidate) => candidate.url === url);",
     "const record = collection.records.filter((entry) => entry.id === id);",
     "const optional = site.pages?.some((candidate) => candidate.url === url);",
+    "const formatted = site.pages",
+    "  .filter((candidate) => candidate.ok);",
+    "const last = collection.records.findLastIndex((entry) => entry.ok);",
+    "const templated = `${site.pages.some((entry) => entry.ok)}`;",
   ].join("\n");
   const masked = maskNonCode(source);
-  const calls = [...masked.matchAll(/\.(pages|records)\??\.(find|filter|some|findIndex|findLast)\(/g)].map((match) => match[0]);
-  assert.deepEqual(calls, [".pages.find(", ".records.filter(", ".pages?.some("]);
+  assert.deepEqual(scanCalls(masked), [
+    ".pages.find(",
+    ".records.filter(",
+    ".pages.some(",
+    ".pages.filter(",
+    ".records.findLastIndex(",
+    ".pages.some(",
+  ]);
   assert.equal(masked.split("\n").length, source.split("\n").length, "masking keeps line numbers");
   for (const line of [
     "const half = total / 2;",

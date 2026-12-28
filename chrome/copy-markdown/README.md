@@ -14,9 +14,10 @@ off or the browser has no clipboard.
 - `style.css`: the button, the link, and the status region, from design tokens only.
 - `island.ts`: the page copy island, shared with `chrome/page-agent-menu`. It fetches the twin on
   activation, writes it to the clipboard, and announces the result on the status region.
-- `client.ts`: the copy-Markdown entry point: it reveals the button when `navigator.clipboard`
-  exists, then dynamic-imports the island on the first click, so pages that never copy download no
-  copy code.
+- `wire.ts`: the shared entry wiring for copy-markdown and page-agent-menu: it reveals the button
+  when `navigator.clipboard` and `fetch` exist, then dynamic-imports the island on the first click.
+- `client.ts`: the copy-Markdown entry point calling `wire.ts`, so pages that never copy download
+  no copy code.
 - `../../test/chrome/copy-markdown/copy-markdown.test.ts`: the unit's tests.
 
 ## Strings

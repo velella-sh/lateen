@@ -6,7 +6,6 @@ import type { ChromeProps, Page, Pager, Site, SiteConfig, SourcePos, Trail } fro
 import pageAgentMenu, { twinUrl } from "../chrome/page-agent-menu/index.ts";
 import copyMarkdown from "../chrome/copy-markdown/index.ts";
 import {
-  activate,
   copy,
   type Clipboard,
   type CopyButton,
@@ -518,47 +517,23 @@ function env(options: { fetchText?: (url: string) => Promise<string>; clipboard?
   return fake;
 }
 
-test("activate reveals the button without requesting anything until the reader clicks", () => {
-  const button = fakeButton();
-  const world = env();
-  activate(button, world);
-
-  assert.equal(button.hidden, false);
-  assert.equal(button.clicks.length, 1);
-  assert.deepEqual(world.fetched, []);
-  assert.deepEqual(world.wrote, []);
-});
-
-test("a click fetches the Markdown twin, writes it to the clipboard, and announces it", async () => {
-  const button = fakeButton();
-  const world = env();
-  activate(button, world);
-
-  button.clicks[0]!();
-  await new Promise((resolve) => setImmediate(resolve));
-
-  assert.deepEqual(world.fetched, ["/example/guide/install/index.md"]);
-  assert.deepEqual(world.wrote, ["# Install\n"]);
-  assert.equal(world.status.textContent, "Copied");
-});
-
-test("a copy from the menu clears the old message and marks its status busy until it settles", async () => {
+test("a copy clears the old message, marks its status busy, and announces once it settles", async () => {
   let settleFetch!: (markdown: string) => void;
   const button = fakeButton();
   const world = env({ fetchText: () => new Promise<string>((resolve) => (settleFetch = resolve)) });
-  activate(button, world);
 
   world.status.textContent = "Press Ctrl+C";
-  button.clicks[0]!();
+  const pending = copy(button, world);
 
   assert.equal(world.status.textContent, "");
   assert.equal(world.status.attrs.get("aria-busy"), "true");
 
   settleFetch("# Install\n");
-  await new Promise((resolve) => setImmediate(resolve));
+  await pending;
 
   assert.equal(world.status.attrs.has("aria-busy"), false);
   assert.equal(world.status.textContent, "Copied");
+  assert.deepEqual(world.wrote, ["# Install\n"]);
 });
 
 test("a failed request or a refused clipboard announces the failure instead", async () => {
@@ -571,23 +546,6 @@ test("a failed request or a refused clipboard announces the failure instead", as
 
   await copy(fakeButton(), clipboardFails);
   assert.equal(clipboardFails.status.textContent, "Press Ctrl+C");
-});
-
-test("without a clipboard or fetch, the button stays hidden and is never wired", () => {
-  const button = fakeButton();
-  activate(button, { status: status() });
-
-  assert.equal(button.hidden, true);
-  assert.equal(button.clicks.length, 0);
-});
-
-test("a button with no Markdown address stays hidden and copies nothing", () => {
-  const button = fakeButton({});
-  const world = env();
-  activate(button, world);
-
-  assert.equal(button.hidden, true);
-  assert.equal(button.clicks.length, 0);
 });
 
 test("copy does nothing when the button has no address", async () => {

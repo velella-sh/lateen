@@ -32,17 +32,22 @@ export interface ScanBaseline {
   readonly entries: readonly ScanBaselineEntry[];
 }
 
-const SCAN = /\.(pages|records)\??\.(find|filter|some|findIndex|findLast)\(/g;
+const SCAN = /\.(pages|records)\s*\??\.\s*(find|filter|some|findIndex|findLastIndex|findLast)\s*\(/g;
 const BROWSER_ENTRY = /(?:^|\/)(?:client|boot|island)\.ts$/;
 
-/** Replaces comments, strings, and regex literals with spaces, keeping newlines so line numbers survive. */
-export function maskNonCode(source: string): string {
+/** The normalized scan calls in already-masked code, in source order. */
+export function scanCalls(masked: string): string[] {
+  return [...masked.matchAll(SCAN)].map((match) => `.${match[1]}.${match[2]}(`);
+}
+
+function maskRange(source: string, start: number, stopAtBrace: boolean): { text: string; index: number } {
   let out = "";
-  let i = 0;
+  let i = start;
   // The last significant token: a word, a single punctuator, or "value" after a literal/operand.
   let last = "";
   let word = "";
   let wordPrev = "";
+  let depth = 0;
   const regexAfter = /^[([{=,:;!&|?+\-*%<>~^]$/;
   const regexWord = new Set(["return", "case", "throw", "typeof", "void", "delete", "in", "of", "else", "do", "yield", "await", "new"]);
   const isWordChar = (ch: string): boolean => /[A-Za-z0-9_$]/.test(ch);
@@ -56,6 +61,7 @@ export function maskNonCode(source: string): string {
   while (i < source.length) {
     const ch = source[i] ?? "";
     const next = source[i + 1] ?? "";
+    if (stopAtBrace && ch === "}" && depth === 0) return { text: out, index: i };
     if (word !== "" && !isWordChar(ch)) flushWord();
     if ((ch === "+" || ch === "-") && next === ch) {
       out += `${ch}${next}`;
@@ -107,7 +113,43 @@ export function maskNonCode(source: string): string {
       last = "value";
       continue;
     }
-    if (ch === "'" || ch === '"' || ch === "`") {
+    if (ch === "`") {
+      out += " ";
+      i += 1;
+      while (i < source.length) {
+        const current = source[i] ?? "";
+        if (current === "\\") {
+          if (source[i + 1] === "\n") out += " \n";
+          else out += "  ";
+          i += 2;
+          continue;
+        }
+        if (current === "`") {
+          out += " ";
+          i += 1;
+          break;
+        }
+        if (current === "$" && source[i + 1] === "{") {
+          out += "  ";
+          i += 2;
+          const inner = maskRange(source, i, true);
+          out += inner.text;
+          i = inner.index;
+          if (source[i] === "}") {
+            out += "}";
+            i += 1;
+          }
+          continue;
+        }
+        out += current === "\n" ? "\n" : " ";
+        i += 1;
+      }
+      last = "value";
+      word = "";
+      wordPrev = "";
+      continue;
+    }
+    if (ch === "'" || ch === '"') {
       const quote = ch;
       out += " ";
       i += 1;
@@ -130,6 +172,8 @@ export function maskNonCode(source: string): string {
       last = "value";
       continue;
     }
+    if (stopAtBrace && ch === "{") depth += 1;
+    else if (stopAtBrace && ch === "}" && depth > 0) depth -= 1;
     out += ch;
     if (isWordChar(ch)) {
       if (word === "") wordPrev = last;
@@ -137,7 +181,12 @@ export function maskNonCode(source: string): string {
     } else if (!/\s/.test(ch)) last = ch;
     i += 1;
   }
-  return out;
+  return { text: out, index: i };
+}
+
+/** Replaces comments, strings, and regex literals with spaces, keeping newlines so line numbers survive. */
+export function maskNonCode(source: string): string {
+  return maskRange(source, 0, false).text;
 }
 
 function walk(dir: string, out: string[] = []): string[] {

@@ -30,6 +30,7 @@ export interface LazySourceEnv {
 /** Reveals the switch and wires its controls to load the mode on first use. */
 export function armSourceMode(root: SourceRoot, env: LazySourceEnv): void {
   root.hidden = false;
+  const jump = new URLSearchParams(env.search).has("source");
   const controls = [".source-mode-button", ".source-folder-button", ".source-exit-button"]
     .map((selector) => root.querySelector(selector) as SourceControl | null)
     .filter((control): control is SourceControl => control !== null);
@@ -53,7 +54,8 @@ export function armSourceMode(root: SourceRoot, env: LazySourceEnv): void {
           if (opened) return;
           opened = true;
           detach();
-          control.click();
+          // On a ?source= jump the boot owns the mode state; only retry the load, never replay a toggle.
+          if (!jump) control.click();
         },
         () => {},
       );
@@ -64,7 +66,7 @@ export function armSourceMode(root: SourceRoot, env: LazySourceEnv): void {
   const detach = (): void => {
     for (const { control, onClick } of record) control.removeEventListener("click", onClick);
   };
-  if (new URLSearchParams(env.search).has("source")) {
+  if (jump) {
     void ensureLoaded().then(
       () => detach(),
       () => {},
