@@ -1,27 +1,37 @@
-import { JSDOM } from "jsdom";
 import { t } from "../i18n/index.ts";
+import {
+  attributeOf,
+  closest,
+  createElement,
+  elementsOf,
+  hasClass,
+  parseFragment,
+  replaceNode,
+  serializeFragment,
+} from "./html-ast.ts";
 
 /** Give each block equation a keyboard-reachable scroll box while keeping the MathML intact. */
 export function mathHtml(html: string, lang: string): string {
   if (!/<math\b[^>]*\bdisplay\s*=\s*["']block["']/i.test(html)) return html;
 
-  const fragment = JSDOM.fragment(html);
-  const blocks = [...fragment.querySelectorAll('math[display="block"]')]
-    .filter((math) => math.closest(".math-scroll") === null);
+  const fragment = parseFragment(html);
+  const blocks = elementsOf(fragment, (element) =>
+    element.tagName === "math" &&
+    attributeOf(element, "display") === "block" &&
+    closest(element, (ancestor) => hasClass(ancestor, "math-scroll")) === undefined,
+  );
   if (blocks.length === 0) return html;
 
-  const container = fragment.ownerDocument.createElement("div");
+  const label = t(lang, "math_equation");
   for (const math of blocks) {
-    const scroll = fragment.ownerDocument.createElement("div");
-    scroll.className = "math-scroll";
-    scroll.dir = "ltr";
-    scroll.tabIndex = 0;
-    scroll.setAttribute("role", "region");
-    scroll.setAttribute("aria-label", t(lang, "math_equation"));
-    math.replaceWith(scroll);
-    scroll.append(math);
+    const parent = math.parentNode;
+    if (parent === null) continue;
+    const scroll = createElement(
+      "div",
+      [["class", "math-scroll"], ["dir", "ltr"], ["tabindex", "0"], ["role", "region"], ["aria-label", label]],
+      [math],
+    );
+    replaceNode(parent, math, [scroll]);
   }
-
-  container.append(fragment);
-  return container.innerHTML;
+  return serializeFragment(fragment);
 }

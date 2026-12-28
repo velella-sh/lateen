@@ -10,6 +10,20 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 /**
+ * The value at a dotted path under `theme.options`, or `undefined` when the path is absent or does
+ * not lead through objects. Every path this returns is listed in `schema/options.schema.json`;
+ * `test/options-schema.test.ts` fails when a unit names one the schema does not.
+ */
+export function optionOf(options: unknown, path: string): unknown {
+  let value = options;
+  for (const key of path.split(".")) {
+    if (!isRecord(value)) return undefined;
+    value = value[key];
+  }
+  return value;
+}
+
+/**
  * A non-empty trimmed string: absent, non-string, and blank values are `undefined`. Only the ends are
  * trimmed, so inner whitespace, bidi marks, and the text's own direction survive as written.
  */

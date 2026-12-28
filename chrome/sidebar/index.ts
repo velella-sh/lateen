@@ -16,14 +16,27 @@ function byCodePoint(a: string, b: string): number {
   return a < b ? -1 : a > b ? 1 : 0;
 }
 
+/** The chosen navigation list per tree, reused on every page. */
+const navLists = new WeakMap<NavTree, readonly NavItem[]>();
+
 /** The list the sidebar shows: `main`, else `docs`, else the first list by code point. */
 function listOf(nav: NavTree): readonly NavItem[] {
+  const cached = navLists.get(nav);
+  if (cached !== undefined) return cached;
+  let list: readonly NavItem[] | undefined;
   for (const name of ["main", "docs"]) {
     const items = nav[name];
-    if (items !== undefined) return items;
+    if (items !== undefined) {
+      list = items;
+      break;
+    }
   }
-  const names = Object.keys(nav).sort(byCodePoint);
-  return names.length > 0 ? (nav[names[0]!] ?? []) : [];
+  if (list === undefined) {
+    const names = Object.keys(nav).sort(byCodePoint);
+    list = names.length > 0 ? (nav[names[0]!] ?? []) : [];
+  }
+  navLists.set(nav, list);
+  return list;
 }
 
 /** True when `url` is under `prefix`, observing path-segment boundaries (the same rule as the engine's `navState`). */
@@ -173,14 +186,10 @@ function groupNode(
   depth: number,
   site: Site,
   path: string,
+  siblingsEnabled: boolean,
 ) {
   const current = marks(group, url);
-  const siblings =
-    current &&
-    ownsCurrent(group, url) &&
-    resolveNavigationOptions(site.config.theme.options).siblings
-      ? siblingPages(site, group, url)
-      : [];
+  const siblings = current && siblingsEnabled && ownsCurrent(group, url) ? siblingPages(site, group, url) : [];
   return h(
     "details",
     {
@@ -195,7 +204,7 @@ function groupNode(
       null,
       h(`h${Math.min(depth, 6)}`, current ? { "aria-current": "true" } : {}, group.title),
     ),
-    h("ul", null, entries(group.children, url, depth + 1, legacy, site, path)),
+    h("ul", null, entries(group.children, url, depth + 1, legacy, site, path, siblingsEnabled)),
     siblings.length === 0
       ? null
       : h(
@@ -214,6 +223,7 @@ function entries(
   parentLegacy: string | undefined,
   site: Site,
   parentPath: string,
+  siblingsEnabled: boolean,
 ): ComponentChildren[] {
   const nodes = [];
   for (const [index, item] of items.entries()) {
@@ -229,13 +239,24 @@ function entries(
     }
     const legacy = parentLegacy === undefined ? item.title : `${parentLegacy}/${item.title}`;
     const path = `${parentPath}/${index}`;
-    nodes.push(h("li", null, groupNode(item, groupId(pages, depth, path), legacy, url, depth, site, path)));
+    nodes.push(
+      h(
+        "li",
+        null,
+        groupNode(item, groupId(pages, depth, path), legacy, url, depth, site, path, siblingsEnabled),
+      ),
+    );
   }
   return nodes;
 }
 
 /** The blocks of the top level: the leading links first, then each group as a disclosure with its list. */
-function blocks(items: readonly NavItem[], url: string, site: Site): ComponentChildren[] {
+function blocks(
+  items: readonly NavItem[],
+  url: string,
+  site: Site,
+  siblingsEnabled: boolean,
+): ComponentChildren[] {
   const out = [];
   let leading = [];
   for (const [index, item] of items.entries()) {
@@ -254,7 +275,7 @@ function blocks(items: readonly NavItem[], url: string, site: Site): ComponentCh
       continue;
     }
     const path = `${index}`;
-    out.push(groupNode(item, groupId(pages, 2, path), item.title, url, 2, site, path));
+    out.push(groupNode(item, groupId(pages, 2, path), item.title, url, 2, site, path, siblingsEnabled));
   }
   if (leading.length > 0) out.push(h("ul", null, leading));
   return out;
@@ -327,7 +348,9 @@ export function sidebarNav({ site, page }: Parameters<Chrome>[0], options: { rea
   return h(
     "nav",
     { class: options.flat === true ? "sidebar-nav sidebar-nav-flat" : "sidebar-nav", "aria-label": t(page.lang, "site_navigation") },
-    options.flat === true ? flatBlocks(items, page.url) : blocks(items, page.url, site),
+    options.flat === true
+      ? flatBlocks(items, page.url)
+      : blocks(items, page.url, site, resolveNavigationOptions(site.config.theme.options).siblings),
   );
 }
 

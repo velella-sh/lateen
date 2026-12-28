@@ -6,8 +6,7 @@
  */
 
 import type { Page, SiteConfig } from "@velella/mizzen/contracts";
-import { textOf as text } from "../../src/guards.ts";
-import { optionOf } from "../../src/options.ts";
+import { optionOf, textOf as text } from "../../src/guards.ts";
 import { safeHref } from "../../src/url.ts";
 
 /** A provider the reader can open in: a title and a URL template. */
