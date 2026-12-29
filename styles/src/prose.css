@@ -517,7 +517,8 @@
   }
 
   /* ---- Inline code, keys and links (#1312) ---------------------------------------------- */
-  .whats-changed-story li {
+  .whats-changed-story li,
+  .whats-changed-story li code {
     overflow-wrap: anywhere;
   }
   @media print {
