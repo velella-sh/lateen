@@ -4,6 +4,12 @@ description: What changed in Lateen, release by release. Dates are UTC.
 layout: changelog
 permalink: /changelog/
 releases:
+  - version: 0.2.11
+    date: 2026-12-29
+    categories: Added
+    body: |
+      <p>A tool result can carry a tree, such as a dependency graph. Branches open on demand and work with the keyboard.</p>
+      <p><a href="https://github.com/velella-sh/lateen/blob/main/CHANGELOG.md">Read the complete package changelog</a>.</p>
   - version: 0.2.10
     date: 2026-12-28
     categories: Changed
