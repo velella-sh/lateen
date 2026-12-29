@@ -22,6 +22,7 @@ recorded beside it.
 | [0.2.5](/reports/0.2.5/) | [accessibility and performance](/reports/0.2.5/) | 1,078,377 B | 848,820 B | +61,624 B JavaScript, +51,300 B CSS |
 | [0.2.9](/reports/0.2.9/) | [accessibility and performance](/reports/0.2.9/) | 1,134,370 B | 1,205,910 B | +55,993 B JavaScript, +357,090 B CSS |
 | [0.2.10](/reports/0.2.10/) | [accessibility and performance](/reports/0.2.10/) | 1,143,284 B | 1,206,540 B | +8,914 B JavaScript, +630 B CSS |
+| [0.2.11](/reports/0.2.11/) | [accessibility and performance](/reports/0.2.11/) | 1,139,713 B | 1,205,730 B | −3,571 B JavaScript, −810 B CSS |
 <!-- reports:end -->
 
 The current commit's reports are on the [accessibility page](/accessibility/) and the
