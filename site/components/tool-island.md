@@ -43,6 +43,8 @@ The body of the directive is the description. A page without a `tool` module sho
 - **A time slider** when records carry a `timeline`: a list of states, each with an optional start
   month, a label and a tone. The reader picks a month, and each row's state and the count per state
   follow. The data shape is in the result display spec.
+- **A tree** when records carry a `tree`: each node lists the records under it, and branches open on
+  demand. The tables stay as the list view of the same records.
 - **Copy link** after a successful pasted run, when the module accepts the address as input.
 - Without JavaScript, the description and the other way stay visible.
 

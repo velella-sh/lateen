@@ -5,6 +5,7 @@
 
 import type { ToolDocument, ToolElement, Strings } from "./contract.ts";
 import { statesOf, TIMELINE_KEY, timelineControl, type State, type StateCell, type TimelineView } from "./timeline.ts";
+import { nodeOf, TREE_KEY, treeView } from "./tree.ts";
 
 /** The shape of a result as the island reads it; the module's own result, checked before drawing. */
 export interface DrawnResult {
@@ -53,7 +54,8 @@ function el(doc: ToolDocument, tag: string, className: string, text?: string): T
 
 /** One table of `records`, with a caption when `caption` is set. With `cells`, the `timeline` column is a state column the slider fills. */
 export function recordTable(doc: ToolDocument, records: readonly Readonly<Record<string, unknown>>[], caption: string | undefined, strings: Strings, cells?: StateCell[]): ToolElement {
-  const columns = columnsOf(records);
+  // A tree node is drawn in the tree above, not as a column.
+  const columns = columnsOf(records).filter((c) => c !== TREE_KEY || !records.some((r) => nodeOf(r[c]) !== undefined));
   const scroll = el(doc, "div", "table-scroll");
   const table = el(doc, "table", "table");
   if (caption !== undefined) table.append(el(doc, "caption", "", caption));
@@ -137,6 +139,8 @@ export function drawResult(doc: ToolDocument, target: ToolElement, result: Drawn
       const control = timelineControl(doc, dated, cells, strings, view);
       if (control !== undefined) parts.push(control);
     }
+    const tree = treeView(doc, result.records, strings.tree);
+    if (tree !== undefined) parts.push(tree);
     parts.push(...tables);
     const files = (result.downloads ?? []).map((d) => ({ d, url: urlOf(d) })).filter((f): f is { d: NonNullable<DrawnResult["downloads"]>[number]; url: string } => f.url !== undefined);
     if (files.length > 0) {

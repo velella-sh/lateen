@@ -12,6 +12,8 @@ spec in [docs/spec/tool-island-ui/v1.md](../spec/tool-island-ui/v1.md).
   like the rest of the site and a theme override of those restyles it.
 - **Time is data, not a component.** A record key `timeline` turns a table into a month slider with
   counts, so a site over dated data writes no markup. The engine contract is unchanged.
+- **A graph is data too.** A record key `tree` draws nested native disclosures from the records, built
+  as they open. No layout engine or canvas is needed, and keyboard and screen readers work unaided.
 - **The module draws nothing.** It cannot ask for markup, a class or a style. Values are set as text;
   a link is made only from an http(s) or root-relative address.
 - **The server knows the page, the island knows the module.** The server writes the heading, the
