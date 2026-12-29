@@ -12,6 +12,10 @@ Requires `@velella/mizzen@^0.2.9`.
 
 - A tool result whose records carry a `tree` gets a dependency tree above its tables, built from data alone, with branches that open on demand (#1940).
 
+### Fixed
+
+- A long page path in a build change report no longer scrolls sideways on a narrow screen.
+
 ## 0.2.10 — 2026-12-28
 
 Requires `@velella/mizzen@^0.2.9`.
