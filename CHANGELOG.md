@@ -4,6 +4,14 @@ Releases of this package are tagged `v<version>`. Add a one-line fragment in `ch
 
 ## Unreleased
 
+## 0.2.11 — 2026-12-29
+
+Requires `@velella/mizzen@^0.2.9`.
+
+### Added
+
+- A tool result whose records carry a `tree` gets a dependency tree above its tables, built from data alone, with branches that open on demand (#1940).
+
 ## 0.2.10 — 2026-12-28
 
 Requires `@velella/mizzen@^0.2.9`.
