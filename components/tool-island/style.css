@@ -70,3 +70,39 @@
     }
   }
 }
+
+/* The tree over linked results: nested lists joined by rules, so it reads the same right to left. */
+@layer components {
+  .tool-island-tree,
+  .tool-island-tree ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .tool-island-tree {
+    overflow-x: auto;
+  }
+  .tool-island-tree ul {
+    margin-inline-start: var(--space-2);
+    padding-inline-start: var(--space-3);
+    border-inline-start: 1px solid var(--color-border);
+  }
+  .tool-island-tree summary,
+  .tool-island-tree-leaf {
+    min-block-size: 2.75rem;
+    padding-block: var(--space-2);
+    overflow-wrap: anywhere;
+  }
+  .tool-island-tree summary {
+    cursor: pointer;
+  }
+  .tool-island-tree-note,
+  .tool-island-tree-count {
+    margin-inline-start: var(--space-2);
+    color: var(--color-muted-foreground);
+    font-size: var(--type-size-sm);
+  }
+  .tool-island-tree-count::before {
+    content: "+";
+  }
+}

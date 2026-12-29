@@ -56,6 +56,7 @@ export const STRING_KEYS = [
   "network_required",
   "month",
   "month_counts",
+  "tree",
   "state",
 ] as const;
 

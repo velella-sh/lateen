@@ -735,6 +735,7 @@
   "tool_island_state": "State",
   "tool_island_summary": "Summary",
   "tool_island_too_large": "That input is larger than the limit of {max} bytes.",
+  "tool_island_tree": "Tree",
   "tool_island_unavailable": "The tool could not be loaded.",
   "tool_island_url_hint": "This tool reads its input from the address of this page.",
   "tool_island_url_label": "Shared input",

@@ -735,6 +735,7 @@
   "tool_island_state": "الحالة",
   "tool_island_summary": "الملخص",
   "tool_island_too_large": "هذا الإدخال أكبر من الحد وهو {max} بايت.",
+  "tool_island_tree": "الشجرة",
   "tool_island_unavailable": "تعذّر تحميل الأداة.",
   "tool_island_url_hint": "تقرأ هذه الأداة إدخالها من عنوان هذه الصفحة.",
   "tool_island_url_label": "إدخال مشترك",

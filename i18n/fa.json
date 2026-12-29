@@ -735,6 +735,7 @@
   "tool_island_state": "وضعیت",
   "tool_island_summary": "خلاصه",
   "tool_island_too_large": "این ورودی از حد مجاز {max} بایت بزرگ‌تر است.",
+  "tool_island_tree": "درخت",
   "tool_island_unavailable": "ابزار بارگیری نشد.",
   "tool_island_url_hint": "این ابزار ورودی خود را از نشانی همین صفحه می‌خواند.",
   "tool_island_url_label": "ورودی اشتراکی",
